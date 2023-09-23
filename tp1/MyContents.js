@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { MyAxis } from './MyAxis.js';
+import { MyAxis } from '../../sgi-tp1-base-main/MyAxis.js';
 
 /**
  *  This class contains the contents of out application
@@ -19,7 +19,8 @@ class MyContents  {
         this.boxMeshSize = 1.0
         this.boxEnabled = true
         this.lastBoxEnabled = null
-        this.boxDisplacement = new THREE.Vector3(0,2,0)
+        this.boxDisplacement = new THREE.Vector3(0, 0, 2)
+        //this.boxScale = new THREE.Vector3(1, 1, 2)
 
         // plane related attributes
         this.diffusePlaneColor = "#00ffff"
@@ -27,6 +28,34 @@ class MyContents  {
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
             specular: this.diffusePlaneColor, emissive: "#000000", shininess: this.planeShininess })
+
+
+        // cylinder
+        // related attributes
+        this.cylinderMesh = null
+        this.cylinderMeshSize = 1.0
+        this.cylinderEnabled = true
+        this.lastCylinderEnabled = null
+        this.cylinderDisplacement = new THREE.Vector3(0, 0, 2)
+        //this.cylinderScale = new THREE.Vector3(1, 1, 2)
+
+        // cone
+        // related attributes
+        this.coneMesh = null
+        this.coneMeshSize = 1.0
+        this.coneEnabled = true
+        this.lastConeEnabled = null
+        this.coneDisplacement = new THREE.Vector3(0, 0, 2)
+        //this.coneScale = new THREE.Vector3(1, 1, 2)
+
+        // polyhedron
+        // related attributes
+        this.polyMesh = null
+        this.polyMeshSize = 1.0
+        this.polyEnabled = true
+        this.lastPolyEnabled = null
+        this.polyDisplacement = new THREE.Vector3(0, 0, 2)
+        //this.polyScale = new THREE.Vector3(1, 1, 2)
     }
 
     /**
@@ -39,8 +68,84 @@ class MyContents  {
         // Create a Cube Mesh with basic material
         let box = new THREE.BoxGeometry(  this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
         this.boxMesh = new THREE.Mesh( box, boxMaterial );
-        this.boxMesh.rotation.x = -Math.PI / 2;
-        this.boxMesh.position.y = this.boxDisplacement.y;
+        
+        this.boxMesh.rotation.x = 0;
+        this.boxMesh.position.z = this.boxDisplacement.z;
+
+        //this.boxMesh.scale.z = this.boxScale.z;
+
+        //this.boxMesh.position.y = this.boxDisplacement.y;
+    }
+
+    buildCylinder() {
+
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        // Create Cylinder
+
+        let cylinder = new THREE.CylinderGeometry(3, 3, 10, 32, 10, true, 0, Math.PI * 2);
+        this.cylinderMesh = new THREE.Mesh( cylinder, boxMaterial );
+        
+        this.cylinderMesh.rotation.x = 0;
+        this.cylinderMesh.position.z = this.cylinderDisplacement.z;
+
+        //this.cylinderMesh.scale.z = this.cylinderScale.z;
+
+    }
+
+    buildCone() {
+
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        // Create Cylinder
+
+        let cone = new THREE.ConeGeometry(3, 10, 32, 10, true, 0, Math.PI * 2);
+        this.coneMesh = new THREE.Mesh( cone, boxMaterial );
+        
+        this.coneMesh.rotation.x = 0;
+        this.coneMesh.position.z = this.coneDisplacement.z;
+
+        //this.coneMesh.scale.z = this.coneScale.z;
+
+    }
+
+    buildPolyhedron() {
+
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        var vertices = [
+            new THREE.Vector3(-1, -1, -1),
+            new THREE.Vector3(1, -1, -1),
+            new THREE.Vector3(1, 1, -1),
+            new THREE.Vector3(-1, 1, -1),
+            new THREE.Vector3(0, 0, 1) // Apex vertex
+        ];
+
+        // Define the indices of the faces
+       var indices = [
+        0, 1, 2,
+        0, 2, 3,
+        0, 1, 4,
+        1, 2, 4,
+        2, 3, 4,
+        3, 0, 4
+      ];
+
+      let radius = 1.5;
+
+        // Create Polyhedron
+
+        let poly = new THREE.PolyhedronGeometry(vertices, indices, radius, 0);
+        this.polyMesh = new THREE.Mesh( poly, boxMaterial );
+        
+        this.polyMesh.rotation.x = 0;
+        this.polyMesh.position.z = this.polyDisplacement.z;
+
+        //this.coneMesh.scale.z = this.coneScale.z;
+
     }
 
     /**
@@ -70,6 +175,12 @@ class MyContents  {
         this.app.scene.add( ambientLight );
 
         this.buildBox()
+
+        this.buildCylinder()
+
+        this.buildCone()
+
+        this.buildPolyhedron()
         
         // Create a Plane Mesh with basic material
         
@@ -135,6 +246,87 @@ class MyContents  {
         }
     }
 
+
+    rebuildCylinder() {
+        // remove cylinderMesh if exists
+        if (this.cylinderMesh !== undefined && this.cylinderMesh !== null) {  
+            this.app.scene.remove(this.cylinderMesh)
+        }
+        this.buildCylinder();
+        this.lastCylinderEnabled = null
+    }
+    
+    /**
+     * updates the box mesh if required
+     * this method is called from the render method of the app
+     * updates are trigered by boxEnabled property changes
+     */
+    updateCylinderIfRequired() {
+        if (this.cylinderEnabled !== this.lastCylinderEnabled) {
+            this.lastCylinderEnabled = this.cylinderEnabled
+            if (this.cylinderEnabled) {
+                this.app.scene.add(this.cylinderMesh)
+            }
+            else {
+                this.app.scene.remove(this.cylinderMesh)
+            }
+        }
+    }
+
+
+    rebuildCone() {
+        // remove cylinderMesh if exists
+        if (this.coneMesh !== undefined && this.coneMesh !== null) {  
+            this.app.scene.remove(this.coneMesh)
+        }
+        this.buildCone();
+        this.lastConeEnabled = null
+    }
+    
+    /**
+     * updates the box mesh if required
+     * this method is called from the render method of the app
+     * updates are trigered by boxEnabled property changes
+     */
+    updateConeIfRequired() {
+        if (this.coneEnabled !== this.lastConeEnabled) {
+            this.lastConeEnabled = this.coneEnabled
+            if (this.coneEnabled) {
+                this.app.scene.add(this.coneMesh)
+            }
+            else {
+                this.app.scene.remove(this.coneMesh)
+            }
+        }
+    }
+
+
+    rebuildPoly() {
+        // remove cylinderMesh if exists
+        if (this.polyMesh !== undefined && this.polyMesh !== null) {  
+            this.app.scene.remove(this.polyMesh)
+        }
+        this.buildPoly();
+        this.lastPolyEnabled = null
+    }
+    
+    /**
+     * updates the box mesh if required
+     * this method is called from the render method of the app
+     * updates are trigered by boxEnabled property changes
+     */
+    updatePolyIfRequired() {
+        if (this.polyEnabled !== this.lastPolyEnabled) {
+            this.lastPolyEnabled = this.polyEnabled
+            if (this.polyEnabled) {
+                this.app.scene.add(this.polyMesh)
+            }
+            else {
+                this.app.scene.remove(this.polyMesh)
+            }
+        }
+    }
+
     /**
      * updates the contents
      * this method is called from the render method of the app
@@ -143,13 +335,19 @@ class MyContents  {
     update() {
         // check if box mesh needs to be updated
         this.updateBoxIfRequired()
+        this.updateCylinderIfRequired()
+        this.updateConeIfRequired()
+        this.updatePolyIfRequired()
 
         // sets the box mesh position based on the displacement vector
+        
         this.boxMesh.position.x = this.boxDisplacement.x
         this.boxMesh.position.y = this.boxDisplacement.y
         this.boxMesh.position.z = this.boxDisplacement.z
-        
+ 
     }
+
+
 
 }
 
