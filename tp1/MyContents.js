@@ -56,6 +56,20 @@ class MyContents  {
         this.lastPolyEnabled = null
         this.polyDisplacement = new THREE.Vector3(0, 0, 2)
         //this.polyScale = new THREE.Vector3(1, 1, 2)
+
+
+
+        this.diffuseFloorColor = "#808080"
+        this.specularFloorColor = "#777777"
+        this.floorShininess = 20
+        this.floorMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseFloorColor, 
+            specular: this.diffuseFloorColor, emissive: "#000000", shininess: this.floorShininess })
+
+        this.diffuseWallColor = "#fef3f8" 
+        this.specularWallColor = "#edf3f8"
+        this.wallMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseWallColor, 
+            specular: this.diffuseWallColor, emissive: "#000000", shininess: this.planeShininess })
+            
     }
 
     /**
@@ -149,6 +163,49 @@ class MyContents  {
     }
 
     /**
+     * builds the box mesh with material assigned
+     */
+    buildWalls() {    
+        let floor = new THREE.PlaneGeometry( 30, 30 );
+        this.floorMesh = new THREE.Mesh( floor, this.floorMaterial );
+        this.floorMesh.rotation.x = -Math.PI / 2;
+        this.floorMesh.position.y = -15;
+        this.app.scene.add( this.floorMesh );
+
+        let rightWall = new THREE.PlaneGeometry( 30, 30 );
+        this.rightWallMesh = new THREE.Mesh( rightWall, this.wallMaterial ); // rightWallMaterial TBD
+        this.rightWallMesh.rotation.x = -0;
+        this.rightWallMesh.position.x = 0;
+        this.rightWallMesh.position.y = 0;
+        this.rightWallMesh.position.z = -15;
+        this.app.scene.add( this.rightWallMesh );
+
+        let backWall = new THREE.PlaneGeometry( 30, 30 );
+        this.backWallMesh = new THREE.Mesh( backWall, this.wallMaterial ); // backWallMaterial TBD
+        this.backWallMesh.rotation.y = Math.PI / 2;
+        this.backWallMesh.position.x = -15;
+        this.backWallMesh.position.y = 0;
+        this.backWallMesh.position.z = 0;
+        this.app.scene.add( this.backWallMesh );
+
+        let leftWall = new THREE.PlaneGeometry( 30, 30 );
+        this.leftWallMesh = new THREE.Mesh( leftWall, this.wallMaterial ); // leftWallMaterial TBD
+        this.leftWallMesh.rotation.y = Math.PI;
+        this.leftWallMesh.position.x = 0;
+        this.leftWallMesh.position.y = 0;
+        this.leftWallMesh.position.z = 15;
+        this.app.scene.add( this.leftWallMesh );        
+
+        let frontWall = new THREE.PlaneGeometry( 30, 30 );
+        this.frontWallMesh = new THREE.Mesh( frontWall, this.wallMaterial ); // frontWallMaterial TBD
+        this.frontWallMesh.rotation.y = -Math.PI / 2;
+        this.frontWallMesh.position.x = 15;
+        this.frontWallMesh.position.y = 0;
+        this.frontWallMesh.position.z = 0;
+        this.app.scene.add( this.frontWallMesh );
+    }
+
+    /**
      * initializes the contents
      */
     init() {
@@ -189,6 +246,19 @@ class MyContents  {
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
         this.app.scene.add( this.planeMesh );
+
+
+
+        this.buildWalls()
+
+        const group = new THREE.Group();
+        group.add(this.backWallMesh);
+        group.add(this.rightWallMesh);
+        group.add(this.frontWallMesh);
+        group.add(this.leftWallMesh);
+        group.add(this.floorMesh);
+        group.position.set(0, 10, 0);
+        this.app.scene.add(group);
     }
     
     /**
