@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { MyAxis } from '../../sgi-tp1-base-main/MyAxis.js';
+import { MyAxis } from './MyAxis.js';
 
 /**
  *  This class contains the contents of out application
