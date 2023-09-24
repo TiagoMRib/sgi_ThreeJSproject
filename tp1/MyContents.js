@@ -80,15 +80,9 @@ class MyContents  {
         specular: "#000000", emissive: "#000000", shininess: 90 })
 
         // Create a Cube Mesh with basic material
-        let box = new THREE.BoxGeometry(  this.boxMeshSize,  this.boxMeshSize,  this.boxMeshSize );
+        let box = new THREE.BoxGeometry( 10, 0.5 , 10);
         this.boxMesh = new THREE.Mesh( box, boxMaterial );
         
-        this.boxMesh.rotation.x = 0;
-        this.boxMesh.position.z = this.boxDisplacement.z;
-
-        //this.boxMesh.scale.z = this.boxScale.z;
-
-        //this.boxMesh.position.y = this.boxDisplacement.y;
     }
 
     buildCylinder() {
@@ -108,7 +102,7 @@ class MyContents  {
 
     }
 
-    buildCone() {
+    /*buildCone() {
 
         let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
         specular: "#000000", emissive: "#000000", shininess: 90 })
@@ -123,7 +117,7 @@ class MyContents  {
 
         //this.coneMesh.scale.z = this.coneScale.z;
 
-    }
+    }*/
 
     buildPolyhedron() {
 
@@ -205,6 +199,50 @@ class MyContents  {
         this.app.scene.add( this.frontWallMesh );
     }
 
+    buildTable() {
+
+        // Create table top
+
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        let box = new THREE.BoxGeometry( 10, 0.5 , 10);
+        this.boxMesh = new THREE.Mesh( box, boxMaterial );
+
+        // Create Cylinders
+
+        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#905103", 
+        specular: "#000000", emissive: "#000000", shininess: 90 });
+        let cylinder = new THREE.CylinderGeometry(0.5, 0.5, 5);
+        
+        this.cylinderMesh1 = new THREE.Mesh( cylinder, cylinderMaterial );
+        
+        this.cylinderMesh1.position.x = 4;
+        this.cylinderMesh1.position.y = -2.5;
+        this.cylinderMesh1.position.z = 4;
+        this.app.scene.add( this.cylinderMesh1 );
+
+        this.cylinderMesh2 = new THREE.Mesh( cylinder, cylinderMaterial );
+        this.cylinderMesh2.position.x = -4;
+        this.cylinderMesh2.position.y = -2.5;
+        this.cylinderMesh2.position.z = 4;
+        this.app.scene.add( this.cylinderMesh2 );
+
+        this.cylinderMesh3 = new THREE.Mesh( cylinder, cylinderMaterial );
+        this.cylinderMesh3.position.x = -4;
+        this.cylinderMesh3.position.y = -2.5;
+        this.cylinderMesh3.position.z = -4;
+        this.app.scene.add( this.cylinderMesh3 );
+
+        this.cylinderMesh4 = new THREE.Mesh( cylinder, cylinderMaterial );
+        this.cylinderMesh4.position.x = 4;
+        this.cylinderMesh4.position.y = -2.5;
+        this.cylinderMesh4.position.z = -4;
+        this.app.scene.add( this.cylinderMesh4 );
+        
+
+    }
+
     /**
      * initializes the contents
      */
@@ -231,21 +269,16 @@ class MyContents  {
         const ambientLight = new THREE.AmbientLight( 0x555555 );
         this.app.scene.add( ambientLight );
 
-        this.buildBox()
-
-        this.buildCylinder()
-
-        this.buildCone()
-
-        this.buildPolyhedron()
+        //this.buildCylinder()
+        //this.buildCone()
+        //this.buildPolyhedron()
         
         // Create a Plane Mesh with basic material
-        
-        let plane = new THREE.PlaneGeometry( 10, 10 );
+        /*let plane = new THREE.PlaneGeometry( 10, 10 );
         this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
         this.planeMesh.rotation.x = -Math.PI / 2;
         this.planeMesh.position.y = -0;
-        this.app.scene.add( this.planeMesh );
+        this.app.scene.add( this.planeMesh );*/
 
 
 
@@ -259,6 +292,20 @@ class MyContents  {
         group.add(this.floorMesh);
         group.position.set(0, 10, 0);
         this.app.scene.add(group);
+
+
+        this.buildTable()
+
+        const tableGroup = new THREE.Group();
+        tableGroup.add(this.cylinderMesh1);
+        tableGroup.add(this.cylinderMesh2);
+        tableGroup.add(this.cylinderMesh3);
+        tableGroup.add(this.cylinderMesh4);
+        tableGroup.add(this.boxMesh);
+        tableGroup.position.set(0, 0, 0);
+        this.app.scene.add(tableGroup);
+        
+
     }
     
     /**
@@ -408,12 +455,6 @@ class MyContents  {
         this.updateCylinderIfRequired()
         this.updateConeIfRequired()
         this.updatePolyIfRequired()
-
-        // sets the box mesh position based on the displacement vector
-        
-        this.boxMesh.position.x = this.boxDisplacement.x
-        this.boxMesh.position.y = this.boxDisplacement.y
-        this.boxMesh.position.z = this.boxDisplacement.z
  
     }
 
