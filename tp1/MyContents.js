@@ -243,6 +243,39 @@ class MyContents  {
 
     }
 
+    buildCake() {
+
+        // Create cake base
+
+        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+
+        let cake = new THREE.CylinderGeometry( 2, 2 , 3, 32, 3, false, 0, Math.PI * 1.85);
+        this.cakeMesh = new THREE.Mesh( cake, cakeMaterial );
+
+
+        // Create candle
+
+        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#905103", 
+        specular: "#000000", emissive: "#000000", shininess: 90 });
+        let cylinder = new THREE.CylinderGeometry( 0.2, 0.2 , 1, 32, 3, false, 0, Math.PI * 2);
+        
+        this.candleMesh = new THREE.Mesh( cylinder, cylinderMaterial );
+        
+        this.candleMesh.position.x = 0;
+        this.candleMesh.position.y = 2; //?
+        this.candleMesh.position.z = 0;
+
+        
+        
+
+    }
+
+
+
+
+
+
     /**
      * initializes the contents
      */
@@ -294,7 +327,19 @@ class MyContents  {
         this.app.scene.add(group);
 
 
+        // ADD TO TABLE GROUP LATER
+        this.buildCake()
+        const cakeGroup = new THREE.Group();
+        
+        cakeGroup.add(this.cakeMesh);
+        cakeGroup.add(this.candleMesh);
+        cakeGroup.position.set(0, 1.5, 0);
+
+
         this.buildTable()
+
+        // ADD TO TABLE GROUP LATER
+        this.buildCake()
 
         const tableGroup = new THREE.Group();
         tableGroup.add(this.cylinderMesh1);
@@ -302,8 +347,11 @@ class MyContents  {
         tableGroup.add(this.cylinderMesh3);
         tableGroup.add(this.cylinderMesh4);
         tableGroup.add(this.boxMesh);
+        tableGroup.add(cakeGroup);
         tableGroup.position.set(0, 0, 0);
         this.app.scene.add(tableGroup);
+
+        
         
 
     }
