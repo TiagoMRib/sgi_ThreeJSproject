@@ -247,7 +247,7 @@ class MyContents  {
 
         // Create cake base
 
-        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#ffc0cb", 
         specular: "#000000", emissive: "#000000", shininess: 90 })
 
         let cake = new THREE.CylinderGeometry( 2, 2 , 3, 32, 3, false, 0, Math.PI * 1.85);
@@ -256,7 +256,7 @@ class MyContents  {
 
         // Create candle
 
-        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#905103", 
+        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
         specular: "#000000", emissive: "#000000", shininess: 90 });
         let cylinder = new THREE.CylinderGeometry( 0.2, 0.2 , 1, 32, 3, false, 0, Math.PI * 2);
         
