@@ -22,12 +22,14 @@ class MyContents  {
         this.boxDisplacement = new THREE.Vector3(0, 0, 2)
         //this.boxScale = new THREE.Vector3(1, 1, 2)
 
+        
+
         // plane related attributes
         this.diffusePlaneColor = "#00ffff"
         this.specularPlaneColor = "#777777"
         this.planeShininess = 30
         this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
-            specular: this.diffusePlaneColor, emissive: "#000000", shininess: this.planeShininess })
+            specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
 
 
         // cylinder
@@ -346,7 +348,7 @@ class MyContents  {
         this.app.scene.add( pointLightHelper );
 
         // add an ambient light
-        const ambientLight = new THREE.AmbientLight( 0x555555 );
+        const ambientLight = new THREE.AmbientLight( 0x6f6f6f );
         this.app.scene.add( ambientLight );
 
         //this.buildCylinder()
