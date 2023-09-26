@@ -365,7 +365,7 @@ class MyContents  {
         // add a point light on top of the model
         const pointLight = new THREE.PointLight( 0xffffff, 500, 0 );
         pointLight.position.set( 5, 10, 10 );
-        this.app.scene.add( pointLight );
+        //this.app.scene.add( pointLight );
 
         // add a point light helper for the previous point light
         const sphereSize = 0.5;
@@ -375,6 +375,42 @@ class MyContents  {
         // add an ambient light
         const ambientLight = new THREE.AmbientLight( 0x6f6f6f );
         this.app.scene.add( ambientLight );
+
+        
+        // directional light
+        /* const directLight = new THREE.DirectionalLight(0xffffff, 1);
+        directLight.position.set( 5, 10, 2);
+        
+        // create a target for the spotlight
+        const targetObject = new THREE.Object3D();
+        targetObject.position.set(1, 0, 0); // set the position of the target
+
+        this.app.scene.add( directLight );
+        this.app.scene.add(targetObject); */
+
+        // add a spotlight on top of the model
+        const spotLight = new THREE.SpotLight(0xffffff, 15, 8, 2/9 * Math.PI, 0, 0);
+        pointLight.position.set( 2, 5, 1);
+        
+        // create a target for the spotlight
+        const targetObject = new THREE.Object3D();
+        targetObject.position.set(1, 0, 1); // set the position of the target
+
+        // set the target of the spotlight
+        spotLight.target = targetObject;
+
+        // add the spotlight and its target to the scene
+        this.app.scene.add(spotLight);
+        this.app.scene.add(targetObject);
+
+
+
+
+
+        
+
+
+
 
         //this.buildCylinder()
         //this.buildCone()
@@ -440,7 +476,6 @@ class MyContents  {
         tableGroup.position.set(0, 0, 0);
         this.app.scene.add(tableGroup);
 
-        
         
 
     }
