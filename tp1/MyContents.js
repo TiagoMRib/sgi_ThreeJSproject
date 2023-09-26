@@ -59,16 +59,16 @@ class MyContents  {
 
 
 
-        this.diffuseFloorColor = "#808080"
-        this.specularFloorColor = "#777777"
+        this.diffuseFloorColor = "#F6EBE6"
+        this.specularFloorColor = "#F6EBE6"
         this.floorShininess = 20
         this.floorMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseFloorColor, 
             specular: this.diffuseFloorColor, emissive: "#000000", shininess: this.floorShininess })
 
-        this.diffuseWallColor = "#fef3f8" 
-        this.specularWallColor = "#edf3f8"
+        this.diffuseWallColor = "#0DD1D8" 
+        this.specularWallColor = "#0DD1D8"
         this.wallMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseWallColor, 
-            specular: this.diffuseWallColor, emissive: "#000000", shininess: this.planeShininess })
+            specular: this.diffuseWallColor, emissive: "#000000", shininess: 0 })
             
     }
 
@@ -203,7 +203,7 @@ class MyContents  {
 
         // Create table top
 
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#F6D108", 
         specular: "#000000", emissive: "#000000", shininess: 90 })
 
         let box = new THREE.BoxGeometry( 10, 0.5 , 10);
@@ -214,7 +214,7 @@ class MyContents  {
 
         // Create Cylinders
 
-        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#905103", 
+        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#DAA521", 
         specular: "#000000", emissive: "#000000", shininess: 90 });
         let cylinder = new THREE.CylinderGeometry(0.5, 0.5, 5);
         
@@ -261,31 +261,60 @@ class MyContents  {
 
         // Create cake 
 
-        let cakeMaterial = new THREE.MeshPhongMaterial({ color: "#ffc0cb", 
+        let cakeMaterial1 = new THREE.MeshPhongMaterial({ color: "#61371f", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+        let cakeMaterial2 = new THREE.MeshPhongMaterial({ color: "#963A30", 
+        specular: "#000000", emissive: "#000000", shininess: 90 })
+        let cakeMaterial3 = new THREE.MeshPhongMaterial({ color: "#F2AE87", 
         specular: "#000000", emissive: "#000000", shininess: 90 })
 
-        let cake = new THREE.CylinderGeometry( 2, 2 , 1.8, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
-        this.cakeMesh = new THREE.Mesh( cake, cakeMaterial );
+        let cake1 = new THREE.CylinderGeometry( 2, 2 , 0.6, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
+        this.cake1Mesh = new THREE.Mesh( cake1, cakeMaterial1 );
+        let cake2 = new THREE.CylinderGeometry( 2, 2 , 0.6, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
+        this.cake2Mesh = new THREE.Mesh( cake2, cakeMaterial2 );
+        let cake3 = new THREE.CylinderGeometry( 2, 2 , 0.6, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
+        this.cake3Mesh = new THREE.Mesh( cake3, cakeMaterial3 );
+        this.cake1Mesh.position.y = -0.47;
+        this.cake2Mesh.position.y = 0.13;
+        this.cake3Mesh.position.y = 0.73;
 
 
-        let square1 = new THREE.PlaneGeometry( 2, 1.8);
-        this.square1Mesh = new THREE.Mesh( square1, cakeMaterial );
+        let square = new THREE.PlaneGeometry( 2, 0.6 );
+        this.square11Mesh = new THREE.Mesh( square, cakeMaterial1 );
+        this.square11Mesh.position.z = 1;
+        this.square11Mesh.position.y = -0.45;
+        this.square11Mesh.rotation.y = -Math.PI/2;
 
-        this.square1Mesh.position.z = 1;
-        this.square1Mesh.rotation.y = -Math.PI/2;
+        this.square12Mesh = new THREE.Mesh( square, cakeMaterial2 );
+        this.square12Mesh.position.z = 1;
+        this.square12Mesh.position.y = 0.13;
+        this.square12Mesh.rotation.y = -Math.PI/2;
 
-        let square2 = new THREE.PlaneGeometry( 2, 1.8);
-        this.square2Mesh = new THREE.Mesh( square2, cakeMaterial );
-
-        this.square2Mesh.position.x = -0.5;
-        this.square2Mesh.position.z = 0.87;
-
-
-        this.square2Mesh.rotation.y = Math.PI/2 - Math.PI/6;
+        this.square13Mesh = new THREE.Mesh( square, cakeMaterial3 );
+        this.square13Mesh.position.z = 1;
+        this.square13Mesh.position.y = 0.73;
+        this.square13Mesh.rotation.y = -Math.PI/2;
 
 
+        this.square21Mesh = new THREE.Mesh( square, cakeMaterial1 );
+        this.square21Mesh.position.x = -0.5;
+        this.square21Mesh.position.z = 0.87;
+        this.square21Mesh.position.y = -0.45;
+        this.square21Mesh.rotation.y = Math.PI/2 - Math.PI/6;
 
+        this.square22Mesh = new THREE.Mesh( square, cakeMaterial2 );
+        this.square22Mesh.position.x = -0.5;
+        this.square22Mesh.position.z = 0.87;
+        this.square22Mesh.position.y = 0.13;
+        this.square22Mesh.rotation.y = Math.PI/2 - Math.PI/6;
 
+        this.square23Mesh = new THREE.Mesh( square, cakeMaterial3 );
+        this.square23Mesh.position.x = -0.5;
+        this.square23Mesh.position.z = 0.87;
+        this.square23Mesh.position.y = 0.73;
+        this.square23Mesh.rotation.y = Math.PI/2 - Math.PI/6;
+
+        
 
         // Create candle
 
@@ -295,30 +324,26 @@ class MyContents  {
         
         this.candleMesh = new THREE.Mesh( cylinder, cylinderMaterial );
         
-        this.candleMesh.position.x = 0;
-        this.candleMesh.position.y = 1.4;
-        this.candleMesh.position.z = 0;        
+        this.candleMesh.position.y = 1.52;
+
+
 
         // Create flame
 
-        let flameMaterial = new THREE.MeshPhongMaterial({ color: "#e25822", 
+        let flameMaterial = new THREE.MeshPhongMaterial({ color: "#D00328", 
         specular: "#000000", emissive: "#000000", shininess: 90 });
 
         let flame_below = new THREE.ConeGeometry( 0.13, 0.1);
         this.flame_below_Mesh = new THREE.Mesh( flame_below, flameMaterial );
         this.flame_below_Mesh.rotation.x = Math.PI;
-        this.flame_below_Mesh.position.y = 2;
+        this.flame_below_Mesh.position.y = 2.1;
 
-        
         let flame_above = new THREE.ConeGeometry( 0.13, 0.27);
         this.flame_above_Mesh = new THREE.Mesh( flame_above, flameMaterial );
-        this.flame_above_Mesh.position.y = 2.18;
+        this.flame_above_Mesh.position.y = 2.285;
 
-        
-
+    
     }
-
-
 
 
 
@@ -337,7 +362,7 @@ class MyContents  {
 
         // add a point light on top of the model
         const pointLight = new THREE.PointLight( 0xffffff, 500, 0 );
-        pointLight.position.set( 0, 20, 0 );
+        pointLight.position.set( 5, 10, 10 );
         this.app.scene.add( pointLight );
 
         // add a point light helper for the previous point light
@@ -377,9 +402,16 @@ class MyContents  {
         // ADD TO TABLE GROUP LATER
         this.buildCake()
         const cakeGroup = new THREE.Group();
-        cakeGroup.add(this.square1Mesh);
+        cakeGroup.add(this.cake1Mesh);
+        cakeGroup.add(this.cake2Mesh);
+        cakeGroup.add(this.cake3Mesh);
+        cakeGroup.add(this.square11Mesh);
+        cakeGroup.add(this.square12Mesh);
+        cakeGroup.add(this.square13Mesh);
+        cakeGroup.add(this.square21Mesh);
+        cakeGroup.add(this.square22Mesh);
+        cakeGroup.add(this.square23Mesh);
         cakeGroup.add(this.square2Mesh);
-        cakeGroup.add(this.cakeMesh);
         cakeGroup.add(this.candleMesh);
         cakeGroup.add(this.dishMesh);
         cakeGroup.add(this.flame_below_Mesh);
@@ -387,6 +419,8 @@ class MyContents  {
 
 
         cakeGroup.position.set(0, 1.5, 0);
+        cakeGroup.rotation.y = Math.PI / 4;
+
 
 
         this.buildTable()
