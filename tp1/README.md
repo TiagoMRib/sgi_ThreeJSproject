@@ -1,11 +1,11 @@
 # SGI 2023/2024 - TP1
 
-## Group: T0xG0y
+## Group: T01G03
 
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
 | John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| Tiago Ribeiro        | 202007589 | up202007589@fe.up.pt                |
 
 ----
 ## Project information
