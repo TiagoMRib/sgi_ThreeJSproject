@@ -96,6 +96,27 @@ class MyGuiInterface  {
         planeFolder.add(this.contents, 'planeShininess', 0, 1000).name("shininess").onChange( (value) => { this.contents.updatePlaneShininess(value) } );
         planeFolder.open();
 
+
+        const lightdata = {  
+            'Color': this.contents.lightColor,
+            'Intensity': this.contents.lightIntensity,
+            'Decay': this.contents.lightIntensity,
+            'Y': this.contents.lightY
+        };
+
+        // adds a folder to the gui interface for the spotlight
+        const lightFolder = this.datgui.addFolder( 'Light' );
+        lightFolder.addColor( lightdata, 'Color' ).onChange( (value) => { this.contents.updateLightColor(value) } );
+        lightFolder.add(lightdata, 'Intensity', 0, 1000).onChange( (value) => { this.contents.updateLightIntensity(value) } );
+        lightFolder.add(lightdata, 'Decay', 0, 100).onChange( (value) => { this.contents.updateLightDecay(value) } );
+
+        lightFolder.add(lightdata, 'Y', -20, 20).onChange( (value) => { this.contents.updateLightY(value) } );
+
+
+
+        
+        lightFolder.open();
+
         // adds a folder to the gui interface for the camera
         const cameraFolder = this.datgui.addFolder('Camera')
         cameraFolder.add(this.app, 'activeCameraName', [ 'Perspective', 'Alt Perspective', 'Left', 'Right', 'Top', 'Front', 'Back' ] ).name("active camera");

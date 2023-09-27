@@ -14,6 +14,11 @@ class MyContents  {
         this.app = app
         this.axis = null
 
+        //light related attributes
+        this.light = null
+        this.lightEnabled = true
+        this.lastLightEnabled = null
+
         // box related attributes
         this.boxMesh = null
         this.boxMeshSize = 1.0
@@ -348,6 +353,60 @@ class MyContents  {
     }
 
 
+    buildLight()
+    {
+
+        // add an ambient light
+        const ambientLight = new THREE.AmbientLight( 0x6f6f6f );
+        this.app.scene.add( ambientLight );
+
+        this.lightColor = 0xffffff
+        this.lightIntensity = 50;
+        this.lightDecay = 0;
+
+        this.lightPosition = new THREE.Vector3(0, 10, 2)
+
+        this.lightX = 0;
+        this.lightY = 10;
+        this.lightZ = 0;
+
+        // add a point light on top of the model
+        const pointLight = new THREE.PointLight( this.lightColor, this.lightIntensity, 0 );
+        pointLight.position.set( 5, 10, 10 );
+        //this.app.scene.add( pointLight );
+
+        // add a point light helper for the previous point light
+        const sphereSize = 0.5;
+        const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
+
+        this.light = pointLight;
+        //this.app.scene.add( pointLightHelper );
+
+
+        // create a target for the spotlight
+        const targetObject = new THREE.Object3D();
+        targetObject.position.set(1, 0, 0); // set the position of the target
+        
+        // directional light
+        const directLight = new THREE.DirectionalLight(this.lightColor, this.lightIntensity);
+        directLight.position.set( 5, 10, 2);
+        
+
+        // add a spotlight on top of the model
+        const spotLight = new THREE.SpotLight(this.lightColor, this.lightIntensity, 8, 2/9 * Math.PI, 0, this.lightDecay);
+        spotLight.position.set( this.lightX, this.lightY, this.lightZ);
+        
+
+
+        // set the target of the spotlight
+        spotLight.target = targetObject;
+
+        // add the spotlight and its target to the scene
+        //this.light = spotLight;
+
+        //this.app.scene.add(targetObject); 
+
+    }
 
 
     /**
@@ -362,53 +421,10 @@ class MyContents  {
             this.app.scene.add(this.axis)
         }
 
-        // add a point light on top of the model
-        const pointLight = new THREE.PointLight( 0xffffff, 500, 0 );
-        pointLight.position.set( 5, 10, 10 );
-        //this.app.scene.add( pointLight );
 
-        // add a point light helper for the previous point light
-        const sphereSize = 0.5;
-        const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
-        this.app.scene.add( pointLightHelper );
-
-        // add an ambient light
-        const ambientLight = new THREE.AmbientLight( 0x6f6f6f );
-        this.app.scene.add( ambientLight );
-
+        this.buildLight();
+        this.app.scene.add(this.light);
         
-        // directional light
-        /* const directLight = new THREE.DirectionalLight(0xffffff, 1);
-        directLight.position.set( 5, 10, 2);
-        
-        // create a target for the spotlight
-        const targetObject = new THREE.Object3D();
-        targetObject.position.set(1, 0, 0); // set the position of the target
-
-        this.app.scene.add( directLight );
-        this.app.scene.add(targetObject); */
-
-        // add a spotlight on top of the model
-        const spotLight = new THREE.SpotLight(0xffffff, 15, 8, 2/9 * Math.PI, 0, 0);
-        pointLight.position.set( 2, 5, 1);
-        
-        // create a target for the spotlight
-        const targetObject = new THREE.Object3D();
-        targetObject.position.set(1, 0, 1); // set the position of the target
-
-        // set the target of the spotlight
-        spotLight.target = targetObject;
-
-        // add the spotlight and its target to the scene
-        this.app.scene.add(spotLight);
-        this.app.scene.add(targetObject);
-
-
-
-
-
-        
-
 
 
 
@@ -503,6 +519,35 @@ class MyContents  {
     updatePlaneShininess(value) {
         this.planeShininess = value
         this.planeMaterial.shininess = this.planeShininess
+    }
+
+
+    // UPDATING LIGHT
+    updateLightColor(value) {
+        this.lightColor = value;
+        this.light.color.set(this.lightColor);
+    }   
+
+    updateLightIntensity(value){
+        this.lightIntensity = value;
+        this.light.intensity = this.lightIntensity;
+    }
+    
+    // UPDATING SPOTLIGHT
+    updateLightDecay(value) {
+
+        ///// VAI DAR ERROR SE N FOR SPOTLIGHT
+        this.lightDecay = value;
+        this.light.decay = this.lightDecay;
+
+    }   
+
+    updateLightY(value)
+    {
+
+    this.lightY = value;
+    this.light.position.set(this.lightX, this.lightY, this.lightZ)
+
     }
     
     /**
@@ -627,6 +672,7 @@ class MyContents  {
         this.updateCylinderIfRequired()
         this.updateConeIfRequired()
         this.updatePolyIfRequired()
+
  
     }
 
