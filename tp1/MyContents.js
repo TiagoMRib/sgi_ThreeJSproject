@@ -163,6 +163,24 @@ class MyContents  {
 
     }
 
+
+    buildWindow()
+    {
+
+        let window = new THREE.PlaneGeometry( 6, 6 );
+        this.windowMesh = new THREE.Mesh( window, this.floorMaterial ); // rightWallMaterial TBD
+        this.windowMesh.rotation.x = -0;
+        this.windowMesh.position.y = 0;
+        this.windowMesh.position.z = -14.9;
+        //this.app.scene.add( this.windowMesh );
+
+        this.windowLight = new THREE.RectAreaLight(0X04ff00, 1000, 3, 3)  // NOT WORKING
+        this.windowLight.position.set( 0, 7.5, -14 );
+        this.windowLight.lookAt( 0, -5, 0 );
+        //this.app.scene.add( windowLight )
+
+    }
+
     /**
      * builds the box mesh with material assigned
      */
@@ -171,7 +189,7 @@ class MyContents  {
         this.floorMesh = new THREE.Mesh( floor, this.floorMaterial );
         this.floorMesh.rotation.x = -Math.PI / 2;
         this.floorMesh.position.y = -15;
-        this.app.scene.add( this.floorMesh );
+        //this.app.scene.add( this.floorMesh );
 
         let rightWall = new THREE.PlaneGeometry( 30, 30 );
         this.rightWallMesh = new THREE.Mesh( rightWall, this.wallMaterial ); // rightWallMaterial TBD
@@ -179,7 +197,7 @@ class MyContents  {
         this.rightWallMesh.position.x = 0;
         this.rightWallMesh.position.y = 0;
         this.rightWallMesh.position.z = -15;
-        this.app.scene.add( this.rightWallMesh );
+        //this.app.scene.add( this.rightWallMesh );
 
         let backWall = new THREE.PlaneGeometry( 30, 30 );
         this.backWallMesh = new THREE.Mesh( backWall, this.wallMaterial ); // backWallMaterial TBD
@@ -187,7 +205,7 @@ class MyContents  {
         this.backWallMesh.position.x = -15;
         this.backWallMesh.position.y = 0;
         this.backWallMesh.position.z = 0;
-        this.app.scene.add( this.backWallMesh );
+        //this.app.scene.add( this.backWallMesh );
 
         let leftWall = new THREE.PlaneGeometry( 30, 30 );
         this.leftWallMesh = new THREE.Mesh( leftWall, this.wallMaterial ); // leftWallMaterial TBD
@@ -195,7 +213,7 @@ class MyContents  {
         this.leftWallMesh.position.x = 0;
         this.leftWallMesh.position.y = 0;
         this.leftWallMesh.position.z = 15;
-        this.app.scene.add( this.leftWallMesh );        
+        //this.app.scene.add( this.leftWallMesh );        
 
         let frontWall = new THREE.PlaneGeometry( 30, 30 );
         this.frontWallMesh = new THREE.Mesh( frontWall, this.wallMaterial ); // frontWallMaterial TBD
@@ -203,7 +221,10 @@ class MyContents  {
         this.frontWallMesh.position.x = 15;
         this.frontWallMesh.position.y = 0;
         this.frontWallMesh.position.z = 0;
-        this.app.scene.add( this.frontWallMesh );
+        //this.app.scene.add( this.frontWallMesh );
+
+        
+
     }
 
     buildTable() {
@@ -349,7 +370,45 @@ class MyContents  {
         this.flame_above_Mesh = new THREE.Mesh( flame_above, flameMaterial );
         this.flame_above_Mesh.position.y = 2.285;
 
+        this.flameLight = new THREE.PointLight( 0xff9500, 2, 0 );
+        this.flameLight.position.set( 0, 2.555, 0 );
+        //this.app.scene.add( pointLight );
+
+        // add a point light helper for the previous point light
+        const sphereSize = 0.5;
+        this.flameLightHelper = new THREE.PointLightHelper( this.flameLight, sphereSize );
+
     
+    }
+
+    buildLamp() {
+
+        let lampMaterial = new THREE.MeshPhongMaterial({ color: "#B87333", 
+        specular: "#FFD700", emissive: "#000000", shininess: 90 });     // METALLIC
+
+        let lamp = new THREE.ConeGeometry( 4, 2);
+        this.lamp_Mesh = new THREE.Mesh( lamp, lampMaterial );
+        this.lamp_Mesh.position.y = 14;
+
+        // create a target for the spotlight
+        this.lampTarget = new THREE.Object3D();
+        this.lampTarget.position.set(0, 0, 0); // set the position of the target
+
+
+
+        // add a spotlight on top of the model
+        this.spotLight = new THREE.SpotLight(0xffff00, 10, 0, 2/9 * Math.PI, 0, 2);
+        this.spotLight.position.set( 0, 8, 0);
+                
+        
+        
+        // set the target of the spotlight
+        this.spotLight.target = this.lampTarget;
+
+        // add a point light helper for the previous point light
+        this.lampLightHelper = new THREE.SpotLightHelper( this.spotLight);
+
+
     }
 
 
@@ -442,6 +501,7 @@ class MyContents  {
 
 
         this.buildWalls()
+        this.buildWindow()
 
         const group = new THREE.Group();
         group.add(this.backWallMesh);
@@ -449,6 +509,8 @@ class MyContents  {
         group.add(this.frontWallMesh);
         group.add(this.leftWallMesh);
         group.add(this.floorMesh);
+        group.add(this.windowMesh);
+        group.add(this.windowLight);
         group.position.set(0, 10, 0);
         this.app.scene.add(group);
 
@@ -470,6 +532,8 @@ class MyContents  {
         cakeGroup.add(this.dishMesh);
         cakeGroup.add(this.flame_below_Mesh);
         cakeGroup.add(this.flame_above_Mesh);
+        cakeGroup.add(this.flameLight);
+        cakeGroup.add(this.flameLightHelper);
 
 
         cakeGroup.position.set(0, 1.5, 0);
@@ -491,6 +555,21 @@ class MyContents  {
         tableGroup.add(cakeGroup);
         tableGroup.position.set(0, 0, 0);
         this.app.scene.add(tableGroup);
+
+        this.buildLamp();
+
+        const lampGroup = new THREE.Group();
+
+        lampGroup.add(this.lamp_Mesh);
+        lampGroup.add(this.spotLight);
+        lampGroup.add(this.lampTarget);
+        lampGroup.add(this.lampLightHelper);
+
+        lampGroup.position.set(0, 10, 0);
+        this.app.scene.add(lampGroup);
+
+
+
 
         
 
