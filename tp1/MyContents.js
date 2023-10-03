@@ -242,8 +242,8 @@ class MyContents  {
 
         // Create Cylinders
 
-        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#DAA521", 
-        specular: "#000000", emissive: "#000000", shininess: 90 });
+        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#C0C0C0", 
+        specular: "#FFFFFF", emissive: "#000000", shininess: 100});
         let cylinder = new THREE.CylinderGeometry(0.5, 0.5, 5);
         
         this.cylinderMesh1 = new THREE.Mesh( cylinder, cylinderMaterial );
