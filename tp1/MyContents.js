@@ -72,11 +72,26 @@ class MyContents  {
         this.floorMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseFloorColor, 
             specular: this.diffuseFloorColor, emissive: "#000000", shininess: this.floorShininess })
 
-        this.diffuseWallColor = "#0DD1D8" 
-        this.specularWallColor = "#0DD1D8"
-        this.wallMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseWallColor, 
-            specular: this.diffuseWallColor, emissive: "#000000", shininess: 0 })
+        /*this.wallMaterial = new THREE.MeshPhongMaterial({ 
+            color: "#0DD1D8", 
+            specular: "#ffffff", 
+            emissive: "#000000", 
+            shininess: 0 
+        })*/
+        this.diffuseWallColor = "#0DD1D8";
+        this.wallMaterial = new THREE.MeshLambertMaterial({ // to achieve a perfect difuse material
+            color: this.diffuseWallColor
+        });
             
+        
+
+
+        // plane related attributes
+        //texture
+        this.planeTexture = new THREE.TextureLoader().load('textures/feup_b.jpg');
+        this.planeTexture.wrapS = THREE.RepeatWrapping;
+        this.planeTexture.wrapT = THREE.RepeatWrapping;
+
     }
 
     /**
@@ -231,20 +246,47 @@ class MyContents  {
 
         // Create table top
 
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#F6D108", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
+        // plane related attributes
+        //texture
+        this.tableTexture = new THREE.TextureLoader().load('textures/table.jpg');
+        this.tableTexture.wrapS = THREE.RepeatWrapping;
+        this.tableTexture.wrapT = THREE.RepeatWrapping;
+
+        // material
+        this.diffuseTableColor =  "#F6D108"
+        this.specularTableColor = "rgb(0,0,0)"
+        this.tableShininess = 90
+
+        // relating texture and material:
+        this.tableMaterial = new THREE.MeshPhongMaterial({
+            color: this.diffuseTableColor,
+            specular: this.specularTableColor,
+            emissive: "#000000", shininess: this.tableShininess,
+            map: this.tableTexture })
 
         let box = new THREE.BoxGeometry( 10, 0.5 , 10);
-        this.boxMesh = new THREE.Mesh( box, boxMaterial );
+        this.boxMesh = new THREE.Mesh( box, this.tableMaterial );
 
         this.boxMesh.position.y = 0.25;
 
 
         // Create Cylinders
 
-        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#C0C0C0", 
-        specular: "#FFFFFF", emissive: "#000000", shininess: 100});
-        let cylinder = new THREE.CylinderGeometry(0.5, 0.5, 5);
+        /*let cylinderMaterial = new THREE.MeshPhongMaterial({
+            color: "#C0C0C0",
+            specular: "#FFFFFF",
+            emissive: "#000000",
+            shininess: 10
+        });*/
+
+        // Create Cylinders using MeshStandardMaterial
+        let cylinderMaterial = new THREE.MeshStandardMaterial({
+            color: "#C0C0C0",
+            metalness: 1.0, // Set metalness to 1 for a fully metallic appearance
+            roughness: 0.3 // Adjust roughness to control specular highlight size
+        });
+        
+        let cylinder = new THREE.CylinderGeometry(0.4, 0.4, 5);
         
         this.cylinderMesh1 = new THREE.Mesh( cylinder, cylinderMaterial );
         
