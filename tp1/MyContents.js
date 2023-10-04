@@ -197,10 +197,10 @@ class MyContents  {
              map: this.windowTexture 
         })
 
-        let window = new THREE.PlaneGeometry( 12, 8 );
+        let window = new THREE.PlaneGeometry( 18, 10 );
         this.windowMesh = new THREE.Mesh( window, windowMaterial ); 
         this.windowMesh.position.x = -0;
-        this.windowMesh.position.y = 0;
+        this.windowMesh.position.y = 3;
         this.windowMesh.position.z = -14.95;
         //this.app.scene.add( this.windowMesh );
 
@@ -216,9 +216,9 @@ class MyContents  {
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
         specular: "#000000", emissive: "#000000", shininess: 10 })
 
-        let frame = new THREE.BoxGeometry( 13, 9 , 0.025);
+        let frame = new THREE.BoxGeometry( 19, 11 , 0.025);
         this.windowFrameMesh = new THREE.Mesh( frame, frameMaterial );
-        this.windowFrameMesh.position.set( 0, 0, -15 );
+        this.windowFrameMesh.position.set( 0, 3, -15 );
 
 
 
@@ -264,9 +264,11 @@ class MyContents  {
         this.picture2Mesh.rotation.y = Math.PI;
         this.picture2Mesh.position.z = 14.95
 
+        // barely visible not worth it
+        // this.frameTexture = new THREE.TextureLoader().load('textures/table.jpg');
 
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#964B00", 
-        specular: "#000000", emissive: "#000000", shininess: 10 })
+        specular: "#000000", emissive: "#000000", shininess: 10})
 
         let frame = new THREE.BoxGeometry( 5, 7 , 0.025);
 
@@ -349,7 +351,7 @@ class MyContents  {
             emissive: "#000000", shininess: this.tableShininess,
             map: this.tableTexture })
 
-        let box = new THREE.BoxGeometry( 10, 0.5 , 10);
+        let box = new THREE.BoxGeometry( 20, 0.5 , 10);
         this.boxMesh = new THREE.Mesh( box, this.tableMaterial );
 
         this.boxMesh.position.y = 0.25;
@@ -375,25 +377,25 @@ class MyContents  {
         
         this.cylinderMesh1 = new THREE.Mesh( cylinder, cylinderMaterial );
         
-        this.cylinderMesh1.position.x = 4;
+        this.cylinderMesh1.position.x = 9;
         this.cylinderMesh1.position.y = -2.5;
         this.cylinderMesh1.position.z = 4;
         this.app.scene.add( this.cylinderMesh1 );
 
         this.cylinderMesh2 = new THREE.Mesh( cylinder, cylinderMaterial );
-        this.cylinderMesh2.position.x = -4;
+        this.cylinderMesh2.position.x = -9;
         this.cylinderMesh2.position.y = -2.5;
         this.cylinderMesh2.position.z = 4;
         this.app.scene.add( this.cylinderMesh2 );
 
         this.cylinderMesh3 = new THREE.Mesh( cylinder, cylinderMaterial );
-        this.cylinderMesh3.position.x = -4;
+        this.cylinderMesh3.position.x = -9;
         this.cylinderMesh3.position.y = -2.5;
         this.cylinderMesh3.position.z = -4;
         this.app.scene.add( this.cylinderMesh3 );
 
         this.cylinderMesh4 = new THREE.Mesh( cylinder, cylinderMaterial );
-        this.cylinderMesh4.position.x = 4;
+        this.cylinderMesh4.position.x = 9;
         this.cylinderMesh4.position.y = -2.5;
         this.cylinderMesh4.position.z = -4;
         this.app.scene.add( this.cylinderMesh4 );
@@ -609,7 +611,7 @@ class MyContents  {
 
 
         this.buildLight();
-        //this.app.scene.add(this.light);
+        this.app.scene.add(this.light);
         
 
 
