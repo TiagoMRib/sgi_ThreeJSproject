@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 
+import { RectAreaLightHelper } from 'three/addons/helpers/RectAreaLightHelper.js';
+
 /**
  *  This class contains the contents of out application
  */
@@ -169,14 +171,19 @@ class MyContents  {
 
         let window = new THREE.PlaneGeometry( 6, 6 );
         this.windowMesh = new THREE.Mesh( window, this.floorMaterial ); // rightWallMaterial TBD
-        this.windowMesh.rotation.x = -0;
+        this.windowMesh.position.x = -0;
         this.windowMesh.position.y = 0;
-        this.windowMesh.position.z = -14.9;
+        this.windowMesh.position.z = -14.95;
         //this.app.scene.add( this.windowMesh );
 
-        this.windowLight = new THREE.RectAreaLight(0X04ff00, 1000, 3, 3)  // NOT WORKING
-        this.windowLight.position.set( 0, 7.5, -14 );
+        this.windowLight = new THREE.RectAreaLight(0Xffffff, 100000000, 6, 6)  // NOT WORKING
+        this.windowLight.position.set( 0, 0, -14.9 );
         this.windowLight.lookAt( 0, -5, 0 );
+
+        const rectLightHelper = new RectAreaLightHelper( this.windowLight );
+        this.windowLight.add( rectLightHelper );
+
+
         //this.app.scene.add( windowLight )
 
     }
@@ -370,7 +377,7 @@ class MyContents  {
         this.flame_above_Mesh = new THREE.Mesh( flame_above, flameMaterial );
         this.flame_above_Mesh.position.y = 2.285;
 
-        this.flameLight = new THREE.PointLight( 0xff9500, 2, 0 );
+        this.flameLight = new THREE.PointLight( 0xff9500, 2, 0 );  // 0xff9500 - orange
         this.flameLight.position.set( 0, 2.555, 0 );
         //this.app.scene.add( pointLight );
 
@@ -397,16 +404,16 @@ class MyContents  {
 
 
         // add a spotlight on top of the model
-        this.spotLight = new THREE.SpotLight(0xffff00, 10, 0, 2/9 * Math.PI, 0, 2);
-        this.spotLight.position.set( 0, 8, 0);
+        this.lampLight = new THREE.SpotLight(0xffffff, 200, 0, 1/8 * Math.PI, 0, 2);
+        this.lampLight.position.set( 0, 8, 0);
                 
         
         
         // set the target of the spotlight
-        this.spotLight.target = this.lampTarget;
+        this.lampLight.target = this.lampTarget;
 
         // add a point light helper for the previous point light
-        this.lampLightHelper = new THREE.SpotLightHelper( this.spotLight);
+        this.lampLightHelper = new THREE.SpotLightHelper( this.lampLight);
 
 
     }
@@ -482,7 +489,7 @@ class MyContents  {
 
 
         this.buildLight();
-        this.app.scene.add(this.light);
+        //this.app.scene.add(this.light);
         
 
 
@@ -503,14 +510,21 @@ class MyContents  {
         this.buildWalls()
         this.buildWindow()
 
+        const windowGroup = new THREE.Group();
+
+        windowGroup.add(this.windowMesh);
+        windowGroup.add(this.windowLight);
+
+        windowGroup.position.set(0, 0, 0);
+
         const group = new THREE.Group();
         group.add(this.backWallMesh);
         group.add(this.rightWallMesh);
         group.add(this.frontWallMesh);
         group.add(this.leftWallMesh);
         group.add(this.floorMesh);
-        group.add(this.windowMesh);
-        group.add(this.windowLight);
+        group.add(windowGroup);
+        
         group.position.set(0, 10, 0);
         this.app.scene.add(group);
 
@@ -561,7 +575,7 @@ class MyContents  {
         const lampGroup = new THREE.Group();
 
         lampGroup.add(this.lamp_Mesh);
-        lampGroup.add(this.spotLight);
+        lampGroup.add(this.lampLight);
         lampGroup.add(this.lampTarget);
         lampGroup.add(this.lampLightHelper);
 
@@ -747,10 +761,14 @@ class MyContents  {
      */
     update() {
         // check if box mesh needs to be updated
+
+        /*
         this.updateBoxIfRequired()
         this.updateCylinderIfRequired()
         this.updateConeIfRequired()
         this.updatePolyIfRequired()
+
+        */
 
  
     }
