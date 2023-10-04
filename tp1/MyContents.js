@@ -169,22 +169,98 @@ class MyContents  {
     buildWindow()
     {
 
-        let window = new THREE.PlaneGeometry( 6, 6 );
-        this.windowMesh = new THREE.Mesh( window, this.floorMaterial ); // rightWallMaterial TBD
+        this.windowTexture =
+       new THREE.TextureLoader().load('textures/window.jpg');
+
+       this.windowTexture.wrapS = THREE.RepeatWrapping;
+       this.windowTexture.wrapT = THREE.RepeatWrapping;
+
+       let windowMaterial = new THREE.MeshPhongMaterial({   ////  VER MELHOR DEPOIS
+            //specular: new THREE.Color("#FFFFFF").multiplyScalar(0.5),
+            emissive: new THREE.Color("#FF5733").multiplyScalar(0.1), // Reduce the emissive color intensity
+             shininess: 10,
+             map: this.windowTexture 
+        })
+
+        let window = new THREE.PlaneGeometry( 12, 8 );
+        this.windowMesh = new THREE.Mesh( window, windowMaterial ); 
         this.windowMesh.position.x = -0;
         this.windowMesh.position.y = 0;
         this.windowMesh.position.z = -14.95;
         //this.app.scene.add( this.windowMesh );
 
-        this.windowLight = new THREE.RectAreaLight(0Xffffff, 100000000, 6, 6)  // NOT WORKING
+        this.windowLight = new THREE.RectAreaLight(0Xff5349, 100, 12, 6)  // cant see anything
         this.windowLight.position.set( 0, 0, -14.9 );
         this.windowLight.lookAt( 0, -5, 0 );
 
-        const rectLightHelper = new RectAreaLightHelper( this.windowLight );
-        this.windowLight.add( rectLightHelper );
+        //const rectLightHelper = new RectAreaLightHelper( this.windowLight );
+        //this.windowLight.add( rectLightHelper );
 
 
-        //this.app.scene.add( windowLight )
+        // WINDOW FRAME
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
+        specular: "#000000", emissive: "#000000", shininess: 10 })
+
+        let frame = new THREE.BoxGeometry( 13, 9 , 0.025);
+        this.windowFrameMesh = new THREE.Mesh( frame, frameMaterial );
+        this.windowFrameMesh.position.set( 0, 0, -15 );
+
+
+
+
+    }
+
+    buildPictures()
+    {
+
+        this.picture1Texture =
+        new THREE.TextureLoader().load('textures/feup_entry.jpg');   ////////////// FOTO DA BARBARA
+ 
+        this.picture1Texture.wrapS = THREE.RepeatWrapping;
+        this.picture1Texture.wrapT = THREE.RepeatWrapping;
+ 
+        let picture1Material = new THREE.MeshPhongMaterial({
+             color: "#ffffff",
+             specular: "#ffffff",
+             emissive: "#000000", shininess: 10,
+              map: this.picture1Texture 
+         })
+
+        this.picture2Texture =
+        new THREE.TextureLoader().load('textures/picture2.jpg');
+
+        this.picture2Texture.wrapS = THREE.RepeatWrapping;
+        this.picture2Texture.wrapT = THREE.RepeatWrapping;
+
+        let picture2Material = new THREE.MeshPhongMaterial({
+            color: "#ffffff",
+            specular: "#ffffff",
+            emissive: "#000000", shininess: 10,
+            map: this.picture2Texture 
+        })
+
+        let picture1 = new THREE.PlaneGeometry( 4, 6 );
+        this.picture1Mesh = new THREE.Mesh( picture1, picture1Material ); 
+        this.picture1Mesh.rotation.y = Math.PI * 0.5;
+        this.picture1Mesh.position.x = -14.95
+
+        let picture2 = new THREE.PlaneGeometry( 4, 6 );
+        this.picture2Mesh = new THREE.Mesh( picture2, picture2Material ); 
+        this.picture2Mesh.rotation.y = Math.PI;
+        this.picture2Mesh.position.z = 14.95
+
+
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#964B00", 
+        specular: "#000000", emissive: "#000000", shininess: 10 })
+
+        let frame = new THREE.BoxGeometry( 5, 7 , 0.025);
+
+        this.frame1Mesh = new THREE.Mesh( frame, frameMaterial );
+        this.frame1Mesh.position.set( 0, 0, 15 );
+
+        this.frame2Mesh = new THREE.Mesh( frame, frameMaterial );
+        this.frame2Mesh.position.set( -15, 0, 0 );
+        this.frame2Mesh.rotation.y = Math.PI * 0.5;
 
     }
 
@@ -404,7 +480,7 @@ class MyContents  {
 
 
         // add a spotlight on top of the model
-        this.lampLight = new THREE.SpotLight(0xffffff, 200, 0, 1/8 * Math.PI, 0, 2);
+        this.lampLight = new THREE.SpotLight(0xffffff, 200, 0, 1/8 * Math.PI, 3, 2);
         this.lampLight.position.set( 0, 8, 0);
                 
         
@@ -509,11 +585,13 @@ class MyContents  {
 
         this.buildWalls()
         this.buildWindow()
+        this.buildPictures()
 
         const windowGroup = new THREE.Group();
 
         windowGroup.add(this.windowMesh);
         windowGroup.add(this.windowLight);
+        windowGroup.add(this.windowFrameMesh);
 
         windowGroup.position.set(0, 0, 0);
 
@@ -523,7 +601,15 @@ class MyContents  {
         group.add(this.frontWallMesh);
         group.add(this.leftWallMesh);
         group.add(this.floorMesh);
+
         group.add(windowGroup);
+
+        group.add(this.picture1Mesh);
+        group.add(this.picture2Mesh);
+
+        group.add(this.frame1Mesh);
+        group.add(this.frame2Mesh);
+
         
         group.position.set(0, 10, 0);
         this.app.scene.add(group);
@@ -541,7 +627,6 @@ class MyContents  {
         cakeGroup.add(this.square21Mesh);
         cakeGroup.add(this.square22Mesh);
         cakeGroup.add(this.square23Mesh);
-        cakeGroup.add(this.square2Mesh);
         cakeGroup.add(this.candleMesh);
         cakeGroup.add(this.dishMesh);
         cakeGroup.add(this.flame_below_Mesh);
