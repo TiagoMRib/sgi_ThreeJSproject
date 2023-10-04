@@ -242,7 +242,7 @@ class MyContents  {
         let picture1 = new THREE.PlaneGeometry( 4, 6 );
         this.picture1Mesh = new THREE.Mesh( picture1, picture1Material ); 
         this.picture1Mesh.rotation.y = Math.PI * 0.5;
-        this.picture1Mesh.position.x = -14.95
+        this.picture1Mesh.position.x = -29.95
 
         let picture2 = new THREE.PlaneGeometry( 4, 6 );
         this.picture2Mesh = new THREE.Mesh( picture2, picture2Material ); 
@@ -256,11 +256,13 @@ class MyContents  {
         let frame = new THREE.BoxGeometry( 5, 7 , 0.025);
 
         this.frame1Mesh = new THREE.Mesh( frame, frameMaterial );
-        this.frame1Mesh.position.set( 0, 0, 15 );
+        this.frame1Mesh.position.set( -30, 0, 0 );
+        this.frame1Mesh.rotation.y = Math.PI * 0.5;
 
         this.frame2Mesh = new THREE.Mesh( frame, frameMaterial );
-        this.frame2Mesh.position.set( -15, 0, 0 );
-        this.frame2Mesh.rotation.y = Math.PI * 0.5;
+        this.frame2Mesh.position.set( 0, 0, 15 );
+
+        
 
     }
 
@@ -587,6 +589,8 @@ class MyContents  {
         this.buildWindow()
         this.buildPictures()
 
+        const group = new THREE.Group();
+
         const windowGroup = new THREE.Group();
 
         windowGroup.add(this.windowMesh);
@@ -595,12 +599,16 @@ class MyContents  {
 
         windowGroup.position.set(0, 0, 0);
 
-        const group = new THREE.Group();
-        group.add(this.backWallMesh);
-        group.add(this.rightWallMesh);
-        group.add(this.frontWallMesh);
-        group.add(this.leftWallMesh);
-        group.add(this.floorMesh);
+        const wallgroup = new THREE.Group();
+        wallgroup.add(this.backWallMesh);
+        wallgroup.add(this.rightWallMesh);
+        wallgroup.add(this.frontWallMesh);
+        wallgroup.add(this.leftWallMesh);
+        wallgroup.add(this.floorMesh);
+
+        wallgroup.scale.set(2, 1, 1);
+
+        group.add(wallgroup);
 
         group.add(windowGroup);
 
