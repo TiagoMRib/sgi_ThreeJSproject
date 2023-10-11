@@ -189,6 +189,7 @@ class MyContents  {
 
     }
 
+    
 
     buildWindow()
     {
@@ -229,6 +230,189 @@ class MyContents  {
         this.windowFrameMesh = new THREE.Mesh( frame, frameMaterial );
         this.windowFrameMesh.position.set( 0, 3, -15 );
 
+
+
+
+    }
+
+    buildFlower()
+    {
+        let points = [
+    
+            new THREE.Vector3( -0.6, -0.6, 0.0 ), // starting point
+    
+            new THREE.Vector3(    0,  0.6, 0.0 ), // control point
+    
+            new THREE.Vector3(  0.6, 0.6, 0.0 )  // ending point
+    
+        ]
+    
+    
+            let position = new THREE.Vector3(0, 0,0)
+    
+
+    
+        let curve =
+    
+            new THREE.QuadraticBezierCurve3( points[0], points[1], points[2])
+    
+        // sample a number of points on the curve
+    
+        let sampledPoints = curve.getPoints( this.numberOfSamples );
+    
+    
+        this.curveGeometry =
+    
+                new THREE.BufferGeometry().setFromPoints( sampledPoints )
+    
+        this.lineMaterial = new THREE.LineBasicMaterial( { color: 0x013220 } )
+    
+        this.stalk = new THREE.Line( this.curveGeometry, this.lineMaterial )
+    
+        this.stalk.position.set(position.x,position.y,position.z)
+
+        let center = new THREE.CircleGeometry(0.3, 32, 0, Math.PI * 2)
+
+        let centerMaterial = new THREE.MeshPhongMaterial({
+            color: 0xFFFF00})
+
+        this.centerMesh = new THREE.Mesh(center, centerMaterial)
+
+        this.centerMesh.position.set(0.9, 0.6, 0)
+
+        this.backcenterMesh = new THREE.Mesh(center, this.lineMaterial)
+
+        this.backcenterMesh.position.set(0.9, 0.6, 0)
+
+        this.backcenterMesh.rotation.y = Math.PI
+    
+    }
+
+    buildCarocha()
+    {
+        let position = new THREE.Vector3(0, 0,0)
+        let points = [
+    
+            new THREE.Vector3( 0, 0, 0 ), // starting point
+    
+            new THREE.Vector3(    0,  1.2, 0 ), // control point
+    
+            new THREE.Vector3(  1.2, 1.2, 0 )  // ending point
+    
+        ]
+    
+    
+        let curve1 =
+    
+            new THREE.QuadraticBezierCurve3( points[0], points[1], points[2])
+    
+        // sample a number of points on the curve
+    
+        let sampledPoints = curve1.getPoints( this.numberOfSamples );
+    
+    
+        this.curve1Geometry =
+    
+                new THREE.BufferGeometry().setFromPoints( sampledPoints )
+    
+        this.lineMaterial = new THREE.LineBasicMaterial( { color: 0x0000FF } )
+    
+        this.line1 = new THREE.Line( this.curve1Geometry, this.lineMaterial )
+
+        this.stalk.position.set(position.x,position.y,position.z)
+
+        points = [
+    
+            new THREE.Vector3( 1.2, 1.2, 0 ), // starting point
+    
+            new THREE.Vector3(    1.8,  1.2, 0 ), // control point
+    
+            new THREE.Vector3(  1.8, 0.6, 0 )  // ending point
+    
+        ]
+    
+    
+        let curve2 =
+    
+            new THREE.QuadraticBezierCurve3( points[0], points[1], points[2])
+    
+        // sample a number of points on the curve
+    
+        sampledPoints = curve2.getPoints( this.numberOfSamples );
+    
+    
+        this.curve2Geometry =
+    
+                new THREE.BufferGeometry().setFromPoints( sampledPoints )
+
+    
+        this.line2 = new THREE.Line( this.curve2Geometry, this.lineMaterial )
+    
+        this.line3 = new THREE.Line( this.curve2Geometry, this.lineMaterial )
+
+        this.line3.position.set(0.6, -0.6, 0)
+
+        /*
+
+        xValueInset = Diameter * 0.05 = 0.02
+        yValueOffset = radius * 4.0 / 3.0 = 0.16 / 3
+
+       P0 = (0,0)
+       P1 = (xValueInset, yValueOffset)
+       P2 = (Diameter - xValueInset, yValueOffset)
+       P3 = (Diameter, 0)
+
+        */
+
+
+        points = [
+    
+            new THREE.Vector3( 0, 0, 0 ), // starting point
+
+            new THREE.Vector3( 0.02,  0.4 * 4/3, 0 ), // control point
+    
+            new THREE.Vector3(    0.78,  0.4 * 4/3 , 0 ), // control point
+    
+            new THREE.Vector3(  0.8, 0, 0 )  // ending point
+    
+        ]
+
+        let halfcirclecurve =
+                 new THREE.CubicBezierCurve3(points[0], points[1], points[2], points[3])
+
+        sampledPoints = halfcirclecurve.getPoints( 10 );
+    
+    
+        this.halfcircleGeometry =
+             
+            new THREE.BufferGeometry().setFromPoints( sampledPoints )
+         
+             
+        this.wheel1 = new THREE.Line( this.halfcircleGeometry, this.lineMaterial )
+
+        this.wheel2 = new THREE.Line( this.halfcircleGeometry, this.lineMaterial )
+
+        this.wheel2.position.set(1.6, 0, 0)
+
+        this.carocha = new THREE.Group();
+
+        this.carocha.add(this.line1)
+        this.carocha.add(this.line2)
+        this.carocha.add(this.line3)
+        this.carocha.add(this.wheel1)
+        this.carocha.add(this.wheel2)
+
+        this.carocha.position.set(-1.2, -0.6, 0.51)
+
+        let paintingMaterial = new THREE.MeshPhongMaterial({
+            color: "#ffffff" 
+        })
+
+
+
+        let painting = new THREE.BoxGeometry( 3, 3 , 0.5);
+
+        this.paintingMesh = new THREE.Mesh( painting, paintingMaterial );
 
 
 
@@ -619,6 +803,51 @@ class MyContents  {
 
         this.buildLight();
         this.app.scene.add(this.light);
+        
+
+
+
+        //this.buildCylinder()
+        //this.buildCone()
+        //this.buildPolyhedron()
+        
+        // Create a Plane Mesh with basic material
+        /*let plane = new THREE.PlaneGeometry( 10, 10 );
+        this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
+        this.planeMesh.rotation.x = -Math.PI / 2;
+        this.planeMesh.position.y = -0;
+        this.app.scene.add( this.planeMesh );*/
+
+        this.buildFlower()
+
+        const flowerGroup = new THREE.Group();
+
+        flowerGroup.add(this.stalk);
+        flowerGroup.add(this.centerMesh);
+        flowerGroup.add(this.backcenterMesh);
+
+        flowerGroup.position.set(0, 9, 0);
+
+        this.app.scene.add(flowerGroup);
+
+        this.buildCarocha();
+
+        const carpaintingGroup = new THREE.Group();
+
+        carpaintingGroup.add(this.paintingMesh)
+        carpaintingGroup.add(this.carocha)
+
+        carpaintingGroup.position.set(3, 4, 0)
+
+        carpaintingGroup.rotation.y = Math.PI;
+        carpaintingGroup.position.set(10, 10, 14.95)
+        carpaintingGroup.scale.set(2, 2, 1)
+
+        this.app.scene.add(carpaintingGroup);
+
+
+
+
 
         this.buildWalls()
         this.buildWindow()
