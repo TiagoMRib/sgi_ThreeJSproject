@@ -976,9 +976,9 @@ class MyContents  {
 
     initSpiralSpring() {
 
-        const numTurns = 7;     // Number of turns in the spiral
-        const height = 1.0;     // Height of the spiral
-        const radius = 0.5;     // Radius of the spiral
+        const numTurns = 10;     // Number of turns in the spiral
+        const height = 2.5;     // Height of the spiral
+        const radius = 0.4;     // Radius of the spiral
 
         // Create an array to store control points for the Bezier curves
         const controlPoints = [];
@@ -995,12 +995,12 @@ class MyContents  {
             controlPoints.push(new THREE.Vector3(x, y, z));
         }
 
-        let position = new THREE.Vector3(4,1.5,4);
+        let position = new THREE.Vector3(6,1,-3);
         
 
         // Create a geometry for the spiral using a CatmullRomCurve3
         const curve = new THREE.CatmullRomCurve3(controlPoints);
-        const sampledPoints = curve.getPoints(100);  // Get more points for smoother curve
+        const sampledPoints = curve.getPoints(300);  // Get more points for smoother curve
 
         // Create a geometry and material for the spiral spring
         const geometry = new THREE.BufferGeometry().setFromPoints(sampledPoints);
@@ -1010,10 +1010,10 @@ class MyContents  {
         const spiralSpringObj = new THREE.Line(geometry, material);
 
         spiralSpringObj.position.set(position.x,position.y,position.z)
-        spiralSpringObj.rotation.x  = Math.PI/2
+        spiralSpringObj.rotation.y = -Math.PI /8
 
         // uncomment to see the helper
-        //this.drawHull(position, controlPoints, spiralSpringObj.rotation.x);
+        //this.drawHull(position, controlPoints, 0);
 
         // Add the spiral spring object to the scene
         this.app.scene.add(spiralSpringObj);
