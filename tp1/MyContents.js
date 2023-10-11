@@ -932,14 +932,24 @@ class MyContents  {
                     opacity: 0.70, transparent: true} );
 
 
-
+        // journal material
         const map = new THREE.TextureLoader().load( 'textures/journal.jpg' );
         map.wrapS = map.wrapT = THREE.RepeatWrapping;
         map.anisotropy = 16;
         map.colorSpace = THREE.SRGBColorSpace;
-        this.material = new THREE.MeshLambertMaterial( { map: map, side: THREE.DoubleSide, transparent: false, opacity: 0.90 } );
+        this.journal_material = new THREE.MeshLambertMaterial( { map: map, side: THREE.DoubleSide, transparent: false, opacity: 0.90 } );
 
-        this.createNurbsSurfaces()  
+        //jar material
+        const blueColor = new THREE.Color(0x0000ff);  // Blue color
+        this.jar_material = new THREE.MeshLambertMaterial({
+            color: blueColor,
+            side: THREE.DoubleSide,
+            transparent: false,
+            opacity: 0.90
+        });
+
+        this.drawJournalSurface()  
+        this.drawJarSurface()
 
         // curve recomputation
         this.recompute();
@@ -960,7 +970,8 @@ class MyContents  {
         }
 
         this.initSpiralSpring()
-        this.createNurbsSurfaces()
+        this.drawJournalSurface()
+        this.drawJarSurface()
     }
 
     drawHull(position, points, rotation_x) {
@@ -1020,7 +1031,7 @@ class MyContents  {
     
     }
 
-    createNurbsSurfaces() {  
+    drawJournalSurface() {  
 
         // declare local variables
         let controlPoints;
@@ -1075,15 +1086,130 @@ class MyContents  {
 
                       orderU, orderV, this.samplesU,
 
-                      this.samplesV, this.material)  
+                      this.samplesV, this.journal_material)  
 
-        mesh = new THREE.Mesh( surfaceData, this.material );
+        mesh = new THREE.Mesh( surfaceData, this.journal_material );
 
         mesh.rotation.x = 0
         mesh.rotation.y = Math.PI / 6
         mesh.rotation.z = 0
 
         mesh.scale.set( 1.5,1.5,1.5 )        
+        mesh.position.set( position.x,position.y,position.z )
+
+        this.app.scene.add( mesh )
+        this.meshes.push (mesh)
+
+    }
+
+    drawJarSurface() {  
+
+        // declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 4
+        let orderV = 4
+
+
+        controlPoints =
+
+        [   // U = 0
+
+            [ // V = 0..4;
+
+                [ 0, 0, 4, 1 ],
+
+                [ 0, 0, 3, 1 ],
+
+                [ 0, 0, 2, 1 ],
+
+                [ 0, 0, 1, 1 ],
+
+                [ 0, 0, 0, 1 ]
+
+
+            ],
+
+        // U = 1
+
+            [ // V = 0..4
+
+                [ 1, 0, 4, 1 ],
+
+                [ 1, 0, 3, 1 ],
+
+                [ 1, 0, 2, 1 ],
+
+                [ 1, 0, 1, 1 ],
+
+                [ 1, 0, 0, 1 ]
+
+            ],
+        //U = 2
+
+            [ // V = 0..4
+
+                [ 2, 0, 4, 1 ],
+
+                [ 2, 0, 3, 1 ],
+
+                [ 2, 0, 2, 1 ],
+
+                [ 2, 0, 1, 1 ],
+
+                [ 2, 0, 0, 1 ]
+
+            ],
+        //U = 3
+
+            [ // V = 0..4
+
+                [ 3, 0, 4, 1 ],
+
+                [ 3, 0, 3, 1 ],
+
+                [ 3, 0, 2, 1 ],
+
+                [ 3, 0, 1, 1 ],
+
+                [ 3, 0, 0, 1 ]
+
+            ],
+        //U = 4
+
+            [ // V = 0..2
+
+                [ 4, 0, 4, 1 ],
+
+                [ 4, 0, 3, 1 ],
+
+                [ 4, 0, 2, 1 ],
+
+                [ 4, 0, 1, 1 ],
+
+                [ 4, 0, 0, 1 ],
+
+
+            ]
+        ]
+
+        let position = new THREE.Vector3(0,3,0);
+    
+
+        surfaceData = this.builder.build(controlPoints,
+
+                      orderU, orderV, this.samplesU,
+
+                      this.samplesV, this.jar_material)  
+
+        mesh = new THREE.Mesh( surfaceData, this.jar_material );
+
+        mesh.rotation.x = 0
+        mesh.rotation.y = 0
+        mesh.rotation.z = 0
+
+        mesh.scale.set( 1,1,1)        
         mesh.position.set( position.x,position.y,position.z )
 
         this.app.scene.add( mesh )
