@@ -602,45 +602,23 @@ class MyContents  {
      */
     init() {
        
-        // create once 
         if (this.axis === null) {
             // create and attach the axis to the scene
             this.axis = new MyAxis(this)
             this.app.scene.add(this.axis)
         }
 
-
         this.buildLight();
         this.app.scene.add(this.light);
-        
-
-
-
-        //this.buildCylinder()
-        //this.buildCone()
-        //this.buildPolyhedron()
-        
-        // Create a Plane Mesh with basic material
-        /*let plane = new THREE.PlaneGeometry( 10, 10 );
-        this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
-        this.planeMesh.rotation.x = -Math.PI / 2;
-        this.planeMesh.position.y = -0;
-        this.app.scene.add( this.planeMesh );*/
-
-
 
         this.buildWalls()
         this.buildWindow()
         this.buildPictures()
 
-        const group = new THREE.Group();
-
         const windowGroup = new THREE.Group();
-
         windowGroup.add(this.windowMesh);
         windowGroup.add(this.windowLight);
         windowGroup.add(this.windowFrameMesh);
-
         windowGroup.position.set(0, 0, 0);
 
         const wallgroup = new THREE.Group();
@@ -649,25 +627,18 @@ class MyContents  {
         wallgroup.add(this.frontWallMesh);
         wallgroup.add(this.leftWallMesh);
         wallgroup.add(this.floorMesh);
-
         wallgroup.scale.set(2, 1, 1);
 
+        const group = new THREE.Group();
         group.add(wallgroup);
-
         group.add(windowGroup);
-
         group.add(this.picture1Mesh);
         group.add(this.picture2Mesh);
-
         group.add(this.frame1Mesh);
         group.add(this.frame2Mesh);
-
-        
         group.position.set(0, 10, 0);
         this.app.scene.add(group);
 
-
-        // ADD TO TABLE GROUP LATER
         this.buildCake()
         const cakeGroup = new THREE.Group();
         cakeGroup.add(this.cake1Mesh);
@@ -685,16 +656,11 @@ class MyContents  {
         cakeGroup.add(this.flame_above_Mesh);
         cakeGroup.add(this.flameLight);
         cakeGroup.add(this.flameLightHelper);
-
-
         cakeGroup.position.set(0, 1.5, 0);
         cakeGroup.rotation.y = Math.PI / 4;
 
 
-
         this.buildTable()
-
-        // ADD TO TABLE GROUP LATER
         this.buildCake()
 
         const tableGroup = new THREE.Group();
@@ -708,23 +674,90 @@ class MyContents  {
         this.app.scene.add(tableGroup);
 
         this.buildLamp();
-
         const lampGroup = new THREE.Group();
-
         lampGroup.add(this.lamp_Mesh);
         lampGroup.add(this.lampLight);
         lampGroup.add(this.lampTarget);
         lampGroup.add(this.lampLightHelper);
-
         lampGroup.position.set(0, 10, 0);
         this.app.scene.add(lampGroup);
 
 
+        // --------------- Curves ----------------
+        this.cubicBezierCurve = null
 
+        // number of samples to use for the curves (not for polyline)
+        this.numberOfSamples = 6
 
-        
+        // hull material and geometry
+        this.hullMaterial = new THREE.MeshBasicMaterial( {color: 0xffffff,
+                    opacity: 0.70, transparent: true} );
+
+        // curve recomputation
+        this.recompute();
 
     }
+
+    // Deletes the contents of the line if it exists and recreates them
+    recompute() {
+        if (this.cubicBezierCurve !== null) 
+            this.app.scene.remove(this.cubicBezierCurve)
+
+        this.initSpiralSpring()
+    }
+
+    drawHull(position, points) {
+        const geometry = new THREE.BufferGeometry().setFromPoints( points );
+        let line = new THREE.Line( geometry, this.hullMaterial );
+
+        // set initial position
+        line.position.set(position.x,position.y,position.z)
+        this.app.scene.add( line );
+    }
+
+    initSpiralSpring() {
+
+        const numTurns = 5;     // Number of turns in the spiral
+        const height = 1.0;    // Height of the spiral
+        const radius = 0.5;     // Radius of the spiral
+
+        // Create an array to store control points for the Bezier curves
+        const controlPoints = [];
+
+        for (let i = 0; i <= numTurns * 4; i++) {
+            const t = i / (numTurns * 4);
+            const angle = t * (Math.PI * 2 * numTurns);  // Angle based on the number of turns
+
+            // Parametric equations for a spiral with constant radius
+            const x = radius * Math.cos(angle);
+            const y = radius * Math.sin(angle);
+            const z = (height / numTurns) * t * numTurns;
+
+            controlPoints.push(new THREE.Vector3(x, y, z));
+        }
+
+        // Create a geometry for the spiral using a CatmullRomCurve3
+        const curve = new THREE.CatmullRomCurve3(controlPoints);
+        const points = curve.getPoints(controlPoints.length * 10);  // Get more points for smoother curve
+
+        // Create a geometry and material for the spiral spring
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const material = new THREE.LineBasicMaterial({ color: 0xff0000 });
+
+        // Create the spiral spring object
+        const spiralSpringObj = new THREE.Line(geometry, material);
+
+        spiralSpringObj.position.set(4,1.5,4)
+        spiralSpringObj.rotation.x  = Math.PI/2
+
+        // Add the spiral spring object to the scene
+        this.app.scene.add(spiralSpringObj);
+
+        //this.drawHull(position, points);
+    
+    
+    }
+    
     
     /**
      * updates the diffuse plane color and the material
@@ -772,12 +805,9 @@ class MyContents  {
 
     }   
 
-    updateLightY(value)
-    {
-
-    this.lightY = value;
-    this.light.position.set(this.lightX, this.lightY, this.lightZ)
-
+    updateLightY(value) {
+        this.lightY = value;
+        this.light.position.set(this.lightX, this.lightY, this.lightZ)
     }
     
     /**
