@@ -522,7 +522,7 @@ class MyContents  {
     {
 
         this.picture1Texture =
-        new THREE.TextureLoader().load('textures/feup_entry.jpg');   ////////////// FOTO DA BARBARA
+        new THREE.TextureLoader().load('textures/picture1.jpg');  
  
         this.picture1Texture.wrapS = THREE.RepeatWrapping;
         this.picture1Texture.wrapT = THREE.RepeatWrapping;
@@ -1072,7 +1072,7 @@ class MyContents  {
 
         this.initSpiralSpring()
         this.drawJournalSurface()
-        this.drawJarSurface()
+        this.drawSemiSphereSurface()
     }
 
     drawHull(position, points, rotation_x) {
@@ -1212,6 +1212,8 @@ class MyContents  {
         let orderU = 4
         let orderV = 4
 
+        // CENTRO DA SEMI ESF É NO PONTO (2,2)
+        // RAIO = 1
 
         controlPoints =
 
@@ -1317,6 +1319,57 @@ class MyContents  {
         this.meshes.push (mesh)
 
     }
+
+    drawSemiSphereSurface() {
+        // Declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 3;
+        let orderV = 3;
+    
+        // Control points for a semi-sphere
+        controlPoints = [
+            [
+                [0, 0, 1, 1],
+                [2, 0, 1, 1/3],
+                [2,0,-1, 1/3],
+                [0, 0, -1, 1]
+            ],
+            [
+                [0, 0, 1, 1/3],
+                [2, 4, 1, 1/9],
+                [2, 4, -1, 1/9],
+                [0, 0, -1, 1/3]
+            ],
+            [
+                [0, 0, 1, 1/3],
+                [-2, 4, 1, 1/9],
+                [-2, 4, -1, 1/9],
+                [0, 0, -1, 1/3]
+            ],
+            [
+                [0, 0, 1, 1],
+                [-2, 0, 1, 1/3],
+                [-2,0,-1, 1/3],
+                [0, 0, -1, 1]
+            ]
+        ];
+    
+        let position = new THREE.Vector3(4, 1.4, 2);
+    
+        surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.jar_material);
+    
+        mesh = new THREE.Mesh(surfaceData, this.jar_material);
+    
+        mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
+        mesh.scale.set(1, 1, 1);
+        mesh.position.set(position.x, position.y, position.z);
+    
+        this.app.scene.add(mesh);
+        this.meshes.push(mesh);
+    }
+    
 
     
     
