@@ -312,10 +312,22 @@ class MyContents  {
 
         this.petalMesh1.position.set(0,5,z_pos)
 
+        this.petalMesh_1 = new THREE.Mesh( petalgGeometry, petalMaterial );
+        this.petalMesh_1.rotation.y = Math.PI
+        this.petalMesh_1.position.set(-0,5, -z_pos)
+
+
         this.petalMesh2 = new THREE.Mesh( petalgGeometry, petalMaterial );
 
         this.petalMesh2.rotation.z = 2 * Math.PI / 5
         this.petalMesh2.position.set(radius * Math.cos(initialangle + this.petalMesh2.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh2.rotation.z), z_pos)
+        
+        this.petalMesh_2 = new THREE.Mesh( petalgGeometry, petalMaterial );
+        this.petalMesh_2.rotation.y = Math.PI
+        this.petalMesh_2.rotation.z = 2 * Math.PI / 5
+        this.petalMesh_2.position.set(-radius * Math.cos(initialangle + this.petalMesh2.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh2.rotation.z), -z_pos)
+
+
 
 
         this.petalMesh3 = new THREE.Mesh( petalgGeometry, petalMaterial );
@@ -323,6 +335,11 @@ class MyContents  {
         this.petalMesh3.rotation.z = 4 * Math.PI / 5
         this.petalMesh3.position.set(radius * Math.cos(initialangle + this.petalMesh3.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh3.rotation.z), z_pos)
 
+        this.petalMesh_3 = new THREE.Mesh( petalgGeometry, petalMaterial );
+        this.petalMesh_3.rotation.y = Math.PI
+        this.petalMesh_3.rotation.z = 4 * Math.PI / 5
+        this.petalMesh_3.position.set(-radius * Math.cos(initialangle + this.petalMesh3.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh3.rotation.z), -z_pos)
+        
         
 
         this.petalMesh4 = new THREE.Mesh( petalgGeometry, petalMaterial );
@@ -330,10 +347,25 @@ class MyContents  {
         this.petalMesh4.rotation.z = 6 * Math.PI / 5
         this.petalMesh4.position.set(radius * Math.cos(initialangle + this.petalMesh4.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh4.rotation.z), z_pos)
 
+        this.petalMesh_4 = new THREE.Mesh( petalgGeometry, petalMaterial );
+        this.petalMesh_4.rotation.y = Math.PI
+        this.petalMesh_4.rotation.z = 6 * Math.PI / 5
+        this.petalMesh_4.position.set(-radius * Math.cos(initialangle + this.petalMesh4.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh4.rotation.z), -z_pos)
+
+        
+        
         this.petalMesh5 = new THREE.Mesh( petalgGeometry, petalMaterial );
 
         this.petalMesh5.rotation.z = -2 * Math.PI / 5
         this.petalMesh5.position.set(radius * Math.cos(initialangle + this.petalMesh5.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh5.rotation.z), z_pos)
+
+        this.petalMesh_5 = new THREE.Mesh( petalgGeometry, petalMaterial );
+        this.petalMesh_5.rotation.y = Math.PI
+        this.petalMesh_5.rotation.z = -2 * Math.PI / 5
+        this.petalMesh_5.position.set(-radius * Math.cos(initialangle + this.petalMesh5.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh5.rotation.z), -z_pos)
+        
+        
+
 
         this.petalgroup = new THREE.Group();
 
@@ -342,6 +374,13 @@ class MyContents  {
         this.petalgroup.add(this.petalMesh3);
         this.petalgroup.add(this.petalMesh4);
         this.petalgroup.add(this.petalMesh5);
+
+        //BACK
+        this.petalgroup.add(this.petalMesh_1);
+        this.petalgroup.add(this.petalMesh_2);
+        this.petalgroup.add(this.petalMesh_3);
+        this.petalgroup.add(this.petalMesh_4);
+        this.petalgroup.add(this.petalMesh_5);
 
         this.petalgroup.position.set(0.9, -0.025)
 
