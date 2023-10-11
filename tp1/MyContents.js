@@ -303,33 +303,47 @@ class MyContents  {
         let petalMaterial = new THREE.MeshPhongMaterial({
             color: 0x00FFFF})
 
+        let radius = 20
+        let initialangle = - Math.PI / 2
+        let z_pos = -0.01
+        
+
         this.petalMesh1 = new THREE.Mesh( petalgGeometry, petalMaterial );
+
+        this.petalMesh1.position.set(0,5,z_pos)
 
         this.petalMesh2 = new THREE.Mesh( petalgGeometry, petalMaterial );
 
         this.petalMesh2.rotation.z = 2 * Math.PI / 5
-        this.petalMesh2.position.set(23.77, 7.73, 0)
+        this.petalMesh2.position.set(radius * Math.cos(initialangle + this.petalMesh2.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh2.rotation.z), z_pos)
 
 
         this.petalMesh3 = new THREE.Mesh( petalgGeometry, petalMaterial );
 
         this.petalMesh3.rotation.z = 4 * Math.PI / 5
-        this.petalMesh3.position.set(0, 28, 0)
+        this.petalMesh3.position.set(radius * Math.cos(initialangle + this.petalMesh3.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh3.rotation.z), z_pos)
 
-        /*
+        
 
         this.petalMesh4 = new THREE.Mesh( petalgGeometry, petalMaterial );
 
         this.petalMesh4.rotation.z = 6 * Math.PI / 5
-        this.petalMesh4.position.set(-10, 0, 0) */
+        this.petalMesh4.position.set(radius * Math.cos(initialangle + this.petalMesh4.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh4.rotation.z), z_pos)
 
+        this.petalMesh5 = new THREE.Mesh( petalgGeometry, petalMaterial );
+
+        this.petalMesh5.rotation.z = -2 * Math.PI / 5
+        this.petalMesh5.position.set(radius * Math.cos(initialangle + this.petalMesh5.rotation.z), 25 + radius * Math.sin(initialangle + this.petalMesh5.rotation.z), z_pos)
 
         this.petalgroup = new THREE.Group();
 
         this.petalgroup.add(this.petalMesh1);
         this.petalgroup.add(this.petalMesh2);
         this.petalgroup.add(this.petalMesh3);
-        //this.petalgroup.add(this.petalMesh4);
+        this.petalgroup.add(this.petalMesh4);
+        this.petalgroup.add(this.petalMesh5);
+
+        this.petalgroup.position.set(0.9, -0.025)
 
         this.petalgroup.scale.set(1/40, 1/40, 1);
     
