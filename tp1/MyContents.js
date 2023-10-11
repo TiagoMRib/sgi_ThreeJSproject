@@ -239,7 +239,7 @@ class MyContents  {
         ]
     
     
-            let position = new THREE.Vector3(0, 0,0)
+        let position = new THREE.Vector3(0, 0,0)
     
 
     
@@ -276,6 +276,53 @@ class MyContents  {
         this.backcenterMesh.position.set(0.9, 0.6, 0)
 
         this.backcenterMesh.rotation.y = Math.PI
+
+        const petalShape = new THREE.Shape();
+
+        petalShape.moveTo(0, 0); //start point - vale do coração
+
+        // NEEDS TO BE BIG SO SHAPE STAYS RIGHT
+        petalShape.bezierCurveTo(0, 0, -1, -5, -5, -5); // starts in the previous point and goes to (-5, -5) with control points (0,0) and (-1, -5)
+        petalShape.bezierCurveTo(-11, -5, -11, 2, -11, 2); 
+        petalShape.bezierCurveTo(-11, 6, -8, 10.4, 0, 14); // bico do coração
+        petalShape.bezierCurveTo(7, 10.4, 11, 6, 11, 2); 
+        petalShape.bezierCurveTo(11, 2, 11, -5, 5, -5); 
+        petalShape.bezierCurveTo(2, -5, 0, 0, 0, 0); 
+
+        const petalgGeometry = new THREE.ShapeGeometry( petalShape );
+
+        let petalMaterial = new THREE.MeshPhongMaterial({
+            color: 0x00FFFF})
+
+        this.petalMesh1 = new THREE.Mesh( petalgGeometry, petalMaterial );
+
+        this.petalMesh2 = new THREE.Mesh( petalgGeometry, petalMaterial );
+
+        this.petalMesh2.rotation.z = 2 * Math.PI / 5
+        this.petalMesh2.position.set(18, 14, 0)
+
+
+        this.petalMesh3 = new THREE.Mesh( petalgGeometry, petalMaterial );
+
+        this.petalMesh3.rotation.z = 4 * Math.PI / 5
+        this.petalMesh3.position.set(0, 28, 0)
+
+        /*
+
+        this.petalMesh4 = new THREE.Mesh( petalgGeometry, petalMaterial );
+
+        this.petalMesh4.rotation.z = 3 * Math.PI / 2
+        this.petalMesh4.position.set(-10, 0, 0) */
+
+
+        this.petalgroup = new THREE.Group();
+
+        this.petalgroup.add(this.petalMesh1);
+        this.petalgroup.add(this.petalMesh2);
+        this.petalgroup.add(this.petalMesh3);
+        //this.petalgroup.add(this.petalMesh4);
+
+        this.petalgroup.scale.set(1/40, 1/40, 1);
     
     }
 
@@ -419,9 +466,9 @@ class MyContents  {
         this.picture1Texture.wrapT = THREE.RepeatWrapping;
  
         let picture1Material = new THREE.MeshPhongMaterial({
-             color: "#ffffff",
+             //color: "#ffffff",
              specular: "#ffffff",
-             emissive: "#000000", shininess: 10,
+             //emissive: "#000000", shininess: 10,
               map: this.picture1Texture 
          })
 
@@ -432,9 +479,9 @@ class MyContents  {
         this.picture2Texture.wrapT = THREE.RepeatWrapping;
 
         let picture2Material = new THREE.MeshPhongMaterial({
-            color: "#ffffff",
+            //color: "#ffffff",
             specular: "#ffffff",
-            emissive: "#000000", shininess: 10,
+            //emissive: "#000000", shininess: 10,
             map: this.picture2Texture 
         })
 
@@ -816,6 +863,7 @@ class MyContents  {
         flowerGroup.add(this.stalk);
         flowerGroup.add(this.centerMesh);
         flowerGroup.add(this.backcenterMesh);
+        flowerGroup.add(this.petalgroup);
 
         flowerGroup.position.set(0, 9, 0);
 
