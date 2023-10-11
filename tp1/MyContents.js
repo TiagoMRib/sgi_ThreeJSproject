@@ -299,7 +299,7 @@ class MyContents  {
         this.petalMesh2 = new THREE.Mesh( petalgGeometry, petalMaterial );
 
         this.petalMesh2.rotation.z = 2 * Math.PI / 5
-        this.petalMesh2.position.set(18, 14, 0)
+        this.petalMesh2.position.set(23.77, 7.73, 0)
 
 
         this.petalMesh3 = new THREE.Mesh( petalgGeometry, petalMaterial );
@@ -311,7 +311,7 @@ class MyContents  {
 
         this.petalMesh4 = new THREE.Mesh( petalgGeometry, petalMaterial );
 
-        this.petalMesh4.rotation.z = 3 * Math.PI / 2
+        this.petalMesh4.rotation.z = 6 * Math.PI / 5
         this.petalMesh4.position.set(-10, 0, 0) */
 
 
