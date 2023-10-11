@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
+import { MyNurbsBuilder } from './MyNurbsBuilder.js';
 
 import { RectAreaLightHelper } from 'three/addons/helpers/RectAreaLightHelper.js';
 
@@ -93,6 +94,14 @@ class MyContents  {
         this.planeTexture = new THREE.TextureLoader().load('textures/feup_b.jpg');
         this.planeTexture.wrapS = THREE.RepeatWrapping;
         this.planeTexture.wrapT = THREE.RepeatWrapping;
+
+
+
+        // curve attributes
+        this.builder = new MyNurbsBuilder()
+        this.meshes = []
+
+
 
     }
 
@@ -693,6 +702,16 @@ class MyContents  {
         this.hullMaterial = new THREE.MeshBasicMaterial( {color: 0xffffff,
                     opacity: 0.70, transparent: true} );
 
+
+
+        const map = new THREE.TextureLoader().load( 'textures/journal.jpg' );
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.anisotropy = 16;
+        map.colorSpace = THREE.SRGBColorSpace;
+        this.material = new THREE.MeshLambertMaterial( { map: map, side: THREE.DoubleSide, transparent: false, opacity: 0.90 } );
+
+        this.createNurbsSurfaces()  
+
         // curve recomputation
         this.recompute();
 
@@ -703,22 +722,33 @@ class MyContents  {
         if (this.cubicBezierCurve !== null) 
             this.app.scene.remove(this.cubicBezierCurve)
 
+        if (this.meshes !== null) {
+            for (let i=0; i<this.meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.meshes[i])
+            }
+            this.meshes = [] // empty the array  
+        }
+
         this.initSpiralSpring()
+        this.createNurbsSurfaces()
     }
 
-    drawHull(position, points) {
+    drawHull(position, points, rotation_x) {
         const geometry = new THREE.BufferGeometry().setFromPoints( points );
         let line = new THREE.Line( geometry, this.hullMaterial );
 
         // set initial position
         line.position.set(position.x,position.y,position.z)
+        line.rotation.x = rotation_x
+
         this.app.scene.add( line );
     }
 
     initSpiralSpring() {
 
-        const numTurns = 5;     // Number of turns in the spiral
-        const height = 1.0;    // Height of the spiral
+        const numTurns = 7;     // Number of turns in the spiral
+        const height = 1.0;     // Height of the spiral
         const radius = 0.5;     // Radius of the spiral
 
         // Create an array to store control points for the Bezier curves
@@ -731,32 +761,107 @@ class MyContents  {
             // Parametric equations for a spiral with constant radius
             const x = radius * Math.cos(angle);
             const y = radius * Math.sin(angle);
-            const z = (height / numTurns) * t * numTurns;
+            const z = (height / numTurns) * t * numTurns; // calculated based on the height and the number of turns
 
             controlPoints.push(new THREE.Vector3(x, y, z));
         }
 
+        let position = new THREE.Vector3(4,1.5,4);
+        
+
         // Create a geometry for the spiral using a CatmullRomCurve3
         const curve = new THREE.CatmullRomCurve3(controlPoints);
-        const points = curve.getPoints(controlPoints.length * 10);  // Get more points for smoother curve
+        const sampledPoints = curve.getPoints(100);  // Get more points for smoother curve
 
         // Create a geometry and material for the spiral spring
-        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const geometry = new THREE.BufferGeometry().setFromPoints(sampledPoints);
         const material = new THREE.LineBasicMaterial({ color: 0xff0000 });
 
         // Create the spiral spring object
         const spiralSpringObj = new THREE.Line(geometry, material);
 
-        spiralSpringObj.position.set(4,1.5,4)
+        spiralSpringObj.position.set(position.x,position.y,position.z)
         spiralSpringObj.rotation.x  = Math.PI/2
+
+        // uncomment to see the helper
+        //this.drawHull(position, controlPoints, spiralSpringObj.rotation.x);
 
         // Add the spiral spring object to the scene
         this.app.scene.add(spiralSpringObj);
-
-        //this.drawHull(position, points);
-    
     
     }
+
+    createNurbsSurfaces() {  
+
+        // declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 2
+        let orderV = 2
+
+
+        controlPoints =
+
+        [   // U = 0
+
+            [ // V = 0..2;
+
+                [ 0.5, 1.2, 3, 1 ],
+
+                [ 1, 1, 1.5, 1 ],
+
+                [ 0.5, 1.2, 0, 1 ],
+
+            ],
+
+        // U = 1
+
+            [ // V = 0..2
+
+                [ 1, 0, 3, 1 ],
+
+                [ 1, 0.5, 1.5, 1 ],
+
+                [ 1, 0, 0, 1 ],
+
+            ],
+        //U = 2
+
+            [ // V = 0..2
+
+                [ 1.5, 1.2, 3, 1 ],
+
+                [ 1, 1, 1.5, 1 ],
+
+                [ 1.5, 1.2, 0, 1 ],
+
+            ]
+        ]
+
+        let position = new THREE.Vector3(-8,-0.4,2);
+    
+
+        surfaceData = this.builder.build(controlPoints,
+
+                      orderU, orderV, this.samplesU,
+
+                      this.samplesV, this.material)  
+
+        mesh = new THREE.Mesh( surfaceData, this.material );
+
+        mesh.rotation.x = 0
+        mesh.rotation.y = Math.PI / 6
+        mesh.rotation.z = 0
+
+        mesh.scale.set( 1.5,1.5,1.5 )        
+        mesh.position.set( position.x,position.y,position.z )
+
+        this.app.scene.add( mesh )
+        this.meshes.push (mesh)
+
+    }
+
     
     
     /**
