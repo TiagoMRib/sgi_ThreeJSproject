@@ -248,7 +248,7 @@ class MyContents  {
         ]
     
     
-        let position = new THREE.Vector3(0, 0,0)
+        let position = new THREE.Vector3(0,0,0)
     
 
     
@@ -903,51 +903,31 @@ class MyContents  {
 
         this.buildLight();
         this.app.scene.add(this.light);
-        
 
-
-
-        //this.buildCylinder()
-        //this.buildCone()
-        //this.buildPolyhedron()
-        
-        // Create a Plane Mesh with basic material
-        /*let plane = new THREE.PlaneGeometry( 10, 10 );
-        this.planeMesh = new THREE.Mesh( plane, this.planeMaterial );
-        this.planeMesh.rotation.x = -Math.PI / 2;
-        this.planeMesh.position.y = -0;
-        this.app.scene.add( this.planeMesh );*/
 
         this.buildFlower()
 
         const flowerGroup = new THREE.Group();
-
         flowerGroup.add(this.stalk);
         flowerGroup.add(this.centerMesh);
         flowerGroup.add(this.backcenterMesh);
         flowerGroup.add(this.petalgroup);
-
-        flowerGroup.position.set(0, 9, 0);
+        flowerGroup.position.set(0, 3, 0);
+        flowerGroup.rotation.z = Math.PI/5;
 
         this.app.scene.add(flowerGroup);
+
 
         this.buildCarocha();
 
         const carpaintingGroup = new THREE.Group();
-
         carpaintingGroup.add(this.paintingMesh)
         carpaintingGroup.add(this.carocha)
-
         carpaintingGroup.position.set(3, 4, 0)
-
         carpaintingGroup.rotation.y = Math.PI;
         carpaintingGroup.position.set(10, 10, 14.95)
         carpaintingGroup.scale.set(2, 2, 1)
-
         this.app.scene.add(carpaintingGroup);
-
-
-
 
 
         this.buildWalls()
@@ -1050,10 +1030,18 @@ class MyContents  {
         });
 
         this.drawJournalSurface()  
-        //this.drawJarSurface()
-        //this.drawSemiSphereSurface()
-        this.drawCylinderSurface()
 
+        this.drawJarSurface()
+        const jar_group = new THREE.Group();
+        this.meshes.forEach(element => {
+            jar_group.add(element);
+        });
+        jar_group.add(flowerGroup);
+        jar_group.position.set(6, 0, 2);
+        jar_group.rotation.y = Math.PI/6;
+
+
+        this.app.scene.add(jar_group);
 
         // curve recomputation
         this.recompute();
@@ -1075,7 +1063,7 @@ class MyContents  {
 
         this.initSpiralSpring()
         this.drawJournalSurface()
-        this.drawCylinderSurface()
+        this.drawJarSurface()
 
     }
 
@@ -1203,63 +1191,11 @@ class MyContents  {
         mesh.position.set( position.x,position.y,position.z )
 
         this.app.scene.add( mesh )
-        this.meshes.push (mesh)
+        //this.meshes.push (mesh)
 
     }
 
-
-    drawSemiSphereSurface() {
-        // Declare local variables
-        let controlPoints;
-        let surfaceData;
-        let mesh;
-        let orderU = 3;
-        let orderV = 3;
-    
-        // Control points for a semi-sphere
-        controlPoints = [
-            [
-                [0, 0, 1, 1],
-                [2, 0, 1, 1/3],
-                [2, 0, -1, 1/3],
-                [0, 0, -1, 1]
-            ],
-            [
-                [0, 0, 1, 1/3],
-                [2, 4, 1, 1/9],
-                [2, 4, -1, 1/9],
-                [0, 0, -1, 1/3]
-            ],
-            [
-                [0, 0, 1, 1/3],
-                [-2, 4, 1, 1/9],
-                [-2, 4, -1, 1/9],
-                [0, 0, -1, 1/3]
-            ],
-            [
-                [0, 0, 1, 1],
-                [-2, 0, 1, 1/3],
-                [-2,0,-1, 1/3],
-                [0, 0, -1, 1]
-            ]
-        ];
-    
-        let position = new THREE.Vector3(4, 1.4, 2);
-    
-        surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.jar_material);
-    
-        mesh = new THREE.Mesh(surfaceData, this.jar_material);
-    
-        mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
-        mesh.scale.set(1, 1, 1);
-        mesh.position.set(position.x, position.y, position.z);
-    
-        this.app.scene.add(mesh);
-        this.meshes.push(mesh);
-        
-    }
-
-    drawCylinderSurface() {
+    drawJarSurface() {
         // Declare local variables
         let controlPoints;
         let surfaceData;
@@ -1273,7 +1209,7 @@ class MyContents  {
                 [1.4, 0, 0, 1],
                 [0.5, 1, 0, 1/3],
                 [0.2, 1, 0, 1/9],
-                [0.7, 1, 0, 1],
+                [0.7, 1, 0, 1/3],
                 [1,   2, 0, 1]
 
             ],
@@ -1282,7 +1218,7 @@ class MyContents  {
                 [1, 1, -1, 1],
                 [1, 1, -1, 1/3],
                 [1, 1, -1, 1],
-                [1, 2, -0.7,   1]
+                [1, 2, -0.7, 1]
 
             ],
             [
@@ -1297,41 +1233,40 @@ class MyContents  {
                 [1.6, 0, 0, 1],
                 [2.5, 1, 0, 1/3],
                 [2.8, 1, 0, 1/9],
-                [2.3, 1, 0, 1],
+                [2.3, 1, 0, 1/3],
                 [2, 2, 0, 1]
 
             ]
         ];
         
     
-        let position = new THREE.Vector3(2.2, 0.3, 2);
+        let position = new THREE.Vector3(-1.5, 0.3, 0);
     
         surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.jar_material);
     
         mesh = new THREE.Mesh(surfaceData, this.jar_material);
     
         //mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
-        mesh.scale.set(1,1,1);
+        mesh.scale.set(1,1.3,1);
         mesh.position.set(position.x, position.y, position.z);
     
-        this.app.scene.add(mesh);
+        //this.app.scene.add(mesh);
         this.meshes.push(mesh);
 
         // ----------------- 
 
-        let position2 = new THREE.Vector3(5.2, 0.3, 2); //2.2, 1.4, 2
+        let position2 = new THREE.Vector3(1.5, 0.3, 0); //2.2, 1.4, 2
 
         mesh = new THREE.Mesh(surfaceData, this.jar_material);
     
         mesh.rotation.y = Math.PI;  // Rotate to form a semi-sphere
-        mesh.scale.set(1,1,1);
+        mesh.scale.set(1,1.3,1);
         mesh.position.set(position2.x, position2.y, position2.z);
     
-        this.app.scene.add(mesh);
+        //this.app.scene.add(mesh);
         this.meshes.push(mesh);
         
     }
-    
 
     
     
