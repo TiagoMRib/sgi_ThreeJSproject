@@ -1050,7 +1050,10 @@ class MyContents  {
         });
 
         this.drawJournalSurface()  
-        this.drawJarSurface()
+        //this.drawJarSurface()
+        //this.drawSemiSphereSurface()
+        this.drawCylinderSurface()
+
 
         // curve recomputation
         this.recompute();
@@ -1072,7 +1075,8 @@ class MyContents  {
 
         this.initSpiralSpring()
         this.drawJournalSurface()
-        this.drawSemiSphereSurface()
+        this.drawCylinderSurface()
+
     }
 
     drawHull(position, points, rotation_x) {
@@ -1203,122 +1207,6 @@ class MyContents  {
 
     }
 
-    drawJarSurface() {  
-
-        // declare local variables
-        let controlPoints;
-        let surfaceData;
-        let mesh;
-        let orderU = 4
-        let orderV = 4
-
-        // CENTRO DA SEMI ESF É NO PONTO (2,2)
-        // RAIO = 1
-
-        controlPoints =
-
-        [   // U = 0
-
-            [ // V = 0..4;
-
-                [ 0, 0, 4, 1 ],
-
-                [ 0, 0, 3, 1 ],
-
-                [ 0, 0, 2, 1 ],
-
-                [ 0, 0, 1, 1 ],
-
-                [ 0, 0, 0, 1 ]
-
-
-            ],
-
-        // U = 1
-
-            [ // V = 0..4
-
-                [ 1, 0, 4, 1 ],
-
-                [ 1, 0, 3, 1 ],
-
-                [ 1, 0, 2, 1 ],
-
-                [ 1, 0, 1, 1 ],
-
-                [ 1, 0, 0, 1 ]
-
-            ],
-        //U = 2
-
-            [ // V = 0..4
-
-                [ 2, 0, 4, 1 ],
-
-                [ 2, 0, 3, 1 ],
-
-                [ 2, 0, 2, 1 ],
-
-                [ 2, 0, 1, 1 ],
-
-                [ 2, 0, 0, 1 ]
-
-            ],
-        //U = 3
-
-            [ // V = 0..4
-
-                [ 3, 0, 4, 1 ],
-
-                [ 3, 0, 3, 1 ],
-
-                [ 3, 0, 2, 1 ],
-
-                [ 3, 0, 1, 1 ],
-
-                [ 3, 0, 0, 1 ]
-
-            ],
-        //U = 4
-
-            [ // V = 0..2
-
-                [ 4, 0, 4, 1 ],
-
-                [ 4, 0, 3, 1 ],
-
-                [ 4, 0, 2, 1 ],
-
-                [ 4, 0, 1, 1 ],
-
-                [ 4, 0, 0, 1 ],
-
-
-            ]
-        ]
-
-        let position = new THREE.Vector3(0,3,0);
-    
-
-        surfaceData = this.builder.build(controlPoints,
-
-                      orderU, orderV, this.samplesU,
-
-                      this.samplesV, this.jar_material)  
-
-        mesh = new THREE.Mesh( surfaceData, this.jar_material );
-
-        mesh.rotation.x = 0
-        mesh.rotation.y = 0
-        mesh.rotation.z = 0
-
-        mesh.scale.set( 1,1,1)        
-        mesh.position.set( position.x,position.y,position.z )
-
-        this.app.scene.add( mesh )
-        this.meshes.push (mesh)
-
-    }
 
     drawSemiSphereSurface() {
         // Declare local variables
@@ -1333,7 +1221,7 @@ class MyContents  {
             [
                 [0, 0, 1, 1],
                 [2, 0, 1, 1/3],
-                [2,0,-1, 1/3],
+                [2, 0, -1, 1/3],
                 [0, 0, -1, 1]
             ],
             [
@@ -1368,6 +1256,80 @@ class MyContents  {
     
         this.app.scene.add(mesh);
         this.meshes.push(mesh);
+        
+    }
+
+    drawCylinderSurface() {
+        // Declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 3;
+        let orderV = 4;
+    
+       
+        controlPoints = [
+            [
+                [1.4, 0, 0, 1],
+                [0.5, 1, 0, 1/3],
+                [0.2, 1, 0, 1/9],
+                [0.7, 1, 0, 1],
+                [1,   2, 0, 1]
+
+            ],
+            [
+                [1, 0, -0.2, 1],
+                [1, 1, -1, 1],
+                [1, 1, -1, 1/3],
+                [1, 1, -1, 1],
+                [1, 2, -0.7,   1]
+
+            ],
+            [
+                [2, 0, -0.2, 1],
+                [2, 1, -1 , 1],
+                [2, 1, -1, 1/3],
+                [2, 1, -1, 1],
+                [2, 2, -0.7, 1]
+
+            ],
+            [
+                [1.6, 0, 0, 1],
+                [2.5, 1, 0, 1/3],
+                [2.8, 1, 0, 1/9],
+                [2.3, 1, 0, 1],
+                [2, 2, 0, 1]
+
+            ]
+        ];
+        
+    
+        let position = new THREE.Vector3(2.2, 0.3, 2);
+    
+        surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.jar_material);
+    
+        mesh = new THREE.Mesh(surfaceData, this.jar_material);
+    
+        //mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
+        mesh.scale.set(1,1,1);
+        mesh.position.set(position.x, position.y, position.z);
+    
+        this.app.scene.add(mesh);
+        this.meshes.push(mesh);
+
+        // ----------------- 
+
+        let position2 = new THREE.Vector3(5.2, 0.3, 2); //2.2, 1.4, 2
+
+        mesh = new THREE.Mesh(surfaceData, this.jar_material);
+    
+        mesh.rotation.y = Math.PI;  // Rotate to form a semi-sphere
+        mesh.scale.set(1,1,1);
+        mesh.position.set(position2.x, position2.y, position2.z);
+    
+        this.app.scene.add(mesh);
+        this.meshes.push(mesh);
+        
     }
     
 

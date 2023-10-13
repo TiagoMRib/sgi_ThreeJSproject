@@ -29,6 +29,7 @@ class MyGuiInterface  {
      * Initialize the gui interface
      */
     init() {
+        /*
         // add a folder to the gui interface for the box
         const boxFolder = this.datgui.addFolder( 'Box' );
         // note that we are using a property from the contents object 
@@ -122,7 +123,7 @@ class MyGuiInterface  {
         cameraFolder.add(this.app, 'activeCameraName', [ 'Perspective', 'Alt Perspective', 'Left', 'Right', 'Top', 'Front', 'Back' ] ).name("active camera");
         // note that we are using a property from the app 
         cameraFolder.add(this.app.activeCamera.position, 'x', 0, 10).name("x coord")
-        cameraFolder.open()
+        cameraFolder.open()*/
     }
 }
 
