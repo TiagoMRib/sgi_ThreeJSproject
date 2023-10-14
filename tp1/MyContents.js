@@ -22,6 +22,8 @@ class MyContents  {
         this.lightEnabled = true
         this.lastLightEnabled = null
 
+        this.mapSize = 4094
+
         // box related attributes
         this.boxMesh = null
         this.boxMeshSize = 1.0
@@ -71,7 +73,7 @@ class MyContents  {
 
         this.diffuseFloorColor = "#F6EBE6"
         this.specularFloorColor = "#F6EBE6"
-        this.floorShininess = 20
+        this.floorShininess = 10
         this.floorMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseFloorColor, 
             specular: this.diffuseFloorColor, emissive: "#000000", shininess: this.floorShininess })
 
@@ -648,6 +650,9 @@ class MyContents  {
 
         this.boxMesh.position.y = 0.25;
 
+        this.boxMesh.castShadow = true;
+        this.boxMesh.receiveShadow = true;
+
 
         // Create Cylinders
 
@@ -791,9 +796,11 @@ class MyContents  {
         this.flame_above_Mesh = new THREE.Mesh( flame_above, flameMaterial );
         this.flame_above_Mesh.position.y = 2.285;
 
-        this.flameLight = new THREE.PointLight( 0xff9500, 2, 0 );  // 0xff9500 - orange
+        this.flameLight = new THREE.PointLight( 0xff9500, 5, 2, 2 );  // 0xff9500 - orange
         this.flameLight.position.set( 0, 2.555, 0 );
-        //this.app.scene.add( pointLight );
+        
+
+    
 
         // add a point light helper for the previous point light
         const sphereSize = 0.5;
@@ -809,17 +816,38 @@ class MyContents  {
 
         let lamp = new THREE.ConeGeometry( 4, 2);
         this.lamp_Mesh = new THREE.Mesh( lamp, lampMaterial );
-        this.lamp_Mesh.position.y = 14;
+        this.lamp_Mesh.position.set(0,23,0);
 
         // create a target for the spotlight
         this.lampTarget = new THREE.Object3D();
-        this.lampTarget.position.set(0, 0, 0); // set the position of the target
+        this.lampTarget.position.set(0, -10, 0); // set the position of the target
 
 
 
         // add a spotlight on top of the model
-        this.lampLight = new THREE.SpotLight(0xffffff, 200, 0, 1/8 * Math.PI, 3, 2);
-        this.lampLight.position.set( 0, 8, 0);
+        this.lampLight = new THREE.SpotLight(0xffffff, 350, 0, 1/5 * Math.PI, 0.2, 2);
+        this.lampLight.position.set( 0, 22, 0);
+
+        this.lampLight.castShadow = true;
+
+        this.lampLight.shadow.mapSize.width = this.mapSize;
+
+        this.lampLight.shadow.mapSize.height = this.mapSize;
+
+        /*
+
+        this.lampLight.shadow.camera.near = 0.5;
+
+        this.lampLight.shadow.camera.far = 100;
+
+        this.lampLight.shadow.camera.left = -3;
+
+        this.lampLight.shadow.camera.right = 3;
+
+        this.lampLight.shadow.camera.bottom = -3;
+
+        this.lampLight.shadow.camera.top = 3; */
+
                 
         
         
@@ -830,6 +858,12 @@ class MyContents  {
         this.lampLightHelper = new THREE.SpotLightHelper( this.lampLight);
 
 
+        //////////////// DEBUG SHADOWS
+
+        //const cameraHelper = new THREE.CameraHelper(this.lampLight.shadow.camera);
+        //this.app.scene.add(cameraHelper);
+
+
     }
 
 
@@ -837,54 +871,17 @@ class MyContents  {
     {
 
         // add an ambient light
-        const ambientLight = new THREE.AmbientLight( 0x6f6f6f );
-        this.app.scene.add( ambientLight );
+        const ambientLight = new THREE.AmbientLight( 0x6f6f6f, 3);
+        
 
-        this.lightColor = 0xffffff
-        this.lightIntensity = 50;
-        this.lightDecay = 0;
-
-        this.lightPosition = new THREE.Vector3(0, 10, 2)
-
-        this.lightX = 0;
-        this.lightY = 10;
-        this.lightZ = 0;
-
-        // add a point light on top of the model
-        const pointLight = new THREE.PointLight( this.lightColor, this.lightIntensity, 0 );
-        pointLight.position.set( 5, 10, 10 );
-        //this.app.scene.add( pointLight );
-
-        // add a point light helper for the previous point light
-        const sphereSize = 0.5;
-        const pointLightHelper = new THREE.PointLightHelper( pointLight, sphereSize );
-
-        this.light = pointLight;
+        this.light = ambientLight;
         //this.app.scene.add( pointLightHelper );
 
 
-        // create a target for the spotlight
-        const targetObject = new THREE.Object3D();
-        targetObject.position.set(1, 0, 0); // set the position of the target
-        
-        // directional light
-        const directLight = new THREE.DirectionalLight(this.lightColor, this.lightIntensity);
-        directLight.position.set( 5, 10, 2);
+
         
 
-        // add a spotlight on top of the model
-        const spotLight = new THREE.SpotLight(this.lightColor, this.lightIntensity, 8, 2/9 * Math.PI, 0, this.lightDecay);
-        spotLight.position.set( this.lightX, this.lightY, this.lightZ);
-        
-
-
-        // set the target of the spotlight
-        spotLight.target = targetObject;
-
-        // add the spotlight and its target to the scene
-        //this.light = spotLight;
-
-        //this.app.scene.add(targetObject); 
+ 
 
     }
 
@@ -947,6 +944,8 @@ class MyContents  {
         wallgroup.add(this.floorMesh);
         wallgroup.scale.set(2, 1, 1);
 
+        wallgroup.receiveShadow = true;
+
         const group = new THREE.Group();
         group.add(wallgroup);
         group.add(windowGroup);
@@ -997,7 +996,7 @@ class MyContents  {
         lampGroup.add(this.lampLight);
         lampGroup.add(this.lampTarget);
         lampGroup.add(this.lampLightHelper);
-        lampGroup.position.set(0, 10, 0);
+        
         this.app.scene.add(lampGroup);
 
 
@@ -1053,6 +1052,14 @@ class MyContents  {
 
         this.app.scene.add(big_jar_group);
 
+
+
+        this.app.scene.traverse(function (object) {
+            if (object instanceof THREE.Mesh) {
+              object.castShadow = true;
+              object.receiveShadow = true;
+            }
+          })
 
         // curve recomputation
         this.recompute();
@@ -1381,30 +1388,11 @@ class MyContents  {
     }
 
 
-    // UPDATING LIGHT
-    updateLightColor(value) {
-        this.lightColor = value;
-        this.light.color.set(this.lightColor);
-    }   
 
-    updateLightIntensity(value){
-        this.lightIntensity = value;
-        this.light.intensity = this.lightIntensity;
-    }
+
+
     
-    // UPDATING SPOTLIGHT
-    updateLightDecay(value) {
 
-        ///// VAI DAR ERROR SE N FOR SPOTLIGHT
-        this.lightDecay = value;
-        this.light.decay = this.lightDecay;
-
-    }   
-
-    updateLightY(value) {
-        this.lightY = value;
-        this.light.position.set(this.lightX, this.lightY, this.lightZ)
-    }
     
     /**
      * rebuilds the box mesh if required
