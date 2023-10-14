@@ -353,8 +353,13 @@ class MyContents  {
 
         let center = new THREE.CircleGeometry(0.3, 32, 0, Math.PI * 2)
 
-        let centerMaterial = new THREE.MeshPhongMaterial({
-            color: 0xFFFF00})
+        //let centerMaterial = new THREE.MeshPhongMaterial({
+          //  color: 0xFFFF00})
+        let centerMaterial = new THREE.MeshLambertMaterial( { 
+                color: 0xFFFF00, 
+                side: THREE.DoubleSide, 
+                transparent: false, 
+                opacity: 1 } );
 
         this.centerMesh = new THREE.Mesh(center, centerMaterial)
 
@@ -470,7 +475,6 @@ class MyContents  {
 
     buildCarocha()
     {
-        let position = new THREE.Vector3(0, 0,0)
         let points = [
     
             new THREE.Vector3( 0, 0, 0 ), // starting point
@@ -495,7 +499,7 @@ class MyContents  {
     
                 new THREE.BufferGeometry().setFromPoints( sampledPoints )
     
-        this.lineMaterial = new THREE.LineBasicMaterial( { color: 0x0000FF } )
+        this.lineMaterial = new THREE.LineBasicMaterial( { color: '#002777' } )
     
         this.line1 = new THREE.Line( this.curve1Geometry, this.lineMaterial )
 
@@ -581,18 +585,17 @@ class MyContents  {
         this.carocha.add(this.wheel1)
         this.carocha.add(this.wheel2)
 
-        this.carocha.position.set(-1.2, -0.6, 0.501)
+        this.carocha.position.set(-1.2, -0.6, 0.15)
+
+
 
         let paintingMaterial = new THREE.MeshPhongMaterial({
             color: "#ffffff" 
         })
 
-
-
-        let painting = new THREE.BoxGeometry( 3, 3 , 0.5);
+        let painting = new THREE.BoxGeometry( 3.2, 2.5 , 0.1);
 
         this.paintingMesh = new THREE.Mesh( painting, paintingMaterial );
-
 
 
     }
@@ -628,28 +631,23 @@ class MyContents  {
 
         let picture1 = new THREE.PlaneGeometry( 4, 6 );
         this.picture1Mesh = new THREE.Mesh( picture1, picture1Material ); 
-        this.picture1Mesh.rotation.y = Math.PI * 0.5;
-        this.picture1Mesh.position.x = -29.95
+        this.picture1Mesh.rotation.y = Math.PI;
+        this.picture1Mesh.position.set(0,-3.25,-0.1);
+
+        this.picture1_group = new THREE.Group();
+        this.picture1_group.add(this.buildFrame());
+        this.picture1_group.add(this.picture1Mesh);
+        this.picture1_group.position.set( 4, 6, 14.8); 
 
         let picture2 = new THREE.PlaneGeometry( 4, 6 );
         this.picture2Mesh = new THREE.Mesh( picture2, picture2Material ); 
         this.picture2Mesh.rotation.y = Math.PI;
-        this.picture2Mesh.position.z = 14.95
+        this.picture2Mesh.position.set(0,-3.25,-0.1);
 
-        // barely visible not worth it
-        // this.frameTexture = new THREE.TextureLoader().load('textures/table.jpg');
-
-        this.frameGroup1 = this.buildFrame();
-        this.frameGroup2 = this.buildFrame();
-
-
-        this.frameGroup1.position.set( -30, 3.25, 0 );
-        this.frameGroup1.rotation.y = Math.PI * 0.5;
-
-
-        this.frameGroup2.position.set( 0, 3.25, 15);
-
-        
+        this.picture2_group = new THREE.Group();
+        this.picture2_group.add(this.buildFrame());
+        this.picture2_group.add(this.picture2Mesh);
+        this.picture2_group.position.set( -4, 6, 14.8);         
 
     }
 
@@ -1047,7 +1045,7 @@ class MyContents  {
         carpaintingGroup.add(this.carocha)
         carpaintingGroup.position.set(3, 4, 0)
         carpaintingGroup.rotation.y = Math.PI * 0.5;
-        carpaintingGroup.position.set(-29.95, 10, 8)
+        carpaintingGroup.position.set(-29.95, 12, 0)
 
 
         carpaintingGroup.scale.set(2, 2, 1)
@@ -1078,10 +1076,10 @@ class MyContents  {
         const group = new THREE.Group();
         group.add(wallgroup);
         group.add(windowGroup);
-        group.add(this.picture1Mesh);
-        group.add(this.picture2Mesh);
-        group.add(this.frameGroup1);
-        group.add(this.frameGroup2);
+        group.add(this.picture1_group);
+        group.add(this.picture2_group);
+        //group.add(this.frameGroup1);
+        //group.add(this.frameGroup2);
 
         group.position.set(0, 10, 0);
         this.app.scene.add(group);
