@@ -1020,13 +1020,16 @@ class MyContents  {
         this.journal_material = new THREE.MeshLambertMaterial( { map: map, side: THREE.DoubleSide, transparent: false, opacity: 0.90 } );
 
         //jar material
-        const blueColor = new THREE.Color(0x0000ff);  // Blue color
-        this.jar_material = new THREE.MeshLambertMaterial({
-            color: blueColor,
-            side: THREE.DoubleSide,
-            transparent: false,
-            opacity: 0.90
-        });
+        const jar_map = new THREE.TextureLoader().load( 'textures/jar_texture.jpg' );
+        jar_map.wrapS = jar_map.wrapT = THREE.RepeatWrapping;
+        jar_map.anisotropy = 16;
+        jar_map.colorSpace = THREE.SRGBColorSpace;
+        this.jar_material = new THREE.MeshLambertMaterial( { 
+            map: jar_map, 
+            side: THREE.DoubleSide, 
+            transparent: false, 
+            opacity: 0.90 } );
+
 
         this.drawJournalSurface()  
 
