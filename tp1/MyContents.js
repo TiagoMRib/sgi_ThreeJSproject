@@ -216,12 +216,18 @@ class MyContents  {
         this.windowMesh.position.z = -14.95;
         //this.app.scene.add( this.windowMesh );
 
+        
         this.windowLight = new THREE.RectAreaLight(0Xff5349, 100, 12, 6)  // cant see anything
         this.windowLight.position.set( 0, 0, -14.9 );
-        this.windowLight.lookAt( 0, -5, 0 );
+        this.windowLight.lookAt( 0, -5, 0 ); 
 
         //const rectLightHelper = new RectAreaLightHelper( this.windowLight );
         //this.windowLight.add( rectLightHelper );
+
+        //this.sunLight = new THREE.PointLight(0Xff5349, 80, 10, 2)
+        //this.sunLight.position.set( 0, 2, -14.9 );
+
+        
 
 
         // WINDOW FRAME
@@ -504,7 +510,7 @@ class MyContents  {
         this.carocha.add(this.wheel1)
         this.carocha.add(this.wheel2)
 
-        this.carocha.position.set(-1.2, -0.6, 0.51)
+        this.carocha.position.set(-1.2, -0.6, 0.501)
 
         let paintingMaterial = new THREE.MeshPhongMaterial({
             color: "#ffffff" 
@@ -701,6 +707,67 @@ class MyContents  {
 
     }
 
+    buildChair() {
+
+
+        this.chairGroup = new THREE.Group();
+
+        let box = new THREE.BoxGeometry( 5, 0.5 , 5);
+        this.sitMesh = new THREE.Mesh( box, this.tableMaterial );
+
+        this.sitMesh.position.y = 0.25;
+
+        this.chairGroup.add(this.sitMesh);
+
+        let back = new THREE.BoxGeometry( 5, 6 , 0.5);
+        this.backMesh = new THREE.Mesh( back, this.tableMaterial );
+
+        this.backMesh.position.set(0, 3.5 , 2.25)
+
+        this.chairGroup.add(this.backMesh);
+
+
+
+        // Create Cylinders
+
+
+        // Create Cylinders using MeshStandardMaterial
+        let cylinderMaterial = new THREE.MeshStandardMaterial({
+            color: "#C0C0C0",
+            metalness: 1.0, // Set metalness to 1 for a fully metallic appearance
+            roughness: 0.3 // Adjust roughness to control specular highlight size
+        });
+        
+        let cylinder = new THREE.CylinderGeometry(0.2, 0.2, 3);
+        
+        this.legMesh1 = new THREE.Mesh( cylinder, cylinderMaterial );
+        
+        this.legMesh1.position.x = 2;
+        this.legMesh1.position.y = -1.5;
+        this.legMesh1.position.z = 2;
+        this.chairGroup.add( this.legMesh1 );
+
+        this.legMesh2 = new THREE.Mesh( cylinder, cylinderMaterial );
+        this.legMesh2.position.x = 2;
+        this.legMesh2.position.y = -1.5;
+        this.legMesh2.position.z = -2;
+        this.chairGroup.add( this.legMesh2 );
+
+        this.legMesh3 = new THREE.Mesh( cylinder, cylinderMaterial );
+        this.legMesh3.position.x = -2;
+        this.legMesh3.position.y = -1.5;
+        this.legMesh3.position.z = 2;
+        this.chairGroup.add( this.legMesh3 );
+
+        this.legMesh4 = new THREE.Mesh( cylinder, cylinderMaterial );
+        this.legMesh4.position.x = -2;
+        this.legMesh4.position.y = -1.5;
+        this.legMesh4.position.z = -2;
+        this.chairGroup.add( this.legMesh4 );
+        
+
+    }
+
     buildCake() {
 
         // Create dish
@@ -804,8 +871,8 @@ class MyContents  {
     
 
         // add a point light helper for the previous point light
-        const sphereSize = 0.5;
-        this.flameLightHelper = new THREE.PointLightHelper( this.flameLight, sphereSize );
+        //const sphereSize = 0.5;
+        //this.flameLightHelper = new THREE.PointLightHelper( this.flameLight, sphereSize );
 
     
     }
@@ -813,9 +880,9 @@ class MyContents  {
     buildLamp() {
 
         let lampMaterial = new THREE.MeshPhongMaterial({ color: "#B87333", 
-        specular: "#FFD700", emissive: "#000000", shininess: 90 });     // METALLIC
+        specular: "#FFD700", emissive: "#000000", shininess: 90, side: THREE.DoubleSide });     // METALLIC
 
-        let lamp = new THREE.ConeGeometry( 4, 2);
+        let lamp = new THREE.ConeGeometry( 4, 2, 32, 1, true);
         this.lamp_Mesh = new THREE.Mesh( lamp, lampMaterial );
         this.lamp_Mesh.position.set(0,23,0);
 
@@ -835,19 +902,8 @@ class MyContents  {
 
         this.lampLight.shadow.mapSize.height = this.mapSize;
 
-        /*
-
-        this.lampLight.shadow.camera.near = 0.5;
-
-        this.lampLight.shadow.camera.far = 100;
-
-        this.lampLight.shadow.camera.left = -3;
-
-        this.lampLight.shadow.camera.right = 3;
-
-        this.lampLight.shadow.camera.bottom = -3;
-
-        this.lampLight.shadow.camera.top = 3; */
+        this.visual = new THREE.PointLight(0xffff00, 350, 5, 2);
+        this.visual.position.set( 0, 22.5, 0);
 
                 
         
@@ -921,8 +977,10 @@ class MyContents  {
         carpaintingGroup.add(this.paintingMesh)
         carpaintingGroup.add(this.carocha)
         carpaintingGroup.position.set(3, 4, 0)
-        carpaintingGroup.rotation.y = Math.PI;
-        carpaintingGroup.position.set(10, 10, 14.95)
+        carpaintingGroup.rotation.y = Math.PI * 0.5;
+        carpaintingGroup.position.set(-29.95, 10, 8)
+
+
         carpaintingGroup.scale.set(2, 2, 1)
         this.app.scene.add(carpaintingGroup);
 
@@ -934,6 +992,7 @@ class MyContents  {
         const windowGroup = new THREE.Group();
         windowGroup.add(this.windowMesh);
         windowGroup.add(this.windowLight);
+        //windowGroup.add(this.sunLight);
         windowGroup.add(this.windowFrameMesh);
         windowGroup.position.set(0, 0, 0);
 
@@ -973,7 +1032,7 @@ class MyContents  {
         cakeGroup.add(this.flame_below_Mesh);
         cakeGroup.add(this.flame_above_Mesh);
         cakeGroup.add(this.flameLight);
-        cakeGroup.add(this.flameLightHelper);
+        
         cakeGroup.position.set(0, 1.5, 0);
         cakeGroup.rotation.y = Math.PI / 4;
 
@@ -991,12 +1050,21 @@ class MyContents  {
         tableGroup.position.set(0, 0, 0);
         this.app.scene.add(tableGroup);
 
+        this.buildChair()
+
+        this.chairGroup.position.set(0, -2, 10);
+        this.chairGroup.rotation.y = Math.PI / 4;
+        this.app.scene.add(this.chairGroup);
+
+
         this.buildLamp();
         const lampGroup = new THREE.Group();
         lampGroup.add(this.lamp_Mesh);
         lampGroup.add(this.lampLight);
         lampGroup.add(this.lampTarget);
         lampGroup.add(this.lampLightHelper);
+
+        lampGroup.add(this.visual);
         
         this.app.scene.add(lampGroup);
 
