@@ -292,6 +292,7 @@ class MyContents  {
         this.windowLight = new THREE.RectAreaLight(0Xff5349, 1000, 12, 6)  // cant see anything
         this.windowLight.position.set( 0, 0, -13 );
         this.windowLight.lookAt( 0, -5, 0 ); 
+        
 
         //const rectLightHelper = new RectAreaLightHelper( this.windowLight );
         //this.windowLight.add( rectLightHelper );
