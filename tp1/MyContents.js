@@ -190,7 +190,80 @@ class MyContents  {
 
     }
 
-    
+    buildFrame()
+    {
+
+        let woodTexture = new THREE.TextureLoader().load('textures/table.jpg');
+        woodTexture.wrapS = THREE.RepeatWrapping;
+        woodTexture.wrapT = THREE.RepeatWrapping;
+
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
+        specular: "#000000", emissive: "#000000", shininess: 10, map: woodTexture})
+
+        const frameGroup = new THREE.Group();
+
+        let framepart1 = new THREE.BoxGeometry( 5, 0.5 , 0.4);
+        let framepart2 = new THREE.BoxGeometry( 6, 0.5 , 0.4);
+
+        let frame1Mesh = new THREE.Mesh( framepart1, frameMaterial );
+        let frame2Mesh = new THREE.Mesh( framepart1, frameMaterial );
+        frame2Mesh.position.y = -6.5;
+
+        let frame3Mesh = new THREE.Mesh( framepart2, frameMaterial );
+        frame3Mesh.position.x = -2.25
+        frame3Mesh.position.y = -3.25
+        frame3Mesh.rotation.z = Math.PI * 0.5
+
+
+        let frame4Mesh = new THREE.Mesh( framepart2, frameMaterial );
+        frame4Mesh.position.x = 2.25
+        frame4Mesh.position.y = -3.25
+        frame4Mesh.rotation.z = Math.PI * 0.5
+
+        frameGroup.add(frame1Mesh)
+        frameGroup.add(frame2Mesh)
+        frameGroup.add(frame3Mesh)
+        frameGroup.add(frame4Mesh)
+
+        return frameGroup;
+
+    }
+
+    buildBalloon()
+    {
+
+        let sphereMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
+        specular: "#ffffff", emissive: "#000000", shininess: 90 })
+
+        let sphere = new THREE.SphereGeometry(2);
+
+        let sphereMesh = new THREE.Mesh(sphere, sphereMaterial);
+        
+
+        const points = [];
+        points.push(new THREE.Vector3(0, 0, 0))
+        for (let i = 1; i < 10; i++) {
+            const x = i % 2 === 0 ? 0.5 : -0.5;   
+            const y = -i;   
+            const z = 0;   
+            points.push(new THREE.Vector3(x, y, z));
+        }
+        const curve = new THREE.CatmullRomCurve3(points);
+
+        let lineMaterial = new THREE.LineBasicMaterial( { color: 0xffffff } )
+        let geometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(50));
+        let string = new THREE.Line( geometry, lineMaterial )
+        string.position.set(0, -2, 0)
+
+        this.balloonGroup = new THREE.Group();
+
+        this.balloonGroup.add(sphereMesh);
+        this.balloonGroup.add(string);
+
+
+
+
+    }
 
     buildWindow()
     {
@@ -216,8 +289,8 @@ class MyContents  {
         //this.app.scene.add( this.windowMesh );
 
         
-        this.windowLight = new THREE.RectAreaLight(0Xff5349, 100, 12, 6)  // cant see anything
-        this.windowLight.position.set( 0, 0, -14.9 );
+        this.windowLight = new THREE.RectAreaLight(0Xff5349, 1000, 12, 6)  // cant see anything
+        this.windowLight.position.set( 0, 0, -13 );
         this.windowLight.lookAt( 0, -5, 0 ); 
 
         //const rectLightHelper = new RectAreaLightHelper( this.windowLight );
@@ -230,12 +303,11 @@ class MyContents  {
 
 
         // WINDOW FRAME
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
-        specular: "#000000", emissive: "#000000", shininess: 10 })
+        
+        this.windowFrame = this.buildFrame();
 
-        let frame = new THREE.BoxGeometry( 19, 11 , 0.025);
-        this.windowFrameMesh = new THREE.Mesh( frame, frameMaterial );
-        this.windowFrameMesh.position.set( 0, 3, -15 );
+        this.windowFrame.scale.set(4, 11/7, 1)
+        this.windowFrame.position.set(0, 8, -14.75)
 
 
 
@@ -390,7 +462,6 @@ class MyContents  {
         this.petalgroup.add(this.petalMesh_5);
 
         this.petalgroup.position.set(0.9, -0.025)
-
         this.petalgroup.scale.set(1/40, 1/40, 1);
     
     }
@@ -426,7 +497,7 @@ class MyContents  {
     
         this.line1 = new THREE.Line( this.curve1Geometry, this.lineMaterial )
 
-        this.stalk.position.set(position.x,position.y,position.z)
+    
 
         points = [
     
@@ -524,6 +595,8 @@ class MyContents  {
 
     }
 
+    
+
     buildPictures()
     {
 
@@ -562,25 +635,20 @@ class MyContents  {
         let picture2 = new THREE.PlaneGeometry( 4, 5 );
         this.picture2Mesh = new THREE.Mesh( picture2, picture2Material ); 
         this.picture2Mesh.rotation.y = Math.PI;
-        this.picture2Mesh.position.set(-5,2,14.98)
-
-
+        this.picture2Mesh.position.z = 14.95
 
         // barely visible not worth it
         // this.frameTexture = new THREE.TextureLoader().load('textures/table.jpg');
 
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#6F4E37", 
-        specular: "#000000", emissive: "#000000", shininess: 10})
 
-        let frame = new THREE.BoxGeometry( 4.5, 5.5 , 0.025);
+        let frame = new THREE.BoxGeometry( 5, 7 , 0.025);
 
         this.frame1Mesh = new THREE.Mesh( frame, frameMaterial );
-        this.frame1Mesh.position.set( 5, 2, 15 );
-
-        //this.frame1Mesh.rotation.y = Math.PI * 0.5;
+        this.frame1Mesh.position.set( -30, 0, 0 );
+        this.frame1Mesh.rotation.y = Math.PI * 0.5;
 
         this.frame2Mesh = new THREE.Mesh( frame, frameMaterial );
-        this.frame2Mesh.position.set( -5, 2, 15 );
+        this.frame2Mesh.position.set( 0, 0, 15 );
 
         
 
@@ -994,7 +1062,7 @@ class MyContents  {
         windowGroup.add(this.windowMesh);
         windowGroup.add(this.windowLight);
         //windowGroup.add(this.sunLight);
-        windowGroup.add(this.windowFrameMesh);
+        windowGroup.add(this.windowFrame);
         windowGroup.position.set(0, 0, 0);
 
         const wallgroup = new THREE.Group();
@@ -1012,8 +1080,8 @@ class MyContents  {
         group.add(windowGroup);
         group.add(this.picture1Mesh);
         group.add(this.picture2Mesh);
-        group.add(this.frame1Mesh);
-        group.add(this.frame2Mesh);
+        group.add(this.frameGroup1);
+        group.add(this.frameGroup2);
         group.position.set(0, 10, 0);
         this.app.scene.add(group);
 
@@ -1068,6 +1136,11 @@ class MyContents  {
         lampGroup.add(this.visual);
         
         this.app.scene.add(lampGroup);
+
+
+        this.buildBalloon();
+        this.balloonGroup.position.set(0, 12, -12)
+        this.app.scene.add(this.balloonGroup);
 
 
         // --------------- Curves ----------------
