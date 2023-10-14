@@ -99,9 +99,8 @@ class MyContents  {
 
         // curve attributes
         this.builder = new MyNurbsBuilder()
-        this.meshes = []
-
-
+        this.small_jar_meshes = []
+        this.big_jar_meshes = []
 
     }
 
@@ -912,7 +911,7 @@ class MyContents  {
         flowerGroup.add(this.centerMesh);
         flowerGroup.add(this.backcenterMesh);
         flowerGroup.add(this.petalgroup);
-        flowerGroup.position.set(0, 3, 0);
+        flowerGroup.position.set(0, 3.5, 0);
         flowerGroup.rotation.z = Math.PI/5;
 
         this.app.scene.add(flowerGroup);
@@ -1035,16 +1034,25 @@ class MyContents  {
         this.drawJournalSurface()  
 
         this.drawJarSurface()
-        const jar_group = new THREE.Group();
-        this.meshes.forEach(element => {
-            jar_group.add(element);
+        const small_jar_group = new THREE.Group();
+        this.small_jar_meshes.forEach(element => {
+            small_jar_group.add(element);
         });
-        jar_group.add(flowerGroup);
-        jar_group.position.set(6, 0, 2);
-        jar_group.rotation.y = Math.PI/6;
+        small_jar_group.add(flowerGroup);
+        small_jar_group.position.set(6, 0, 2);
+        small_jar_group.rotation.y = Math.PI/6;
+        this.app.scene.add(small_jar_group);
 
+        this.drawBigJarSurface()
+        const big_jar_group = new THREE.Group();
+        this.big_jar_meshes.forEach(element => {
+            big_jar_group.add(element);
+        });
+        big_jar_group.position.set(-27, -5, 12);
+        big_jar_group.scale.set(2, 2.1, 2);
 
-        this.app.scene.add(jar_group);
+        this.app.scene.add(big_jar_group);
+
 
         // curve recomputation
         this.recompute();
@@ -1056,17 +1064,26 @@ class MyContents  {
         if (this.cubicBezierCurve !== null) 
             this.app.scene.remove(this.cubicBezierCurve)
 
-        if (this.meshes !== null) {
-            for (let i=0; i<this.meshes.length; i++) {
+        if (this.small_jar_meshes !== null) {
+            for (let i=0; i<this.small_jar_meshes.length; i++) {
                 // remove all meshes from the scene
-                this.app.scene.remove(this.meshes[i])
+                this.app.scene.remove(this.small_jar_meshes[i])
             }
-            this.meshes = [] // empty the array  
+            this.small_jar_meshes = [] // empty the array  
+        }
+        if (this.big_jar_meshes !== null) {
+            for (let i=0; i<this.big_jar_meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.big_jar_meshes[i])
+            }
+            this.big_jar_meshes = [] // empty the array  
         }
 
         this.initSpiralSpring()
         this.drawJournalSurface()
         this.drawJarSurface()
+        this.drawBigJarSurface()
+
 
     }
 
@@ -1194,7 +1211,6 @@ class MyContents  {
         mesh.position.set( position.x,position.y,position.z )
 
         this.app.scene.add( mesh )
-        //this.meshes.push (mesh)
 
     }
 
@@ -1209,36 +1225,32 @@ class MyContents  {
        
         controlPoints = [
             [
-                [1.4, 0, 0, 1],
-                [0.5, 1, 0, 1/3],
-                [0.2, 1, 0, 1/9],
-                [0.7, 1, 0, 1/3],
-                [1,   2, 0, 1]
-
+                [1, 0, 0, 1],
+                [0, 1, 0, 1],
+                [0, 1, 0, 1],
+                [1, 1, 0, 1/3],
+                [1, 3, 0, 1]
             ],
             [
-                [1, 0, -0.2, 1],
-                [1, 1, -1, 1],
-                [1, 1, -1, 1/3],
-                [1, 1, -1, 1],
-                [1, 2, -0.7, 1]
-
+                [1, 0, -0.7, 1],
+                [0, 1, -2,   1],
+                [0, 1, -2,   1],
+                [1, 1, -1,   1],
+                [1, 3, -0.7, 1]
             ],
             [
-                [2, 0, -0.2, 1],
-                [2, 1, -1 , 1],
-                [2, 1, -1, 1/3],
-                [2, 1, -1, 1],
-                [2, 2, -0.7, 1]
-
+                [2, 0, -0.7, 1],
+                [3, 1, -2,   1],
+                [3, 1, -2,   1],
+                [2, 1, -1,   1],
+                [2, 3, -0.7, 1]
             ],
             [
-                [1.6, 0, 0, 1],
-                [2.5, 1, 0, 1/3],
-                [2.8, 1, 0, 1/9],
-                [2.3, 1, 0, 1/3],
-                [2, 2, 0, 1]
-
+                [2, 0, 0, 1],
+                [3, 1, 0, 1],
+                [3, 1, 0, 1],
+                [2, 1, 0, 1/3],
+                [2, 3, 0, 1]
             ]
         ];
         
@@ -1250,15 +1262,85 @@ class MyContents  {
         mesh = new THREE.Mesh(surfaceData, this.jar_material);
     
         //mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
+        mesh.scale.set(1,1.1,1);
+        mesh.position.set(position.x, position.y, position.z);
+    
+        //this.app.scene.add(mesh);
+        this.small_jar_meshes.push(mesh);
+
+        // ----------------- 2nd side of jar 
+
+        let position2 = new THREE.Vector3(1.5, 0.3, 0); //2.2, 1.4, 2
+
+        mesh = new THREE.Mesh(surfaceData, this.jar_material);
+    
+        mesh.rotation.y = Math.PI;  // Rotate to form a semi-sphere
+        mesh.scale.set(1,1.1,1);
+        mesh.position.set(position2.x, position2.y, position2.z);
+    
+        //this.app.scene.add(mesh);
+        this.small_jar_meshes.push(mesh);
+        
+    }
+
+    drawBigJarSurface() {
+        // Declare local variables
+        let controlPoints;
+        let surfaceData;
+        let mesh;
+        let orderU = 3;
+        let orderV = 4;
+    
+       
+        controlPoints = [
+            [
+                [1, 0, 0, 1],
+                [0, 1, 0, 1],
+                [0, 1, 0, 1],
+                [1, 1, 0, 1/3],
+                [1, 3, 0, 1]
+            ],
+            [
+                [1, 0, -0.7, 1],
+                [0, 1, -2,   1],
+                [0, 1, -2,   1],
+                [1, 1, -1,   1],
+                [1, 3, -0.7, 1]
+            ],
+            [
+                [2, 0, -0.7, 1],
+                [3, 1, -2,   1],
+                [3, 1, -2,   1],
+                [2, 1, -1,   1],
+                [2, 3, -0.7, 1]
+            ],
+            [
+                [2, 0, 0, 1],
+                [3, 1, 0, 1],
+                [3, 1, 0, 1],
+                [2, 1, 0, 1/3],
+                [2, 3, 0, 1]
+            ]
+        ];
+        
+        // Big Jar 1
+    
+        let position = new THREE.Vector3(-1.5, 0, 0);
+    
+        surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.jar_material);
+    
+        mesh = new THREE.Mesh(surfaceData, this.jar_material);
+    
+        //mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
         mesh.scale.set(1,1.3,1);
         mesh.position.set(position.x, position.y, position.z);
     
         //this.app.scene.add(mesh);
-        this.meshes.push(mesh);
+        this.big_jar_meshes.push(mesh);
 
-        // ----------------- 
+        // ----------------- 2nd side of jar 
 
-        let position2 = new THREE.Vector3(1.5, 0.3, 0); //2.2, 1.4, 2
+        let position2 = new THREE.Vector3(1.5, 0, 0);
 
         mesh = new THREE.Mesh(surfaceData, this.jar_material);
     
@@ -1267,7 +1349,7 @@ class MyContents  {
         mesh.position.set(position2.x, position2.y, position2.z);
     
         //this.app.scene.add(mesh);
-        this.meshes.push(mesh);
+        this.big_jar_meshes.push(mesh);
         
     }
 
