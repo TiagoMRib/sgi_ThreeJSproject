@@ -400,11 +400,11 @@ class MyContents  {
         let position = new THREE.Vector3(0, 0,0)
         let points = [
     
-            new THREE.Vector3( 0, 0, 0 ), // starting point
+            new THREE.Vector3( 0, 0, 0 ),    // starting point
     
-            new THREE.Vector3(    0,  1.2, 0 ), // control point
+            new THREE.Vector3( 0,  1.2, 0 ), // control point
     
-            new THREE.Vector3(  1.2, 1.2, 0 )  // ending point
+            new THREE.Vector3( 1.2, 1.2, 0 ) // ending point
     
         ]
     
@@ -422,7 +422,7 @@ class MyContents  {
     
                 new THREE.BufferGeometry().setFromPoints( sampledPoints )
     
-        this.lineMaterial = new THREE.LineBasicMaterial( { color: 0x0000FF } )
+        this.lineMaterial = new THREE.LineBasicMaterial( { color: '#002777' } )
     
         this.line1 = new THREE.Line( this.curve1Geometry, this.lineMaterial )
 
@@ -509,15 +509,14 @@ class MyContents  {
         this.carocha.add(this.wheel1)
         this.carocha.add(this.wheel2)
 
-        this.carocha.position.set(-1.2, -0.6, 0.501)
+        this.carocha.position.set(-1.2, -0.6, 0.3)
 
+        // quadro de tras do carocha
         let paintingMaterial = new THREE.MeshPhongMaterial({
             color: "#ffffff" 
         })
 
-
-
-        let painting = new THREE.BoxGeometry( 3, 3 , 0.5);
+        let painting = new THREE.BoxGeometry( 3.2, 2.5 , 0.5);
 
         this.paintingMesh = new THREE.Mesh( painting, paintingMaterial );
 
@@ -554,30 +553,34 @@ class MyContents  {
             map: this.picture2Texture 
         })
 
-        let picture1 = new THREE.PlaneGeometry( 4, 6 );
+        let picture1 = new THREE.PlaneGeometry( 4, 5 );
         this.picture1Mesh = new THREE.Mesh( picture1, picture1Material ); 
-        this.picture1Mesh.rotation.y = Math.PI * 0.5;
-        this.picture1Mesh.position.x = -29.95
+        this.picture1Mesh.rotation.y = Math.PI;
+        this.picture1Mesh.position.set(5,2,14.98)
 
-        let picture2 = new THREE.PlaneGeometry( 4, 6 );
+
+        let picture2 = new THREE.PlaneGeometry( 4, 5 );
         this.picture2Mesh = new THREE.Mesh( picture2, picture2Material ); 
         this.picture2Mesh.rotation.y = Math.PI;
-        this.picture2Mesh.position.z = 14.95
+        this.picture2Mesh.position.set(-5,2,14.98)
+
+
 
         // barely visible not worth it
         // this.frameTexture = new THREE.TextureLoader().load('textures/table.jpg');
 
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#964B00", 
+        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#6F4E37", 
         specular: "#000000", emissive: "#000000", shininess: 10})
 
-        let frame = new THREE.BoxGeometry( 5, 7 , 0.025);
+        let frame = new THREE.BoxGeometry( 4.5, 5.5 , 0.025);
 
         this.frame1Mesh = new THREE.Mesh( frame, frameMaterial );
-        this.frame1Mesh.position.set( -30, 0, 0 );
-        this.frame1Mesh.rotation.y = Math.PI * 0.5;
+        this.frame1Mesh.position.set( 5, 2, 15 );
+
+        //this.frame1Mesh.rotation.y = Math.PI * 0.5;
 
         this.frame2Mesh = new THREE.Mesh( frame, frameMaterial );
-        this.frame2Mesh.position.set( 0, 0, 15 );
+        this.frame2Mesh.position.set( -5, 2, 15 );
 
         
 
@@ -964,8 +967,8 @@ class MyContents  {
         flowerGroup.add(this.centerMesh);
         flowerGroup.add(this.backcenterMesh);
         flowerGroup.add(this.petalgroup);
-        flowerGroup.position.set(0, 3.5, 0);
-        flowerGroup.rotation.z = Math.PI/5;
+        flowerGroup.position.set(0.2, 3.8, 0);
+        flowerGroup.rotation.z = Math.PI/4;
 
         this.app.scene.add(flowerGroup);
 
@@ -975,9 +978,8 @@ class MyContents  {
         const carpaintingGroup = new THREE.Group();
         carpaintingGroup.add(this.paintingMesh)
         carpaintingGroup.add(this.carocha)
-        carpaintingGroup.position.set(3, 4, 0)
         carpaintingGroup.rotation.y = Math.PI * 0.5;
-        carpaintingGroup.position.set(-29.95, 10, 8)
+        carpaintingGroup.position.set(-29.95, 11, 0)
 
 
         carpaintingGroup.scale.set(2, 2, 1)
@@ -1100,8 +1102,31 @@ class MyContents  {
 
         this.drawJournalSurface()  
 
-        this.drawJarSurface()
+        this.drawSmallJarSurface()
+
+        // imitação de terra para o fundo do vaso
+        const circle = new THREE.CircleGeometry(1, 32);
+        const terr_map = new THREE.TextureLoader().load( 'textures/terra.jpg' );
+        terr_map.wrapS = terr_map.wrapT = THREE.RepeatWrapping;
+        terr_map.anisotropy = 16;
+        terr_map.colorSpace = THREE.SRGBColorSpace;
+        this.terr_material = new THREE.MeshLambertMaterial( { 
+            map: terr_map, 
+            side: THREE.FrontSide, 
+            transparent: false, 
+            opacity: 0.90 } );
+        const terr_circleMesh = new THREE.Mesh(circle, this.terr_material);
+        terr_circleMesh.rotation.x = -Math.PI/2;
+        terr_circleMesh.position.set(0,2,0);
+
+        const jar_circleMesh = new THREE.Mesh(circle, this.jar_material);
+        jar_circleMesh.rotation.x = -Math.PI/2;
+        jar_circleMesh.scale.set(0.3,0.3,1);
+        jar_circleMesh.position.set(2.1,0.6,0);
+
         const small_jar_group = new THREE.Group();
+        small_jar_group.add(terr_circleMesh);
+        small_jar_group.add(jar_circleMesh);
         this.small_jar_meshes.forEach(element => {
             small_jar_group.add(element);
         });
@@ -1156,7 +1181,7 @@ class MyContents  {
 
         this.initSpiralSpring()
         this.drawJournalSurface()
-        this.drawJarSurface()
+        this.drawSmallJarSurface()
         this.drawBigJarSurface()
 
 
@@ -1289,72 +1314,118 @@ class MyContents  {
 
     }
 
-    drawJarSurface() {
+    drawSmallJarSurface() {
         // Declare local variables
         let controlPoints;
         let surfaceData;
         let mesh;
         let orderU = 3;
-        let orderV = 4;
+        let orderV = 6;
     
        
         controlPoints = [
             [
                 [1, 0, 0, 1],
+                [0, 0.5, 0, 1],
                 [0, 1, 0, 1],
-                [0, 1, 0, 1],
-                [1, 1, 0, 1/3],
-                [1, 3, 0, 1]
+                [0, 1.5, 0, 1],
+                [0.5, 1.5, 0, 1/9],
+                [1, 3, 0, 1/3],
+                [0.8, 3.5, 0, 1/9]
+
             ],
             [
                 [1, 0, -0.7, 1],
+                [0, 0.5, -2,   1],
                 [0, 1, -2,   1],
-                [0, 1, -2,   1],
-                [1, 1, -1,   1],
-                [1, 3, -0.7, 1]
+                [0, 1.5, -2,   1],
+                [0.5, 1.5, -1.4,   1/9],
+                [1, 3, -0.7, 1/3],
+                [0.8, 3.5, -1, 1/9]
+
             ],
             [
                 [2, 0, -0.7, 1],
+                [3, 0.5, -2,   1],
                 [3, 1, -2,   1],
-                [3, 1, -2,   1],
-                [2, 1, -1,   1],
-                [2, 3, -0.7, 1]
+                [3, 1.5, -2,   1],
+                [2.5, 1.5, -1.4,   1/9],
+                [2, 3, -0.7, 1/3],
+                [2.2, 3.5, -1, 1/9]
+
             ],
             [
                 [2, 0, 0, 1],
+                [3, 0.5, 0, 1],
                 [3, 1, 0, 1],
-                [3, 1, 0, 1],
-                [2, 1, 0, 1/3],
-                [2, 3, 0, 1]
+                [3, 1.5, 0, 1],
+                [2.5, 1.5, 0, 1/9],
+                [2, 3, 0, 1/3],
+                [2.2, 3.5, 0, 1/9]
+
             ]
         ];
         
     
-        let position = new THREE.Vector3(-1.5, 0.3, 0);
+        // LITTLE JAR - 1
+
+        let position = new THREE.Vector3(-1.2, 0.5, 0);
     
         surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.jar_material);
     
         mesh = new THREE.Mesh(surfaceData, this.jar_material);
     
         //mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
-        mesh.scale.set(1,1.1,1);
+        mesh.scale.set(0.8,1,0.8);
         mesh.position.set(position.x, position.y, position.z);
     
         //this.app.scene.add(mesh);
         this.small_jar_meshes.push(mesh);
 
-        // ----------------- 2nd side of jar 
+        // -- 2nd side of jar 
 
-        let position2 = new THREE.Vector3(1.5, 0.3, 0); //2.2, 1.4, 2
+        let position2 = new THREE.Vector3(1.2, 0.5, 0); //2.2, 1.4, 2
 
         mesh = new THREE.Mesh(surfaceData, this.jar_material);
     
         mesh.rotation.y = Math.PI;  // Rotate to form a semi-sphere
-        mesh.scale.set(1,1.1,1);
+        mesh.scale.set(0.8,1,0.8);
         mesh.position.set(position2.x, position2.y, position2.z);
     
         //this.app.scene.add(mesh);
         this.small_jar_meshes.push(mesh);
+
+
+        // LITTLE JAR - 2
+
+        let position3 = new THREE.Vector3(1.5, 0.5, 0);
+    
+        surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.jar_material);
+    
+        mesh = new THREE.Mesh(surfaceData, this.jar_material);
+    
+        //mesh.rotation.x = Math.PI;  // Rotate to form a semi-sphere
+        mesh.scale.set(0.4,0.5,0.4);
+        mesh.position.set(position3.x, position3.y, position3.z);
+    
+        //this.app.scene.add(mesh);
+        this.small_jar_meshes.push(mesh);
+
+        // --- 2nd side of jar 
+
+        let position4 = new THREE.Vector3(2.7,0.5, 0); //2.2, 1.4, 2
+
+        mesh = new THREE.Mesh(surfaceData, this.jar_material);
+    
+        mesh.rotation.y = Math.PI;  // Rotate to form a semi-sphere
+        mesh.scale.set(0.4,0.5,0.4);
+
+        mesh.position.set(position4.x, position4.y, position4.z);
+    
+        //this.app.scene.add(mesh);
+        this.small_jar_meshes.push(mesh);
+
+
         
     }
 
