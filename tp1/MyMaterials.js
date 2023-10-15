@@ -2,6 +2,141 @@ import * as THREE from 'three';
 
 class MyMaterials {
 
+    constructor() {
+
+        // INIT ALL THE MATERIALS
+
+        // balloon material
+        this.balloonMaterial = this.build_MeshLambertMaterial2(0xff0000, true, 0.8);
+
+        //jar material
+        const jar_map = new THREE.TextureLoader().load( 'textures/jar_texture.jpg' );
+        jar_map.wrapS = jar_map.wrapT = THREE.RepeatWrapping;
+        jar_map.anisotropy = 16;
+        jar_map.colorSpace = THREE.SRGBColorSpace;
+        this.jar_material = this.build_MeshLambertMaterial4(jar_map, THREE.DoubleSide, false, 0.90);
+
+        // journal material
+        const map = new THREE.TextureLoader().load( 'textures/journal.jpg' );
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.anisotropy = 16;
+        map.colorSpace = THREE.SRGBColorSpace;
+        this.journal_material = this.build_MeshLambertMaterial4(map, THREE.DoubleSide, false, 0.90);
+ 
+        // table material
+        this.woodTexture = new THREE.TextureLoader().load('textures/table.jpg');
+        this.woodTexture.wrapS = THREE.RepeatWrapping;
+        this.woodTexture.wrapT = THREE.RepeatWrapping;
+        this.woodMaterial = this.build_MeshPhongMaterial2(
+            0xF6D108, "rgb(0,0,0)", "#000000", 90, this.woodTexture)
+
+        // floor material
+        let floorTexture = new THREE.TextureLoader().load('textures/floor_texture.jpg');
+        floorTexture.wrapS = THREE.RepeatWrapping;
+        floorTexture.wrapT = THREE.RepeatWrapping;
+        this.floorMaterial = this.build_MeshPhongMaterial2(0xF6EBE6, 0xF6EBE6, 0x000000, 1, floorTexture);
+
+        // wall material
+        let wallTexture = new THREE.TextureLoader().load('textures/wall.jpg');
+        wallTexture.wrapS = THREE.RepeatWrapping;
+        wallTexture.wrapT = THREE.RepeatWrapping;
+        wallTexture.repeat.set(2, 1);  // ALTER FREQUENCE HERE
+        this.wallMaterial = this.build_MeshPhongMaterial2(0xffffff, 0xF6EBE6, 0x000000, 1, wallTexture);
+
+        // door material
+        let doorTexture = new THREE.TextureLoader().load('textures/door.jpg');
+        doorTexture.wrapS = THREE.RepeatWrapping;
+        doorTexture.wrapT = THREE.RepeatWrapping;
+        this.doorMaterial = this.build_MeshPhongMaterial2(0xF6EBE6, 0xF6EBE6, 0x000000, 1, doorTexture);
+
+        // imitação de terra para o fundo do vaso
+        const terr_map = new THREE.TextureLoader().load( 'textures/terra.jpg' );
+        terr_map.wrapS = terr_map.wrapT = THREE.RepeatWrapping;
+        terr_map.anisotropy = 16;
+        terr_map.colorSpace = THREE.SRGBColorSpace;
+        this.terr_material = this.build_MeshLambertMaterial4(terr_map, THREE.FrontSide, false, 0.90);
+
+        // window material 
+        this.windowTexture = new THREE.TextureLoader().load('textures/window.jpg');
+        this.windowTexture.wrapS = THREE.RepeatWrapping;
+        this.windowTexture.wrapT = THREE.RepeatWrapping;
+        this.windowMaterial = this.build_MeshPhongMaterial2(
+            0xFFFFFF, 0xFFFFFF, 0x000000, 10, this.windowTexture);
+        
+        // lamp material
+        this.lampMaterial = this.build_MeshPhongMaterial3(
+            "#B87333", "#FFD700", "#000000", 90, THREE.DoubleSide)
+
+        // pole lamp material
+        this.poleLampMaterial = this.build_MeshPhongMaterial5(0xffff77, true, 0.8, 0xffff77);
+
+        // pole material
+        this.poleMaterial = this.build_MeshPhongMaterial1(
+            "#61371f", "#000000", "#000000", 90);
+        
+        // dish material
+        this.dishMaterial = this.build_MeshPhongMaterial1(
+            "#ffffda", "#000000", "#000000", 90)
+
+        // candle material
+        this.candleMaterial = this.build_MeshPhongMaterial1(
+            "#ffffff", "#000000", "#000000", 90); 
+
+        // flame material
+        this.flameMaterial = this.build_MeshPhongMaterial1(
+            "#D00328", "#000000", "#000000", 90);
+
+        // cake materials
+        this.cakeMaterial1 = this.build_MeshPhongMaterial1(
+            "#61371f", "#000000", "#000000", 90);
+        this.cakeMaterial2 = this.build_MeshPhongMaterial1(
+            "#963A30", "#000000", "#000000", 90);
+        this.cakeMaterial3 =  this.build_MeshPhongMaterial1(
+            "#F2AE87", "#000000", "#000000", 90);
+
+        // football material
+        let footballTexture = new THREE.TextureLoader().load('textures/football.png');
+        footballTexture.wrapS = THREE.RepeatWrapping;
+        footballTexture.wrapT = THREE.RepeatWrapping;
+        this.footballMaterial = this.build_MeshPhongMaterial2(
+            0xffffff, "rgb(0,0,0)", "#000000", 90, footballTexture)
+   
+        // chest materials
+        let woodenTexture = new THREE.TextureLoader().load('textures/oldwood.jpg');
+        woodenTexture.wrapS = THREE.RepeatWrapping;
+        woodenTexture.wrapT = THREE.RepeatWrapping;
+        this.oldWoodMaterial = this.build_MeshPhongMaterial2(
+            0x80461B, "rgb(0,0,0)", "#000000", 90, woodenTexture)
+        this.goldenMaterial = this.build_MeshStandardMaterial(0xFFEA00, 0.2, 1)
+        let lockTexture = new THREE.TextureLoader().load('textures/lock.jpg');
+        this.lockMaterial = this.build_MeshPhongMaterial2(
+            0xFFEA00, 0xFFEA00, "#000000", 90, lockTexture)
+
+        // chair and table cylinders material
+        this.cylindersMaterial = this.build_MeshStandardMaterial("#C0C0C0", 1.0, 0.3);
+
+        // frame material
+        this.frameMaterial = this.build_MeshPhongMaterial2(0xffffff, 0xffffff, 0x000000, 1, this.woodTexture);
+
+        // pictures materials
+        this.picture1Texture = new THREE.TextureLoader().load('textures/picture1.jpg');  
+        this.picture1Texture.wrapS = THREE.RepeatWrapping;
+        this.picture1Texture.wrapT = THREE.RepeatWrapping;
+        this.picture1Material = this.build_MeshPhongMaterial2(0xffffff, 0xffffff, 0x000000, 10, this.picture1Texture);
+        this.picture2Texture = new THREE.TextureLoader().load('textures/picture2.jpg');
+        this.picture2Texture.wrapS = THREE.RepeatWrapping;
+        this.picture2Texture.wrapT = THREE.RepeatWrapping;
+        this.picture2Material = this.build_MeshPhongMaterial2(0xffffff, 0xffffff, 0x000000, 10, this.picture2Texture);
+        
+        // car background material
+        this.carBackgroundMaterial = this.build_MeshPhongMaterial1(0xffffff, 0xffffff, 0x000000, 10);
+
+        // flower materials
+        this.centerMaterial = this.build_MeshLambertMaterial3(0xFFFF00, THREE.FrontSide, false, 1);
+        this.petalMaterial = this.build_MeshPhongMaterial1(0x00FFFF, 0x00FFFF, 0x000000, 10);
+        
+    }
+
 
     // -------------- build_LineBasicMaterial ----------------
 
@@ -138,8 +273,6 @@ class MyMaterials {
     }
 
     
-
-
 }
 
 export {MyMaterials};
