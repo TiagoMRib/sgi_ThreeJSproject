@@ -20,8 +20,10 @@ class MyContents  {
 
         //light related attributes
         this.light = null
-        this.lightEnabled = true
-        this.lastLightEnabled = null
+        this.lightcolor = 0xffffff;
+        this.lightintensity = 350
+
+        
 
         this.mapSize = 4094
 
@@ -894,7 +896,7 @@ class MyContents  {
 
 
         // add a spotlight on top of the model
-        this.lampLight = new THREE.SpotLight(0xffffff, 350, 0, 1/5 * Math.PI, 0.2, 2);
+        this.lampLight = new THREE.SpotLight(this.lightcolor, this.lightintensity, 0, 1/5 * Math.PI, 0.2, 2);
         this.lampLight.position.set( 0, 22, 0);
 
         this.lampLight.castShadow = true;
@@ -1057,6 +1059,7 @@ class MyContents  {
         this.app.scene.add( mesh )
 
     }
+
 
 
       
@@ -1525,6 +1528,17 @@ class MyContents  {
     updatePlaneShininess(value) {
         this.planeShininess = value
         this.planeMaterial.shininess = this.planeShininess
+    }
+
+    updateLightColor(color) {
+        this.lightcolor = color;
+        this.lampLight.color.set(color); // Update the light color
+        this.visual.color.set(color);
+    }
+    
+    updateLightIntensity(intensity) {
+        this.lightintensity = intensity;
+        this.lampLight.intensity = intensity; // Update the light intensity
     }
 
     /**
