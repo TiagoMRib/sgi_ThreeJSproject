@@ -193,9 +193,13 @@ class MyContents  {
     buildBalloon()
     {
 
-        let sphereMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
-        specular: "#ffffff", emissive: "#000000", shininess: 90 })
-
+        let sphereMaterial = new THREE.MeshLambertMaterial({
+            color: 0xffff77, 
+            transparent: true,
+            opacity: 0.8, 
+            shininess: 100, 
+        });
+        
         let sphere = new THREE.SphereGeometry(2);
 
         let sphereMesh = new THREE.Mesh(sphere, sphereMaterial);
@@ -220,6 +224,9 @@ class MyContents  {
 
         this.balloonGroup.add(sphereMesh);
         this.balloonGroup.add(string);
+        this.balloonGroup.position.set(8,10,-10);
+        this.app.scene.add(this.balloonGroup);
+
 
 
     }
@@ -232,7 +239,7 @@ class MyContents  {
         woodTexture.wrapT = THREE.RepeatWrapping;
 
         let frameMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
-        specular: "#000000", emissive: "#000000", shininess: 10, map: woodTexture})
+        specular: "#ffffff", emissive: "#000000", shininess: 1, map: woodTexture})
 
         const frameGroup = new THREE.Group();
 
@@ -979,7 +986,7 @@ class MyContents  {
         this.lampLight.target = this.lampTarget;
 
         // add a point light helper for the previous point light
-        this.lampLightHelper = new THREE.SpotLightHelper( this.lampLight);
+        //this.lampLightHelper = new THREE.SpotLightHelper( this.lampLight);
 
 
         //////////////// DEBUG SHADOWS
@@ -1018,7 +1025,7 @@ class MyContents  {
         if (this.axis === null) {
             // create and attach the axis to the scene
             this.axis = new MyAxis(this)
-            this.app.scene.add(this.axis)
+            //this.app.scene.add(this.axis)
         }
 
         this.buildLight();
@@ -1137,8 +1144,6 @@ class MyContents  {
         this.app.scene.add(lampGroup);
 
         this.buildBalloon();
-        this.balloonGroup.position.set(0, 12, -12)
-        this.app.scene.add(this.balloonGroup);
 
 
 
@@ -1313,6 +1318,10 @@ class MyContents  {
 
         // Add the spiral spring object to the scene
         this.app.scene.add(spiralSpringObj);
+
+
+        // plants TODO
+        
     
     }
 
