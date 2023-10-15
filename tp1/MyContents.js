@@ -103,8 +103,7 @@ class MyContents  {
 
         this.balloonGroup.add(sphereMesh);
         this.balloonGroup.add(string);
-        this.balloonGroup.position.set(8,10,-10);
-        this.app.scene.add(this.balloonGroup);
+        
 
     }
 
@@ -155,7 +154,6 @@ class MyContents  {
         this.windowMesh.position.x = -0;
         this.windowMesh.position.y = 3;
         this.windowMesh.position.z = -14.95;
-        //this.app.scene.add( this.windowMesh );
 
         
         this.windowLight = new THREE.RectAreaLight(0Xff5349, 100, 12, 6)  // cant see anything
@@ -503,7 +501,6 @@ class MyContents  {
         this.floorMesh = new THREE.Mesh( floor, this.floorMaterial );
         this.floorMesh.rotation.x = -Math.PI / 2;
         this.floorMesh.position.y = -15;
-        //this.app.scene.add( this.floorMesh );
 
         let rightWall = new THREE.PlaneGeometry( 30, 30 );
         this.rightWallMesh = new THREE.Mesh( rightWall, this.wallMaterial ); // rightWallMaterial TBD
@@ -511,7 +508,6 @@ class MyContents  {
         this.rightWallMesh.position.x = 0;
         this.rightWallMesh.position.y = 0;
         this.rightWallMesh.position.z = -15;
-        //this.app.scene.add( this.rightWallMesh );
 
         let backWall = new THREE.PlaneGeometry( 30, 30 );
         this.backWallMesh = new THREE.Mesh( backWall, this.wallMaterial ); // backWallMaterial TBD
@@ -519,15 +515,13 @@ class MyContents  {
         this.backWallMesh.position.x = -15;
         this.backWallMesh.position.y = 0;
         this.backWallMesh.position.z = 0;
-        //this.app.scene.add( this.backWallMesh );
 
         let leftWall = new THREE.PlaneGeometry( 30, 30 );
         this.leftWallMesh = new THREE.Mesh( leftWall, this.wallMaterial ); // leftWallMaterial TBD
         this.leftWallMesh.rotation.y = Math.PI;
         this.leftWallMesh.position.x = 0;
         this.leftWallMesh.position.y = 0;
-        this.leftWallMesh.position.z = 15;
-        //this.app.scene.add( this.leftWallMesh );        
+        this.leftWallMesh.position.z = 15;       
 
         let frontWall = new THREE.PlaneGeometry( 30, 30 );
         this.frontWallMesh = new THREE.Mesh( frontWall, this.wallMaterial ); // frontWallMaterial TBD
@@ -535,7 +529,6 @@ class MyContents  {
         this.frontWallMesh.position.x = 15;
         this.frontWallMesh.position.y = 0;
         this.frontWallMesh.position.z = 0;
-        //this.app.scene.add( this.frontWallMesh );
 
         let doorTexture = new THREE.TextureLoader().load('textures/door.jpg');
         doorTexture.wrapS = THREE.RepeatWrapping;
@@ -567,14 +560,16 @@ class MyContents  {
         // relating texture and material:
         this.tableMaterial = this.materialsBuilder.build_MeshPhongMaterial2(
             0xF6D108, "rgb(0,0,0)", "#000000", 90, this.tableTexture)
+
+
+        this.table = new THREE.Group();
    
         let box = new THREE.BoxGeometry( 20, 0.5 ,10);
-        this.boxMesh = new THREE.Mesh( box, this.tableMaterial );
+        let boxMesh = new THREE.Mesh( box, this.tableMaterial );
 
-        this.boxMesh.position.y = 0.25;
-
-        this.boxMesh.castShadow = true;
-        this.boxMesh.receiveShadow = true;
+        boxMesh.position.y = 0.25;
+        
+        this.table.add(boxMesh);
 
 
         // Create Cylinders
@@ -584,30 +579,33 @@ class MyContents  {
         
         let cylinder = new THREE.CylinderGeometry(0.4, 0.4, 5);
         
-        this.cylinderMesh1 = new THREE.Mesh( cylinder, cylinderMaterial );
+        let cylinderMesh1 = new THREE.Mesh( cylinder, cylinderMaterial );
         
-        this.cylinderMesh1.position.x = 9;
-        this.cylinderMesh1.position.y = -2.5;
-        this.cylinderMesh1.position.z = 4;
-        this.app.scene.add( this.cylinderMesh1 );
+        cylinderMesh1.position.x = 9;
+        cylinderMesh1.position.y = -2.5;
+        cylinderMesh1.position.z = 4;
+        this.table.add( cylinderMesh1 );
 
-        this.cylinderMesh2 = new THREE.Mesh( cylinder, cylinderMaterial );
-        this.cylinderMesh2.position.x = -9;
-        this.cylinderMesh2.position.y = -2.5;
-        this.cylinderMesh2.position.z = 4;
-        this.app.scene.add( this.cylinderMesh2 );
+        let cylinderMesh2 = new THREE.Mesh( cylinder, cylinderMaterial );
 
-        this.cylinderMesh3 = new THREE.Mesh( cylinder, cylinderMaterial );
-        this.cylinderMesh3.position.x = -9;
-        this.cylinderMesh3.position.y = -2.5;
-        this.cylinderMesh3.position.z = -4;
-        this.app.scene.add( this.cylinderMesh3 );
+        cylinderMesh2.position.x = -9;
+        cylinderMesh2.position.y = -2.5;
+        cylinderMesh2.position.z = 4;
+        this.table.add( cylinderMesh2 );
 
-        this.cylinderMesh4 = new THREE.Mesh( cylinder, cylinderMaterial );
-        this.cylinderMesh4.position.x = 9;
-        this.cylinderMesh4.position.y = -2.5;
-        this.cylinderMesh4.position.z = -4;
-        this.app.scene.add( this.cylinderMesh4 );
+        let cylinderMesh3 = new THREE.Mesh( cylinder, cylinderMaterial );
+
+        cylinderMesh3.position.x = -9;
+        cylinderMesh3.position.y = -2.5;
+        cylinderMesh3.position.z = -4;
+        this.table.add( cylinderMesh3 );
+
+        let cylinderMesh4 = new THREE.Mesh( cylinder, cylinderMaterial );
+
+        cylinderMesh4.position.x = 9;
+        cylinderMesh4.position.y = -2.5;
+        cylinderMesh4.position.z = -4;
+        this.table.add( cylinderMesh4 );
         
 
     }
@@ -683,7 +681,7 @@ class MyContents  {
         let box = new THREE.BoxGeometry(8 , 4 ,4);
         let boxMesh = new THREE.Mesh( box, woodenMaterial );
 
-        let goldenMaterial = this.materialsBuilder.build_MeshStandardMaterial(0xFFD700, 0.4, 1)
+        let goldenMaterial = this.materialsBuilder.build_MeshStandardMaterial(0xFFEA00, 0.2, 1)
 
         let div = new THREE.BoxGeometry(8 , 0.2 ,4);
         let divMesh = new THREE.Mesh( div, goldenMaterial );
@@ -700,7 +698,7 @@ class MyContents  {
         let lockTexture = new THREE.TextureLoader().load('textures/lock.jpg');
 
         let lockMaterial = this.materialsBuilder.build_MeshPhongMaterial2(
-            0xFFD700, 0xFFD700, "#000000", 90, lockTexture)
+            0xFFEA00, 0xFFEA00, "#000000", 90, lockTexture)
 
         const lockbaseGeometry = new THREE.CircleGeometry(0.3, 8);
         const lockbaseMesh = new THREE.Mesh(lockbaseGeometry, lockMaterial);
@@ -742,15 +740,19 @@ class MyContents  {
 
     buildCake() {
 
+        this.cakeGroup = new THREE.Group();
+
         // Create dish
         
         let dishMaterial = this.materialsBuilder.build_MeshPhongMaterial1(
             "#ffffda", "#000000", "#000000", 90)
 
         let dish = new THREE.CylinderGeometry( 3, 3 , 0.2);
-        this.dishMesh = new THREE.Mesh( dish, dishMaterial );
+        let dishMesh = new THREE.Mesh( dish, dishMaterial );
 
-        this.dishMesh.position.y = -0.9;
+        dishMesh.position.y = -0.9;
+
+        this.cakeGroup.add(dishMesh);
 
 
         // Create cake 
@@ -763,62 +765,77 @@ class MyContents  {
             "#F2AE87", "#000000", "#000000", 90);
 
         let cake1 = new THREE.CylinderGeometry( 2, 2 , 0.6, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
-        this.cake1Mesh = new THREE.Mesh( cake1, cakeMaterial1 );
+        let cake1Mesh = new THREE.Mesh( cake1, cakeMaterial1 );
         let cake2 = new THREE.CylinderGeometry( 2, 2 , 0.6, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
-        this.cake2Mesh = new THREE.Mesh( cake2, cakeMaterial2 );
+        let cake2Mesh = new THREE.Mesh( cake2, cakeMaterial2 );
         let cake3 = new THREE.CylinderGeometry( 2, 2 , 0.6, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
-        this.cake3Mesh = new THREE.Mesh( cake3, cakeMaterial3 );
-        this.cake1Mesh.position.y = -0.47;
-        this.cake2Mesh.position.y = 0.13;
-        this.cake3Mesh.position.y = 0.73;
+        let cake3Mesh = new THREE.Mesh( cake3, cakeMaterial3 );
+        cake1Mesh.position.y = -0.47;
+        cake2Mesh.position.y = 0.13;
+        cake3Mesh.position.y = 0.73;
+
+        this.cakeGroup.add(cake1Mesh);
+        this.cakeGroup.add(cake2Mesh);
+        this.cakeGroup.add(cake3Mesh);
 
 
         let square = new THREE.PlaneGeometry( 2, 0.6 );
-        this.square11Mesh = new THREE.Mesh( square, cakeMaterial1 );
-        this.square11Mesh.position.z = 1;
-        this.square11Mesh.position.y = -0.45;
-        this.square11Mesh.rotation.y = -Math.PI/2;
+        let square11Mesh = new THREE.Mesh( square, cakeMaterial1 );
+        square11Mesh.position.z = 1;
+        square11Mesh.position.y = -0.45;
+        square11Mesh.rotation.y = -Math.PI/2;
 
-        this.square12Mesh = new THREE.Mesh( square, cakeMaterial2 );
-        this.square12Mesh.position.z = 1;
-        this.square12Mesh.position.y = 0.13;
-        this.square12Mesh.rotation.y = -Math.PI/2;
+        let square12Mesh = new THREE.Mesh( square, cakeMaterial2 );
+        square12Mesh.position.z = 1;
+        square12Mesh.position.y = 0.13;
+        square12Mesh.rotation.y = -Math.PI/2;
 
-        this.square13Mesh = new THREE.Mesh( square, cakeMaterial3 );
-        this.square13Mesh.position.z = 1;
-        this.square13Mesh.position.y = 0.73;
-        this.square13Mesh.rotation.y = -Math.PI/2;
+        let square13Mesh = new THREE.Mesh( square, cakeMaterial3 );
+        square13Mesh.position.z = 1;
+        square13Mesh.position.y = 0.73;
+        square13Mesh.rotation.y = -Math.PI/2;
 
+        this.cakeGroup.add(square11Mesh);
+        this.cakeGroup.add(square12Mesh);
+        this.cakeGroup.add(square13Mesh);
 
-        this.square21Mesh = new THREE.Mesh( square, cakeMaterial1 );
-        this.square21Mesh.position.x = -0.5;
-        this.square21Mesh.position.z = 0.87;
-        this.square21Mesh.position.y = -0.45;
-        this.square21Mesh.rotation.y = Math.PI/2 - Math.PI/6;
+        let square21Mesh = new THREE.Mesh( square, cakeMaterial1 );
+        square21Mesh.position.x = -0.5;
+        square21Mesh.position.z = 0.87;
+        square21Mesh.position.y = -0.45;
+        square21Mesh.rotation.y = Math.PI/2 - Math.PI/6;
 
-        this.square22Mesh = new THREE.Mesh( square, cakeMaterial2 );
-        this.square22Mesh.position.x = -0.5;
-        this.square22Mesh.position.z = 0.87;
-        this.square22Mesh.position.y = 0.13;
-        this.square22Mesh.rotation.y = Math.PI/2 - Math.PI/6;
+        let square22Mesh = new THREE.Mesh( square, cakeMaterial2 );
+        square22Mesh.position.x = -0.5;
+        square22Mesh.position.z = 0.87;
+        square22Mesh.position.y = 0.13;
+        square22Mesh.rotation.y = Math.PI/2 - Math.PI/6;
 
-        this.square23Mesh = new THREE.Mesh( square, cakeMaterial3 );
-        this.square23Mesh.position.x = -0.5;
-        this.square23Mesh.position.z = 0.87;
-        this.square23Mesh.position.y = 0.73;
-        this.square23Mesh.rotation.y = Math.PI/2 - Math.PI/6;
+        let square23Mesh = new THREE.Mesh( square, cakeMaterial3 );
+        square23Mesh.position.x = -0.5;
+        square23Mesh.position.z = 0.87;
+        square23Mesh.position.y = 0.73;
+        square23Mesh.rotation.y = Math.PI/2 - Math.PI/6;
+
+        this.cakeGroup.add(square21Mesh);
+        this.cakeGroup.add(square22Mesh);
+        this.cakeGroup.add(square23Mesh);
 
         
 
         // Create candle
 
+        let candleGroup = new THREE.Group();
+
         let cylinderMaterial = this.materialsBuilder.build_MeshPhongMaterial1(
             "#ffffff", "#000000", "#000000", 90); 
         let cylinder = new THREE.CylinderGeometry( 0.15, 0.15 , 1, 32, 3, false, 0, Math.PI * 2);
         
-        this.candleMesh = new THREE.Mesh( cylinder, cylinderMaterial );
+        let candleMesh = new THREE.Mesh( cylinder, cylinderMaterial );
         
-        this.candleMesh.position.y = 1.52;
+        candleMesh.position.y = 1.52;
+
+        candleGroup.add(candleMesh);
 
 
 
@@ -828,16 +845,22 @@ class MyContents  {
             "#D00328", "#000000", "#000000", 90);
 
         let flame_below = new THREE.ConeGeometry( 0.13, 0.1);
-        this.flame_below_Mesh = new THREE.Mesh( flame_below, flameMaterial );
-        this.flame_below_Mesh.rotation.x = Math.PI;
-        this.flame_below_Mesh.position.y = 2.1;
+        let flame_below_Mesh = new THREE.Mesh( flame_below, flameMaterial );
+        flame_below_Mesh.rotation.x = Math.PI;
+        flame_below_Mesh.position.y = 2.1;
+
+        candleGroup.add(flame_below_Mesh);
 
         let flame_above = new THREE.ConeGeometry( 0.13, 0.27);
-        this.flame_above_Mesh = new THREE.Mesh( flame_above, flameMaterial );
-        this.flame_above_Mesh.position.y = 2.285;
+        let flame_above_Mesh = new THREE.Mesh( flame_above, flameMaterial );
+        flame_above_Mesh.position.y = 2.285;
 
-        this.flameLight = new THREE.PointLight( 0xff9500, 5, 2, 2 );  // 0xff9500 - orange
-        this.flameLight.position.set( 0, 2.555, 0 );
+        candleGroup.add(flame_above_Mesh);
+
+        let flameLight = new THREE.PointLight( 0xff9500, 5, 2, 2 );  // 0xff9500 - orange
+        flameLight.position.set( 0, 2.555, 0 );
+
+        candleGroup.add(flameLight);
         
 
     
@@ -845,6 +868,12 @@ class MyContents  {
         // add a point light helper for the previous point light
         //const sphereSize = 0.5;
         //this.flameLightHelper = new THREE.PointLightHelper( this.flameLight, sphereSize );
+
+        
+    
+        this.cakeGroup.add(candleGroup)
+
+        this.cakeGroup.position.set(-2, 1.5, 0);
 
     
     }
@@ -1295,36 +1324,16 @@ class MyContents  {
         this.app.scene.add(group);
 
         this.buildCake()
-        const cakeGroup = new THREE.Group();
-        cakeGroup.add(this.cake1Mesh);
-        cakeGroup.add(this.cake2Mesh);
-        cakeGroup.add(this.cake3Mesh);
-        cakeGroup.add(this.square11Mesh);
-        cakeGroup.add(this.square12Mesh);
-        cakeGroup.add(this.square13Mesh);
-        cakeGroup.add(this.square21Mesh);
-        cakeGroup.add(this.square22Mesh);
-        cakeGroup.add(this.square23Mesh);
-        cakeGroup.add(this.candleMesh);
-        cakeGroup.add(this.dishMesh);
-        cakeGroup.add(this.flame_below_Mesh);
-        cakeGroup.add(this.flame_above_Mesh);
-        cakeGroup.add(this.flameLight);
         
-        cakeGroup.position.set(0, 1.5, 0);
-        cakeGroup.rotation.y = Math.PI / 4;
+        this.cakeGroup.rotation.y = Math.PI / 4;
 
 
         this.buildTable()
         this.buildCake()
 
         const tableGroup = new THREE.Group();
-        tableGroup.add(this.cylinderMesh1);
-        tableGroup.add(this.cylinderMesh2);
-        tableGroup.add(this.cylinderMesh3);
-        tableGroup.add(this.cylinderMesh4);
-        tableGroup.add(this.boxMesh);
-        tableGroup.add(cakeGroup);
+        tableGroup.add(this.table);
+        tableGroup.add(this.cakeGroup);
         tableGroup.position.set(0, 0, 0);
         this.app.scene.add(tableGroup);
 
@@ -1352,6 +1361,9 @@ class MyContents  {
         this.app.scene.add(lampGroup);
 
         this.buildBalloon();
+
+        this.balloonGroup.position.set(8,10,-10);
+        this.app.scene.add(this.balloonGroup);
 
         this.buildChest();
 
