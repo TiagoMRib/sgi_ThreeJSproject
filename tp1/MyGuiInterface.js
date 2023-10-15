@@ -113,6 +113,27 @@ class MyGuiInterface  {
 
         lightFolder.open();
 
+    
+
+        const textureOptions = {
+            'Beach': 'texture1',
+            'Desert': 'texture2',
+            'Tundra': 'texture3',
+            'City': 'texture4'
+          };
+
+        
+
+          const textureFolder = this.datgui.addFolder('Texture Options');
+
+          textureFolder.add(textureOptions, 'selectedTexture', textureOptions).onChange((value) => { this.contents.changeTexture(value)});
+
+
+        textureFolder.open();
+
+
+
+
         // adds a folder to the gui interface for the camera
         const cameraFolder = this.datgui.addFolder('Camera')
         cameraFolder.add(this.app, 'activeCameraName', [ 'Perspective', 'Alt Perspective', 'Left', 'Right', 'Top', 'Front', 'Back' ] ).name("active camera");

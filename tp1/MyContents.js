@@ -1541,6 +1541,35 @@ class MyContents  {
         this.lampLight.intensity = intensity; // Update the light intensity
     }
 
+    changeTexture(textureName) {
+
+        let path = null;
+        // Replace 'yourObject' with the actual variable representing your object
+        switch (textureName) {
+          case 'texture1':
+            path = 'textures/window.jpg'
+            break;
+          case 'texture2':
+            path = 'textures/window2.jpg'
+            break;
+          case 'texture3':
+            path = 'textures/window3.jpg'
+            break;
+          case 'texture4':
+                path = 'textures/window4.jpg'
+                break;
+          default:
+            path = 'textures/window.jpg'
+            // Handle default case or do nothing
+        }
+        this.windowTexture = new THREE.TextureLoader().load(path);
+
+        this.windowMesh.material = this.materialsBuilder.build_MeshPhongMaterial2(0xFFFFFF, 0xFFFFFF, 0x000000, 10, this.windowTexture);
+        this.windowMesh.material.needsUpdate = true;
+
+      }
+
+
     /**
      * updates the contents
      * this method is called from the render method of the app
