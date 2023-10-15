@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 import { MyNurbsBuilder } from './MyNurbsBuilder.js';
+import { MyMaterials } from './MyMaterials.js';
 
 import { RectAreaLightHelper } from 'three/addons/helpers/RectAreaLightHelper.js';
 
@@ -32,63 +33,21 @@ class MyContents  {
         this.boxDisplacement = new THREE.Vector3(0, 0, 2)
         //this.boxScale = new THREE.Vector3(1, 1, 2)
 
+
+        // MATERIALSS
+        this.materialsBuilder = new MyMaterials();
+
+
         
 
         // plane related attributes
         this.diffusePlaneColor = "#00ffff"
         this.specularPlaneColor = "#777777"
         this.planeShininess = 30
-        this.planeMaterial = new THREE.MeshPhongMaterial({ color: this.diffusePlaneColor, 
-            specular: this.specularPlaneColor, emissive: "#000000", shininess: this.planeShininess })
+        this.planeMaterial = this.materialsBuilder.build_MeshPhongMaterial1(this.diffusePlaneColor , this.specularPlaneColor, 0x000000, this.planeShininess);
 
-
-        // cylinder
-        // related attributes
-        this.cylinderMesh = null
-        this.cylinderMeshSize = 1.0
-        this.cylinderEnabled = true
-        this.lastCylinderEnabled = null
-        this.cylinderDisplacement = new THREE.Vector3(0, 0, 2)
-        //this.cylinderScale = new THREE.Vector3(1, 1, 2)
-
-        // cone
-        // related attributes
-        this.coneMesh = null
-        this.coneMeshSize = 1.0
-        this.coneEnabled = true
-        this.lastConeEnabled = null
-        this.coneDisplacement = new THREE.Vector3(0, 0, 2)
-        //this.coneScale = new THREE.Vector3(1, 1, 2)
-
-        // polyhedron
-        // related attributes
-        this.polyMesh = null
-        this.polyMeshSize = 1.0
-        this.polyEnabled = true
-        this.lastPolyEnabled = null
-        this.polyDisplacement = new THREE.Vector3(0, 0, 2)
-        //this.polyScale = new THREE.Vector3(1, 1, 2)
-
-
-
-        this.diffuseFloorColor = "#F6EBE6"
-        this.specularFloorColor = "#F6EBE6"
-        this.floorShininess = 10
-        this.floorMaterial = new THREE.MeshPhongMaterial({ color: this.diffuseFloorColor, 
-            specular: this.diffuseFloorColor, emissive: "#000000", shininess: this.floorShininess })
-
-        /*this.wallMaterial = new THREE.MeshPhongMaterial({ 
-            color: "#0DD1D8", 
-            specular: "#ffffff", 
-            emissive: "#000000", 
-            shininess: 0 
-        })*/
-        this.diffuseWallColor = "#0DD1D8";
-        this.wallMaterial = new THREE.MeshLambertMaterial({ // to achieve a perfect difuse material
-            color: this.diffuseWallColor
-        });
-            
-        
+        this.floorMaterial = this.materialsBuilder.build_MeshPhongMaterial1(0xF6EBE6, 0xF6EBE6, 0x000000, 10);
+        this.wallMaterial = this.materialsBuilder.build_MeshLambertMaterial1(0x0DD1D8);
 
 
         // plane related attributes
@@ -97,8 +56,6 @@ class MyContents  {
         this.planeTexture.wrapS = THREE.RepeatWrapping;
         this.planeTexture.wrapT = THREE.RepeatWrapping;
 
-
-
         // curve attributes
         this.builder = new MyNurbsBuilder()
         this.small_jar_meshes = []
@@ -106,99 +63,10 @@ class MyContents  {
 
     }
 
-    /**
-     * builds the box mesh with material assigned
-     */
-    buildBox() {    
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
 
-        // Create a Cube Mesh with basic material
-        let box = new THREE.BoxGeometry( 10, 0.5 , 10);
-        this.boxMesh = new THREE.Mesh( box, boxMaterial );
-        
-    }
+    buildBalloon() {
 
-    buildCylinder() {
-
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
-
-        // Create Cylinder
-
-        let cylinder = new THREE.CylinderGeometry(3, 3, 10, 32, 10, true, 0, Math.PI * 2);
-        this.cylinderMesh = new THREE.Mesh( cylinder, boxMaterial );
-        
-        this.cylinderMesh.rotation.x = 0;
-        this.cylinderMesh.position.z = this.cylinderDisplacement.z;
-
-        //this.cylinderMesh.scale.z = this.cylinderScale.z;
-
-    }
-
-    /*buildCone() {
-
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
-
-        // Create Cylinder
-
-        let cone = new THREE.ConeGeometry(3, 10, 32, 10, true, 0, Math.PI * 2);
-        this.coneMesh = new THREE.Mesh( cone, boxMaterial );
-        
-        this.coneMesh.rotation.x = 0;
-        this.coneMesh.position.z = this.coneDisplacement.z;
-
-        //this.coneMesh.scale.z = this.coneScale.z;
-
-    }*/
-
-    buildPolyhedron() {
-
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: "#ffff77", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
-
-        var vertices = [
-            new THREE.Vector3(-1, -1, -1),
-            new THREE.Vector3(1, -1, -1),
-            new THREE.Vector3(1, 1, -1),
-            new THREE.Vector3(-1, 1, -1),
-            new THREE.Vector3(0, 0, 1) // Apex vertex
-        ];
-
-        // Define the indices of the faces
-       var indices = [
-        0, 1, 2,
-        0, 2, 3,
-        0, 1, 4,
-        1, 2, 4,
-        2, 3, 4,
-        3, 0, 4
-      ];
-
-      let radius = 1.5;
-
-        // Create Polyhedron
-
-        let poly = new THREE.PolyhedronGeometry(vertices, indices, radius, 0);
-        this.polyMesh = new THREE.Mesh( poly, boxMaterial );
-        
-        this.polyMesh.rotation.x = 0;
-        this.polyMesh.position.z = this.polyDisplacement.z;
-
-        //this.coneMesh.scale.z = this.coneScale.z;
-
-    }
-
-    buildBalloon()
-    {
-
-        let sphereMaterial = new THREE.MeshLambertMaterial({
-            color: 0xffff77, 
-            transparent: true,
-            opacity: 0.8, 
-            shininess: 100, 
-        });
+        let sphereMaterial = this.materialsBuilder.build_MeshLambertMaterial2(0xffff77, true, 0.8);
         
         let sphere = new THREE.SphereGeometry(2);
 
@@ -215,7 +83,7 @@ class MyContents  {
         }
         const curve = new THREE.CatmullRomCurve3(points);
 
-        let lineMaterial = new THREE.LineBasicMaterial( { color: 0xffffff } )
+        let lineMaterial = this.materialsBuilder.build_LineBasicMaterial(0xffffff);
         let geometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(50));
         let string = new THREE.Line( geometry, lineMaterial )
         string.position.set(0, -2, 0)
@@ -227,20 +95,14 @@ class MyContents  {
         this.balloonGroup.position.set(8,10,-10);
         this.app.scene.add(this.balloonGroup);
 
-
-
     }
 
     buildFrame()
     {
-
         let woodTexture = new THREE.TextureLoader().load('textures/table.jpg');
         woodTexture.wrapS = THREE.RepeatWrapping;
         woodTexture.wrapT = THREE.RepeatWrapping;
-
-        let frameMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
-        specular: "#ffffff", emissive: "#000000", shininess: 1, map: woodTexture})
-
+        let frameMaterial = this.materialsBuilder.build_MeshPhongMaterial2(0xffffff, 0xffffff, 0x000000, 1, woodTexture);
         const frameGroup = new THREE.Group();
 
         let framepart1 = new THREE.BoxGeometry( 5, 0.5 , 0.4);
@@ -274,19 +136,10 @@ class MyContents  {
 
     buildWindow()
     {
-
-        this.windowTexture =
-       new THREE.TextureLoader().load('textures/window.jpg');
-
-       this.windowTexture.wrapS = THREE.RepeatWrapping;
-       this.windowTexture.wrapT = THREE.RepeatWrapping;
-
-       let windowMaterial = new THREE.MeshPhongMaterial({   ////  VER MELHOR DEPOIS
-            //specular: new THREE.Color("#FFFFFF").multiplyScalar(0.5),
-            emissive: new THREE.Color("#FF5733").multiplyScalar(0.1), // Reduce the emissive color intensity
-             shininess: 10,
-             map: this.windowTexture 
-        })
+        this.windowTexture = new THREE.TextureLoader().load('textures/window.jpg');
+        this.windowTexture.wrapS = THREE.RepeatWrapping;
+        this.windowTexture.wrapT = THREE.RepeatWrapping;
+        let windowMaterial = this.materialsBuilder.build_MeshPhongMaterial2(0xFFFFFF, 0xFFFFFF, new THREE.Color("#FF5733").multiplyScalar(0.1), 10, this.windowTexture);
 
         let window = new THREE.PlaneGeometry( 18, 10 );
         this.windowMesh = new THREE.Mesh( window, windowMaterial ); 
@@ -308,17 +161,11 @@ class MyContents  {
         //this.sunLight.position.set( 0, 2, -14.9 );
 
         
-
-
         // WINDOW FRAME
         this.windowFrame = this.buildFrame();
 
         this.windowFrame.scale.set(4, 11/7, 1)
         this.windowFrame.position.set(0, 8, -14.75)
-
-
-
-
 
     }
 
@@ -348,11 +195,9 @@ class MyContents  {
         let sampledPoints = curve.getPoints( this.numberOfSamples );
     
     
-        this.curveGeometry =
+        this.curveGeometry = new THREE.BufferGeometry().setFromPoints( sampledPoints )
     
-                new THREE.BufferGeometry().setFromPoints( sampledPoints )
-    
-        this.lineMaterial = new THREE.LineBasicMaterial( { color: 0x013220 } )
+        this.lineMaterial = this.materialsBuilder.build_LineBasicMaterial(0x013220);
     
         this.stalk = new THREE.Line( this.curveGeometry, this.lineMaterial )
     
@@ -360,13 +205,7 @@ class MyContents  {
 
         let center = new THREE.CircleGeometry(0.3, 32, 0, Math.PI * 2)
 
-        //let centerMaterial = new THREE.MeshPhongMaterial({
-          //  color: 0xFFFF00})
-        let centerMaterial = new THREE.MeshLambertMaterial( { 
-                color: 0xFFFF00, 
-                side: THREE.DoubleSide, 
-                transparent: false, 
-                opacity: 1 } );
+        let centerMaterial = this.materialsBuilder.build_MeshLambertMaterial3(0xFFFF00, THREE.DoubleSide, false, 1);
 
         this.centerMesh = new THREE.Mesh(center, centerMaterial)
 
@@ -392,8 +231,7 @@ class MyContents  {
 
         const petalgGeometry = new THREE.ShapeGeometry( petalShape );
 
-        let petalMaterial = new THREE.MeshPhongMaterial({
-            color: 0x00FFFF})
+        let petalMaterial = this.materialsBuilder.build_MeshPhongMaterial1(0x00FFFF, 0x00FFFF, 0x000000, 10);
 
         let radius = 20
         let initialangle = - Math.PI / 2
@@ -502,11 +340,9 @@ class MyContents  {
         let sampledPoints = curve1.getPoints( this.numberOfSamples );
     
     
-        this.curve1Geometry =
+        this.curve1Geometry = new THREE.BufferGeometry().setFromPoints( sampledPoints )
     
-                new THREE.BufferGeometry().setFromPoints( sampledPoints )
-    
-        this.lineMaterial = new THREE.LineBasicMaterial( { color: '#002777' } )
+        this.lineMaterial = this.materialsBuilder.build_LineBasicMaterial(0x002777);
     
         this.line1 = new THREE.Line( this.curve1Geometry, this.lineMaterial )
 
@@ -596,9 +432,7 @@ class MyContents  {
 
 
 
-        let paintingMaterial = new THREE.MeshPhongMaterial({
-            color: "#ffffff" 
-        })
+        let paintingMaterial = this.materialsBuilder.build_MeshPhongMaterial1(0xffffff, 0xffffff, 0x000000, 10);
 
         let painting = new THREE.BoxGeometry( 3.2, 2.5 , 0.1);
 
@@ -610,31 +444,15 @@ class MyContents  {
     buildPictures()
     {
 
-        this.picture1Texture =
-        new THREE.TextureLoader().load('textures/picture1.jpg');  
- 
+        this.picture1Texture = new THREE.TextureLoader().load('textures/picture1.jpg');  
         this.picture1Texture.wrapS = THREE.RepeatWrapping;
         this.picture1Texture.wrapT = THREE.RepeatWrapping;
- 
-        let picture1Material = new THREE.MeshPhongMaterial({
-             //color: "#ffffff",
-             specular: "#ffffff",
-             //emissive: "#000000", shininess: 10,
-              map: this.picture1Texture 
-         })
+        let picture1Material = this.materialsBuilder.build_MeshPhongMaterial2(0xffffff, 0xffffff, 0x000000, 10, this.picture1Texture);
 
-        this.picture2Texture =
-        new THREE.TextureLoader().load('textures/picture2.jpg');
-
+        this.picture2Texture = new THREE.TextureLoader().load('textures/picture2.jpg');
         this.picture2Texture.wrapS = THREE.RepeatWrapping;
         this.picture2Texture.wrapT = THREE.RepeatWrapping;
-
-        let picture2Material = new THREE.MeshPhongMaterial({
-            //color: "#ffffff",
-            specular: "#ffffff",
-            //emissive: "#000000", shininess: 10,
-            map: this.picture2Texture 
-        })
+        let picture2Material = this.materialsBuilder.build_MeshPhongMaterial2(0xffffff, 0xffffff, 0x000000, 10, this.picture2Texture);
 
         let picture1 = new THREE.PlaneGeometry( 4, 6 );
         this.picture1Mesh = new THREE.Mesh( picture1, picture1Material ); 
@@ -714,19 +532,11 @@ class MyContents  {
         this.tableTexture.wrapS = THREE.RepeatWrapping;
         this.tableTexture.wrapT = THREE.RepeatWrapping;
 
-        // material
-        this.diffuseTableColor =  "#F6D108"
-        this.specularTableColor = "rgb(0,0,0)"
-        this.tableShininess = 90
-
         // relating texture and material:
-        this.tableMaterial = new THREE.MeshPhongMaterial({
-            color: this.diffuseTableColor,
-            specular: this.specularTableColor,
-            emissive: "#000000", shininess: this.tableShininess,
-            map: this.tableTexture })
-
-        let box = new THREE.BoxGeometry( 20, 0.5 , 10);
+        this.tableMaterial = this.materialsBuilder.build_MeshPhongMaterial2(
+            0xF6D108, "rgb(0,0,0)", "#000000", 90, this.tableTexture)
+   
+        let box = new THREE.BoxGeometry( 20, 0.5 ,10);
         this.boxMesh = new THREE.Mesh( box, this.tableMaterial );
 
         this.boxMesh.position.y = 0.25;
@@ -737,19 +547,8 @@ class MyContents  {
 
         // Create Cylinders
 
-        /*let cylinderMaterial = new THREE.MeshPhongMaterial({
-            color: "#C0C0C0",
-            specular: "#FFFFFF",
-            emissive: "#000000",
-            shininess: 10
-        });*/
-
         // Create Cylinders using MeshStandardMaterial
-        let cylinderMaterial = new THREE.MeshStandardMaterial({
-            color: "#C0C0C0",
-            metalness: 1.0, // Set metalness to 1 for a fully metallic appearance
-            roughness: 0.3 // Adjust roughness to control specular highlight size
-        });
+        let cylinderMaterial = this.materialsBuilder.build_MeshStandardMaterial("#C0C0C0", 1.0, 0.3)
         
         let cylinder = new THREE.CylinderGeometry(0.4, 0.4, 5);
         
@@ -804,13 +603,9 @@ class MyContents  {
 
         // Create Cylinders
 
-
         // Create Cylinders using MeshStandardMaterial
-        let cylinderMaterial = new THREE.MeshStandardMaterial({
-            color: "#C0C0C0",
-            metalness: 1.0, // Set metalness to 1 for a fully metallic appearance
-            roughness: 0.3 // Adjust roughness to control specular highlight size
-        });
+        let cylinderMaterial = this.materialsBuilder.build_MeshStandardMaterial("#C0C0C0", 1.0, 0.3);
+
         
         let cylinder = new THREE.CylinderGeometry(0.2, 0.2, 3);
         
@@ -846,8 +641,8 @@ class MyContents  {
 
         // Create dish
         
-        let dishMaterial = new THREE.MeshPhongMaterial({ color: "#ffffda", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
+        let dishMaterial = this.materialsBuilder.build_MeshPhongMaterial1(
+            "#ffffda", "#000000", "#000000", 90)
 
         let dish = new THREE.CylinderGeometry( 3, 3 , 0.2);
         this.dishMesh = new THREE.Mesh( dish, dishMaterial );
@@ -857,12 +652,12 @@ class MyContents  {
 
         // Create cake 
 
-        let cakeMaterial1 = new THREE.MeshPhongMaterial({ color: "#61371f", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
-        let cakeMaterial2 = new THREE.MeshPhongMaterial({ color: "#963A30", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
-        let cakeMaterial3 = new THREE.MeshPhongMaterial({ color: "#F2AE87", 
-        specular: "#000000", emissive: "#000000", shininess: 90 })
+        let cakeMaterial1 = this.materialsBuilder.build_MeshPhongMaterial1(
+            "#61371f", "#000000", "#000000", 90);
+        let cakeMaterial2 = this.materialsBuilder.build_MeshPhongMaterial1(
+            "#963A30", "#000000", "#000000", 90);
+        let cakeMaterial3 =  this.materialsBuilder.build_MeshPhongMaterial1(
+            "#F2AE87", "#000000", "#000000", 90);
 
         let cake1 = new THREE.CylinderGeometry( 2, 2 , 0.6, 32, 3, false, 0, 2 * Math.PI - Math.PI/6);
         this.cake1Mesh = new THREE.Mesh( cake1, cakeMaterial1 );
@@ -914,8 +709,8 @@ class MyContents  {
 
         // Create candle
 
-        let cylinderMaterial = new THREE.MeshPhongMaterial({ color: "#ffffff", 
-        specular: "#000000", emissive: "#000000", shininess: 90 });
+        let cylinderMaterial = this.materialsBuilder.build_MeshPhongMaterial1(
+            "#ffffff", "#000000", "#000000", 90); 
         let cylinder = new THREE.CylinderGeometry( 0.15, 0.15 , 1, 32, 3, false, 0, Math.PI * 2);
         
         this.candleMesh = new THREE.Mesh( cylinder, cylinderMaterial );
@@ -926,8 +721,8 @@ class MyContents  {
 
         // Create flame
 
-        let flameMaterial = new THREE.MeshPhongMaterial({ color: "#D00328", 
-        specular: "#000000", emissive: "#000000", shininess: 90 });
+        let flameMaterial = this.materialsBuilder.build_MeshPhongMaterial1(
+            "#D00328", "#000000", "#000000", 90);
 
         let flame_below = new THREE.ConeGeometry( 0.13, 0.1);
         this.flame_below_Mesh = new THREE.Mesh( flame_below, flameMaterial );
@@ -953,9 +748,9 @@ class MyContents  {
 
     buildLamp() {
 
-        let lampMaterial = new THREE.MeshPhongMaterial({ color: "#B87333", 
-        specular: "#FFD700", emissive: "#000000", shininess: 90, side: THREE.DoubleSide });     // METALLIC
-
+        let lampMaterial = this.materialsBuilder.build_MeshPhongMaterial3(
+            "#B87333", "#FFD700", "#000000", 90, THREE.DoubleSide)
+        
         let lamp = new THREE.ConeGeometry( 4, 2, 32, 1, true);
         this.lamp_Mesh = new THREE.Mesh( lamp, lampMaterial );
         this.lamp_Mesh.position.set(0,23,0);
@@ -1009,270 +804,6 @@ class MyContents  {
         //this.app.scene.add( pointLightHelper );
 
 
-
-        
-
- 
-
-    }
-
-
-    /**
-     * initializes the contents
-     */
-    init() {
-       
-        if (this.axis === null) {
-            // create and attach the axis to the scene
-            this.axis = new MyAxis(this)
-            //this.app.scene.add(this.axis)
-        }
-
-        this.buildLight();
-        this.app.scene.add(this.light);
-
-
-        this.buildFlower()
-
-        const flowerGroup = new THREE.Group();
-        flowerGroup.add(this.stalk);
-        flowerGroup.add(this.centerMesh);
-        flowerGroup.add(this.backcenterMesh);
-        flowerGroup.add(this.petalgroup);
-        flowerGroup.position.set(0.2, 3.8, 0);
-        flowerGroup.rotation.z = Math.PI/4;
-
-        this.app.scene.add(flowerGroup);
-
-
-        this.buildCarocha();
-
-        const carpaintingGroup = new THREE.Group();
-        carpaintingGroup.add(this.paintingMesh)
-        carpaintingGroup.add(this.carocha)
-        carpaintingGroup.position.set(3, 4, 0)
-        carpaintingGroup.rotation.y = Math.PI * 0.5;
-        carpaintingGroup.position.set(-29.95, 12, 0)
-
-
-        carpaintingGroup.scale.set(2, 2, 1)
-        this.app.scene.add(carpaintingGroup);
-
-
-        this.buildWalls()
-        this.buildWindow()
-        this.buildPictures()
-
-        const windowGroup = new THREE.Group();
-        windowGroup.add(this.windowMesh);
-        windowGroup.add(this.windowLight);
-        //windowGroup.add(this.sunLight);
-        windowGroup.add(this.windowFrame);
-        windowGroup.position.set(0, 0, 0);
-
-        const wallgroup = new THREE.Group();
-        wallgroup.add(this.backWallMesh);
-        wallgroup.add(this.rightWallMesh);
-        wallgroup.add(this.frontWallMesh);
-        wallgroup.add(this.leftWallMesh);
-        wallgroup.add(this.floorMesh);
-        wallgroup.scale.set(2, 1, 1);
-
-        wallgroup.receiveShadow = true;
-
-        const group = new THREE.Group();
-        group.add(wallgroup);
-        group.add(windowGroup);
-        group.add(this.picture1_group);
-        group.add(this.picture2_group);
-        //group.add(this.frameGroup1);
-        //group.add(this.frameGroup2);
-
-        group.position.set(0, 10, 0);
-        this.app.scene.add(group);
-
-        this.buildCake()
-        const cakeGroup = new THREE.Group();
-        cakeGroup.add(this.cake1Mesh);
-        cakeGroup.add(this.cake2Mesh);
-        cakeGroup.add(this.cake3Mesh);
-        cakeGroup.add(this.square11Mesh);
-        cakeGroup.add(this.square12Mesh);
-        cakeGroup.add(this.square13Mesh);
-        cakeGroup.add(this.square21Mesh);
-        cakeGroup.add(this.square22Mesh);
-        cakeGroup.add(this.square23Mesh);
-        cakeGroup.add(this.candleMesh);
-        cakeGroup.add(this.dishMesh);
-        cakeGroup.add(this.flame_below_Mesh);
-        cakeGroup.add(this.flame_above_Mesh);
-        cakeGroup.add(this.flameLight);
-        
-        cakeGroup.position.set(0, 1.5, 0);
-        cakeGroup.rotation.y = Math.PI / 4;
-
-
-        this.buildTable()
-        this.buildCake()
-
-        const tableGroup = new THREE.Group();
-        tableGroup.add(this.cylinderMesh1);
-        tableGroup.add(this.cylinderMesh2);
-        tableGroup.add(this.cylinderMesh3);
-        tableGroup.add(this.cylinderMesh4);
-        tableGroup.add(this.boxMesh);
-        tableGroup.add(cakeGroup);
-        tableGroup.position.set(0, 0, 0);
-        this.app.scene.add(tableGroup);
-
-        this.buildChair()
-
-        this.chairGroup.position.set(0, -2, 10);
-        this.chairGroup.rotation.y = Math.PI / 4;
-        this.app.scene.add(this.chairGroup);
-
-
-        this.buildLamp();
-        const lampGroup = new THREE.Group();
-        lampGroup.add(this.lamp_Mesh);
-        lampGroup.add(this.lampLight);
-        lampGroup.add(this.lampTarget);
-        lampGroup.add(this.lampLightHelper);
-
-        lampGroup.add(this.visual);
-        
-        this.app.scene.add(lampGroup);
-
-        this.buildBalloon();
-
-
-
-        // --------------- Curves ----------------
-        this.cubicBezierCurve = null
-
-        // number of samples to use for the curves (not for polyline)
-        this.numberOfSamples = 6
-
-        // hull material and geometry
-        this.hullMaterial = new THREE.MeshBasicMaterial( {color: 0xffffff,
-                    opacity: 0.70, transparent: true} );
-
-
-        // journal material
-        const map = new THREE.TextureLoader().load( 'textures/journal.jpg' );
-        map.wrapS = map.wrapT = THREE.RepeatWrapping;
-        map.anisotropy = 16;
-        map.colorSpace = THREE.SRGBColorSpace;
-        this.journal_material = new THREE.MeshLambertMaterial( { map: map, side: THREE.DoubleSide, transparent: false, opacity: 0.90 } );
-
-        //jar material
-        const jar_map = new THREE.TextureLoader().load( 'textures/jar_texture.jpg' );
-        jar_map.wrapS = jar_map.wrapT = THREE.RepeatWrapping;
-        jar_map.anisotropy = 16;
-        jar_map.colorSpace = THREE.SRGBColorSpace;
-        this.jar_material = new THREE.MeshLambertMaterial( { 
-            map: jar_map, 
-            side: THREE.DoubleSide, 
-            transparent: false, 
-            opacity: 0.90 } );
-
-
-        this.drawJournalSurface()  
-
-        this.drawSmallJarSurface()
-
-        // imitação de terra para o fundo do vaso
-        const circle = new THREE.CircleGeometry(1, 32);
-        const terr_map = new THREE.TextureLoader().load( 'textures/terra.jpg' );
-        terr_map.wrapS = terr_map.wrapT = THREE.RepeatWrapping;
-        terr_map.anisotropy = 16;
-        terr_map.colorSpace = THREE.SRGBColorSpace;
-        this.terr_material = new THREE.MeshLambertMaterial( { 
-            map: terr_map, 
-            side: THREE.FrontSide, 
-            transparent: false, 
-            opacity: 0.90 } );
-        const terr_circleMesh = new THREE.Mesh(circle, this.terr_material);
-        terr_circleMesh.rotation.x = -Math.PI/2;
-        terr_circleMesh.position.set(0,2,0);
-
-        const jar_circleMesh = new THREE.Mesh(circle, this.jar_material);
-        jar_circleMesh.rotation.x = -Math.PI/2;
-        jar_circleMesh.scale.set(0.3,0.3,1);
-        jar_circleMesh.position.set(2.1,0.6,0);
-
-        const small_jar_group = new THREE.Group();
-        small_jar_group.add(terr_circleMesh);
-        small_jar_group.add(jar_circleMesh);
-        this.small_jar_meshes.forEach(element => {
-            small_jar_group.add(element);
-        });
-        small_jar_group.add(flowerGroup);
-        small_jar_group.position.set(6, 0, 2);
-        small_jar_group.rotation.y = Math.PI/6;
-        this.app.scene.add(small_jar_group);
-
-        this.drawBigJarSurface()
-        const big_jar_group = new THREE.Group();
-        this.big_jar_meshes.forEach(element => {
-            big_jar_group.add(element);
-        });
-        big_jar_group.position.set(-27, -5, 12);
-        big_jar_group.scale.set(2, 2.1, 2);
-
-        this.app.scene.add(big_jar_group);
-
-
-
-        this.app.scene.traverse(function (object) {
-            if (object instanceof THREE.Mesh) {
-              object.castShadow = true;
-              object.receiveShadow = true;
-            }
-          })
-
-        // curve recomputation
-        this.recompute();
-
-    }
-
-    // Deletes the contents of the line if it exists and recreates them
-    recompute() {
-        if (this.cubicBezierCurve !== null) 
-            this.app.scene.remove(this.cubicBezierCurve)
-
-        if (this.small_jar_meshes !== null) {
-            for (let i=0; i<this.small_jar_meshes.length; i++) {
-                // remove all meshes from the scene
-                this.app.scene.remove(this.small_jar_meshes[i])
-            }
-            this.small_jar_meshes = [] // empty the array  
-        }
-        if (this.big_jar_meshes !== null) {
-            for (let i=0; i<this.big_jar_meshes.length; i++) {
-                // remove all meshes from the scene
-                this.app.scene.remove(this.big_jar_meshes[i])
-            }
-            this.big_jar_meshes = [] // empty the array  
-        }
-
-        this.initSpiralSpring()
-        this.drawJournalSurface()
-        this.drawSmallJarSurface()
-        this.drawBigJarSurface()
-
-
-    }
-
-    drawHull(position, points, rotation_x) {
-        const geometry = new THREE.BufferGeometry().setFromPoints( points );
-        let line = new THREE.Line( geometry, this.hullMaterial );
-
-        // set initial position
-        line.position.set(position.x,position.y,position.z)
-        line.rotation.x = rotation_x
-
-        this.app.scene.add( line );
     }
 
     initSpiralSpring() {
@@ -1305,7 +836,7 @@ class MyContents  {
 
         // Create a geometry and material for the spiral spring
         const geometry = new THREE.BufferGeometry().setFromPoints(sampledPoints);
-        const material = new THREE.LineBasicMaterial({ color: 0xff0000 });
+        const material = this.materialsBuilder.build_LineBasicMaterial(0xff0000);
 
         // Create the spiral spring object
         const spiralSpringObj = new THREE.Line(geometry, material);
@@ -1580,6 +1111,255 @@ class MyContents  {
         
     }
 
+
+    /**
+     * initializes the contents
+     */
+    init() {
+       
+        if (this.axis === null) {
+            // create and attach the axis to the scene
+            this.axis = new MyAxis(this)
+            //this.app.scene.add(this.axis)
+        }
+
+        this.buildLight();
+        this.app.scene.add(this.light);
+
+
+        this.buildFlower()
+
+        const flowerGroup = new THREE.Group();
+        flowerGroup.add(this.stalk);
+        flowerGroup.add(this.centerMesh);
+        flowerGroup.add(this.backcenterMesh);
+        flowerGroup.add(this.petalgroup);
+        flowerGroup.position.set(0.2, 3.8, 0);
+        flowerGroup.rotation.z = Math.PI/4;
+
+        this.app.scene.add(flowerGroup);
+
+
+        this.buildCarocha();
+
+        const carpaintingGroup = new THREE.Group();
+        carpaintingGroup.add(this.paintingMesh)
+        carpaintingGroup.add(this.carocha)
+        carpaintingGroup.position.set(3, 4, 0)
+        carpaintingGroup.rotation.y = Math.PI * 0.5;
+        carpaintingGroup.position.set(-29.95, 12, 0)
+
+
+        carpaintingGroup.scale.set(2, 2, 1)
+        this.app.scene.add(carpaintingGroup);
+
+
+        this.buildWalls()
+        this.buildWindow()
+        this.buildPictures()
+
+        const windowGroup = new THREE.Group();
+        windowGroup.add(this.windowMesh);
+        windowGroup.add(this.windowLight);
+        //windowGroup.add(this.sunLight);
+        windowGroup.add(this.windowFrame);
+        windowGroup.position.set(0, 0, 0);
+
+        const wallgroup = new THREE.Group();
+        wallgroup.add(this.backWallMesh);
+        wallgroup.add(this.rightWallMesh);
+        wallgroup.add(this.frontWallMesh);
+        wallgroup.add(this.leftWallMesh);
+        wallgroup.add(this.floorMesh);
+        wallgroup.scale.set(2, 1, 1);
+
+        wallgroup.receiveShadow = true;
+
+        const group = new THREE.Group();
+        group.add(wallgroup);
+        group.add(windowGroup);
+        group.add(this.picture1_group);
+        group.add(this.picture2_group);
+        //group.add(this.frameGroup1);
+        //group.add(this.frameGroup2);
+
+        group.position.set(0, 10, 0);
+        this.app.scene.add(group);
+
+        this.buildCake()
+        const cakeGroup = new THREE.Group();
+        cakeGroup.add(this.cake1Mesh);
+        cakeGroup.add(this.cake2Mesh);
+        cakeGroup.add(this.cake3Mesh);
+        cakeGroup.add(this.square11Mesh);
+        cakeGroup.add(this.square12Mesh);
+        cakeGroup.add(this.square13Mesh);
+        cakeGroup.add(this.square21Mesh);
+        cakeGroup.add(this.square22Mesh);
+        cakeGroup.add(this.square23Mesh);
+        cakeGroup.add(this.candleMesh);
+        cakeGroup.add(this.dishMesh);
+        cakeGroup.add(this.flame_below_Mesh);
+        cakeGroup.add(this.flame_above_Mesh);
+        cakeGroup.add(this.flameLight);
+        
+        cakeGroup.position.set(0, 1.5, 0);
+        cakeGroup.rotation.y = Math.PI / 4;
+
+
+        this.buildTable()
+        this.buildCake()
+
+        const tableGroup = new THREE.Group();
+        tableGroup.add(this.cylinderMesh1);
+        tableGroup.add(this.cylinderMesh2);
+        tableGroup.add(this.cylinderMesh3);
+        tableGroup.add(this.cylinderMesh4);
+        tableGroup.add(this.boxMesh);
+        tableGroup.add(cakeGroup);
+        tableGroup.position.set(0, 0, 0);
+        this.app.scene.add(tableGroup);
+
+        this.buildChair()
+
+        this.chairGroup.position.set(0, -2, 10);
+        this.chairGroup.rotation.y = Math.PI / 4;
+        this.app.scene.add(this.chairGroup);
+
+
+        this.buildLamp();
+        const lampGroup = new THREE.Group();
+        lampGroup.add(this.lamp_Mesh);
+        lampGroup.add(this.lampLight);
+        lampGroup.add(this.lampTarget);
+        //lampGroup.add(this.lampLightHelper);
+
+        lampGroup.add(this.visual);
+        
+        this.app.scene.add(lampGroup);
+
+        this.buildBalloon();
+
+
+
+        // --------------- Curves ----------------
+        this.cubicBezierCurve = null
+
+        // number of samples to use for the curves (not for polyline)
+        this.numberOfSamples = 6
+
+        // hull material and geometry
+        this.hullMaterial = this.materialsBuilder.build_MeshBasicMaterial(0xffffff, 0.70, true)
+
+
+        // journal material
+        const map = new THREE.TextureLoader().load( 'textures/journal.jpg' );
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.anisotropy = 16;
+        map.colorSpace = THREE.SRGBColorSpace;
+        this.journal_material = this.materialsBuilder.build_MeshLambertMaterial4(map, THREE.DoubleSide, false, 0.90);
+
+        //jar material
+        const jar_map = new THREE.TextureLoader().load( 'textures/jar_texture.jpg' );
+        jar_map.wrapS = jar_map.wrapT = THREE.RepeatWrapping;
+        jar_map.anisotropy = 16;
+        jar_map.colorSpace = THREE.SRGBColorSpace;
+        
+        this.jar_material = this.materialsBuilder.build_MeshLambertMaterial4(jar_map, THREE.DoubleSide, false, 0.90);
+
+        this.drawJournalSurface()  
+
+        this.drawSmallJarSurface()
+
+        // imitação de terra para o fundo do vaso
+        const circle = new THREE.CircleGeometry(1, 32);
+        const terr_map = new THREE.TextureLoader().load( 'textures/terra.jpg' );
+        terr_map.wrapS = terr_map.wrapT = THREE.RepeatWrapping;
+        terr_map.anisotropy = 16;
+        terr_map.colorSpace = THREE.SRGBColorSpace;
+        this.terr_material = this.materialsBuilder.build_MeshLambertMaterial4(terr_map, THREE.FrontSide, false, 0.90);
+        const terr_circleMesh = new THREE.Mesh(circle, this.terr_material);
+        terr_circleMesh.rotation.x = -Math.PI/2;
+        terr_circleMesh.position.set(0,2,0);
+
+        const jar_circleMesh = new THREE.Mesh(circle, this.jar_material);
+        jar_circleMesh.rotation.x = -Math.PI/2;
+        jar_circleMesh.scale.set(0.3,0.3,1);
+        jar_circleMesh.position.set(2.1,0.6,0);
+
+        const small_jar_group = new THREE.Group();
+        small_jar_group.add(terr_circleMesh);
+        small_jar_group.add(jar_circleMesh);
+        this.small_jar_meshes.forEach(element => {
+            small_jar_group.add(element);
+        });
+        small_jar_group.add(flowerGroup);
+        small_jar_group.position.set(6, 0, 2);
+        small_jar_group.rotation.y = Math.PI/6;
+        this.app.scene.add(small_jar_group);
+
+        this.drawBigJarSurface()
+        const big_jar_group = new THREE.Group();
+        this.big_jar_meshes.forEach(element => {
+            big_jar_group.add(element);
+        });
+        big_jar_group.position.set(-27, -5, 12);
+        big_jar_group.scale.set(2, 2.1, 2);
+
+        this.app.scene.add(big_jar_group);
+
+
+
+        this.app.scene.traverse(function (object) {
+            if (object instanceof THREE.Mesh) {
+              object.castShadow = true;
+              object.receiveShadow = true;
+            }
+          })
+
+        // curve recomputation
+        this.recompute();
+
+    }
+
+    // Deletes the contents of the line if it exists and recreates them
+    recompute() {
+        if (this.cubicBezierCurve !== null) 
+            this.app.scene.remove(this.cubicBezierCurve)
+
+        if (this.small_jar_meshes !== null) {
+            for (let i=0; i<this.small_jar_meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.small_jar_meshes[i])
+            }
+            this.small_jar_meshes = [] // empty the array  
+        }
+        if (this.big_jar_meshes !== null) {
+            for (let i=0; i<this.big_jar_meshes.length; i++) {
+                // remove all meshes from the scene
+                this.app.scene.remove(this.big_jar_meshes[i])
+            }
+            this.big_jar_meshes = [] // empty the array  
+        }
+
+        this.initSpiralSpring()
+        this.drawJournalSurface()
+        this.drawSmallJarSurface()
+        this.drawBigJarSurface()
+
+
+    }
+
+    drawHull(position, points, rotation_x) {
+        const geometry = new THREE.BufferGeometry().setFromPoints( points );
+        let line = new THREE.Line( geometry, this.hullMaterial );
+
+        // set initial position
+        line.position.set(position.x,position.y,position.z)
+        line.rotation.x = rotation_x
+
+        this.app.scene.add( line );
+    }
     
     
     /**
@@ -1607,124 +1387,6 @@ class MyContents  {
         this.planeMaterial.shininess = this.planeShininess
     }
 
-
-
-
-
-    
-
-    
-    /**
-     * rebuilds the box mesh if required
-     * this method is called from the gui interface
-     */
-    rebuildBox() {
-        // remove boxMesh if exists
-        if (this.boxMesh !== undefined && this.boxMesh !== null) {  
-            this.app.scene.remove(this.boxMesh)
-        }
-        this.buildBox();
-        this.lastBoxEnabled = null
-    }
-    
-    /**
-     * updates the box mesh if required
-     * this method is called from the render method of the app
-     * updates are trigered by boxEnabled property changes
-     */
-    updateBoxIfRequired() {
-        if (this.boxEnabled !== this.lastBoxEnabled) {
-            this.lastBoxEnabled = this.boxEnabled
-            if (this.boxEnabled) {
-                this.app.scene.add(this.boxMesh)
-            }
-            else {
-                this.app.scene.remove(this.boxMesh)
-            }
-        }
-    }
-
-
-    rebuildCylinder() {
-        // remove cylinderMesh if exists
-        if (this.cylinderMesh !== undefined && this.cylinderMesh !== null) {  
-            this.app.scene.remove(this.cylinderMesh)
-        }
-        this.buildCylinder();
-        this.lastCylinderEnabled = null
-    }
-    
-    /**
-     * updates the box mesh if required
-     * this method is called from the render method of the app
-     * updates are trigered by boxEnabled property changes
-     */
-    updateCylinderIfRequired() {
-        if (this.cylinderEnabled !== this.lastCylinderEnabled) {
-            this.lastCylinderEnabled = this.cylinderEnabled
-            if (this.cylinderEnabled) {
-                this.app.scene.add(this.cylinderMesh)
-            }
-            else {
-                this.app.scene.remove(this.cylinderMesh)
-            }
-        }
-    }
-
-
-    rebuildCone() {
-        // remove cylinderMesh if exists
-        if (this.coneMesh !== undefined && this.coneMesh !== null) {  
-            this.app.scene.remove(this.coneMesh)
-        }
-        this.buildCone();
-        this.lastConeEnabled = null
-    }
-    
-    /**
-     * updates the box mesh if required
-     * this method is called from the render method of the app
-     * updates are trigered by boxEnabled property changes
-     */
-    updateConeIfRequired() {
-        if (this.coneEnabled !== this.lastConeEnabled) {
-            this.lastConeEnabled = this.coneEnabled
-            if (this.coneEnabled) {
-                this.app.scene.add(this.coneMesh)
-            }
-            else {
-                this.app.scene.remove(this.coneMesh)
-            }
-        }
-    }
-
-
-    rebuildPoly() {
-        // remove cylinderMesh if exists
-        if (this.polyMesh !== undefined && this.polyMesh !== null) {  
-            this.app.scene.remove(this.polyMesh)
-        }
-        this.buildPoly();
-        this.lastPolyEnabled = null
-    }
-    
-    /**
-     * updates the box mesh if required
-     * this method is called from the render method of the app
-     * updates are trigered by boxEnabled property changes
-     */
-    updatePolyIfRequired() {
-        if (this.polyEnabled !== this.lastPolyEnabled) {
-            this.lastPolyEnabled = this.polyEnabled
-            if (this.polyEnabled) {
-                this.app.scene.add(this.polyMesh)
-            }
-            else {
-                this.app.scene.remove(this.polyMesh)
-            }
-        }
-    }
-
     /**
      * updates the contents
      * this method is called from the render method of the app
@@ -1732,14 +1394,6 @@ class MyContents  {
      */
     update() {
         // check if box mesh needs to be updated
-
-        /*
-        this.updateBoxIfRequired()
-        this.updateCylinderIfRequired()
-        this.updateConeIfRequired()
-        this.updatePolyIfRequired()
-
-        */
 
  
     }
