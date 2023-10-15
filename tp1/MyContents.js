@@ -153,11 +153,11 @@ class MyContents  {
         this.windowMesh = new THREE.Mesh( window, windowMaterial ); 
         this.windowMesh.position.x = -0;
         this.windowMesh.position.y = 3;
-        this.windowMesh.position.z = -14.95;
+        this.windowMesh.position.z = -22.25;
 
         
         this.windowLight = new THREE.RectAreaLight(0Xff5349, 100, 12, 6)  // cant see anything
-        this.windowLight.position.set( 0, 0, -14.9 );
+        this.windowLight.position.set( 0, 0, -19.9 );
         this.windowLight.lookAt( 0, -5, 0 ); 
         
 
@@ -172,7 +172,7 @@ class MyContents  {
         this.windowFrame = this.buildFrame();
 
         this.windowFrame.scale.set(4, 11/7, 1)
-        this.windowFrame.position.set(0, 8, -14.75)
+        this.windowFrame.position.set(0, 8, -22.2)
 
     }
 
@@ -479,7 +479,7 @@ class MyContents  {
         this.picture1_group = new THREE.Group();
         this.picture1_group.add(this.buildFrame());
         this.picture1_group.add(this.picture1Mesh);
-        this.picture1_group.position.set( 4, 6, 14.8); 
+        this.picture1_group.position.set( 4, 6, 22.25); 
 
         let picture2 = new THREE.PlaneGeometry( 4, 6 );
         this.picture2Mesh = new THREE.Mesh( picture2, picture2Material ); 
@@ -489,7 +489,7 @@ class MyContents  {
         this.picture2_group = new THREE.Group();
         this.picture2_group.add(this.buildFrame());
         this.picture2_group.add(this.picture2Mesh);
-        this.picture2_group.position.set( -4, 6, 14.8);         
+        this.picture2_group.position.set( -4, 6, 22.25);         
 
     }
 
@@ -1307,7 +1307,7 @@ class MyContents  {
         wallgroup.add(this.frontWallMesh);
         wallgroup.add(this.leftWallMesh);
         wallgroup.add(this.floorMesh);
-        wallgroup.scale.set(2, 1, 1);
+        wallgroup.scale.set(2, 1, 1.5);
 
         wallgroup.receiveShadow = true;
 
