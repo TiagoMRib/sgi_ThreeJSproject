@@ -79,7 +79,7 @@ class MyContents  {
 
     buildBalloon() {
 
-        let sphereMaterial = this.materialsBuilder.build_MeshLambertMaterial2(0xffff77, true, 0.8);
+        let sphereMaterial = this.materialsBuilder.build_MeshLambertMaterial2(0xff0000, true, 0.8);
         
         let sphere = new THREE.SphereGeometry(2);
 
@@ -926,6 +926,41 @@ class MyContents  {
 
     }
 
+    buildPoleLamp()
+    {
+
+        let sphereMaterial = this.materialsBuilder.build_MeshPhongMaterial5(0xffff77, true, 0.8, 0xffff77);
+        
+        let sphere = new THREE.SphereGeometry(2);
+
+        let sphereMesh = new THREE.Mesh(sphere, sphereMaterial);
+        sphereMesh.position.y = 11
+
+        let poleMaterial = this.materialsBuilder.build_MeshPhongMaterial1(
+            "#61371f", "#000000", "#000000", 90);
+
+        let cil1 = new THREE.CylinderGeometry(0.5, 0.05, 14);
+        let cil1Mesh = new THREE.Mesh(cil1, poleMaterial);
+
+        cil1Mesh.position.y = 5.2
+        
+        let cil2 = new THREE.CylinderGeometry(2, 2, 0.2);
+        let cil2Mesh = new THREE.Mesh(cil2, poleMaterial);
+
+        cil1Mesh.position.y = 2
+
+        let lampLight = new THREE.PointLight( 0xffffff, 100, 10, 2 );
+        lampLight.position.y = 11
+
+        this.poleLamp = new THREE.Group();
+        this.poleLamp.add(sphereMesh);
+        this.poleLamp.add(cil1Mesh);
+        this.poleLamp.add(cil2Mesh);
+        this.poleLamp.add(lampLight);
+
+
+    }
+
 
     buildLight()
     {
@@ -1378,6 +1413,12 @@ class MyContents  {
 
         this.footballMesh.position.set(-23, -4, 0);
         this.app.scene.add(this.footballMesh);
+
+        this.buildPoleLamp();
+
+        this.poleLamp.position.set(-23,-5, 4);
+        this.app.scene.add(this.poleLamp);
+
 
 
 

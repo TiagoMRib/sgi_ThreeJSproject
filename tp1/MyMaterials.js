@@ -62,6 +62,15 @@ class MyMaterials {
         return MeshPhongMaterial;
     }
 
+    build_MeshPhongMaterial5(color, transparent, opacity, emissive) {
+        return new THREE.MeshPhongMaterial({
+            color: color,
+            transparent: transparent,
+            opacity: opacity,
+            emissive: emissive
+        });
+    }
+
 
     // -------------- build_MeshStandardMaterial ----------------
 
