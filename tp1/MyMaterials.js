@@ -9,12 +9,16 @@ class MyMaterials {
         // balloon material
         this.balloonMaterial = this.build_MeshLambertMaterial2(0xff0000, true, 0.8);
 
-        //jar material
+        //jar materials
         const jar_map = new THREE.TextureLoader().load( 'textures/jar_texture.jpg' );
         jar_map.wrapS = jar_map.wrapT = THREE.RepeatWrapping;
         jar_map.anisotropy = 16;
         jar_map.colorSpace = THREE.SRGBColorSpace;
         this.jar_material = this.build_MeshLambertMaterial4(jar_map, THREE.DoubleSide, false, 0.90);
+        const big_jar_texture = new THREE.TextureLoader().load( 'textures/big_jar_texture.jpg' );
+        big_jar_texture.wrapS = big_jar_texture.wrapT = THREE.MirroredRepeatWrapping;
+        big_jar_texture.colorSpace = THREE.SRGBColorSpace;
+        this.big_jar_material = this.build_MeshLambertMaterial4(big_jar_texture, THREE.DoubleSide, false, 0.90);
 
         // journal material
         const map = new THREE.TextureLoader().load( 'textures/journal.jpg' );
@@ -62,7 +66,7 @@ class MyMaterials {
         this.windowTexture.wrapT = THREE.RepeatWrapping;
         this.windowMaterial = this.build_MeshPhongMaterial2(
             0xFFFFFF, 0xFFFFFF, 0x000000, 10, this.windowTexture);
-        
+    
         // lamp material
         this.lampMaterial = this.build_MeshPhongMaterial3(
             "#B87333", "#FFD700", "#000000", 90, THREE.DoubleSide)

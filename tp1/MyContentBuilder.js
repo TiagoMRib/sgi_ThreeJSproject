@@ -49,7 +49,7 @@ class MyContentBuilder {
         this.lampLight.shadow.mapSize.width = this.mapSize;
         this.lampLight.shadow.mapSize.height = this.mapSize;
 
-        this.visual = new THREE.PointLight(0xffff00, 350, 5, 2);
+        this.visual = new THREE.PointLight(this.lightcolor, this.lightintensity, 5, 2);
         this.visual.position.set( 0, 22.5, 0);
 
                 
@@ -90,7 +90,7 @@ class MyContentBuilder {
         }
         const curve = new THREE.CatmullRomCurve3(points);
 
-        let lineMaterial = this.getLineMaterial(0xffffff);
+        let lineMaterial = this.getLineMaterial(0x808080);
         let geometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(50));
         let string = new THREE.Line( geometry, lineMaterial )
         string.position.set(0, -2, 0)
@@ -218,7 +218,7 @@ class MyContentBuilder {
         let position = new THREE.Vector3(-1.5, 0, 0);
     
         surfaceData = this.builder.build(controlPoints, orderU, orderV, this.samplesU, this.samplesV, this.materialsBuilder.jar_material);
-        mesh = new THREE.Mesh(surfaceData, this.materialsBuilder.jar_material);
+        mesh = new THREE.Mesh(surfaceData, this.materialsBuilder.big_jar_material);
         mesh.scale.set(1,1.3,1);
         mesh.position.set(position.x, position.y, position.z);
         this.big_jar_meshes.push(mesh);
@@ -227,7 +227,7 @@ class MyContentBuilder {
         // ----------------- 2nd side of jar 
 
         let position2 = new THREE.Vector3(1.5, 0, 0);
-        mesh = new THREE.Mesh(surfaceData, this.materialsBuilder.jar_material);
+        mesh = new THREE.Mesh(surfaceData, this.materialsBuilder.big_jar_material);
         mesh.rotation.y = Math.PI;  // Rotate to form a semi-sphere
         mesh.scale.set(1,1.3,1);
         mesh.position.set(position2.x, position2.y, position2.z);
@@ -237,7 +237,7 @@ class MyContentBuilder {
         this.big_jar_meshes.forEach(element => {
             big_jar_group.add(element);
         });
-        big_jar_group.position.set(-27, -5, 12);
+        big_jar_group.position.set(-27, -5, 18);
         big_jar_group.scale.set(2, 2.1, 2);
 
         return big_jar_group;

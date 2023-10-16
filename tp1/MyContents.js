@@ -146,12 +146,13 @@ class MyContents  {
     updateLightColor(color) {
         this.contentBuilder.lightcolor = color;
         this.contentBuilder.lampLight.color.set(color); // Update the light color
-        this.contentBuildervisual.color.set(color);
+        this.contentBuilder.visual.color.set(color);
     }
     
     updateLightIntensity(intensity) {
         this.contentBuilder.lightintensity = intensity;
         this.contentBuilder.lampLight.intensity = intensity; // Update the light intensity
+        this.contentBuilder.visual.intensity = intensity; // Update the light intensity
     }
 
 
