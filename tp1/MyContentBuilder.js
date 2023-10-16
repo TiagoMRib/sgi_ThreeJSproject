@@ -20,10 +20,7 @@ class MyContentBuilder {
         this.mapSize = 4094;
         this.lightcolor = 0xffffff;
         this.lightintensity = 350;
-
-        this.position = null;
-        this.points = null;
-        this.rotation_x = null;
+        this.power = 'On';
 
     }
 
@@ -425,8 +422,8 @@ class MyContentBuilder {
 
         let sphere = new THREE.SphereGeometry(2);
 
-        let sphereMesh = new THREE.Mesh(sphere, this.materialsBuilder.poleLampMaterial);
-        sphereMesh.position.y = 11
+        this.sphereLampMesh = new THREE.Mesh(sphere, this.materialsBuilder.poleLampMaterial);
+        this.sphereLampMesh.position.y = 11
 
         let cil1 = new THREE.CylinderGeometry(0.5, 0.05, 14);
         let cil1Mesh = new THREE.Mesh(cil1, this.materialsBuilder.poleMaterial);
@@ -438,14 +435,14 @@ class MyContentBuilder {
 
         cil1Mesh.position.y = 2
 
-        let lampLight = new THREE.PointLight( 0xffffff, 100, 10, 2 );
-        lampLight.position.y = 11
+        this.floorLampLight = new THREE.PointLight( 0xffffff, 100, 10, 2 );
+        this.floorLampLight.position.y = 11
 
         this.poleLamp = new THREE.Group();
-        this.poleLamp.add(sphereMesh);
+        this.poleLamp.add(this.sphereLampMesh);
         this.poleLamp.add(cil1Mesh);
         this.poleLamp.add(cil2Mesh);
-        this.poleLamp.add(lampLight);
+        this.poleLamp.add(this.floorLampLight);
 
         return this.poleLamp;
 

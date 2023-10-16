@@ -40,14 +40,22 @@ class MyGuiInterface  {
         lightFolder.add(lightdata, 'Intensity', 0, 1000).onChange( (value) => { this.contents.updateLightIntensity(value) } );
         lightFolder.open();
 
+        const floorlightdata = {
+            'Power': this.contents.power
+          };
+        const lightModes = ['On', 'Off'];
+
+        const floorlightFolder = this.datgui.addFolder('Floor Lamp');
+        const floorlightFolderController = floorlightFolder.add(floorlightdata, 'Power', lightModes);
+        floorlightFolderController.onChange((value) => { this.contents.changeLightPower(value) });
+        floorlightFolder.open();
+
 
         const textureData = {
             'Selected Texture': this.contents.selectedTexturee
           };
         const texturesModes = ['Beach', 'Desert', 'Tundra', 'City'];
 
-        // Set a default value for selectedTexture
-        // textureOptions.selectedTexture = 'texture1';
         const textureFolder = this.datgui.addFolder('Texture Options');
         const textureFolderController = textureFolder.add(textureData, 'Selected Texture', texturesModes);
         textureFolderController.onChange((value) => { this.contents.changeTexture(value) });

@@ -29,6 +29,7 @@ class MyContents  {
         // light attributes
         this.lightcolor = 0xffffff;
         this.lightintensity = 350;
+        this.power = 'On';
 
         // curve attributes
         this.builder = new MyNurbsBuilder()
@@ -159,32 +160,51 @@ class MyContents  {
     // window folder updates
     changeTexture(textureName) {
 
-        let path = null;
-        // Replace 'yourObject' with the actual variable representing your object
-        switch (textureName) {
-          case 'Beach':
-            path = 'textures/window.jpg'
-            break;
-          case 'Desert':
-            path = 'textures/window2.jpg'
-            break;
-          case 'Tundra':
-            path = 'textures/window3.jpg'
-            break;
-          case 'City':
-                path = 'textures/window4.jpg'
-                break;
-          default:
-            path = 'textures/window.jpg'
-            // Handle default case or do nothing
-        }
-        this.contentBuilder.windowTexture = new THREE.TextureLoader().load(path);
-
-        this.contentBuilder.windowMesh.material = this.materialsBuilder.build_MeshPhongMaterial2(
-            0xFFFFFF, 0xFFFFFF, 0x000000, 10, this.contentBuilder.windowTexture);
-        this.contentBuilder.windowMesh.material.needsUpdate = true;
-
+      let path = null;
+      // Replace 'yourObject' with the actual variable representing your object
+      switch (textureName) {
+        case 'Beach':
+          path = 'textures/window.jpg'
+          break;
+        case 'Desert':
+          path = 'textures/window2.jpg'
+          break;
+        case 'Tundra':
+          path = 'textures/window3.jpg'
+          break;
+        case 'City':
+              path = 'textures/window4.jpg'
+              break;
+        default:
+          path = 'textures/window.jpg'
+          // Handle default case or do nothing
       }
+      this.contentBuilder.windowTexture = new THREE.TextureLoader().load(path);
+
+      this.contentBuilder.windowMesh.material = this.materialsBuilder.build_MeshPhongMaterial2(
+          0xFFFFFF, 0xFFFFFF, 0x000000, 10, this.contentBuilder.windowTexture);
+      this.contentBuilder.windowMesh.material.needsUpdate = true;
+
+    }
+
+    changeLightPower(power) {
+      
+      this.contentBuilder.power = power;
+
+      if (power == 'On') {
+        this.contentBuilder.sphereLampMesh.material = this.materialsBuilder.build_MeshPhongMaterial5(
+          0xffff77, true, 0.8, 0xffff77);
+        this.contentBuilder.floorLampLight.intensity = 100;
+        
+      }
+      else {
+        this.contentBuilder.sphereLampMesh.material = this.materialsBuilder.build_MeshPhongMaterial5(
+          0xffff77, true, 0.8, 0x000000);
+        this.contentBuilder.floorLampLight.intensity = 0;
+      }
+      this.contentBuilder.sphereLampMesh.material.needsUpdate = true;
+
+    }
 
 
     /**
