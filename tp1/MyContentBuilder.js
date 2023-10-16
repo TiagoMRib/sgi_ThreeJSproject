@@ -235,6 +235,11 @@ class MyContentBuilder {
         this.big_jar_meshes.forEach(element => {
             big_jar_group.add(element);
         });
+
+
+        let decorPlants = this.buildDecorPlants();
+        big_jar_group.add(decorPlants);
+
         big_jar_group.position.set(27, -5, 18);
         big_jar_group.scale.set(2, 2.1, 2);
 
@@ -358,55 +363,112 @@ class MyContentBuilder {
         
     }
 
-    buildSpiralSpring() {
 
-        const numTurns = 10;     // Number of turns in the spiral
-        const height = 2.5;     // Height of the spiral
-        const radius = 0.4;     // Radius of the spiral
+    buildSpiral() {
 
-        // Create an array to store control points for the Bezier curves
-        const controlPoints = [];
+        let level = 0;     
+        const radius = 0.5;                 // Radius of the spiral
+        const max_height = 3;               // Height of the spiral
+        const numTurns = 10;                // Number of turns in the spiral
+        const height_inc = max_height/numTurns;
+        const points_inc = height_inc/4;
 
-        for (let i = 0; i <= numTurns * 4; i++) {
-            const t = i / (numTurns * 4);
-            const angle = t * (Math.PI * 2 * numTurns);  // Angle based on the number of turns
+        let controlPoints = []
 
-            // Parametric equations for a spiral with constant radius
-            const x = radius * Math.cos(angle);
-            const y = radius * Math.sin(angle);
-            const z = (height / numTurns) * t * numTurns; // calculated based on the height and the number of turns
+        while (level < max_height){
+            controlPoints.push(new THREE.Vector3(0,       level               , radius ));
+            controlPoints.push(new THREE.Vector3(-radius, level + points_inc  , 0      ));
+            controlPoints.push(new THREE.Vector3(0,       level + points_inc*2, -radius));
+            controlPoints.push(new THREE.Vector3(radius,  level + points_inc*3, 0      ));
 
-            controlPoints.push(new THREE.Vector3(x, y, z));
+            level = level + height_inc;
         }
 
-        let position = new THREE.Vector3(6,1,-3);
+
+        let position = new THREE.Vector3(4,1,0);
         
 
         // Create a geometry for the spiral using a CatmullRomCurve3
         const curve = new THREE.CatmullRomCurve3(controlPoints);
-        const sampledPoints = curve.getPoints(300);  // Get more points for smoother curve
+        const sampledPoints = curve.getPoints(500);  // Get more points for smoother curve
 
-        // Create a geometry and material for the spiral spring
-        const geometry = new THREE.BufferGeometry().setFromPoints(sampledPoints);
-        const material = this.getLineMaterial(0xff0000);
+        // Create a TubeGeometry using the CatmullCurve3
+        const tubeGeometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sampledPoints), 500, 0.02, 8, false);
 
         // Create the spiral spring object
-        const spiralSpringObj = new THREE.Line(geometry, material);
+        const spiralSpringMesh = new THREE.Mesh(tubeGeometry, this.materialsBuilder.springMaterial);
 
-        spiralSpringObj.position.set(position.x,position.y,position.z)
-        spiralSpringObj.rotation.y = -Math.PI /8
+        spiralSpringMesh.position.set(position.x,position.y,position.z)
+        spiralSpringMesh.rotation.x = -Math.PI/2;
+        spiralSpringMesh.rotation.z = -Math.PI/8;
 
-        // uncomment to see the helper
-        //this.drawHull(position, controlPoints, 0);
+        return spiralSpringMesh;
 
-        // Add the spiral spring object to the scene
-        //this.app.scene.add(spiralSpringObj);
+    }
+
+    buildDecorPlants() {
+
+        let level = 0;     
+        const radius = 0.1;                 // Radius of the spiral
+        const max_height = 7;               // Height of the spiral
+        const numTurns = 10;                // Number of turns in the spiral
+        const height_inc = max_height/numTurns;
+        const points_inc = height_inc/4;
+
+        let controlPoints = []
+
+        while (level < max_height){
+            controlPoints.push(new THREE.Vector3(0,       level               , radius ));
+            controlPoints.push(new THREE.Vector3(-radius, level + points_inc  , 0      ));
+            controlPoints.push(new THREE.Vector3(0,       level + points_inc*2, -radius));
+            controlPoints.push(new THREE.Vector3(radius,  level + points_inc*3, 0      ));
+
+            level = level + height_inc;
+        }
 
 
-        return spiralSpringObj;
+        // Create a geometry for the spiral using a CatmullRomCurve3
+        const curve = new THREE.CatmullRomCurve3(controlPoints);
+        const sampledPoints = curve.getPoints(500);  // Get more points for smoother curve
 
-        // plants TODO        
-    
+        // Create a TubeGeometry using the CatmullCurve3
+        const tubeGeometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sampledPoints), 500, 0.02, 8, false);
+
+        let decorPlantGroup = new THREE.Group();
+
+        let spiralSpringMesh1 = null;
+        let spiralSpringMesh2 = null;
+        let spiralSpringMesh3 = null;
+        let spiralSpringMesh4 = null;
+
+        // Create the spiral spring object
+        spiralSpringMesh1 = new THREE.Mesh(tubeGeometry, this.materialsBuilder.decorPlantsMaterial);
+        spiralSpringMesh1.rotation.x = -Math.PI/30;
+        spiralSpringMesh1.rotation.z = -Math.PI/30;
+        spiralSpringMesh1.position.set(-0.2, 0, 0.2);
+        decorPlantGroup.add(spiralSpringMesh1);
+
+        spiralSpringMesh2 = new THREE.Mesh(tubeGeometry, this.materialsBuilder.decorPlantsMaterial);
+        spiralSpringMesh2.rotation.x = Math.PI/30;
+        spiralSpringMesh2.rotation.z = Math.PI/30;
+        spiralSpringMesh2.position.set(0.2, 0, -0.2);
+        decorPlantGroup.add(spiralSpringMesh2);
+
+        spiralSpringMesh3 = new THREE.Mesh(tubeGeometry, this.materialsBuilder.decorPlantsMaterial);
+        spiralSpringMesh3.rotation.x = -Math.PI/30;
+        spiralSpringMesh3.rotation.z = Math.PI/30;
+        spiralSpringMesh3.position.set(0.2, 0, 0.2);
+        decorPlantGroup.add(spiralSpringMesh3);
+
+        spiralSpringMesh4 = new THREE.Mesh(tubeGeometry, this.materialsBuilder.decorPlantsMaterial);
+        spiralSpringMesh4.rotation.x = Math.PI/30;
+        spiralSpringMesh4.rotation.z = -Math.PI/30;
+        spiralSpringMesh4.position.set(-0.2, 0, -0.2);
+        decorPlantGroup.add(spiralSpringMesh4);
+
+
+        return decorPlantGroup;
+
     }
 
     buildLight() {
@@ -436,7 +498,7 @@ class MyContentBuilder {
         cil1Mesh.position.y = 2
 
         this.floorLampLight = new THREE.PointLight( 0xffffff, 100, 10, 2 );
-        this.floorLampLight.position.y = 11
+        this.floorLampLight.position.y = 11;
 
         this.poleLamp = new THREE.Group();
         this.poleLamp.add(this.sphereLampMesh);

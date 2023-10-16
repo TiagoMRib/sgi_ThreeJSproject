@@ -6,8 +6,12 @@ class MyMaterials {
 
         // INIT ALL THE MATERIALS
 
-        // balloon material
+        // balloon and Springs material
         this.balloonMaterial = this.build_MeshLambertMaterial2(0xff0000, true, 0.8);
+        this.springMaterial = this.build_MeshLambertMaterial2(0xff0000, true, 0.8);
+        this.decorPlantsMaterial = this.build_MeshLambertMaterial2(0x4E2C18, true, 0.8);
+
+
 
         //jar materials
         const jar_map = new THREE.TextureLoader().load( 'textures/jar_texture.jpg' );

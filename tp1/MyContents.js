@@ -69,8 +69,8 @@ class MyContents  {
       tableGroup.position.set(0, 0, 0);
       this.app.scene.add(tableGroup);
 
-      let spiralSpringObj = this.contentBuilder.buildSpiralSpring();
-      this.app.scene.add(spiralSpringObj);
+      let spiralObj = this.contentBuilder.buildSpiral();
+      this.app.scene.add(spiralObj);
 
       let journalMesh = this.contentBuilder.buildJournalSurface();
       this.app.scene.add(journalMesh);
