@@ -24,6 +24,7 @@ class MyContents  {
 
         // MATERIALSS
         this.materialsBuilder = new MyMaterials();
+        this.selectedTexturee = 'Beach';
 
         // light attributes
         this.lightcolor = 0xffffff;
@@ -47,7 +48,6 @@ class MyContents  {
           this.axis = new MyAxis(this)
           this.app.scene.add(this.axis)
       }*/
-
 
       // build light
       this.light = this.contentBuilder.buildLight();
@@ -162,16 +162,16 @@ class MyContents  {
         let path = null;
         // Replace 'yourObject' with the actual variable representing your object
         switch (textureName) {
-          case 'texture1':
+          case 'Beach':
             path = 'textures/window.jpg'
             break;
-          case 'texture2':
+          case 'Desert':
             path = 'textures/window2.jpg'
             break;
-          case 'texture3':
+          case 'Tundra':
             path = 'textures/window3.jpg'
             break;
-          case 'texture4':
+          case 'City':
                 path = 'textures/window4.jpg'
                 break;
           default:

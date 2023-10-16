@@ -23,7 +23,7 @@ class MyMaterials {
         this.bigJarMaterial = new THREE.MeshLambertMaterial({
             color: 0xdddbcc,
             side: THREE.DoubleSide,
-            emissive: "#000000", shininess: 30,
+            emissive: "#000000",
             map: this.bigJarTexture })
 
         let planeSizeU = 3;

@@ -40,21 +40,19 @@ class MyGuiInterface  {
         lightFolder.add(lightdata, 'Intensity', 0, 1000).onChange( (value) => { this.contents.updateLightIntensity(value) } );
         lightFolder.open();
 
-        this.datgui =  new GUI();
 
-
-        const textureOptions = {
-            'Beach': 'texture1',
-            'Desert': 'texture2',
-            'Tundra': 'texture3',
-            'City': 'texture4'
+        const textureData = {
+            'Selected Texture': this.contents.selectedTexturee
           };
+        const texturesModes = ['Beach', 'Desert', 'Tundra', 'City'];
 
         // Set a default value for selectedTexture
         // textureOptions.selectedTexture = 'texture1';
         const textureFolder = this.datgui.addFolder('Texture Options');
-        textureFolder.add(textureOptions, 'Selected Texture', textureOptions).onChange((value) => { this.contents.changeTexture(value)});
+        const textureFolderController = textureFolder.add(textureData, 'Selected Texture', texturesModes);
+        textureFolderController.onChange((value) => { this.contents.changeTexture(value) });
         textureFolder.open();
+
 
         const cameraFolder = this.datgui.addFolder('Camera')
         cameraFolder.add(this.app, 'activeCameraName', [ 'Perspective', 'Alt Perspective', 'Left', 'Right', 'Top', 'Front', 'Back' ] ).name("active camera");
