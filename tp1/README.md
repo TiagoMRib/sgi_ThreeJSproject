@@ -12,7 +12,7 @@
 
 - Interactive Spotlight above the scene to which the user can modify the color and intensity in the GUI
 - Interactive Window to which the user can change the landscape in the GUI
-- Interactive PointLight power On and Off, to which the user can change it state in the GUI
+- Interactive PointLight power On and Off in the lamp, to which the user can change it state in the GUI
  
 
 - Scene
