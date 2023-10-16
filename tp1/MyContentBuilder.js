@@ -498,7 +498,7 @@ class MyContentBuilder {
         cil1Mesh.position.y = 2
 
         this.floorLampLight = new THREE.PointLight( 0xffffff, 100, 10, 2 );
-        this.floorLampLight.position.y = 11
+        this.floorLampLight.position.y = 11;
 
         this.poleLamp = new THREE.Group();
         this.poleLamp.add(this.sphereLampMesh);
