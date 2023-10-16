@@ -40,6 +40,8 @@ class MyGuiInterface  {
         lightFolder.add(lightdata, 'Intensity', 0, 1000).onChange( (value) => { this.contents.updateLightIntensity(value) } );
         lightFolder.open();
 
+        this.datgui =  new GUI();
+
 
         const textureOptions = {
             'Beach': 'texture1',
@@ -48,10 +50,10 @@ class MyGuiInterface  {
             'City': 'texture4'
           };
 
-          // Set a default value for selectedTexture
-        textureOptions.selectedTexture = 'texture1';
+        // Set a default value for selectedTexture
+        // textureOptions.selectedTexture = 'texture1';
         const textureFolder = this.datgui.addFolder('Texture Options');
-        textureFolder.add(textureOptions, 'selectedTexture', textureOptions).onChange((value) => { this.contents.changeTexture(value)});
+        textureFolder.add(textureOptions, 'Selected Texture', textureOptions).onChange((value) => { this.contents.changeTexture(value)});
         textureFolder.open();
 
         const cameraFolder = this.datgui.addFolder('Camera')

@@ -15,10 +15,27 @@ class MyMaterials {
         jar_map.anisotropy = 16;
         jar_map.colorSpace = THREE.SRGBColorSpace;
         this.jar_material = this.build_MeshLambertMaterial4(jar_map, THREE.DoubleSide, false, 0.90);
-        const big_jar_texture = new THREE.TextureLoader().load( 'textures/big_jar_texture.jpg' );
-        big_jar_texture.wrapS = big_jar_texture.wrapT = THREE.MirroredRepeatWrapping;
-        big_jar_texture.colorSpace = THREE.SRGBColorSpace;
-        this.big_jar_material = this.build_MeshLambertMaterial4(big_jar_texture, THREE.DoubleSide, false, 0.90);
+        
+        this.bigJarTexture = new THREE.TextureLoader().load('textures/big_jar_texture.jpg');
+        this.bigJarTexture.wrapS = THREE.MirroredRepeatWrapping;
+        this.bigJarTexture.wrapT = THREE.MirroredRepeatWrapping;
+
+        this.bigJarMaterial = new THREE.MeshLambertMaterial({
+            color: 0xdddbcc,
+            side: THREE.DoubleSide,
+            emissive: "#000000", shininess: 30,
+            map: this.bigJarTexture })
+
+        let planeSizeU = 3;
+        let planeSizeV = 4;
+        let planeUVRate = planeSizeV / planeSizeU;
+
+        let bigJarTextureUVRate = 3000 / 3000; // image dimensions
+        let bigJarTextureRepeatU = 1;
+        let bigJarTextureRepeatV = bigJarTextureRepeatU * planeUVRate * bigJarTextureUVRate;
+
+        this.bigJarTexture.repeat.set(bigJarTextureRepeatU, bigJarTextureRepeatV );
+
 
         // journal material
         const map = new THREE.TextureLoader().load( 'textures/journal.jpg' );
