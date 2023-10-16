@@ -829,7 +829,7 @@ class MyContentBuilder {
 
     buildDoor() {
 
-        let door = new THREE.PlaneGeometry( 10, 20 );
+        let door = new THREE.BoxGeometry( 10, 20, 0.5 );
         this.doorMesh = new THREE.Mesh( door, this.materialsBuilder.doorMaterial ); // rightWallMaterial TBD
         this.doorMesh.rotation.y = -Math.PI / 2;
         this.doorMesh.position.x = 29.9;
