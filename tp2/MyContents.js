@@ -67,6 +67,27 @@ class MyContents  {
             let rectTest = this.builder.buildRectangle(xy1, xy2, parts_x, parts_y, this.defaultMaterial);
             this.app.scene.add(rectTest);
         }
+        if (child.subtype == "cylinder")
+        {
+            let base = child.representations[0].base;
+            let top = child.representations[0].top;
+            let height = child.representations[0].height;
+            let slices = child.representations[0].slices;
+            let stacks = child.representations[0].stacks;
+            let thetalength = child.representations[0].thetalength;
+            let thetastart = child.representations[0].thetastart;
+            let capsclose = child.representations[0].capsclose;
+
+        }
+        if (child.subtype == "box")
+        {
+            let xyz1 = child.representations[0].xy1
+            let xyz2 = child.representations[0].xy1
+            let parts_x = child.representations[0].parts_x
+            let parts_y = child.representations[0].parts_y
+            let parts_z = child.representations[0].parts_z
+
+        }
     }
 
     onAfterSceneLoadedAndBeforeRender(data) {
