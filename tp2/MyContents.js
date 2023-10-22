@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
+import {MyContentBuilder} from './MyContentBuilder.js';
 /**
  *  This class contains the contents of out application
  */
@@ -13,9 +14,15 @@ class MyContents  {
     constructor(app) {
         this.app = app
         this.axis = null
+        this.builder = new MyContentBuilder(this.app);
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-		this.reader.open("scenes/demo/demo.xml");		
+		this.reader.open("scenes/demo/demo.xml");
+
+        this.defaultMaterial = new THREE.MeshLambertMaterial({
+            color: 0xdddbcc,
+            emissive: "#000000" })
+
     }
 
     /**
@@ -41,6 +48,25 @@ class MyContents  {
 
     output(obj, indent = 0) {
         console.log("" + new Array(indent * 4).join(' ') + " - " + obj.type + " " + (obj.id !== undefined ? "'" + obj.id + "'" : ""))
+    }
+    
+    buildPrimitive(child)
+    {
+        if (child.subtype == "rectangle")
+        {
+
+            let xy1 = child.representations[0].xy1
+            let xy2 = child.representations[0].xy1
+            let parts_x = child.representations[0].parts_x
+            let parts_y = child.representations[0].parts_y
+            console.log("xy1 is:");
+            console.log(xy1);
+            console.log(xy2);
+            console.log(parts_x);
+            console.log(parts_y);
+            let rectTest = this.builder.buildRectangle(xy1, xy2, parts_x, parts_y, this.defaultMaterial);
+            this.app.scene.add(rectTest);
+        }
     }
 
     onAfterSceneLoadedAndBeforeRender(data) {
@@ -78,6 +104,13 @@ class MyContents  {
                     if (child.subtype === "nurbs") {
                         console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
                     }
+
+                    console.log("Child keys:");
+                    console.log(Object.keys(child)); 
+                    console.log(child.representations[0])
+                    this.buildPrimitive(child);
+
+                    
                 }
                 else {
                     this.output(child, 2)
