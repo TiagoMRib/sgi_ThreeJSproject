@@ -56,7 +56,7 @@ class MyContents  {
         {
 
             let xy1 = child.representations[0].xy1
-            let xy2 = child.representations[0].xy1
+            let xy2 = child.representations[0].xy2
             let parts_x = child.representations[0].parts_x
             let parts_y = child.representations[0].parts_y
             console.log("xy1 is:");
@@ -74,18 +74,24 @@ class MyContents  {
             let height = child.representations[0].height;
             let slices = child.representations[0].slices;
             let stacks = child.representations[0].stacks;
-            let thetalength = child.representations[0].thetalength;
             let thetastart = child.representations[0].thetastart;
+            let thetalength = child.representations[0].thetalength;
             let capsclose = child.representations[0].capsclose;
+
+            let cylTest = this.builder.buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, this.defaultMaterial);
+            this.app.scene.add(cylTest);
 
         }
         if (child.subtype == "box")
         {
-            let xyz1 = child.representations[0].xy1
-            let xyz2 = child.representations[0].xy1
+            let xyz1 = child.representations[0].xyz1
+            let xyz2 = child.representations[0].xyz2
             let parts_x = child.representations[0].parts_x
             let parts_y = child.representations[0].parts_y
             let parts_z = child.representations[0].parts_z
+
+            let boxTest = this.builder.buildRectangle(xyz1, xyz2, parts_x, parts_y, parts_z, this.defaultMaterial);
+            this.app.scene.add(boxTest);
 
         }
     }
