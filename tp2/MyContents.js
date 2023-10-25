@@ -23,6 +23,9 @@ class MyContents  {
             color: 0xdddbcc,
             emissive: "#000000" })
 
+		this.lightIds = ["spotlight", "pointlight", "directionallight"]
+        
+
     }
 
     /**
@@ -38,8 +41,8 @@ class MyContents  {
 
         
 
-        let ambLight = new THREE.AmbientLight(0x000000, 25);
-        this.app.scene.add(ambLight);
+        //let ambLight = new THREE.AmbientLight(0x000000, 25);
+        //this.app.scene.add(ambLight);
     }
 
     /**
@@ -50,8 +53,8 @@ class MyContents  {
         console.info("scene data loaded " + data + ". visit MySceneData javascript class to check contents for each data item.")
         this.onAfterSceneLoadedAndBeforeRender(data);
 
-        const backgroundColor = new THREE.Color(data.options.backgroundColor);
-        this.app.scene.background = backgroundColor;
+        //const backgroundColor = new THREE.Color(data.options.backgroundColor);
+        //this.app.scene.background = backgroundColor;
     }
 
     output(obj, indent = 0) {
@@ -103,7 +106,6 @@ class MyContents  {
     }
 
 
-
     nodeExplorer(node)
     {
         this.output(node, 1)
@@ -132,20 +134,25 @@ class MyContents  {
 
                 
             }
+            //else if (this.lightIds.includes(child.type)) {}
+
+            // dont know yet why this does not works
             else if (child.type === "pointlight") {
 
                 // ['id', 'color', 'position', 'enabled', 'intensity', 'distance', 'decay', 'castshadow', 'shadowfar', 'shadowmapsize', 'type', 'custom']
-
-                
-                let mesh = this.builder.buildPointlight(child.color, child.position, child.enabled, child.intensity, child.distance, child.decay, child.castshadow, child.shadowfar, child.shadowmapsize);
-                
         
-                nodeGroup.add(mesh)
+                const color = new THREE.Color(child.color.r, child.color.g, child.color.b);
+                
+                let pointLight = new THREE.PointLight(color, child.intensity, child.distance, child.decay)
+                pointLight.position.set(child.position[0], child.position[1], child.position[2]);
+
+                nodeGroup.add(pointLight)
                 
                 return nodeGroup;
 
 
             }
+
             else {
                 this.output(child, 2)
                 
@@ -201,6 +208,12 @@ class MyContents  {
             this.output(texture, 1)
         }
 
+        console.log("lights:")
+        for (var key in data.lights) {
+            let light = data.lights[key]
+            this.output(light, 1)
+        }
+
         console.log("materials:")
         for (var key in data.materials) {
             let material = data.materials[key]
@@ -218,6 +231,19 @@ class MyContents  {
         let rootGroup = new THREE.Group();
         for (var key in data.nodes) {
             let node = data.nodes[key]
+
+            // I only can add lights here (barbara)
+            for (let i=0; i< node.children.length; i++) {
+
+                let child = node.children[i]
+
+                if (child.id in data.lights){
+                    let light = this.builder.buildLight(child);
+                    this.app.scene.add( light );
+                    
+                }
+              
+            }
 
             console.log("Root node " + Object.keys(node))
 

@@ -100,12 +100,41 @@ class MyContentBuilder {
         return cylinderMesh;
     }
 
-    buildPointlight(color, position, enabled, intensity, distance, decay, castshadow, shadowfar, shadowmapsize)
-    {
+    /* light properties:
+        child.type, 
+        child.color, 
+        child.intensity, 
+        child.distance, 
+        child.decay, 
+        child.castshadow, 
+        child.position,
+        child.enabled,
+        child.shadowfar,
+        child.shadowmapsize
+    */
+    buildLight(child){
+        const color = new THREE.Color(child.color.r, child.color.g, child.color.b);
+        console.log("child.type...")
+        console.log(child.type)
 
-        let light = new THREE.PointLight(color, intensity, distance, decay);
-        return light;
+        if (child.type == "spotlight"){
+            let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, null, null, child.decay)
+            spotlight.position.set(child.position[0], child.position[1], child.position[2]);
+            return spotlight;               
+        }
+        else if (child.type == "pointlight"){
+            let pointLight = new THREE.PointLight(color, child.intensity, child.distance, child.decay)
+            pointLight.position.set(child.position[0], child.position[1], child.position[2]);
+
+            return pointLight;
+        }
+        else if (child.type == "directionallight"){
+            let directionallight = new THREE.DirectionalLight(color, child.intensity)
+            directionallight.position.set(child.position[0], child.position[1], child.position[2]);
+            return directionallight;
+        }
     }
+    
 
 
 }

@@ -804,7 +804,10 @@ class MyFileReader  {
 			if (child.nodeType == 1) {
 				const id = child.tagName;
 				if (lightIds.includes(id)) {
-					let lightObj = this.loadLight(child)					
+					let lightObj = this.loadLight(child)	
+					//console.log("-->lightObj:")
+					//console.log(this.data.lights)
+					this.data.addLight(lightObj) // to access lights in contents.js --> probably can't modify this file?!		
 					this.data.addChildToNode(nodeObj, lightObj)
 				}
 				else 
