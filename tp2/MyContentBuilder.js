@@ -100,6 +100,13 @@ class MyContentBuilder {
         return cylinderMesh;
     }
 
+    buildPointlight(color, position, enabled, intensity, distance, decay, castshadow, shadowfar, shadowmapsize)
+    {
+
+        let light = new THREE.PointLight(color, intensity, distance, decay);
+        return light;
+    }
+
 
 }
 

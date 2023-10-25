@@ -35,6 +35,11 @@ class MyContents  {
             this.axis = new MyAxis(this)
             this.app.scene.add(this.axis)
         }
+
+        
+
+        let ambLight = new THREE.AmbientLight(0x000000, 25);
+        this.app.scene.add(ambLight);
     }
 
     /**
@@ -44,6 +49,9 @@ class MyContents  {
     onSceneLoaded(data) {
         console.info("scene data loaded " + data + ". visit MySceneData javascript class to check contents for each data item.")
         this.onAfterSceneLoadedAndBeforeRender(data);
+
+        const backgroundColor = new THREE.Color(data.options.backgroundColor);
+        this.app.scene.background = backgroundColor;
     }
 
     output(obj, indent = 0) {
@@ -59,13 +67,9 @@ class MyContents  {
             let xy2 = child.representations[0].xy2
             let parts_x = child.representations[0].parts_x
             let parts_y = child.representations[0].parts_y
-            console.log("xy1 is:");
-            console.log(xy1);
-            console.log(xy2);
-            console.log(parts_x);
-            console.log(parts_y);
             let rectTest = this.builder.buildRectangle(xy1, xy2, parts_x, parts_y, this.defaultMaterial);
-            this.app.scene.add(rectTest);
+            return rectTest;
+            //this.app.scene.add(rectTest);
         }
         if (child.subtype == "cylinder")
         {
@@ -79,7 +83,8 @@ class MyContents  {
             let capsclose = child.representations[0].capsclose;
 
             let cylTest = this.builder.buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, this.defaultMaterial);
-            this.app.scene.add(cylTest);
+            return cylTest;
+            //this.app.scene.add(cylTest);
 
         }
         if (child.subtype == "box")
@@ -91,9 +96,97 @@ class MyContents  {
             let parts_z = child.representations[0].parts_z
 
             let boxTest = this.builder.buildRectangle(xyz1, xyz2, parts_x, parts_y, parts_z, this.defaultMaterial);
-            this.app.scene.add(boxTest);
+            return boxTest;
+            //this.app.scene.add(boxTest);
 
         }
+    }
+
+
+
+    nodeExplorer(node)
+    {
+        this.output(node, 1)
+
+        // Exploration of node;
+
+        let nodeGroup = new THREE.Group();
+
+        for (let i=0; i< node.children.length; i++) {
+            let child = node.children[i]
+            console.log("Type:" + child.type)
+            if (child.type === "primitive") {
+                console.log("" + new Array(2 * 4).join(' ') + " - " + child.type + " with "  + child.representations.length + " " + child.subtype + " representation(s)")
+                if (child.subtype === "nurbs") {
+                    console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
+                    return nodeGroup;
+                }
+
+                
+            
+                let mesh = this.buildPrimitive(child);
+
+                nodeGroup.add(mesh);
+
+                return nodeGroup;
+
+                
+            }
+            else if (child.type === "pointlight") {
+
+                // ['id', 'color', 'position', 'enabled', 'intensity', 'distance', 'decay', 'castshadow', 'shadowfar', 'shadowmapsize', 'type', 'custom']
+
+                
+                let mesh = this.builder.buildPointlight(child.color, child.position, child.enabled, child.intensity, child.distance, child.decay, child.castshadow, child.shadowfar, child.shadowmapsize);
+                
+        
+                nodeGroup.add(mesh)
+                
+                return nodeGroup;
+
+
+            }
+            else {
+                this.output(child, 2)
+                
+                let childGroup = this.nodeExplorer(child);
+                nodeGroup.add(childGroup);
+
+            }
+        }
+
+        if (node.transformations.length > 0)
+        {
+            console.log("Entrou aqui")
+            console.log(node.transformations)
+            for (let i=0; i< node.transformations.length; i++)
+            {
+                console.log(Object.keys(node.transformations[i]))
+                if (node.transformations[i].type === 'T')
+                {
+                    let [x, y, z] = node.transformations[i].translate;
+                    nodeGroup.translateX(x);
+                    nodeGroup.translateY(y);
+                    nodeGroup.translateZ(z);
+                }
+                if (node.transformations[i].type === 'S')
+                {
+                    let [x, y, z] = node.transformations[i].scale;
+                    nodeGroup.scale.set(x, y, z);
+                }
+                if (node.transformations[i].type === 'R')
+                {
+                    
+                    let [x, y, z] = node.transformations[i].rotation;
+                    nodeGroup.rotation.set(x, y, z);
+                }
+
+            }
+            
+        }
+
+        return nodeGroup;
+
     }
 
     onAfterSceneLoadedAndBeforeRender(data) {
@@ -121,29 +214,20 @@ class MyContents  {
         }
 
         console.log("nodes:")
+
+        let rootGroup = new THREE.Group();
         for (var key in data.nodes) {
             let node = data.nodes[key]
-            this.output(node, 1)
-            for (let i=0; i< node.children.length; i++) {
-                let child = node.children[i]
-                if (child.type === "primitive") {
-                    console.log("" + new Array(2 * 4).join(' ') + " - " + child.type + " with "  + child.representations.length + " " + child.subtype + " representation(s)")
-                    if (child.subtype === "nurbs") {
-                        console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
-                    }
 
-                    console.log("Child keys:");
-                    console.log(Object.keys(child)); 
-                    console.log(child.representations[0])
-                    this.buildPrimitive(child);
+            console.log("Root node " + Object.keys(node))
 
-                    
-                }
-                else {
-                    this.output(child, 2)
-                }
-            }
+            let group = this.nodeExplorer(node)
+            rootGroup.add(group);
+            
         }
+
+        this.app.scene.add(rootGroup);
+
     }
 
     update() {
