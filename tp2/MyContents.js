@@ -108,88 +108,69 @@ class MyContents  {
 
     nodeExplorer(node)
     {
-        this.output(node, 1)
+        //this.output(node, 1)
+
+        let transformation = node.transformation
+        if( transformation != undefined) console.log(">>",transformation)
+
 
         // Exploration of node;
 
         let nodeGroup = new THREE.Group();
 
         for (let i=0; i< node.children.length; i++) {
+            
             let child = node.children[i]
-            console.log("Type:" + child.type)
+            console.log("id:"+ child.id)
+
+            
             if (child.type === "primitive") {
                 console.log("" + new Array(2 * 4).join(' ') + " - " + child.type + " with "  + child.representations.length + " " + child.subtype + " representation(s)")
+                
                 if (child.subtype === "nurbs") {
                     console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
                     return nodeGroup;
                 }
 
                 
-            
                 let mesh = this.buildPrimitive(child);
+
+                for (let i=0; i< node.transformations.length; i++) {
+                    
+                    if (node.transformations[i].type === 'T') {
+                        let [x, y, z] = node.transformations[i].translate;
+                        mesh.position.set(x, y, z);
+                    }
+                    if (node.transformations[i].type === 'S') {
+                        let [x, y, z] = node.transformations[i].scale;
+                        mesh.scale.set(x, y, z);
+                    }
+                    if (node.transformations[i].type === 'R') {                        
+                        let [x, y, z] = node.transformations[i].rotation; // [0, 180, 0] - TODO
+                        mesh.rotation.set(x, y, z);
+                    }
+    
+                }
 
                 nodeGroup.add(mesh);
 
-                return nodeGroup;
-
-                
+                //return nodeGroup;
             }
-            //else if (this.lightIds.includes(child.type)) {}
-
-            // dont know yet why this does not works
-            else if (child.type === "pointlight") {
-
-                // ['id', 'color', 'position', 'enabled', 'intensity', 'distance', 'decay', 'castshadow', 'shadowfar', 'shadowmapsize', 'type', 'custom']
-        
-                const color = new THREE.Color(child.color.r, child.color.g, child.color.b);
+            else if (child.type == "pointlight" || child.type == "spotlight" || child.type == "directionallight"){
                 
-                let pointLight = new THREE.PointLight(color, child.intensity, child.distance, child.decay)
-                pointLight.position.set(child.position[0], child.position[1], child.position[2]);
+                let light = this.builder.buildLight(child);
+                nodeGroup.add(light);
 
-                nodeGroup.add(pointLight)
-                
-                return nodeGroup;
-
-
+                //return nodeGroup;                
             }
-
             else {
                 this.output(child, 2)
+                console.log(child.id )
                 
                 let childGroup = this.nodeExplorer(child);
                 nodeGroup.add(childGroup);
 
             }
-        }
-
-        if (node.transformations.length > 0)
-        {
-            console.log("Entrou aqui")
-            console.log(node.transformations)
-            for (let i=0; i< node.transformations.length; i++)
-            {
-                console.log(Object.keys(node.transformations[i]))
-                if (node.transformations[i].type === 'T')
-                {
-                    let [x, y, z] = node.transformations[i].translate;
-                    nodeGroup.translateX(x);
-                    nodeGroup.translateY(y);
-                    nodeGroup.translateZ(z);
-                }
-                if (node.transformations[i].type === 'S')
-                {
-                    let [x, y, z] = node.transformations[i].scale;
-                    nodeGroup.scale.set(x, y, z);
-                }
-                if (node.transformations[i].type === 'R')
-                {
-                    
-                    let [x, y, z] = node.transformations[i].rotation;
-                    nodeGroup.rotation.set(x, y, z);
-                }
-
-            }
-            
         }
 
         return nodeGroup;
@@ -230,20 +211,8 @@ class MyContents  {
 
         let rootGroup = new THREE.Group();
         for (var key in data.nodes) {
+
             let node = data.nodes[key]
-
-            // I only can add lights here (barbara)
-            for (let i=0; i< node.children.length; i++) {
-
-                let child = node.children[i]
-
-                if (child.id in data.lights){
-                    let light = this.builder.buildLight(child);
-                    this.app.scene.add( light );
-                    
-                }
-              
-            }
 
             console.log("Root node " + Object.keys(node))
 
