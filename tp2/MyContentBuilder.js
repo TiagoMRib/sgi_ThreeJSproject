@@ -73,7 +73,7 @@ class MyContentBuilder {
 
         let rectangleMesh = new THREE.Mesh(rectangle, material);
 
-        rectangleMesh.position.set(rect.position);
+        //rectangleMesh.position.set(rect.position);
 
         return rectangleMesh;
     }
@@ -85,7 +85,7 @@ class MyContentBuilder {
         let box = new THREE.BoxGeometry(b.width, b.height, b_depth, parts_x, parts_y, parts_z);
 
         let boxMesh = new THREE.Mesh(box, material);
-        boxMesh.position.set(b.position);
+        //boxMesh.position.set(b.position);
 
         return boxMesh;
     }

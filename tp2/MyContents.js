@@ -53,8 +53,8 @@ class MyContents  {
         console.info("scene data loaded " + data + ". visit MySceneData javascript class to check contents for each data item.")
         this.onAfterSceneLoadedAndBeforeRender(data);
 
-        //const backgroundColor = new THREE.Color(data.options.backgroundColor);
-        //this.app.scene.background = backgroundColor;
+        const backgroundColor = new THREE.Color(data.options.backgroundColor);
+        this.app.scene.background = backgroundColor;
     }
 
     output(obj, indent = 0) {
@@ -110,8 +110,8 @@ class MyContents  {
     {
         //this.output(node, 1)
 
-        let transformation = node.transformation
-        if( transformation != undefined) console.log(">>",transformation)
+        //let transformation = node.transformation
+        //if( transformation != undefined) console.log(">>",transformation)
 
 
         // Exploration of node;
@@ -135,23 +135,6 @@ class MyContents  {
                 
                 let mesh = this.buildPrimitive(child);
 
-                for (let i=0; i< node.transformations.length; i++) {
-                    
-                    if (node.transformations[i].type === 'T') {
-                        let [x, y, z] = node.transformations[i].translate;
-                        mesh.position.set(x, y, z);
-                    }
-                    if (node.transformations[i].type === 'S') {
-                        let [x, y, z] = node.transformations[i].scale;
-                        mesh.scale.set(x, y, z);
-                    }
-                    if (node.transformations[i].type === 'R') {                        
-                        let [x, y, z] = node.transformations[i].rotation; // [0, 180, 0] - TODO
-                        mesh.rotation.set(x, y, z);
-                    }
-    
-                }
-
                 nodeGroup.add(mesh);
 
                 //return nodeGroup;
@@ -164,6 +147,7 @@ class MyContents  {
                 //return nodeGroup;                
             }
             else {
+                console.log("Its a node")
                 this.output(child, 2)
                 console.log(child.id )
                 
@@ -171,6 +155,52 @@ class MyContents  {
                 nodeGroup.add(childGroup);
 
             }
+
+            
+        }
+
+        console.log("Transformations:" + node.transformations.length)
+
+        for (let i=0; i< node.transformations.length; i++) {
+            console.log(node.transformations[i].type)
+            
+            if (node.transformations[i].type === 'T') {
+                let [x, y, z] = node.transformations[i].translate;
+                console.log("Traslation:")
+                console.log(x)
+                console.log(y)
+                console.log(z)
+                //nodeGroup.position.set(x, y, z);
+
+                nodeGroup.translateX(x);
+                nodeGroup.translateY(y);
+                nodeGroup.translateZ(z);
+            }
+            if (node.transformations[i].type === 'S') {
+                let [x, y, z] = node.transformations[i].scale;
+                console.log("Scale:")
+                console.log(x)
+                console.log(y)
+                console.log(z)
+                //nodeGroup.scale.set(x, y, z);
+
+                nodeGroup.scale.setX(x);
+                nodeGroup.scale.setY(y);
+                nodeGroup.scale.setZ(z);
+            }
+            if (node.transformations[i].type === 'R') {                        
+                let [x, y, z] = node.transformations[i].rotation; // [0, 180, 0] - TODO
+                console.log("Rotation:")
+                console.log(x)
+                console.log(y)
+                console.log(z)
+                //nodeGroup.rotation.set(x, y, z);
+
+                nodeGroup.rotateX(x);
+                nodeGroup.rotateY(y);
+                nodeGroup.rotateZ(z);
+            }
+
         }
 
         return nodeGroup;
@@ -210,6 +240,7 @@ class MyContents  {
         console.log("nodes:")
 
         let rootGroup = new THREE.Group();
+        console.log("Data " + Object.keys(data))
         for (var key in data.nodes) {
 
             let node = data.nodes[key]
