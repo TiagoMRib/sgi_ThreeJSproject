@@ -154,6 +154,29 @@ class MyContentBuilder {
         }
     }
 
+    logMaterialDetails(material, texture) { // debug helper
+        console.log('Material Information for:');
+        console.log('Material id:', material.id);
+        console.log('Color:', material.color);
+        console.log('Shininess:', material.shininess);
+        console.log('Specular:', material.specular);
+        console.log('Emissive:', material.emissive);
+        console.log('texlength_s:', material.texlength_s);
+        console.log('texlength_t:', material.texlength_t);
+    
+        if (texture) {
+            console.log('Texture Information:');
+            console.log('Texture id:', texture.id);
+            console.log('Texture filepath:', texture.filepath);
+            console.log('Texture isVideo:', texture.isVideo);
+            console.log('Texture magFilter:', texture.magFilter);
+            console.log('Texture minFilter:', texture.minFilter);
+            console.log('Texture mipmaps:', texture.mipmaps);
+            console.log('Texture anisotropy:', texture.anisotropy);
+            console.log('Texture type:', texture.type);
+        }
+    }
+
     buildMaterial(material, texture){
 
         //Material: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
@@ -162,6 +185,10 @@ class MyContentBuilder {
         if (!material || !material.color) {
             console.error("Invalid or missing material properties.");
             return null;
+        }
+
+        if (material.id === 'rightWallApp') {
+            this.logMaterialDetails(material, texture);
         }
     
         
@@ -185,15 +212,17 @@ class MyContentBuilder {
     
         if (texture) {
             const textureTHREE = new THREE.TextureLoader().load(texture.filepath);
-    
+        
             // Additional texture-related properties
             textureTHREE.anisotropy = texture.anisotropy || 1;
             textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
             textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
             textureTHREE.mipmaps = texture.mipmaps || true;
-            textureTHREE.wrapS = texture.wrapS || THREE.RepeatWrapping;
-            textureTHREE.wrapT = texture.wrapT || THREE.RepeatWrapping;
-    
+        
+            // Assign custom properties to the texture object
+            const customTexture = texture.custom || {};
+            Object.assign(textureTHREE, customTexture);
+        
             materialParams.map = textureTHREE;
         }
     
