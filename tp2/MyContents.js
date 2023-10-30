@@ -24,6 +24,8 @@ class MyContents  {
             emissive: "#000000" })
 
 		this.lightIds = ["spotlight", "pointlight", "directionallight"]
+        this.materials = null;
+        this.textures = null;
         
 
     }
@@ -61,7 +63,7 @@ class MyContents  {
         console.log("" + new Array(indent * 4).join(' ') + " - " + obj.type + " " + (obj.id !== undefined ? "'" + obj.id + "'" : ""))
     }
     
-    buildPrimitive(child)
+    buildPrimitive(child, material)
     {
         if (child.subtype == "rectangle")
         {
@@ -70,7 +72,7 @@ class MyContents  {
             let xy2 = child.representations[0].xy2
             let parts_x = child.representations[0].parts_x
             let parts_y = child.representations[0].parts_y
-            let rectTest = this.builder.buildRectangle(xy1, xy2, parts_x, parts_y, this.defaultMaterial);
+            let rectTest = this.builder.buildRectangle(xy1, xy2, parts_x, parts_y, material);
             return rectTest;
             //this.app.scene.add(rectTest);
         }
@@ -85,7 +87,7 @@ class MyContents  {
             let thetalength = child.representations[0].thetalength;
             let capsclose = child.representations[0].capsclose;
 
-            let cylTest = this.builder.buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, this.defaultMaterial);
+            let cylTest = this.builder.buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, material);
             return cylTest;
             //this.app.scene.add(cylTest);
 
@@ -98,22 +100,64 @@ class MyContents  {
             let parts_y = child.representations[0].parts_y
             let parts_z = child.representations[0].parts_z
 
-            let boxTest = this.builder.buildRectangle(xyz1, xyz2, parts_x, parts_y, parts_z, this.defaultMaterial);
+            let boxTest = this.builder.buildRectangle(xyz1, xyz2, parts_x, parts_y, parts_z, material);
             return boxTest;
             //this.app.scene.add(boxTest);
 
         }
     }
 
+    getMaterial(materialId) {
+        let object_material = null;
+        let object_texture = null;
+    
+        const materialArray = Object.values(this.materials);
+    
+        for (const material of materialArray) {
+            if (material.id == materialId) {
+                object_material = material;
+                break;
+            }
+        }
+    
+        if (object_material && object_material.textureref != null) {
 
-    nodeExplorer(node)
+            const textureArray = Object.values(this.textures);
+    
+            for (const texture of textureArray) {
+                if (texture.id == object_material.textureref) {
+                    object_texture = texture;
+                    break;
+                }
+            }
+        }
+
+        if (object_material == null) {
+            console.log("Material not found. Using default material.");
+            object_material = this.defaultMaterial;
+        }
+    
+        return this.builder.buildMaterial(object_material, object_texture);
+    }
+    
+
+
+    nodeExplorer(node, fatherMaterial = this.defaultMaterial)
     {
         //this.output(node, 1)
 
         //let transformation = node.transformation
         //if( transformation != undefined) console.log(">>",transformation)
 
-        console.log("Node keys: " + Object.keys(node))
+        let material;
+
+        if (node.materialIds !== undefined && node.materialIds !== null && node.materialIds.length > 0) {
+            // If node.material is defined, use it
+            material = this.getMaterial(node.materialIds);
+        } else {
+            // If node.material is null or undefined, use fatherMaterial
+            material = fatherMaterial;
+        }
 
 
         // Exploration of node;
@@ -123,7 +167,6 @@ class MyContents  {
         for (let i=0; i< node.children.length; i++) {
             
             let child = node.children[i]
-            console.log("id:"+ child.id)
 
             
             if (child.type === "primitive") {
@@ -135,7 +178,7 @@ class MyContents  {
                 }
 
                 
-                let mesh = this.buildPrimitive(child);
+                let mesh = this.buildPrimitive(child, material);
 
                 nodeGroup.add(mesh);
 
@@ -149,11 +192,8 @@ class MyContents  {
                 //return nodeGroup;                
             }
             else {
-                console.log("Its a node")
-                this.output(child, 2)
-                console.log(child.id )
                 
-                let childGroup = this.nodeExplorer(child);
+                let childGroup = this.nodeExplorer(child, material);
                 nodeGroup.add(childGroup);
 
             }
@@ -161,17 +201,11 @@ class MyContents  {
             
         }
 
-        console.log("Transformations:" + node.transformations.length)
 
         for (let i=0; i< node.transformations.length; i++) {
-            console.log(node.transformations[i].type)
             
             if (node.transformations[i].type === 'T') {
                 let [x, y, z] = node.transformations[i].translate;
-                console.log("Traslation:")
-                console.log(x)
-                console.log(y)
-                console.log(z)
                 //nodeGroup.position.set(x, y, z);
 
                 nodeGroup.translateX(x);
@@ -180,10 +214,6 @@ class MyContents  {
             }
             if (node.transformations[i].type === 'S') {
                 let [x, y, z] = node.transformations[i].scale;
-                console.log("Scale:")
-                console.log(x)
-                console.log(y)
-                console.log(z)
                 //nodeGroup.scale.set(x, y, z);
 
                 nodeGroup.scale.setX(x);
@@ -192,10 +222,6 @@ class MyContents  {
             }
             if (node.transformations[i].type === 'R') {                        
                 let [x, y, z] = node.transformations[i].rotation; // [0, 180, 0] - TODO
-                console.log("Rotation:")
-                console.log(x)
-                console.log(y)
-                console.log(z)
                 //nodeGroup.rotation.set(x, y, z);
 
                 nodeGroup.rotateX(x);
@@ -218,10 +244,11 @@ class MyContents  {
         console.log("textures:")
         for (var key in data.textures) {
             let texture = data.textures[key]
-            console.log("Texture: " + texture.id)
-            console.log("Texture: " + Object.keys(texture))
+            // Texture keys: id,filepath,isVideo,magFilter,minFilter,mipmaps,anisotropy,type,custom
             this.output(texture, 1)
         }
+
+        this.textures = data.textures;
 
         console.log("lights:")
         for (var key in data.lights) {
@@ -232,10 +259,12 @@ class MyContents  {
         console.log("materials:")
         for (var key in data.materials) {
             let material = data.materials[key]
-            console.log("materal: " + material.id)
-            console.log("material: " + Object.keys(material))
+            //Material keys: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
+            
             this.output(material, 1)
         }
+
+        this.materials = data.materials;
 
         console.log("cameras:")
         for (var key in data.cameras) {
@@ -251,8 +280,6 @@ class MyContents  {
 
             let node = data.nodes[key]
 
-            console.log("Root node " + Object.keys(node))
-            console.log("Root node mat" + node.materialIds)
 
             let group = this.nodeExplorer(node)
             rootGroup.add(group);

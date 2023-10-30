@@ -93,6 +93,7 @@ class MyContentBuilder {
     buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, material){
 
 
+
         let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, capsclose, thetastart, thetalength);
 
         let cylinderMesh = new THREE.Mesh(cylinder, material);
@@ -114,8 +115,6 @@ class MyContentBuilder {
     */
     buildLight(child){
         const color = new THREE.Color(child.color.r, child.color.g, child.color.b);
-        console.log("child.type...")
-        console.log(child.type)
 
         if (child.type == "spotlight"){
             let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, null, null, child.decay)
@@ -133,6 +132,90 @@ class MyContentBuilder {
             directionallight.position.set(child.position[0], child.position[1], child.position[2]);
             return directionallight;
         }
+    }
+
+    getTextureFilterConstant(filterString) {
+        switch (filterString) {
+            case 'NearestFilter':
+                return THREE.NearestFilter;
+            case 'LinearFilter':
+                return THREE.LinearFilter;
+            case 'NearestMipmapNearestFilter':
+                return THREE.NearestMipmapNearestFilter;
+            case 'LinearMipmapNearestFilter':
+                return THREE.LinearMipmapNearestFilter;
+            case 'NearestMipmapLinearFilter':
+                return THREE.NearestMipmapLinearFilter;
+            case 'LinearMipmapLinearFilter':
+                return THREE.LinearMipmapLinearFilter;
+            default:
+                console.warn('Unrecognized texture filter:', filterString);
+                return THREE.LinearFilter; // Default to a valid filter
+        }
+    }
+
+    buildMaterial(material, texture){
+
+        //Material: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
+        //Texture: id,filepath,isVideo,magFilter,minFilter,mipmaps,anisotropy,type,custom
+
+        if (!material || !material.color) {
+            console.error("Invalid or missing material properties.");
+            return null;
+        }
+    
+        
+        if (material.shininess === undefined) {
+            material.shininess = 0;
+        }
+        if (material.specular === undefined) {
+            material.specular = 0xffffff;
+        }
+    
+        
+        const customProperties = material.custom || {};
+    
+        
+        const materialParams = {
+            color: material.color,
+            shininess: material.shininess,
+            specular: material.specular,
+            emissive: material.emissive,
+        };
+    
+        if (texture) {
+            const textureTHREE = new THREE.TextureLoader().load(texture.filepath);
+    
+            // Additional texture-related properties
+            textureTHREE.anisotropy = texture.anisotropy || 1;
+            textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
+            textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
+            textureTHREE.mipmaps = texture.mipmaps || true;
+            textureTHREE.wrapS = texture.wrapS || THREE.RepeatWrapping;
+            textureTHREE.wrapT = texture.wrapT || THREE.RepeatWrapping;
+    
+            materialParams.map = textureTHREE;
+        }
+    
+        if (material.twosided !== undefined) {
+            materialParams.side = material.twosided ? THREE.DoubleSide : THREE.FrontSide;
+        }
+        if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
+            if (materialParams.map) {
+                materialParams.map.repeat.set(material.texlength_s, material.texlength_t);
+            }
+        }
+    
+        if (material.bump_ref !== null && material.bump_ref !== undefined) {
+            const bumpMapTHREE = new THREE.TextureLoader().load(material.bump_ref);
+            materialParams.bumpMap = bumpMapTHREE;
+            materialParams.bumpScale = material.bump_scale || 1;
+        }
+    
+        
+        Object.assign(materialParams, customProperties);
+    
+        return new THREE.MeshPhongMaterial(materialParams);
     }
     
 
