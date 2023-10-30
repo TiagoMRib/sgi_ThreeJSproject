@@ -113,6 +113,8 @@ class MyContents  {
         //let transformation = node.transformation
         //if( transformation != undefined) console.log(">>",transformation)
 
+        console.log("Node keys: " + Object.keys(node))
+
 
         // Exploration of node;
 
@@ -216,6 +218,8 @@ class MyContents  {
         console.log("textures:")
         for (var key in data.textures) {
             let texture = data.textures[key]
+            console.log("Texture: " + texture.id)
+            console.log("Texture: " + Object.keys(texture))
             this.output(texture, 1)
         }
 
@@ -228,6 +232,8 @@ class MyContents  {
         console.log("materials:")
         for (var key in data.materials) {
             let material = data.materials[key]
+            console.log("materal: " + material.id)
+            console.log("material: " + Object.keys(material))
             this.output(material, 1)
         }
 
@@ -246,6 +252,7 @@ class MyContents  {
             let node = data.nodes[key]
 
             console.log("Root node " + Object.keys(node))
+            console.log("Root node mat" + node.materialIds)
 
             let group = this.nodeExplorer(node)
             rootGroup.add(group);
