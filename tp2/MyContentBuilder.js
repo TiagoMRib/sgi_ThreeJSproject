@@ -163,6 +163,7 @@ class MyContentBuilder {
         console.log('Emissive:', material.emissive);
         console.log('texlength_s:', material.texlength_s);
         console.log('texlength_t:', material.texlength_t);
+        console.log('Custom:', material.custom);
     
         if (texture) {
             console.log('Texture Information:');
@@ -174,6 +175,7 @@ class MyContentBuilder {
             console.log('Texture mipmaps:', texture.mipmaps);
             console.log('Texture anisotropy:', texture.anisotropy);
             console.log('Texture type:', texture.type);
+            console.log('Custom:', texture.custom);
         }
     }
 
@@ -188,6 +190,9 @@ class MyContentBuilder {
         }
 
         if (material.id === 'rightWallApp') {
+            this.logMaterialDetails(material, texture);
+        }
+        if (material.id === 'tableApp') {
             this.logMaterialDetails(material, texture);
         }
     
@@ -218,6 +223,7 @@ class MyContentBuilder {
             textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
             textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
             textureTHREE.mipmaps = texture.mipmaps || true;
+
         
             // Assign custom properties to the texture object
             const customTexture = texture.custom || {};
