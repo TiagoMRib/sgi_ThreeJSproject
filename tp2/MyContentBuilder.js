@@ -73,7 +73,7 @@ class MyContentBuilder {
 
         let rectangleMesh = new THREE.Mesh(rectangle, material);
 
-        //rectangleMesh.position.set(rect.position);
+        rectangleMesh.position.set(rect.position.x, rect.position.y, 0);
 
         return rectangleMesh;
     }
@@ -85,7 +85,7 @@ class MyContentBuilder {
         let box = new THREE.BoxGeometry(b.width, b.height, b_depth, parts_x, parts_y, parts_z);
 
         let boxMesh = new THREE.Mesh(box, material);
-        //boxMesh.position.set(b.position);
+        boxMesh.position.set(b.position.x, b.position.y, b.position.z);
 
         return boxMesh;
     }
@@ -224,6 +224,14 @@ class MyContentBuilder {
             textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
             textureTHREE.mipmaps = texture.mipmaps || true;
 
+            if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
+
+                    console.log("Warning here")
+                    
+                    textureTHREE.wrapS = material.texlength_s;
+                    textureTHREE.wrapT = material.texlength_t;
+
+            }
         
             // Assign custom properties to the texture object
             const customTexture = texture.custom || {};
@@ -235,11 +243,12 @@ class MyContentBuilder {
         if (material.twosided !== undefined) {
             materialParams.side = material.twosided ? THREE.DoubleSide : THREE.FrontSide;
         }
-        if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
+        /* if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
             if (materialParams.map) {
+                
                 materialParams.map.repeat.set(material.texlength_s, material.texlength_t);
             }
-        }
+        } */
     
         if (material.bump_ref !== null && material.bump_ref !== undefined) {
             const bumpMapTHREE = new THREE.TextureLoader().load(material.bump_ref);

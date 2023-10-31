@@ -158,18 +158,18 @@ class MyContents  {
 
 
         // Exploration of node;
-        console.log("exploration of node -> " + node.id)
+        //console.log("exploration of node -> " + node.id)
 
         let nodeGroup = new THREE.Group();
 
         for (let i=0; i< node.children.length; i++) {
             
             let child = node.children[i]
-            if (child.id == undefined){
+            /*if (child.id == undefined){
                 console.log("type:"+ child.type)
             }else {
                 console.log("id:"+ child.id)
-            }
+            }*/
 
             
             if (child.type === "primitive") {
@@ -183,38 +183,7 @@ class MyContents  {
 
                     let mesh = this.buildPrimitive(child, material);
 
-                    //console.log(" --- primitive parent node:")
-                    //console.log(node)
-    
-                    /*if (node.transformations.length > 0) {
-                        console.log("     [transformation to primitive] ")
-                    }*/
                     
-    
-                    for (let i=0; i< node.transformations.length; i++) {
-                        console.log(node.transformations[i])
-                
-                        if (node.transformations[i].type === 'T') {
-                            let [x, y, z] = node.transformations[i].translate;
-                            mesh.position.x += x;
-                            mesh.position.y += y;
-                            mesh.position.z += z;
-                        }
-                        if (node.transformations[i].type === 'S') {
-                            let [x, y, z] = node.transformations[i].scale;
-    
-                            mesh.scale.setX(x);
-                            mesh.scale.setY(y);
-                            mesh.scale.setZ(z);
-                        }
-                        if (node.transformations[i].type === 'R') {                        
-                            let [x, y, z] = node.transformations[i].rotation; 
-                            mesh.rotation.x = x * (Math.PI / 180); // degreesToRadians
-                            mesh.rotation.y = y * (Math.PI / 180);
-                            mesh.rotation.z = z * (Math.PI / 180);
-                        }
-                    }
-
                     nodeGroup.add(mesh);
 
                 }
@@ -238,34 +207,49 @@ class MyContents  {
                     console.log(node)
                 }*/
 
-                for (let i=0; i< node.transformations.length; i++) {
-                    console.log(node.transformations[i])
-            
-                    if (node.transformations[i].type === 'T') {
-                        let [x, y, z] = node.transformations[i].translate;
-                        childGroup.position.x += x;
-                        childGroup.position.y += y;
-                        childGroup.position.z += z;
-                    }
-                    if (node.transformations[i].type === 'S') {
-                        let [x, y, z] = node.transformations[i].scale;
 
-                        childGroup.scale.setX(x);
-                        childGroup.scale.setY(y);
-                        childGroup.scale.setZ(z);
-                    }
-                    if (node.transformations[i].type === 'R') {                        
-                        let [x, y, z] = node.transformations[i].rotation; 
-                        childGroup.rotation.x = x * (Math.PI / 180); // degreesToRadians
-                        childGroup.rotation.y = y * (Math.PI / 180);
-                        childGroup.rotation.z = z * (Math.PI / 180);
-                    }
-                }
 
                 nodeGroup.add(childGroup);
 
             }
             
+        }
+
+        console.log("Transforming node " + node.id)
+        for (let i=0; i< node.transformations.length; i++) {
+            console.log(node.transformations[i])
+    
+            if (node.transformations[i].type === 'T') {
+                let [x, y, z] = node.transformations[i].translate;
+                nodeGroup.position.x += x;
+                nodeGroup.position.y += y;
+                nodeGroup.position.z += z;
+
+                console.log("add x: " + x)
+                console.log("add y: " + y)
+                console.log("add z: " + z)
+
+                console.log("nodeGroup.position.x: " + nodeGroup.position.x)
+                console.log("nodeGroup.position.y: " + nodeGroup.position.y)
+                console.log("nodeGroup.position.z: " + nodeGroup.position.z)
+            }
+            if (node.transformations[i].type === 'S') {
+                let [x, y, z] = node.transformations[i].scale;
+
+                //nodeGroup.scale.setX(x);
+                //nodeGroup.scale.setY(y);
+                //nodeGroup.scale.setZ(z);
+
+                nodeGroup.scale.x *= x;
+                nodeGroup.scale.y *= y;
+                nodeGroup.scale.z *= z;
+            }
+            if (node.transformations[i].type === 'R') {                        
+                let [x, y, z] = node.transformations[i].rotation; 
+                nodeGroup.rotation.x = x * (Math.PI / 180); // degreesToRadians
+                nodeGroup.rotation.y = y * (Math.PI / 180);
+                nodeGroup.rotation.z = z * (Math.PI / 180);
+            }
         }
 
         return nodeGroup;
@@ -293,7 +277,7 @@ class MyContents  {
             this.output(light, 1)
         }
 
-        console.log("materials:")
+        //console.log("materials:")
         for (var key in data.materials) {
             let material = data.materials[key]
             //Material keys: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
