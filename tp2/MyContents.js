@@ -145,11 +145,7 @@ class MyContents  {
 
     nodeExplorer(node, fatherMaterial = this.defaultMaterial)
     {
-        //this.output(node, 1)
-
-        //let transformation = node.transformation
-        //if( transformation != undefined) console.log(">>",transformation)
-
+        
         let material;
 
         if (node.materialIds !== undefined && node.materialIds !== null && node.materialIds.length > 0) {
@@ -162,26 +158,67 @@ class MyContents  {
 
 
         // Exploration of node;
+        console.log("exploration of node -> " + node.id)
 
         let nodeGroup = new THREE.Group();
 
         for (let i=0; i< node.children.length; i++) {
             
             let child = node.children[i]
+            if (child.id == undefined){
+                console.log("type:"+ child.type)
+            }else {
+                console.log("id:"+ child.id)
+            }
 
             
             if (child.type === "primitive") {
-                console.log("" + new Array(2 * 4).join(' ') + " - " + child.type + " with "  + child.representations.length + " " + child.subtype + " representation(s)")
+                //console.log("" + new Array(2 * 4).join(' ') + " - " + child.type + " with "  + child.representations.length + " " + child.subtype + " representation(s)")
                 
                 if (child.subtype === "nurbs") {
-                    console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
-                    return nodeGroup;
+                    //console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
+                    //return nodeGroup;
+                }
+                else {
+
+                    let mesh = this.buildPrimitive(child, material);
+
+                    //console.log(" --- primitive parent node:")
+                    //console.log(node)
+    
+                    /*if (node.transformations.length > 0) {
+                        console.log("     [transformation to primitive] ")
+                    }*/
+                    
+    
+                    for (let i=0; i< node.transformations.length; i++) {
+                        console.log(node.transformations[i])
+                
+                        if (node.transformations[i].type === 'T') {
+                            let [x, y, z] = node.transformations[i].translate;
+                            mesh.position.x += x;
+                            mesh.position.y += y;
+                            mesh.position.z += z;
+                        }
+                        if (node.transformations[i].type === 'S') {
+                            let [x, y, z] = node.transformations[i].scale;
+    
+                            mesh.scale.setX(x);
+                            mesh.scale.setY(y);
+                            mesh.scale.setZ(z);
+                        }
+                        if (node.transformations[i].type === 'R') {                        
+                            let [x, y, z] = node.transformations[i].rotation; 
+                            mesh.rotation.x = x * (Math.PI / 180); // degreesToRadians
+                            mesh.rotation.y = y * (Math.PI / 180);
+                            mesh.rotation.z = z * (Math.PI / 180);
+                        }
+                    }
+
+                    nodeGroup.add(mesh);
+
                 }
 
-                
-                let mesh = this.buildPrimitive(child, material);
-
-                nodeGroup.add(mesh);
 
                 //return nodeGroup;
             }
@@ -195,41 +232,40 @@ class MyContents  {
             else {
                 
                 let childGroup = this.nodeExplorer(child, material);
+                
+                /*if (node.transformations.length != 0){
+                    console.log(" --- childnode parent node:")
+                    console.log(node)
+                }*/
+
+                for (let i=0; i< node.transformations.length; i++) {
+                    console.log(node.transformations[i])
+            
+                    if (node.transformations[i].type === 'T') {
+                        let [x, y, z] = node.transformations[i].translate;
+                        childGroup.position.x += x;
+                        childGroup.position.y += y;
+                        childGroup.position.z += z;
+                    }
+                    if (node.transformations[i].type === 'S') {
+                        let [x, y, z] = node.transformations[i].scale;
+
+                        childGroup.scale.setX(x);
+                        childGroup.scale.setY(y);
+                        childGroup.scale.setZ(z);
+                    }
+                    if (node.transformations[i].type === 'R') {                        
+                        let [x, y, z] = node.transformations[i].rotation; 
+                        childGroup.rotation.x = x * (Math.PI / 180); // degreesToRadians
+                        childGroup.rotation.y = y * (Math.PI / 180);
+                        childGroup.rotation.z = z * (Math.PI / 180);
+                    }
+                }
+
                 nodeGroup.add(childGroup);
 
             }
-
             
-        }
-
-
-        for (let i=0; i< node.transformations.length; i++) {
-            
-            if (node.transformations[i].type === 'T') {
-                let [x, y, z] = node.transformations[i].translate;
-                //nodeGroup.position.set(x, y, z);
-
-                nodeGroup.translateX(x);
-                nodeGroup.translateY(y);
-                nodeGroup.translateZ(z);
-            }
-            if (node.transformations[i].type === 'S') {
-                let [x, y, z] = node.transformations[i].scale;
-                //nodeGroup.scale.set(x, y, z);
-
-                nodeGroup.scale.setX(x);
-                nodeGroup.scale.setY(y);
-                nodeGroup.scale.setZ(z);
-            }
-            if (node.transformations[i].type === 'R') {                        
-                let [x, y, z] = node.transformations[i].rotation; // [0, 180, 0] - TODO
-                //nodeGroup.rotation.set(x, y, z);
-
-                nodeGroup.rotateX(x);
-                nodeGroup.rotateY(y);
-                nodeGroup.rotateZ(z);
-            }
-
         }
 
         return nodeGroup;
@@ -242,7 +278,7 @@ class MyContents  {
         // to see the data structure for each item
 
         this.output(data.options)
-        console.log("textures:")
+        //console.log("textures:")
         for (var key in data.textures) {
             let texture = data.textures[key]
             // Texture keys: id,filepath,isVideo,magFilter,minFilter,mipmaps,anisotropy,type,custom
@@ -251,7 +287,7 @@ class MyContents  {
 
         this.textures = data.textures;
 
-        console.log("lights:")
+        //console.log("lights:")
         for (var key in data.lights) {
             let light = data.lights[key]
             this.output(light, 1)
@@ -267,23 +303,23 @@ class MyContents  {
 
         this.materials = data.materials;
 
-        console.log("cameras:")
+        //console.log("cameras:")
         for (var key in data.cameras) {
             let camera = data.cameras[key]
             this.output(camera, 1)
         }
 
-        console.log("nodes:")
+        //console.log("nodes:")
 
         let rootGroup = new THREE.Group();
-        console.log("Data " + Object.keys(data))
+        //console.log("Data " + Object.keys(data))
         for (var key in data.nodes) {
 
             let node = data.nodes[key]
-
-
-            let group = this.nodeExplorer(node)
-            rootGroup.add(group);
+            if (node.id == data.rootId) {
+                let group = this.nodeExplorer(node)
+                rootGroup.add(group);
+            }
             
         }
 
