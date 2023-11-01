@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<yaf> 
+
+	<!-- Credits of the original file go to Group 1, class 1 of course LAIG school year 2013/2014, FEUP, University of Porto -->
+	
+    <globals background="0 0 0 1" ambient="00 00 00 1" /> 
+
+    <fog color="1.0 1.0 1.0 1.0" near="0.0" far="100.0" />
+
+    <cameras initial="cam1" > 
+        <perspective id="cam1" 
+            angle="60" 
+            near="0.1" 
+            far="1000" 
+            location="15 15 15" 
+            target="0 0.0 0" /> 
+
+        <orthogonal id="cam2" 
+            near="0.1" 
+            far="1000" 
+            location="0 15 15" 
+            target="0.0 15 0.0" 
+            left="-5" 
+            right="5" 
+            bottom="-5" 
+            top="-5" /> 
+    </cameras> 
+
+    <!-- bloco de texturas. Este bloco tem de existir mas pode estar vazio, se nao forem usadas texturas --> 
+    <textures>        
+		<texture id="floorTex" filepath="scenes/t01g03/textures/floor.jpg" />
+		<texture id="mattressTex" filepath="scenes/t01g03/textures/mattress.jpg" />
+		<texture id="jumpBoxTex" filepath="scenes/t01g03/textures/jumpBox.jpg" />
+		<texture id="gymLogoTex" filepath="scenes/t01g03/textures/gym_logo.jpg" />
+
+
+
+		<texture id="tableTex" filepath="scenes/t01g03/textures/table.png" />
+        <texture id="frameTex" filepath="scenes/t01g03/textures/table.png" />
+        <texture id="marbleTex" filepath="scenes/t01g03/textures/marble.jpg" />
+        <texture id="colTex" filepath="scenes/t01g03/textures/col.jpg" />
+        <texture id="paint1Tex" filepath="scenes/t01g03/textures/paint1.jpg" />
+        <texture id="paint2Tex" filepath="scenes/t01g03/textures/paint2.jpg" />
+    </textures> 
+
+    <materials> 
+
+        <material id="tableApp" 
+            color="0.8 0.8 0.8 1.0" 
+            emissive="0.0 0.0 0.0 0.0" 
+			specular="0 0 0 0" 
+            shininess="10" 
+            textureref="tableTex" 
+            texlength_s="1" 
+            texlength_t="1" />
+			
+
+
+
+		<material id="WallApp" 
+            emissive="0.0 0.0 0.0 1.0" 
+			color="0.5 0.6 0.6 1.0" 
+            specular="0 0 0 0" 
+            shininess="30"  
+            twosided = "false" />
+
+        <material id="dumbbellApp" 
+            emissive="0.0 0.0 0.0 1.0" 
+			color="0.0 0.0 0.0 1.0" 
+            specular="0 0 0 1" 
+            shininess="30"  
+            twosided = "false" />
+
+        <material id="dumbbell_middle_App" 
+            emissive="0.0 0.0 0.0 1.0" 
+			color="0.4 0.5 0.5 1.0" 
+            specular="1 1 1 0" 
+            shininess="30"  
+            twosided = "false" />
+		
+		<material id="floorApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1.0 1.0 1.0 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="floorTex" 
+            texlength_s="20" 
+            texlength_t="20" 
+            twosided = "false" />
+
+        <material id="mattressApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="0.9 0.9 0.9 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="mattressTex" 
+            texlength_s="20" 
+            texlength_t="20" 
+            twosided = "false" />
+
+        <material id="jumpBoxApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="0.9 0.9 0.9 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="jumpBoxTex" 
+            texlength_s="20" 
+            texlength_t="20" 
+            twosided = "false" />
+
+        <material id="gymLogoApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="0.9 0.9 0.9 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="gymLogoTex" 
+            texlength_s="20" 
+            texlength_t="20" 
+            twosided = "false" />
+
+
+
+
+
+        
+        <material id="marbleApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1.0 1.0 1.0 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="marbleTex" 
+            texlength_s="4" 
+            texlength_t="1" 
+            twosided = "false" />
+
+        <material id="colApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1.0 1.0 1.0 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="colTex" 
+            texlength_s="1" 
+            texlength_t="1" 
+            twosided = "false" />
+
+        <material id="frameApp" 
+            emissive="0.0 0.0 0.0 0" 
+			color="0.8 0.6 0.7 1.0" 
+            specular="0 0 0 0" 
+            shininess="30"  
+            twosided = "false" 
+            textureref="frameTex" 
+            texlength_s="1" 
+            texlength_t="1" />
+        
+        <material id="paint1App" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1.0 1.0 1.0 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="paint1Tex" 
+            texlength_s="2" 
+            texlength_t="3" 
+            twosided = "false" />
+
+        <material id="paint2App" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1.0 1.0 1.0 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="paint2Tex" 
+            texlength_s="16" 
+            texlength_t="12" 
+            twosided = "false" />
+    </materials> 
+
+    <graph rootid="scene"> 
+		
+		<node id="scene"> 
+            <children> 
+                <noderef id="Wall_left" />
+                <noderef id="Wall_right" />
+				<noderef id="floor" />
+
+				<noderef id="dumbbell_1" />
+				<noderef id="dumbbell_2" />
+				<noderef id="dumbbell_3" />
+
+				<noderef id="mattress" />
+				<noderef id="jumpBox" />
+				<noderef id="gymLogo" />
+
+
+
+
+                
+                
+
+                <pointlight id="light1" enabled="true" 
+                    color="0.5 0.6 0.8 1" 
+                    intensity="1.0"
+                    distance="1000"
+                    decay="2.0"
+                    castshadow="false"
+                    position="33.75 37.3 33.75" 
+                /> 
+
+                <pointlight id="light2" enabled="true" 
+                    color="0.5 0.6 0.8 1" 
+                    intensity="1.0"
+                    distance="1000"
+                    decay="2.0"
+                    castshadow="false"
+                    position="11.25 7.3 3.75"
+                /> 
+                
+                <pointlight id="light3" enabled="true" 
+                    color="0.5 0.6 0.8 1" 
+                    intensity="1.0"
+                    distance="1000"
+                    decay="2.0"
+                    castshadow="false"
+                    position="11.25 7.3 3.75"  
+                /> 
+			              
+                <spotlight id="light4" enabled="true" 
+                    color="1.0 1.0 1.0 1" 
+                    intensity="1.0"
+                    distance="1000"
+                    decay="2.0"
+                    castshadow="true"
+                    position="2 2 4" 
+                    target="0 0 0"
+                    penumbra="1.0"
+                    angle="10.0" 
+                /> 
+
+                <directionallight id="light5" enabled="true" 
+                    color="1.0 1.0 1.0 1" 
+                    intensity="1.0"
+                    castshadow="true"
+                    position="2 2 4" 
+                /> 
+            </children> 
+        </node>
+		
+		<node id="rectangle1"> 
+
+            <transforms>
+				<translate value3="0 0 -0.5" />
+				<rotate value3="0 180.0 0.0" />
+            </transforms> 
+
+            <children>   
+                <primitive>          
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" />
+                </primitive> 
+            </children> 
+        </node>
+		
+		<node id="rectangle2"> 
+
+            <transforms>
+				<translate value3="0 0 0.5" />
+            </transforms> 
+
+            <children>             
+                <primitive>
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" /> 
+                </primitive>
+            </children> 
+        </node>
+		
+		<node id="rectangle3"> 
+
+            <transforms>
+				<translate value3="0 -0.5 0" />
+				<rotate value3="90 0.0 0.0" />
+            </transforms> 
+
+            <children>   
+                <primitive>          
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" /> 
+                </primitive>
+            </children> 
+        </node>
+		
+		<node id="rectangle4"> 
+
+            <transforms>
+				<translate value3="0 0.5 0" />
+				<rotate value3="-90 0.0 0.0" />
+            </transforms> 
+
+            <children>             
+                <primitive>
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" /> 
+                </primitive>
+            </children> 
+        </node>
+		
+		<node id="rectangle5"> 
+
+            <transforms>
+				<translate value3="-0.5 0 0" />
+				<rotate value3="0.0 -90.0 0.0" />
+            </transforms> 
+
+            <children>             
+                <primitive>
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" /> 
+                </primitive>
+            </children> 
+        </node>
+		
+		<node id="rectangle6"> 
+            <transforms>
+				<translate value3="0.5 0 0" />
+				<rotate value3="0.0 90.0 0.0" />
+            </transforms> 
+
+            <children>             
+                <primitive>
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" /> 
+                </primitive>
+            </children> 
+        </node>
+		
+		<node id="unitCube">
+            <children>            
+				<!-- Back -->
+                <noderef id="rectangle1" /> 
+				<!-- Front -->
+				<noderef id="rectangle2" /> 
+				<!-- Bottom -->
+				<noderef id="rectangle3" />
+				<!-- Top -->
+				<noderef id="rectangle4" />
+				<!-- Left -->				
+				<noderef id="rectangle5" />
+				 <!-- Right -->
+				<noderef id="rectangle6" />
+            </children> 
+        </node>
+		
+		<node id="leg">
+			<transforms>
+				<scale value3="0.06 0.5 0.06" />
+            </transforms> 
+
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+		
+		<node id="leg1">
+			<transforms>
+				<translate value3="0.7 0 0.45" />
+            </transforms> 
+
+            <children>             
+                <noderef id="leg" />
+            </children> 
+        </node>
+		
+		<node id="leg2">
+			<transforms>
+				<translate value3="0.7 0 -0.45" />
+            </transforms> 
+
+            <children>             
+                <noderef id="leg" />
+            </children> 
+        </node>
+		
+		<node id="leg3">
+			<transforms>
+				<translate value3="-0.70 0 0.45" />
+            </transforms> 
+
+            <children>             
+                <noderef id="leg" />
+            </children> 
+        </node>
+		
+		<node id="leg4">
+			<transforms>
+				<translate value3="-0.7 0 -0.45" />
+            </transforms> 
+
+            <children>             
+                <noderef id="leg" />
+            </children> 
+        </node>
+		
+		<node id="tableTop">
+			<transforms>
+				<translate value3="0 0.3 0" />
+				<scale value3="1.5 0.08 1" />
+            </transforms> 
+
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="divider">
+			<transforms>
+                <rotate value3="90.0 0.0 0" />
+				<translate value3="0 0 -0.65" />
+				<scale value3="1.5 0.08 0.6" />
+            </transforms> 
+
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="dumbbell_bottom">
+            <materialref id="dumbbellApp" />
+
+            <transforms>
+				<translate value3="0 -0.4 0" />
+            </transforms>
+
+            <children>
+                <primitive>           
+                    <cylinder base="0.3" top="0.3" height="0.3" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="dumbbell_top">
+            <materialref id="dumbbellApp" />
+
+            <transforms>
+				<translate value3="0 0.4 0" />
+            </transforms>
+
+            <children>
+                <primitive>           
+                    <cylinder base="0.3" top="0.3" height="0.3" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="dumbbell_middle">
+            <transforms>
+				<translate value3="0 0 0" />
+            </transforms>
+
+            <materialref id="dumbbell_middle_App" />
+
+            <children> 
+                <primitive>            
+                    <cylinder base="0.05" top="0.05" height="0.6" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="dumbbell_1">
+            <transforms>
+				<translate value3="3 0.3 10" />
+				<rotate value3="0 20 90" />
+
+            </transforms>
+
+            <children> 
+                <noderef id="dumbbell_middle" />
+				<noderef id="dumbbell_top" />
+				<noderef id="dumbbell_bottom" />
+            </children> 
+        </node>
+
+        <node id="dumbbell_2">
+            <transforms>
+				<translate value3="4 0.3 9" />
+				<rotate value3="0 0 90" />
+                <scale value3="0.5 0.6 0.5" />
+
+            </transforms>
+
+            <children> 
+                <noderef id="dumbbell_middle" />
+				<noderef id="dumbbell_top" />
+				<noderef id="dumbbell_bottom" />
+            </children> 
+        </node>
+
+        <node id="dumbbell_3">
+            <transforms>
+				<translate value3="9 0.5 2" />
+
+            </transforms>
+
+            <children> 
+                <noderef id="dumbbell_middle" />
+				<noderef id="dumbbell_top" />
+				<noderef id="dumbbell_bottom" />
+            </children> 
+        </node>
+
+        <node id="mattress">
+            <transforms>
+                <rotate value3="-90 0 0" />
+                <translate value3="3 0.01 10" />
+                <scale value3="1.3 1.3 1" />
+
+            </transforms>
+
+            <materialref id="mattressApp" />
+
+            <children> 
+                <primitive>
+                    <rectangle xy1="0 0" xy2="4.5 2" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="jumpBox">
+			<transforms>
+				<translate value3="11 1.1 1.5" />
+                <scale value3="2.2 2.2 2.2" />
+            </transforms> 
+
+            <materialref id="jumpBoxApp" />
+
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="gymLogo">
+            <transforms>
+                <rotate value3="0 90 0" />
+                <translate value3="0.01 3.5 11.5" />
+                <scale value3="1.5 1.5 1.5" />
+            </transforms>
+
+            <materialref id="gymLogoApp" />
+
+            <children> 
+                <primitive>
+                    <rectangle xy1="0 0" xy2="5 3" />
+                </primitive>
+            </children> 
+        </node>
+
+
+
+
+
+
+
+
+		<node id="table">
+			<transforms>
+				<translate value3="10 0 10" />
+				<translate value3="0 -0.8 0" />
+				<scale value3="4.5 2.5 3" />
+				<translate value3="0 0.5 0" />
+            </transforms> 
+
+			<materialref id="tableApp" />
+			
+            <children>             
+                <noderef id="tableTop" />
+				<noderef id="leg1" />
+				<noderef id="leg2" />
+				<noderef id="leg3" />
+				<noderef id="leg4" />
+                <noderef id="divider" />
+                
+            </children> 
+        </node>
+
+        <node id="frame1">
+			<transforms>
+				<translate value3="6 5 0.1" />
+				<scale value3="2.2 3.2 0.05" />
+            </transforms> 
+
+            <materialref id="frameApp" />
+
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="paint1">
+			<transforms>
+				<translate value3="6 5 0.15" />
+				<scale value3="2 3 1" />
+            </transforms> 
+
+            <materialref id="paint1App" />
+
+            <children>             
+                <primitive>
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="painting1">
+            <transforms>
+				<translate value3="5 1 -0.05" />
+            </transforms> 
+
+            <children>             
+                <noderef id="paint1" />
+                <noderef id="frame1" />
+            </children> 
+        </node>
+
+        <node id="frame2">
+			<transforms>
+				<translate value3="6 5 19.9" />
+				<scale value3="16.5 12.5 0.05" />
+            </transforms> 
+
+            <materialref id="frameApp" />
+
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="paint2">
+			<transforms>
+				<translate value3="6 5 19.8" />
+				<scale value3="16 12 1" />
+                <rotate value3="0 180 0" />
+            </transforms> 
+
+            <materialref id="paint2App" />
+
+            <children>             
+                <primitive>
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="painting2">
+            <transforms>
+				<translate value3="4 3 -0.05" />
+            </transforms> 
+
+            <children>             
+                <noderef id="paint2" />
+                <noderef id="frame2" />
+            </children> 
+        </node>
+		
+		<node id="floor">
+			<transforms>
+				<translate value3="0 0 15" />
+				<rotate value3="-90 0.0 0.0" />
+            </transforms> 
+
+			<materialref id="floorApp" />
+			
+            <children>             
+                <primitive>
+                    <rectangle xy1="0 0" xy2="15 15" />
+                </primitive>
+            </children> 
+        </node>
+		
+		<node id="Wall_left">
+			<transforms>
+				<translate value3="0 0 0" />
+				<rotate value3="0.0 0.0 0.0" />
+            </transforms> 
+
+			<materialref id="WallApp" />
+			
+            <children>             
+                <primitive>
+                    <rectangle xy1="0 0" xy2="15 12" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="Wall_right">
+			<transforms>
+				<translate value3="0 0 15" />
+				<rotate value3="0.0 90 0.0" />
+            </transforms> 
+
+			<materialref id="WallApp" />
+			
+            <children>             
+                <primitive>
+                    <rectangle xy1="0 0" xy2="15 12" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="Wall3">
+			<transforms>
+				<translate value3="20 0 0" />
+				<rotate value3="0.0 -90 0.0" />
+            </transforms> 
+
+			<materialref id="WallApp" />
+			
+            <children>             
+                <primitive>
+                    <rectangle xy1="0 0" xy2="20 20" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="Wall4">
+			<transforms>
+				<translate value3="20 0 20" />
+				<rotate value3="0.0 180 0.0" />
+            </transforms> 
+
+			<materialref id="WallApp" />
+			
+            <children>             
+                <primitive>
+                    <rectangle xy1="0 0" xy2="20 20" />
+                </primitive>
+            </children> 
+        </node>
+		
+		
+    </graph> 
+</yaf> 
