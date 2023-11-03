@@ -170,7 +170,7 @@
 				<noderef id="bottle" />
 
 				<noderef id="lamp1" />
-
+				<noderef id="lamp2" />
 
 
                 <pointlight id="light1" enabled="true" 
@@ -199,7 +199,7 @@
                     castshadow="true"
                     position="1 10 13"
                 />
-			              
+
                 <!--<spotlight id="light4" enabled="true" 
                     color="0.5 0.3 1 1" 
                     intensity="80.0"
@@ -909,6 +909,19 @@
             <children>
                 <noderef id="lamp_body" />
                 <noderef id="lamp_cable" />
+            </children> 
+        </node>
+
+        <node id="lamp2">
+            <transforms>
+				<translate value3="0.25 11.2 0.25" />
+                <rotate value3="-20 0 20" />
+            </transforms>
+            
+            <materialref id="dumbbellApp" />
+
+            <children>
+                <noderef id="lamp_body" />
             </children> 
         </node>
 
