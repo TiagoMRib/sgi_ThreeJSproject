@@ -196,6 +196,8 @@ class MyContents  {
             else if (child.type == "pointlight" || child.type == "spotlight" || child.type == "directionallight"){
                 
                 let light = this.builder.buildLight(child);
+                console.log("light:")
+                console.log(light)
                 nodeGroup.add(light);
 
                 //return nodeGroup;                

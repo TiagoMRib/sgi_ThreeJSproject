@@ -117,8 +117,17 @@ class MyContentBuilder {
         const color = new THREE.Color(child.color.r, child.color.g, child.color.b);
 
         if (child.type == "spotlight"){
-            let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, null, null, child.decay)
+            let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, child.angle, child.penumbra, child.decay)
             spotlight.position.set(child.position[0], child.position[1], child.position[2]);
+
+            const targetObject = new THREE.Object3D();
+            targetObject.position.set(child.target[0], child.target[1], child.target[2])
+            spotlight.target = targetObject;
+
+            const spotLightHelper = new THREE.SpotLightHelper( spotlight, 0x0000ff);
+            //this.app.scene.add( spotLightHelper );
+
+
             return spotlight;               
         }
         else if (child.type == "pointlight"){
@@ -130,6 +139,10 @@ class MyContentBuilder {
         else if (child.type == "directionallight"){
             let directionallight = new THREE.DirectionalLight(color, child.intensity)
             directionallight.position.set(child.position[0], child.position[1], child.position[2]);
+
+            const directionallightHelper = new THREE.DirectionalLightHelper( directionallight, 0xffffff);
+            //this.app.scene.add( directionallightHelper );
+    
             return directionallight;
         }
     }
