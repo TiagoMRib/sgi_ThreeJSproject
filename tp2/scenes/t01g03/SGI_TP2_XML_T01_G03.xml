@@ -33,8 +33,7 @@
 		<texture id="jumpBoxTex" filepath="scenes/t01g03/textures/jumpBox.jpg" />
 		<texture id="gymLogoTex" filepath="scenes/t01g03/textures/gym_logo.jpg" />
 		<texture id="shelfTex" filepath="scenes/t01g03/textures/shelf.jpg" />
-
-
+		<texture id="bottleTex" filepath="scenes/t01g03/textures/water.webp" />
     </textures> 
 
     <materials> 
@@ -124,6 +123,30 @@
             texlength_t="20" 
             twosided = "false" />
 
+        <material id="machineApp" 
+            emissive="0.0 0.0 0.0 1.0" 
+			color="0.0 0.1 0.0 1.0" 
+            specular="1 1 1 0" 
+            shininess="30"  
+            twosided = "false" />
+        
+        <material id="bottleApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1 1 1 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="bottleTex" 
+            texlength_s="20" 
+            texlength_t="20" 
+            twosided = "false" />
+
+        <material id="whiteApp" 
+            emissive="0.0 0.0 0.0 1.0" 
+			color="1 1 1 1.0" 
+            specular="1 1 1 0" 
+            shininess="30"  
+            twosided = "false" />
+
     </materials> 
 
     <graph rootid="scene"> 
@@ -143,8 +166,8 @@
 				<noderef id="gymLogo" />
 				<noderef id="shelf" />
 				<noderef id="weights_bar" />
-
-
+				<noderef id="gym_machine" />
+				<noderef id="bottle" />
 
 
                 <pointlight id="light1" enabled="true" 
@@ -631,6 +654,195 @@
             </children> 
         </node>
 
+        <node id="stripe1">
+			<transforms>
+                <scale value3="0.25 0.25 3" />
+				<translate value3="2 7.125 0" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="stripe2">
+			<transforms>
+                <scale value3="0.25 0.25 3" />
+				<translate value3="-2 7.125 0" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="stripe3">
+			<transforms>
+                <scale value3="4 0.25 0.25" />
+				<translate value3="0 7.125 1.375" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="stripe4">
+			<transforms>
+                <scale value3="0.25 7 0.25" />
+				<translate value3="2 3.5 1.38" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="stripe5">
+			<transforms>
+                <scale value3="0.25 7 0.25" />
+			    <translate value3="-2 3.5 1.38" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="gym_handle_base1">
+			<transforms>
+                <scale value3="0.25 0.1 0.4" />
+			    <translate value3="2 5 1.6" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="gym_handle_base2">
+			<transforms>
+                <scale value3="0.25 0.1 0.4" />
+			    <translate value3="-2 5 1.6" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="gym_handle_lat1">
+			<transforms>
+                <scale value3="0.25 0.2 0.1" />
+			    <translate value3="2 5.05 1.75" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="gym_handle_lat2">
+			<transforms>
+                <scale value3="0.25 0.2 0.1" />
+			    <translate value3="-2 5.05 1.75" />
+            </transforms> 
+            <children>             
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="machine_structure">
+			<transforms>
+                <scale value3="0.9 1 0.7" />
+            </transforms> 
+
+            <children>             
+                <noderef id="stripe1" />
+                <noderef id="stripe2" />
+                <noderef id="stripe3" />
+                <noderef id="stripe4" />
+                <noderef id="stripe5" />
+                <noderef id="gym_handle_base1" />
+                <noderef id="gym_handle_base2" />
+                <noderef id="gym_handle_lat1" />
+                <noderef id="gym_handle_lat2" />
+            </children> 
+        </node>
+
+        <node id="air_weights_bar">
+            <transforms>
+				<translate value3="0 5.1 1.1" />
+				<rotate value3="0 0 90" />
+                <scale value3="1 1.65 1" />
+            </transforms>
+
+            <children> 
+                <noderef id="bar" />
+				<noderef id="big_weight_top" />
+				<noderef id="big_weight_bottom" />
+				<noderef id="small_weight_top" />
+				<noderef id="small_weight_bottom" />
+            </children> 
+        </node>
+
+        <node id="gym_machine">
+            <transforms>
+				<translate value3="4 0 1" />
+            </transforms>
+
+            <materialref id="dumbbellApp" />
+
+            <children>
+                <noderef id="machine_structure" />
+                <noderef id="air_weights_bar" />
+
+            </children> 
+        </node>
+
+        <node id="bottle_cover">
+
+            <transforms>
+				<translate value3="0 1 0" />
+            </transforms>
+
+            <materialref id="whiteApp" />
+
+            <children>
+                <primitive>           
+                    <cylinder base="0.07" top="0.07" height="0.1" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="bottle_top">
+
+            <transforms>
+				<translate value3="0 0.75 0" />
+            </transforms>
+
+            <children>
+                <primitive>           
+                    <cylinder base="0.25" top="0.05" height="0.5" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="bottle_body">
+
+            <children>
+                <primitive>           
+                    <cylinder base="0.25" top="0.25" height="1" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="bottle">
+            <transforms>
+				<translate value3="0.6 2.5 14" />
+                <scale value3="0.7 0.8 0.7" />
+            </transforms>
+            
+            <materialref id="bottleApp" />
+
+            <children>
+                <noderef id="bottle_body" />
+                <noderef id="bottle_top" />
+                <noderef id="bottle_cover" />
+            </children> 
+        </node>
 
 
 		
