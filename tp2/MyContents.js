@@ -41,7 +41,7 @@ class MyContents  {
         if (this.axis === null) {
             // create and attach the axis to the scene
             this.axis = new MyAxis(this)
-            this.app.scene.add(this.axis)
+            //this.app.scene.add(this.axis)
         }
 
         
@@ -59,7 +59,7 @@ class MyContents  {
         this.onAfterSceneLoadedAndBeforeRender(data);
 
         const backgroundColor = new THREE.Color(data.options.backgroundColor);
-        this.app.scene.background = backgroundColor;
+        //this.app.scene.background = backgroundColor;
     }
 
     output(obj, indent = 0) {
