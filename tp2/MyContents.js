@@ -19,7 +19,9 @@ class MyContents  {
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
 		//this.reader.open("scenes/demo/demo.xml"); 
         //this.reader.open("scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml");
-        this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
+        //this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
+        this.reader.open("scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml");
+        
 
 
         this.defaultMaterial = new THREE.MeshLambertMaterial({
@@ -108,6 +110,36 @@ class MyContents  {
             //this.app.scene.add(boxTest);
 
         }
+        if (child.subtype == "triangle")
+        {
+
+            let xy1 = child.representations[0].xyz1
+            let xy2 = child.representations[0].xyz2
+            let xy3 = child.representations[0].xyz3
+
+            let triangle = this.builder.buildTriangle(xy1, xy2, xy3, material);
+            return triangle;
+
+        }
+    }
+
+    buildNurbs(child, material){
+
+        console.log("Nurb " + Object.keys(child.representations[0]));
+        //degree_u,degree_v,parts_u,parts_v,distance,type,controlpoints
+
+        let degree_u = child.representations[0].degree_u;
+        let degree_v = child.representations[0].degree_v;
+        let parts_u = child.representations[0].parts_u;
+        let parts_v = child.representations[0].parts_v;
+        let distance = child.representations[0].distance;
+        let type = child.representations[0].type;
+        let controlpoints = child.representations[0].controlpoints;
+
+        let nurbsTest = this.builder.buildNurbs(degree_u, degree_v, parts_u, parts_v, distance, type, controlpoints, material);
+        return nurbsTest;
+
+
     }
 
     getMaterial(materialId) {
@@ -179,7 +211,10 @@ class MyContents  {
                 
                 if (child.subtype === "nurbs") {
                     //console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
-                    //return nodeGroup;
+                    
+                    console.log("It's a nurb")
+                    //let nurbs = this.buildNurbs(child, material);
+                    //nodeGroup.add(nurbs);
                 }
                 else {
 

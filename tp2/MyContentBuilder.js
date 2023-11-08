@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as materialsBuilderTHREE from 'three';
 //import { MyMaterials } from './MyMaterials.js';
-//import { MyNurbsBuilder } from './MyNurbsBuilder.js';
+import { MyNurbsBuilder } from './MyNurbsBuilder.js';
 
 
 
@@ -10,6 +10,7 @@ class MyContentBuilder {
     constructor(app) {
 
         this.app = app;
+        this.nurbBuilder = new MyNurbsBuilder(app);
 
 
     }
@@ -78,6 +79,23 @@ class MyContentBuilder {
         return rectangleMesh;
     }
 
+    buildTriangle(xyz1, xyz2, xyz3, material){
+
+        let vertices = new Float32Array([
+            xyz1[0], xyz1[1], xyz1[2],    // vertex 1
+            xyz2[0], xyz2[1], xyz2[2],     // vertex 2
+            xyz3[0], xyz3[1], xyz3[2],      // vertex 3
+        ]);
+        
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+      
+ 
+        const triangleMesh = new THREE.Mesh(geometry, material);
+      
+        return triangleMesh;
+    }
+
     buildBox(xyz1, xyz2, parts_x, parts_y, parts_z, material){
 
         let b = this.calculateRectangleProperties(xyz1, xyz2);
@@ -100,6 +118,22 @@ class MyContentBuilder {
 
         return cylinderMesh;
     }
+
+    buildNurbs(degree_u, degree_v, parts_u, parts_v, distance, type, controlpoints, material){
+
+        console.log("Control points: ", controlpoints)
+
+        let surface = this.nurbBuilder.build(controlpoints, degree_u, degree_v, parts_u, parts_v)  
+
+        let nurbsMesh = new THREE.Mesh( surface, material);
+
+
+        return nurbsMesh;
+
+    }
+
+
+    // LIGHT SECTION
 
     /* light properties:
         child.type, 
@@ -146,6 +180,11 @@ class MyContentBuilder {
             return directionallight;
         }
     }
+
+
+
+
+    // MATERIAL SECTION
 
     getTextureFilterConstant(filterString) {
         switch (filterString) {
@@ -237,14 +276,14 @@ class MyContentBuilder {
             textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
             textureTHREE.mipmaps = texture.mipmaps || true;
 
-            if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
+            /*if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
 
                     console.log("Warning here")
                     
                     textureTHREE.wrapS = material.texlength_s;
                     textureTHREE.wrapT = material.texlength_t;
 
-            }
+            } */
         
             // Assign custom properties to the texture object
             const customTexture = texture.custom || {};
@@ -256,10 +295,10 @@ class MyContentBuilder {
         if (material.twosided !== undefined) {
             materialParams.side = material.twosided ? THREE.DoubleSide : THREE.FrontSide;
         }
-        /* if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
+        /*if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
             if (materialParams.map) {
                 
-                materialParams.map.repeat.set(material.texlength_s, material.texlength_t);
+                materialParams.map.repeat.set(1/ material.texlength_s, 1/ material.texlength_t);
             }
         } */
     
