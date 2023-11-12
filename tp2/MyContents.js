@@ -31,6 +31,7 @@ class MyContents  {
 		this.lightIds = ["spotlight", "pointlight", "directionallight"]
         this.materials = null;
         this.textures = null;
+        this.cameras = null;
         
 
     }
@@ -67,6 +68,7 @@ class MyContents  {
     output(obj, indent = 0) {
         console.log("" + new Array(indent * 4).join(' ') + " - " + obj.type + " " + (obj.id !== undefined ? "'" + obj.id + "'" : ""))
     }
+
     
     buildPrimitive(child, material)
     {
@@ -326,10 +328,20 @@ class MyContents  {
 
         this.materials = data.materials;
 
+        
         //console.log("cameras:")
+
+        this.cameras = [];
         for (var key in data.cameras) {
             let camera = data.cameras[key]
+
+            console.log("camera:", Object.keys(camera))
             this.output(camera, 1)
+            console.log("camera:", camera.type)
+
+            let cameraObj = this.builder.buildCamera(camera);
+            console.log("cameraObj:", cameraObj)
+            this.cameras.push(cameraObj);
         }
 
         //console.log("nodes:")

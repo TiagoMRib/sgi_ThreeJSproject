@@ -65,6 +65,8 @@ class MyApp  {
      * initializes all the cameras
      */
     initCameras() {
+
+        
         const aspect = window.innerWidth / window.innerHeight;
 
         // Create a basic perspective camera

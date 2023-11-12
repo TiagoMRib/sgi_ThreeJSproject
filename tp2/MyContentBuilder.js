@@ -15,6 +15,35 @@ class MyContentBuilder {
 
     }
 
+    buildCamera(camera) {
+
+        
+
+        if (camera.type == "perspective"){
+
+            //'id', 'angle', 'near', 'far', 'location', 'target', 'type', 'custom'
+
+            let fov = 2 * Math.atan(Math.tan(camera.angle / 2 * (Math.PI / 180))) * (180 / Math.PI);
+            let aspect = 16 / 9; // not sure
+
+            let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
+
+            return perspective;
+        }
+        if (camera.type == "orthogonal"){
+
+            // 'id', 'near', 'far', 'location', 'target', 'left', 'right', 'bottom', 'top', 'type', 'custom'
+
+            let orthographic = new THREE.OrthographicCamera(camera.left, camera.right, camera.top, camera.bottom, camera.near, camera.far);
+
+            orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
+
+            orthographic.lookAt(camera.target[0], camera.target[1], camera.target[2]);
+
+            return orthographic;
+        }
+    }
+
 
     calculateRectangleProperties(xy1, xy2) {
         // Parse the input strings to extract the coordinates
