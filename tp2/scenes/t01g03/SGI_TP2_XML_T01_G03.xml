@@ -153,7 +153,7 @@
 
     <graph rootid="scene"> 
 		
-		<node id="scene"> 
+		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
                 <noderef id="Wall_left" />
                 <noderef id="Wall_right" />

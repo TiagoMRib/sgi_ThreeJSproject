@@ -17,9 +17,9 @@ class MyContents  {
         this.builder = new MyContentBuilder(this.app);
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-		this.reader.open("scenes/demo/demo.xml"); 
+		//this.reader.open("scenes/demo/demo.xml"); 
         //this.reader.open("scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml");
-        //this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
+        this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
         //this.reader.open("scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml");
         
 
@@ -198,10 +198,7 @@ class MyContents  {
 
         let nodeGroup = new THREE.Group();
 
-        if (node.castshadows)
-        {
-            nodeGroup.castShadow = node.castshadows;
-        }
+        
 
         for (let i=0; i< node.children.length; i++) {
             
@@ -288,6 +285,17 @@ class MyContents  {
                 nodeGroup.rotation.y = y * (Math.PI / 180);
                 nodeGroup.rotation.z = z * (Math.PI / 180);
             }
+        }
+
+        if (node.hasOwnProperty("castshadows"))
+        {
+            console.log("enters here")
+            nodeGroup.castShadow = Boolean(node.castshadows)
+        }
+        if (node.receiveshadows)
+        {
+            nodeGroup.receiveShadow = Boolean(node.receiveshadows);
+            console.log("receiveShadow ", nodeGroup.receiveShadow);
         }
 
         return nodeGroup;

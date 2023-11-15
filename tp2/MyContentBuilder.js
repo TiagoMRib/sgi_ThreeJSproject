@@ -182,7 +182,8 @@ class MyContentBuilder {
         if (child.type == "spotlight"){
             let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, child.angle, child.penumbra, child.decay)
             spotlight.position.set(child.position[0], child.position[1], child.position[2]);
-            spotlight.castShadow = child.castshadow;
+            spotlight.castShadow = Boolean(child.castshadow);
+            console.log("Spotlight: ", spotlight.castShadow)
 
             const targetObject = new THREE.Object3D();
             targetObject.position.set(child.target[0], child.target[1], child.target[2])
@@ -197,14 +198,16 @@ class MyContentBuilder {
         else if (child.type == "pointlight"){
             let pointLight = new THREE.PointLight(color, child.intensity, child.distance, child.decay)
             pointLight.position.set(child.position[0], child.position[1], child.position[2]);
-            pointLight.castShadow = child.castshadow;
+
+            pointLight.castShadow = Boolean(child.castshadow);
 
             return pointLight;
         }
         else if (child.type == "directionallight"){
             let directionallight = new THREE.DirectionalLight(color, child.intensity)
             directionallight.position.set(child.position[0], child.position[1], child.position[2]);
-            directionallight.castShadow = child.castshadow;
+            directionallight.castShadow = Boolean(child.castshadow);
+        
 
             //const directionallightHelper = new THREE.DirectionalLightHelper( directionallight, 0xffffff);
             //this.app.scene.add( directionallightHelper );
