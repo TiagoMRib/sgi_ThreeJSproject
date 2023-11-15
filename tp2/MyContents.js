@@ -198,6 +198,11 @@ class MyContents  {
 
         let nodeGroup = new THREE.Group();
 
+        if (node.castshadows)
+        {
+            nodeGroup.castShadow = node.castshadows;
+        }
+
         for (let i=0; i< node.children.length; i++) {
             
             let child = node.children[i]
@@ -233,8 +238,7 @@ class MyContents  {
             else if (child.type == "pointlight" || child.type == "spotlight" || child.type == "directionallight"){
                 
                 let light = this.builder.buildLight(child);
-                console.log("light:")
-                console.log(light)
+
                 nodeGroup.add(light);
 
                 //return nodeGroup;                
@@ -256,9 +260,8 @@ class MyContents  {
             
         }
 
-        console.log("Transforming node " + node.id)
+        
         for (let i=0; i< node.transformations.length; i++) {
-            console.log(node.transformations[i])
     
             if (node.transformations[i].type === 'T') {
                 let [x, y, z] = node.transformations[i].translate;
@@ -266,13 +269,7 @@ class MyContents  {
                 nodeGroup.position.y += y;
                 nodeGroup.position.z += z;
 
-                console.log("add x: " + x)
-                console.log("add y: " + y)
-                console.log("add z: " + z)
 
-                console.log("nodeGroup.position.x: " + nodeGroup.position.x)
-                console.log("nodeGroup.position.y: " + nodeGroup.position.y)
-                console.log("nodeGroup.position.z: " + nodeGroup.position.z)
             }
             if (node.transformations[i].type === 'S') {
                 let [x, y, z] = node.transformations[i].scale;
