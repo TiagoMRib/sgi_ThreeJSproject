@@ -349,7 +349,7 @@ class MyContents  {
             this.cameras.push(cameraObj);
         }
 
-        //console.log("nodes:")
+        console.log("Content cams:", this.cameras)
 
         let rootGroup = new THREE.Group();
         //console.log("Data " + Object.keys(data))

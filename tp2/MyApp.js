@@ -175,22 +175,36 @@ class MyApp  {
     render () {
         this.stats.begin()
         this.updateCameraIfRequired()
+        
 
         // update the animation if contents were provided
         if (this.activeCamera !== undefined && this.activeCamera !== null) {
             this.contents.update()
-        }
+        } 
+
+        
 
         // required if controls.enableDamping or controls.autoRotate are set to true
         this.controls.update();
 
         // render the scene
         this.renderer.render(this.scene, this.activeCamera);
+        
 
         // subsequent async calls to the render loop
         requestAnimationFrame( this.render.bind(this) );
 
-        this.lastCameraName = this.activeCameraName
+       /* console.log(this.contents.cameras)
+        this.contents.cameras.forEach(camera => {
+            if (!this.cameras.includes(camera)) {
+                this.cameras.push(camera);
+            }
+        }); */
+
+        //console.log(this.cameras);
+
+
+        //this.lastCameraName = this.activeCameraName
         this.stats.end()
     }
 }
