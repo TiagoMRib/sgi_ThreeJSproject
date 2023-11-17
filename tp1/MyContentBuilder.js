@@ -159,6 +159,9 @@ class MyContentBuilder {
                       this.samplesV, this.materialsBuilder.journal_material)  
 
         mesh = new THREE.Mesh( surfaceData, this.materialsBuilder.journal_material );
+        
+        console.log("It's a nurb:")
+        console.log(mesh)
 
         mesh.rotation.x = 0
         mesh.rotation.y = Math.PI / 6

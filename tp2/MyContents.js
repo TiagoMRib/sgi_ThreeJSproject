@@ -127,20 +127,23 @@ class MyContents  {
 
     buildNurbs(child, material){
 
-        console.log("Nurb " + Object.keys(child.representations[0]));
+        //console.log("Nurb " + Object.keys(child.representations[0]));
         //degree_u,degree_v,parts_u,parts_v,distance,type,controlpoints
+
+        let controlpoints = child.representations[0].controlpoints;
 
         let degree_u = child.representations[0].degree_u;
         let degree_v = child.representations[0].degree_v;
+
         let parts_u = child.representations[0].parts_u;
         let parts_v = child.representations[0].parts_v;
+
         let distance = child.representations[0].distance;
         let type = child.representations[0].type;
-        let controlpoints = child.representations[0].controlpoints;
 
-        let nurbsTest = this.builder.buildNurbs(degree_u, degree_v, parts_u, parts_v, distance, type, controlpoints, material);
+        let nurbsTest = this.builder.buildNurbs(controlpoints, degree_u, degree_v, parts_u, parts_v, material, distance, type);
+
         return nurbsTest;
-
 
     }
 
@@ -193,6 +196,8 @@ class MyContents  {
         }
 
 
+
+
         // Exploration of node;
         //console.log("exploration of node -> " + node.id)
 
@@ -216,14 +221,16 @@ class MyContents  {
                 if (child.subtype === "nurbs") {
                     //console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
                     
-                    console.log("It's a nurb")
-                    //let nurbs = this.buildNurbs(child, material);
-                    //nodeGroup.add(nurbs);
+                    let nurbMesh = this.buildNurbs(child, material);
+                    console.log("It's a nurb:")
+                    console.log(nurbMesh)
+                    //console.log(material)
+
+                    nodeGroup.add(nurbMesh);
                 }
                 else {
 
                     let mesh = this.buildPrimitive(child, material);
-
                     
                     nodeGroup.add(mesh);
 

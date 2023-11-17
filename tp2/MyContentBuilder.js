@@ -148,9 +148,9 @@ class MyContentBuilder {
         return cylinderMesh;
     }
 
-    buildNurbs(degree_u, degree_v, parts_u, parts_v, distance, type, controlpoints, material){
+    buildNurbs(controlpoints, degree_u, degree_v, parts_u, parts_v, material, distance, type){
 
-        console.log("Control points: ", controlpoints)
+        //console.log("Control points: ", controlpoints)
 
         let surface = this.nurbBuilder.build(controlpoints, degree_u, degree_v, parts_u, parts_v)  
 

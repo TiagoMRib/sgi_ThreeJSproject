@@ -74,19 +74,22 @@ class MyNurbsBuilder  {
 
         console.log("Control Points: ", controlPoints)
 
-        for (var i = 0; i < controlPoints.length; i++) {
-
-            let row = controlPoints[i]
+        for (var i = 0; i <= degree1; i++) {
 
             let newRow = []
 
-            let xx = row.xx;
-            let yy = row.yy;
-            let zz = row.zz;
+            for (var j = 0; j <= degree2; j++) {
 
-            newRow.push(new THREE.Vector4(xx, yy, zz, 0));
+                let row = controlPoints[i+j]
+                //console.log("row: ", row)
 
-            
+                let x = row.xx;
+                let y = row.yy;
+                let z = row.zz;
+
+                newRow.push(new THREE.Vector4(x, y, z, 1));
+
+            }
 
             stackedPoints[i] = newRow;
 
