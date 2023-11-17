@@ -15,12 +15,15 @@ class MyContents  {
         this.app = app
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
+        this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
 		//this.reader.open("scenes/demo/demo.xml"); 
         //this.reader.open("scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml");
         this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
         //this.reader.open("scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml");
+
+        console.log("MyContents constructor", this.cameras)
         
 
 
@@ -52,6 +55,11 @@ class MyContents  {
         //let ambLight = new THREE.AmbientLight(0x000000, 25);
         //this.app.scene.add(ambLight);
     }
+
+    getCameras() {
+        return this.cameras;
+    }
+
 
     /**
      * Called when the scene xml file load is complete
@@ -303,6 +311,8 @@ class MyContents  {
     }
 
     onAfterSceneLoadedAndBeforeRender(data) {
+
+        console.log("onAfterSceneLoadedAndBeforeRender")
        
         // refer to descriptors in class MySceneData.js
         // to see the data structure for each item
@@ -336,7 +346,7 @@ class MyContents  {
         
         //console.log("cameras:")
 
-        this.cameras = [];
+        
         for (var key in data.cameras) {
             let camera = data.cameras[key]
 
@@ -350,6 +360,8 @@ class MyContents  {
         }
 
         console.log("Content cams:", this.cameras)
+
+        this.app.addCameras(this.cameras);
 
         let rootGroup = new THREE.Group();
         //console.log("Data " + Object.keys(data))
@@ -365,9 +377,14 @@ class MyContents  {
 
         this.app.scene.add(rootGroup);
 
+        console.log("End of onAfterSceneLoadedAndBeforeRender")
+
     }
 
     update() {
+
+
+
         
     }
 }

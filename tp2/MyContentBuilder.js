@@ -17,14 +17,15 @@ class MyContentBuilder {
 
     buildCamera(camera) {
 
-        
+        console.log("Camera builder:", camera.type)
 
         if (camera.type == "perspective"){
 
             //'id', 'angle', 'near', 'far', 'location', 'target', 'type', 'custom'
 
             let fov = 2 * Math.atan(Math.tan(camera.angle / 2 * (Math.PI / 180))) * (180 / Math.PI);
-            let aspect = 16 / 9; // not sure
+            //let aspect = 16 / 9; // not sure
+            let aspect = window.innerWidth / window.innerHeight;
 
             let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
 

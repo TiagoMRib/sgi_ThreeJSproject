@@ -28,7 +28,7 @@ class MyApp  {
         this.controls = null
         this.gui = null
         this.axis = null
-        this.contents == null
+        this.contents = null
     }
     /**
      * initializes the application
@@ -43,8 +43,8 @@ class MyApp  {
         this.stats.showPanel(1) // 0: fps, 1: ms, 2: mb, 3+: custom
         document.body.appendChild(this.stats.dom)
 
-        this.initCameras();
-        this.setActiveCamera('Perspective')
+        //this.initCameras();
+        //this.setActiveCamera('Perspective')
 
         // Create a renderer with Antialiasing
         this.renderer = new THREE.WebGLRenderer({antialias:true});
@@ -59,6 +59,8 @@ class MyApp  {
 
         // manage window resizes
         window.addEventListener('resize', this.onResize.bind(this), false );
+
+        
     }
 
     /**
@@ -160,6 +162,7 @@ class MyApp  {
      */
     setContents(contents) {
         this.contents = contents;
+        console.log("Set contents:", this.contents.getCameras())
     }
 
     /**
@@ -169,10 +172,27 @@ class MyApp  {
         this.gui = gui
     }
 
+    addCameras(cameras){
+        cameras.forEach(camera => {
+            if (!this.cameras.includes(camera)) {
+                console.log("Object keys", camera.type)
+                this.cameras[camera.type] = camera;
+            }
+        });
+
+        console.log("ADD CAMS", this.cameras);
+
+        this.setActiveCamera('PerspectiveCamera')
+
+        console.log("Active camera:", this.activeCamera)
+    }
+
     /**
     * the main render function. Called in a requestAnimationFrame loop
     */
     render () {
+
+
         this.stats.begin()
         this.updateCameraIfRequired()
         
@@ -203,9 +223,10 @@ class MyApp  {
 
         //console.log(this.cameras);
 
-
+        
         //this.lastCameraName = this.activeCameraName
         this.stats.end()
+        
     }
 }
 

@@ -33,4 +33,3 @@ gui.init();
 // main animation loop - calls every 50-60 ms.
 app.render()
 
-console.log("Cams:" ,contents.cameras)
