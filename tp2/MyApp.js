@@ -60,6 +60,9 @@ class MyApp  {
         // manage window resizes
         window.addEventListener('resize', this.onResize.bind(this), false );
 
+        console.log("Active camera:", this.activeCamera)
+        this.setActiveCamera('PerspectiveCamera')
+
         
     }
 
@@ -180,7 +183,7 @@ class MyApp  {
 
         console.log("ADD CAMS", this.cameras);
 
-        this.setActiveCamera('OrthographicCamera')
+        //this.setActiveCamera('PerspectiveCamera')
 
         console.log("Active camera:", this.activeCamera)
     }
