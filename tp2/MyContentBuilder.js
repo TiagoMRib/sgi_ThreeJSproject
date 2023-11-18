@@ -26,6 +26,7 @@ class MyContentBuilder {
             let fov = 2 * Math.atan(Math.tan(camera.angle / 2 * (Math.PI / 180))) * (180 / Math.PI);
             //let aspect = 16 / 9; // not sure
             let aspect = window.innerWidth / window.innerHeight;
+            console.log("Aspect: ", aspect)
 
             let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
 

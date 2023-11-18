@@ -18,9 +18,9 @@ class MyContents  {
         this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-		//this.reader.open("scenes/demo/demo.xml"); 
+		this.reader.open("scenes/demo/demo.xml"); 
         //this.reader.open("scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml");
-        this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
+        //this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
         //this.reader.open("scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml");
 
         console.log("MyContents constructor", this.cameras)

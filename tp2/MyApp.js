@@ -162,7 +162,6 @@ class MyApp  {
      */
     setContents(contents) {
         this.contents = contents;
-        console.log("Set contents:", this.contents.getCameras())
     }
 
     /**
@@ -208,23 +207,14 @@ class MyApp  {
         this.controls.update();
 
         // render the scene
+        console.log("Active camera on render:", this.activeCamera)
         this.renderer.render(this.scene, this.activeCamera);
         
 
         // subsequent async calls to the render loop
         requestAnimationFrame( this.render.bind(this) );
 
-       /* console.log(this.contents.cameras)
-        this.contents.cameras.forEach(camera => {
-            if (!this.cameras.includes(camera)) {
-                this.cameras.push(camera);
-            }
-        }); */
-
-        //console.log(this.cameras);
-
-        
-        //this.lastCameraName = this.activeCameraName
+        console.log("Cameras on render", this.cameras)
         this.stats.end()
         
     }
