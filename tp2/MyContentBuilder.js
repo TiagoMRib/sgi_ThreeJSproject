@@ -30,6 +30,9 @@ class MyContentBuilder {
 
             let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
 
+            console.log("camera taregt: ", camera.target)
+            perspective.lookAt(camera.target[0], camera.target[1], camera.target[2]);
+
             return perspective;
         }
         if (camera.type == "orthogonal"){

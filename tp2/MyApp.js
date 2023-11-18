@@ -207,14 +207,16 @@ class MyApp  {
         this.controls.update();
 
         // render the scene
-        console.log("Active camera on render:", this.activeCamera)
+
+        this.renderer.clear();
         this.renderer.render(this.scene, this.activeCamera);
         
 
         // subsequent async calls to the render loop
         requestAnimationFrame( this.render.bind(this) );
 
-        console.log("Cameras on render", this.cameras)
+
+        this.lastCameraName = this.activeCameraName
         this.stats.end()
         
     }
