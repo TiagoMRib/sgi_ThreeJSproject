@@ -144,6 +144,13 @@
             texlength_t="20" 
             twosided = "false" />
 
+        <material id="bottle2App" 
+            emissive="0.0 0.0 0.0 1.0" 
+			color="0.1 0.3 0.4 1.0" 
+            specular="0 0 0 0" 
+            shininess="30"  
+            twosided = "false" />
+
         <material id="whiteApp" 
             emissive="0.0 0.0 0.0 1.0" 
 			color="1 1 1 1.0" 
@@ -164,6 +171,27 @@
     </materials> 
 
     <graph rootid="scene"> 
+
+        <lod id="lod_gymLogo" near="0" far="1000" > 
+            <noderef id="gymLogo" mindist="0"/>
+            <noderef id="gymLogo_2" mindist="80"/>
+        </lod>
+
+        <lod id="lod_weights_bar" near="0" far="1000" > 
+            <noderef id="weights_bar" mindist="0"/>
+            <noderef id="weights_bar_2" mindist="30"/>
+        </lod>
+
+        <lod id="lod_gym_machine" near="0" far="1000" > 
+            <noderef id="gym_machine" mindist="0"/>
+            <noderef id="gym_machine_2" mindist="30"/>
+        </lod>
+
+        <lod id="lod_bottle" near="0" far="1000" > 
+            <noderef id="bottle" mindist="0"/>
+            <noderef id="bottle_2" mindist="25"/>
+            <noderef id="bottle_3" mindist="35"/>
+        </lod>
 		
 		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
@@ -177,11 +205,9 @@
 
 				<noderef id="mattress" />
 				<noderef id="jumpBox" />
-				<noderef id="gymLogo" />
+				
 				<noderef id="shelf" />
-				<noderef id="weights_bar" />
-				<noderef id="gym_machine" />
-				<noderef id="bottle" />
+                
 
 				<noderef id="lamp1" />
 				<noderef id="lamp2" />
@@ -563,6 +589,22 @@
             </children> 
         </node>
 
+        <node id="gymLogo_2">
+            <transforms>
+                <rotate value3="0 90 0" />
+                <translate value3="0.01 3.5 11.5" />
+                <scale value3="1.5 1.5 1.5" />
+            </transforms>
+
+            <materialref id="whiteApp" />
+
+            <children> 
+                <primitive>
+                    <rectangle xy1="0 0" xy2="5 3" />
+                </primitive>
+            </children> 
+        </node>
+
         <node id="right_shelf_support">
 			<transforms>
 				<scale value3="1.2 0.1 0.1" />
@@ -653,6 +695,20 @@
             </children> 
         </node>
 
+        <node id="big_weight_top_2">
+            <materialref id="bigWeightsApp" />
+
+            <transforms>
+				<translate value3="0 1.35 0" />
+            </transforms>
+
+            <children>
+                <primitive>           
+                    <cylinder base="0.5" top="0.5" height="0.25" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
         <node id="big_weight_bottom">
             <materialref id="bigWeightsApp" />
 
@@ -663,6 +719,20 @@
             <children>
                 <primitive>           
                     <cylinder base="0.5" top="0.5" height="0.15" slices="32" stacks="32" />
+                </primitive>
+            </children> 
+        </node>
+
+        <node id="big_weight_bottom_2">
+            <materialref id="bigWeightsApp" />
+
+            <transforms>
+				<translate value3="0 -1.35 0" />
+            </transforms>
+
+            <children>
+                <primitive>           
+                    <cylinder base="0.5" top="0.5" height="0.25" slices="32" stacks="32" />
                 </primitive>
             </children> 
         </node>
@@ -694,6 +764,19 @@
 				<noderef id="big_weight_bottom" />
 				<noderef id="small_weight_top" />
 				<noderef id="small_weight_bottom" />
+            </children> 
+        </node>
+
+        <node id="weights_bar_2">
+            <transforms>
+				<translate value3="11 0.5 13" />
+				<rotate value3="0 -15 90" />
+            </transforms>
+
+            <children> 
+                <noderef id="bar" />
+				<noderef id="big_weight_top_2" />
+				<noderef id="big_weight_bottom_2" />
             </children> 
         </node>
 
@@ -821,6 +904,20 @@
             </children> 
         </node>
 
+        <node id="air_weights_bar_2">
+            <transforms>
+				<translate value3="0 5.1 1.1" />
+				<rotate value3="0 0 90" />
+                <scale value3="1 1.65 1" />
+            </transforms>
+
+            <children> 
+                <noderef id="bar" />
+				<noderef id="big_weight_top_2" />
+				<noderef id="big_weight_bottom_2" />
+            </children> 
+        </node>
+
         <node id="gym_machine">
             <transforms>
 				<translate value3="4 0 1" />
@@ -831,6 +928,20 @@
             <children>
                 <noderef id="machine_structure" />
                 <noderef id="air_weights_bar" />
+
+            </children> 
+        </node>
+
+        <node id="gym_machine_2">
+            <transforms>
+				<translate value3="4 0 1" />
+            </transforms>
+
+            <materialref id="dumbbellApp" />
+
+            <children>
+                <noderef id="machine_structure" />
+                <noderef id="air_weights_bar_2" />
 
             </children> 
         </node>
@@ -884,6 +995,35 @@
                 <noderef id="bottle_body" />
                 <noderef id="bottle_top" />
                 <noderef id="bottle_cover" />
+            </children> 
+        </node>
+
+        <node id="bottle_2">
+            <transforms>
+				<translate value3="0.6 2.5 14" />
+                <scale value3="0.7 0.8 0.7" />
+            </transforms>
+            
+            <materialref id="bottle2App" />
+
+            <children>
+                <noderef id="bottle_body" />
+                <noderef id="bottle_top" />
+                <noderef id="bottle_cover" />
+            </children> 
+        </node>
+
+        <node id="bottle_3">
+            <transforms>
+				<translate value3="0.6 2.5 14" />
+                <scale value3="0.7 0.8 0.7" />
+            </transforms>
+            
+            <materialref id="bottle2App" />
+
+            <children>
+                <noderef id="bottle_body" />
+                <noderef id="bottle_top" />
             </children> 
         </node>
 
