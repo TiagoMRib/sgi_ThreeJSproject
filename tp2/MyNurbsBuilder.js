@@ -80,8 +80,8 @@ class MyNurbsBuilder  {
 
             for (var j = 0; j <= degree2; j++) {
 
-                let row = controlPoints[i+j]
-                //console.log("row: ", row)
+                let row = controlPoints[i*(degree2+1)+j]
+                console.log("row: ", row)
 
                 let x = row.xx;
                 let y = row.yy;

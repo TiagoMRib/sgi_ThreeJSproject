@@ -150,12 +150,9 @@ class MyContentBuilder {
 
     buildNurbs(controlpoints, degree_u, degree_v, parts_u, parts_v, material, distance, type){
 
-        //console.log("Control points: ", controlpoints)
-
         let surface = this.nurbBuilder.build(controlpoints, degree_u, degree_v, parts_u, parts_v)  
 
         let nurbsMesh = new THREE.Mesh( surface, material);
-
 
         return nurbsMesh;
 
