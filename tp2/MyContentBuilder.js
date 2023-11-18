@@ -29,6 +29,7 @@ class MyContentBuilder {
             console.log("Aspect: ", aspect)
 
             let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
+            perspective.position.set(camera.location[0], camera.location[1], camera.location[2]);
 
             console.log("camera taregt: ", camera.target)
             perspective.lookAt(camera.target[0], camera.target[1], camera.target[2]);

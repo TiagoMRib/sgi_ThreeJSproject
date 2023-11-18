@@ -174,7 +174,6 @@ class MyApp  {
     addCameras(cameras){
         cameras.forEach(camera => {
             if (!this.cameras.includes(camera)) {
-                console.log("Object keys", camera.type)
                 this.cameras[camera.type] = camera;
             }
         });
