@@ -28,7 +28,7 @@ class MyApp  {
         this.controls = null
         this.gui = null
         this.axis = null
-        this.contents == null
+        this.contents = null
     }
     /**
      * initializes the application
@@ -43,8 +43,8 @@ class MyApp  {
         this.stats.showPanel(1) // 0: fps, 1: ms, 2: mb, 3+: custom
         document.body.appendChild(this.stats.dom)
 
-        this.initCameras();
-        this.setActiveCamera('Perspective')
+        //this.initCameras();
+        //this.setActiveCamera('Perspective')
 
         // Create a renderer with Antialiasing
         this.renderer = new THREE.WebGLRenderer({antialias:true});
@@ -59,6 +59,11 @@ class MyApp  {
 
         // manage window resizes
         window.addEventListener('resize', this.onResize.bind(this), false );
+
+        console.log("Active camera:", this.activeCamera)
+        this.setActiveCamera('PerspectiveCamera')
+
+        
     }
 
     /**
@@ -169,29 +174,53 @@ class MyApp  {
         this.gui = gui
     }
 
+    addCameras(cameras){
+        cameras.forEach(camera => {
+            if (!this.cameras.includes(camera)) {
+                this.cameras[camera.type] = camera;
+            }
+        });
+
+        console.log("ADD CAMS", this.cameras);
+
+        //this.setActiveCamera('PerspectiveCamera')
+
+        console.log("Active camera:", this.activeCamera)
+    }
+
     /**
     * the main render function. Called in a requestAnimationFrame loop
     */
     render () {
+
+
         this.stats.begin()
         this.updateCameraIfRequired()
+        
 
         // update the animation if contents were provided
         if (this.activeCamera !== undefined && this.activeCamera !== null) {
             this.contents.update()
-        }
+        } 
+
+        
 
         // required if controls.enableDamping or controls.autoRotate are set to true
         this.controls.update();
 
         // render the scene
+
+        this.renderer.clear();
         this.renderer.render(this.scene, this.activeCamera);
+        
 
         // subsequent async calls to the render loop
         requestAnimationFrame( this.render.bind(this) );
 
+
         this.lastCameraName = this.activeCameraName
         this.stats.end()
+        
     }
 }
 
