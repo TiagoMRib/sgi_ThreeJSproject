@@ -17,9 +17,9 @@ class MyContents  {
         this.builder = new MyContentBuilder(this.app);
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-		//this.reader.open("scenes/demo/demo.xml"); 
+		this.reader.open("scenes/demo/demo.xml"); 
         //this.reader.open("scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml");
-        this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
+        //this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
         //this.reader.open("scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml");
         
 
@@ -32,7 +32,7 @@ class MyContents  {
         this.materials = null;
         this.textures = null;
         this.cameras = null;
-        
+        this.logs = null;        
 
     }
 
@@ -147,6 +147,10 @@ class MyContents  {
 
     }
 
+    build_LOD() {
+
+    }
+
     getMaterial(materialId) {
         let object_material = null;
         let object_texture = null;
@@ -196,14 +200,12 @@ class MyContents  {
         }
 
 
-
-
         // Exploration of node;
         //console.log("exploration of node -> " + node.id)
 
+
         let nodeGroup = new THREE.Group();
 
-        
 
         for (let i=0; i< node.children.length; i++) {
             
@@ -236,27 +238,17 @@ class MyContents  {
 
                 }
 
-
-                //return nodeGroup;
             }
             else if (child.type == "pointlight" || child.type == "spotlight" || child.type == "directionallight"){
                 
                 let light = this.builder.buildLight(child);
 
                 nodeGroup.add(light);
-
-                //return nodeGroup;                
+             
             }
             else {
                 
                 let childGroup = this.nodeExplorer(child, material);
-                
-                /*if (node.transformations.length != 0){
-                    console.log(" --- childnode parent node:")
-                    console.log(node)
-                }*/
-
-
 
                 nodeGroup.add(childGroup);
 
@@ -264,23 +256,17 @@ class MyContents  {
             
         }
 
-        
         for (let i=0; i< node.transformations.length; i++) {
-    
+
             if (node.transformations[i].type === 'T') {
                 let [x, y, z] = node.transformations[i].translate;
                 nodeGroup.position.x += x;
                 nodeGroup.position.y += y;
                 nodeGroup.position.z += z;
 
-
             }
             if (node.transformations[i].type === 'S') {
                 let [x, y, z] = node.transformations[i].scale;
-
-                //nodeGroup.scale.setX(x);
-                //nodeGroup.scale.setY(y);
-                //nodeGroup.scale.setZ(z);
 
                 nodeGroup.scale.x *= x;
                 nodeGroup.scale.y *= y;
@@ -293,6 +279,7 @@ class MyContents  {
                 nodeGroup.rotation.z = z * (Math.PI / 180);
             }
         }
+        
 
         if (node.hasOwnProperty("castshadows"))
         {
@@ -309,6 +296,24 @@ class MyContents  {
 
     }
 
+    lodExplorer(lod) {
+
+        const lodGroup = new THREE.LOD();
+
+        for (let i=0; i< lod.children.length; i++) {
+            
+            let child = lod.children[i];
+
+            let primitive = this.nodeExplorer(child.node);
+
+            lodGroup.addLevel(primitive, child.mindist);
+
+        }
+
+        return lodGroup;
+
+    }
+
     onAfterSceneLoadedAndBeforeRender(data) {
        
         // refer to descriptors in class MySceneData.js
@@ -322,7 +327,7 @@ class MyContents  {
             this.output(texture, 1)
         }
 
-        this.textures = data.textures;
+        this.textures = data.textures;        
 
         //console.log("lights:")
         for (var key in data.lights) {
@@ -359,12 +364,41 @@ class MyContents  {
         //console.log("nodes:")
 
         let rootGroup = new THREE.Group();
-        //console.log("Data " + Object.keys(data))
+        console.log("Data " + Object.keys(data))
+
+        //this.output(data.logs)
+        console.log("lods:")
+        for (var key in data.lods) {
+            let lod = data.lods[key]
+            //console.log(lod)
+        }
+
+        this.lods = data.lods;
+        console.log(this.lods)
+
+
+        for (var key in data.lods) {
+
+            let lod = data.lods[key];
+
+            let lodGroup = this.lodExplorer(lod);
+            console.log("$ lodGroup")
+
+            console.log(lodGroup)
+
+            
+            rootGroup.add(lodGroup);
+        
+        }
+
+        
+
         for (var key in data.nodes) {
 
-            let node = data.nodes[key]
+            let node = data.nodes[key];
+
             if (node.id == data.rootId) {
-                let group = this.nodeExplorer(node)
+                let group = this.nodeExplorer(node);
                 rootGroup.add(group);
             }
             

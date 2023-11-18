@@ -147,12 +147,13 @@
     </materials> 
 
     <graph rootid="scene"> 
-        <!--<lod id="demo" near="0" far="1000" > 
-            <noderef id="rectangle2" mindist="5" />
-            <noderef id="rectangle2" mindist="10"/>
+     
+        <lod id="demo" near="0" far="1000" > 
+            <noderef id="support" mindist="5" />
+            <noderef id="trunk" mindist="10"/>
             <noderef id="rectangle2" mindist="100"/>
             <noderef id="rectangle2" mindist="500"/>
-        </lod>-->
+        </lod>
 		
 		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
@@ -309,7 +310,7 @@
 				<noderef id="rectangle4" />
 				<!-- Left -->				
 				<noderef id="rectangle5" />
-				 <!-- Right -->
+				<!-- Right -->
 				<noderef id="rectangle6" />
             </children> 
         </node>
