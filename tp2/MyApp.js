@@ -180,7 +180,7 @@ class MyApp  {
 
         console.log("ADD CAMS", this.cameras);
 
-        this.setActiveCamera('PerspectiveCamera')
+        this.setActiveCamera('OrthographicCamera')
 
         console.log("Active camera:", this.activeCamera)
     }
