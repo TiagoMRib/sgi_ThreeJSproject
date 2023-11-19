@@ -18,11 +18,13 @@ class MyContents  {
         this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-		//this.reader.open("scenes/demo/demo.xml"); 
+		this.reader.open("scenes/demo/demo.xml"); 
         //this.reader.open("scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml");
-        this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
+        //this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
         //this.reader.open("scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml");
         //this.reader.open("scenes/SGI_TP2_XML_T02_G08_v01/demo.xml");
+        //this.reader.open("scenes/SGI_TP2_XML_T07_G05_v01/SGI_TP2_XML_T07_G05_v01.xml");
+
 
         console.log("MyContents constructor", this.cameras)
         
@@ -112,12 +114,66 @@ class MyContents  {
         {
             let xyz1 = child.representations[0].xyz1
             let xyz2 = child.representations[0].xyz2
+
+            const [x1, y1, z1] = xyz1;
+            const [x2, y2, z2] = xyz2;
+
+            let lenght = x2 - x1;
+            let width = z2 - z1;
+            let height = y2 - y1;
+
+            /*console.log("--> ###")
+            console.log(lenght)
+            console.log(width)
+            console.log(height)*/
+
+
             let parts_x = child.representations[0].parts_x
             let parts_y = child.representations[0].parts_y
             let parts_z = child.representations[0].parts_z
 
-            let boxTest = this.builder.buildRectangle(xyz1, xyz2, parts_x, parts_y, parts_z, material);
-            return boxTest;
+
+            let rect_group = new THREE.Group();
+
+            let back_rect = new THREE.PlaneGeometry(lenght, height, parts_x, parts_y);
+            let back_rect_mesh = new THREE.Mesh(back_rect, material);
+            back_rect_mesh.position.set(x1+(x2-x1)/2,y1+(y2-y1)/2,z1);
+            back_rect_mesh.rotation.set(0,Math.PI,0);
+            rect_group.add(back_rect_mesh);
+            
+            let front_rect = new THREE.PlaneGeometry(lenght, height, parts_x, parts_y);
+            let front_rect_mesh = new THREE.Mesh(front_rect, material);
+            front_rect_mesh.position.set(x1+(x2-x1)/2,y1+(y2-y1)/2,z2);
+            rect_group.add(front_rect_mesh);
+            
+
+            let bottom_rect = new THREE.PlaneGeometry(lenght, width, parts_x, parts_z);
+            let bottom_rect_mesh = new THREE.Mesh(bottom_rect, material);
+            bottom_rect_mesh.position.set(x1+(x2-x1)/2,y1,0);
+            bottom_rect_mesh.rotation.set(Math.PI/2,0,0);
+            rect_group.add(bottom_rect_mesh);
+            
+            let top_rect = new THREE.PlaneGeometry(lenght, width, parts_x, parts_z);
+            let top_rect_mesh = new THREE.Mesh(top_rect, material);
+            top_rect_mesh.position.set(x1+(x2-x1)/2,y2,0);
+            top_rect_mesh.rotation.set(-Math.PI/2,0,0);
+            rect_group.add(top_rect_mesh);
+            
+
+            let left_rect = new THREE.PlaneGeometry(width, height, parts_z, parts_y);
+            let left_rect_mesh = new THREE.Mesh(left_rect, material);
+            left_rect_mesh.position.set(x1,y1+(y2-y1)/2,0);
+            left_rect_mesh.rotation.set(0,-Math.PI/2,0);
+            rect_group.add(left_rect_mesh);
+            
+            let right_rect = new THREE.PlaneGeometry(width, height, parts_z, parts_y);
+            let right_rect_mesh = new THREE.Mesh(right_rect, material);
+            right_rect_mesh.position.set(x2,y1+(y2-y1)/2,0);
+            right_rect_mesh.rotation.set(0,Math.PI/2,0);
+            rect_group.add(right_rect_mesh);
+
+
+            return rect_group;
             //this.app.scene.add(boxTest);
 
         }
