@@ -227,9 +227,15 @@ class MyContentBuilder {
             xyz2[0], xyz2[1], xyz2[2],     // vertex 2
             xyz3[0], xyz3[1], xyz3[2],      // vertex 3
         ]);
+
+        const uvs = new Float32Array([0, 0, 1, 0, 0.5, 1]);
+
+        const indices = new Uint32Array([0, 1, 2]);
         
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+        geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); // texture
+        geometry.setIndex(new THREE.BufferAttribute(indices, 1));
       
  
         const triangleMesh = new THREE.Mesh(geometry, material);
