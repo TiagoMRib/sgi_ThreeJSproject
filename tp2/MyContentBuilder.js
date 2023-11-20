@@ -465,26 +465,47 @@ class MyContentBuilder {
         }
         
     
-        
+        if (material.color === undefined) {
+            material.color = 0xffffff;
+        }
+        else {
+            material.color = new THREE.Color(material.color.r, material.color.g, material.color.b); 
+        }
+
+        if (material.emissive === undefined) {
+            material.emissive = 0x000000;
+        }
+        else {
+            material.emissive = new THREE.Color(material.emissive.r, material.emissive.g, material.emissive.b); 
+        }
+
+        if (material.specular === undefined) {
+            material.specular = 0xffffff;
+        }
+        else {
+            material.specular = new THREE.Color(material.specular.r, material.specular.g, material.specular.b);
+        }
+
         if (material.shininess === undefined) {
             material.shininess = 0;
         }
-        if (material.specular === undefined) {
-            material.specular = 0xffffff;
+
+        if (material.texlength_s === undefined) {
+            material.texlength_s = 1;
+        }
+        if (material.texlength_t === undefined) {
+            material.texlength_t = 1;
         }
     
         
         const customProperties = material.custom || {};
     
-        let rgb_color = new THREE.Color(material.color.r, material.color.g, material.color.b); 
-        let rgb_emissive = new THREE.Color(material.emissive.r, material.emissive.g, material.emissive.b); 
-        let rgb_specular = new THREE.Color(material.specular.r, material.specular.g, material.specular.b); 
-        
+
         const materialParams = {
-            color: rgb_color,
+            color: material.color,
             shininess: material.shininess,
-            specular: rgb_specular,
-            emissive: rgb_emissive,
+            specular: material.specular,
+            emissive: material.emissive,
         };       
     
         if (texture) {
@@ -525,6 +546,10 @@ class MyContentBuilder {
                     this.textureTHREE.wrapT = material.texlength_t;
 
             } */
+
+            this.textureTHREE.repeat.set(material.texlength_s, material.texlength_t);
+            this.textureTHREE.wrapS = this.textureTHREE.wrapT = THREE.RepeatWrapping;
+        
         
             // Assign custom properties to the texture object
             const customTexture = texture.custom || {};
@@ -535,14 +560,7 @@ class MyContentBuilder {
     
         if (material.twosided !== undefined) {
             materialParams.side = material.twosided ? THREE.DoubleSide : THREE.FrontSide;
-        }
-        /*if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
-            if (materialParams.map) {
-                
-                materialParams.map.repeat.set(1/ material.texlength_s, 1/ material.texlength_t);
-            }
-        } */
-    
+        }    
     
         // BUMP TEXTURES
         if (material.bumpref !== null && material.bumpref !== undefined) {
@@ -557,6 +575,15 @@ class MyContentBuilder {
             }
             const bumpMapTHREE = new THREE.TextureLoader().load(object_texture.filepath);
 
+            console.log("material lenght:")
+            console.log(material.texlength_s)
+            console.log(material.texlength_s)
+
+
+            bumpMapTHREE.repeat.set(material.texlength_s, material.texlength_t);
+            bumpMapTHREE.wrapS = bumpMapTHREE.wrapT = THREE.RepeatWrapping;
+        
+        
             materialParams.bumpMap = bumpMapTHREE;
             materialParams.bumpScale = material.bumpscale || 1;
         }
