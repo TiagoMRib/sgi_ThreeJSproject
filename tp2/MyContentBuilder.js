@@ -40,7 +40,8 @@ class MyContentBuilder {
             console.log("Ortho camera builder")
             // 'id', 'near', 'far', 'location', 'target', 'left', 'right', 'bottom', 'top', 'type', 'custom'
 
-
+            console.log("cam near: ", camera.near)
+            console.log("cam far: ", camera.far)
 
             let orthographic = new THREE.OrthographicCamera(camera.left, camera.right, camera.top, camera.bottom, camera.near, camera.far);
 
@@ -51,6 +52,7 @@ class MyContentBuilder {
             console.log("camera taregt: ", camera.target)
 
             orthographic.lookAt(camera.target[0], camera.target[1], camera.target[2]);
+
 
             return orthographic;
         }
@@ -287,7 +289,9 @@ class MyContentBuilder {
 
     buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, material){
 
-        let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, capsclose, thetastart, thetalength);
+        let openended = !capsclose;
+
+        let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, openended, thetastart, thetalength);
 
         let cylinderMesh = new THREE.Mesh(cylinder, material);
 
