@@ -470,9 +470,13 @@ class MyContentBuilder {
 
             this.textureTHREE = new THREE.TextureLoader().load(texture.filepath);
 
+            
+
+
+
             // dealing with mipmaps:
             if (texture.mipmap0 != null){
-            
+
                 this.textureTHREE.generateMipmaps = false; // mipmaps will be manually defined
 
                 this.loadMipmap(this.textureTHREE, 0, texture.mipmap0);
@@ -484,7 +488,7 @@ class MyContentBuilder {
                 this.loadMipmap(this.textureTHREE, 6, texture.mipmap6);
                 this.loadMipmap(this.textureTHREE, 7, texture.mipmap7);
 
-                this.textureTHREE.needsUpdate = true;
+                //this.textureTHREE.needsUpdate = true;
 
             }
             else {
