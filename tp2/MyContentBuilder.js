@@ -37,14 +37,17 @@ class MyContentBuilder {
         if (camera.type == "orthogonal"){
 
 
-
+            console.log("Ortho camera builder")
             // 'id', 'near', 'far', 'location', 'target', 'left', 'right', 'bottom', 'top', 'type', 'custom'
+
+
 
             let orthographic = new THREE.OrthographicCamera(camera.left, camera.right, camera.top, camera.bottom, camera.near, camera.far);
 
+            console.log("camera loc: ", camera.location)
             orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
 
-            console.log("camera loc: ", camera.location)
+            
             console.log("camera taregt: ", camera.target)
 
             orthographic.lookAt(camera.target[0], camera.target[1], camera.target[2]);

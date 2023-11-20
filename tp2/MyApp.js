@@ -188,7 +188,7 @@ class MyApp  {
         console.log("ADD CAMS", this.cameras);
 
 
-        this.setActiveCamera('PerspectiveCamera')
+        this.setActiveCamera('OrthographicCamera')
 
         delete this.cameras['PerspectiveDefault'];
 
