@@ -43,8 +43,8 @@ class MyApp  {
         this.stats.showPanel(1) // 0: fps, 1: ms, 2: mb, 3+: custom
         document.body.appendChild(this.stats.dom)
 
-        //this.initCameras();
-        //this.setActiveCamera('Perspective')
+        this.initCameras();
+        this.setActiveCamera('PerspectiveDefault')
 
         // Create a renderer with Antialiasing
         this.renderer = new THREE.WebGLRenderer({antialias:true});
@@ -61,7 +61,7 @@ class MyApp  {
         window.addEventListener('resize', this.onResize.bind(this), false );
 
         console.log("Active camera:", this.activeCamera)
-        this.setActiveCamera('PerspectiveCamera')
+        this.setActiveCamera('PerspectiveDefault')
 
         
     }
@@ -77,10 +77,10 @@ class MyApp  {
         // Create a basic perspective camera
         const perspective1 = new THREE.PerspectiveCamera( 75, aspect, 0.1, 1000 )
         perspective1.position.set(10,10,3)
-        this.cameras['Perspective'] = perspective1
+        this.cameras['PerspectiveDefault'] = perspective1
 
         // defines the frustum size for the orthographic cameras
-        const left = -this.frustumSize / 2 * aspect
+        /*const left = -this.frustumSize / 2 * aspect
         const right = this.frustumSize /2 * aspect 
         const top = this.frustumSize / 2 
         const bottom = -this.frustumSize / 2
@@ -106,7 +106,7 @@ class MyApp  {
         orthoFront.up = new THREE.Vector3(0,1,0);
         orthoFront.position.set(0,0, this.frustumSize /4) 
         orthoFront.lookAt( new THREE.Vector3(0,0,0) );
-        this.cameras['Front'] = orthoFront
+        this.cameras['Front'] = orthoFront */
     }
 
     /**
@@ -114,8 +114,12 @@ class MyApp  {
      * @param {String} cameraName 
      */
     setActiveCamera(cameraName) {   
+        console.log("Setting active camera", cameraName)
         this.activeCameraName = cameraName
         this.activeCamera = this.cameras[this.activeCameraName]
+        console.log("Active camera:", this.activeCamera)
+
+        //this.activeCamera = camera;
     }
 
     /**
@@ -183,9 +187,13 @@ class MyApp  {
 
         console.log("ADD CAMS", this.cameras);
 
-        //this.setActiveCamera('PerspectiveCamera')
+
+        this.setActiveCamera('PerspectiveCamera')
+
+        delete this.cameras['PerspectiveDefault'];
 
         console.log("Active camera:", this.activeCamera)
+
     }
 
     /**
