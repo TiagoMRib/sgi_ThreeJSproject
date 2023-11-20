@@ -31,9 +31,36 @@ class MyGuiInterface  {
     init() {
 
         const cameraFolder = this.datgui.addFolder('Camera')
-        cameraFolder.add(this.app, 'activeCameraName', this.app.cameras.map(camera => camera.type) ).name("active camera");
+
+        console.log("THIS APP CAMERAS BEFORE FOR", this.app.cameras) // has elements
+        
+        let cameraOptions = this.app.cameras
+
+        console.log(this.app.cameras["PerspectiveCamera"])
+        let cameraKeys = Object.keys(this.app.cameras);
+
+        console.log(cameraKeys);
+
+        console.log("CAMERAS OPTIONS", cameraOptions) // has elements
+
+
+        console.log(this.app) // HERE IT EXISTS
+        
+        var cameraDropdown = cameraFolder.add({ activeCamera: cameraKeys[0] }, 'activeCamera', cameraKeys);
+        
+        cameraDropdown.onChange((value) => {
+            // Set the active camera based on the selected option
+            console.log("Setting active cam on gui", value, cameraOptions[value])
+            console.log(this.app) // HERE IS UNDEFINED
+            this.app.setActiveCamera(value);
+        });
+
         cameraFolder.open()
+
+
     }
+
+
 }
 
 export { MyGuiInterface };
