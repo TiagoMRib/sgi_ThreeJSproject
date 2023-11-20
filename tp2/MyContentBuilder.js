@@ -374,22 +374,22 @@ class MyContentBuilder {
         }
     
         // Create box sides using BufferGeometry
-        const sideGeometryX = this.getRectangleGeometry(length, height, 1, 1) //parts_x, parts_y);
+        const sideGeometryX = this.getRectangleGeometry(length, height, parts_x, parts_y);
         createBoxSide(sideGeometryX, new THREE.Vector3(x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2, z1), [0, Math.PI, 0]);
     
-        const sideGeometryY = this.getRectangleGeometry(length, height, 1, 1) //parts_x, parts_y);
+        const sideGeometryY = this.getRectangleGeometry(length, height, parts_x, parts_y);
         createBoxSide(sideGeometryY, new THREE.Vector3(x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2, z2), [0, 0, 0]);
     
-        const sideGeometryBottom = this.getRectangleGeometry(length, width, 1, 1) //parts_x, parts_z);
+        const sideGeometryBottom = this.getRectangleGeometry(length, width, parts_x, parts_z);
         createBoxSide(sideGeometryBottom, new THREE.Vector3(x1 + (x2 - x1) / 2, y1, 0), [Math.PI / 2, 0, 0]);
     
-        const sideGeometryTop = this.getRectangleGeometry(length, width, 1, 1) //parts_x, parts_z);
+        const sideGeometryTop = this.getRectangleGeometry(length, width, parts_x, parts_z);
         createBoxSide(sideGeometryTop, new THREE.Vector3(x1 + (x2 - x1) / 2, y2, 0), [-Math.PI / 2, 0, 0]);
     
-        const sideGeometryLeft = this.getRectangleGeometry(width, height, 1, 1) //parts_z, parts_y);
+        const sideGeometryLeft = this.getRectangleGeometry(width, height, parts_z, parts_y);
         createBoxSide(sideGeometryLeft, new THREE.Vector3(x1, y1 + (y2 - y1) / 2, 0), [0, -Math.PI / 2, 0]);
     
-        const sideGeometryRight = this.getRectangleGeometry(width, height, 1, 1) //parts_z, parts_y);
+        const sideGeometryRight = this.getRectangleGeometry(width, height, parts_z, parts_y);
         createBoxSide(sideGeometryRight, new THREE.Vector3(x2, y1 + (y2 - y1) / 2, 0), [0, Math.PI / 2, 0]);
     
         return rect_group;
