@@ -437,7 +437,7 @@ class MyContentBuilder {
         )
     }
 
-    buildMaterial(material, texture){
+    buildMaterial(material, texture, allTextures){
 
         //Material: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
         //Texture: id,filepath,isVideo,magFilter,minFilter,mipmaps,anisotropy,type,custom
@@ -447,6 +447,11 @@ class MyContentBuilder {
             return null;
         }
 
+        if (material.id == "earthApp") {
+            console.log("---> material");
+            console.log(material);
+        }
+        
     
         
         if (material.shininess === undefined) {
@@ -459,23 +464,20 @@ class MyContentBuilder {
         
         const customProperties = material.custom || {};
     
+        let rgb_color = new THREE.Color(material.color.r, material.color.g, material.color.b); 
+        let rgb_emissive = new THREE.Color(material.emissive.r, material.emissive.g, material.emissive.b); 
+        let rgb_specular = new THREE.Color(material.specular.r, material.specular.g, material.specular.b); 
         
         const materialParams = {
-            color: material.color,
+            color: rgb_color,
             shininess: material.shininess,
-            specular: material.specular,
-            emissive: material.emissive,
-        };
-
-       
+            specular: rgb_specular,
+            emissive: rgb_emissive,
+        };       
     
         if (texture) {
 
             this.textureTHREE = new THREE.TextureLoader().load(texture.filepath);
-
-            
-
-
 
             // dealing with mipmaps:
             if (texture.mipmap0 != null){
@@ -529,10 +531,22 @@ class MyContentBuilder {
             }
         } */
     
-        if (material.bump_ref !== null && material.bump_ref !== undefined) {
-            const bumpMapTHREE = new THREE.TextureLoader().load(material.bump_ref);
+    
+        // BUMP TEXTURES
+        if (material.bumpref !== null && material.bumpref !== undefined) {
+    
+            let object_texture = null;
+
+            for (const texture of allTextures) {
+                if (texture.id == material.bumpref) {
+                    object_texture = texture;
+                    break;
+                }
+            }
+            const bumpMapTHREE = new THREE.TextureLoader().load(object_texture.filepath);
+
             materialParams.bumpMap = bumpMapTHREE;
-            materialParams.bumpScale = material.bump_scale || 1;
+            materialParams.bumpScale = material.bumpscale || 1;
         }
     
         

@@ -183,14 +183,16 @@ class MyContents  {
             object_material = this.defaultMaterial;
         }
 
-
-        return this.builder.buildMaterial(object_material, object_texture);
+        let alltexturesArray = Object.values(this.textures);
+        
+        return this.builder.buildMaterial(object_material, object_texture, alltexturesArray);
     }
     
 
 
     nodeExplorer(node, fatherMaterial = this.defaultMaterial)
     {
+        console.log("exploration of node -> " + node.id)
         
         let material;
 
@@ -202,9 +204,13 @@ class MyContents  {
             material = fatherMaterial;
         }
 
+        console.log("&& material")
+        console.log(material)
+    
+        
+
 
         // Exploration of node;
-        //console.log("exploration of node -> " + node.id)
 
 
         let nodeGroup = new THREE.Group();

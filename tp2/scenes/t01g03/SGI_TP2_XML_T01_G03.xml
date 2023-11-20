@@ -47,6 +47,14 @@
 		<texture id="bottleTex" filepath="scenes/t01g03/textures/water.webp" />
 		<texture id="towelTex" filepath="scenes/t01g03/textures/towel.jpg" />
 
+		<texture id="earth_textureref" filepath="scenes/t01g03/textures/4_no_ice_clouds_mts_8k.jpg" />
+		<texture id="earth_bumpref" filepath="scenes/t01g03/textures/elev_bump_16k.jpg" />
+
+        <texture id="cube_texture_ref" filepath="scenes/t01g03/textures/text_ref.jpg" />
+		<texture id="cube_bump_ref" filepath="scenes/t01g03/textures/bump_ref.jpg" />
+
+
+
     </textures> 
 
     <materials> 
@@ -177,6 +185,30 @@
             texlength_t="20" 
             twosided = "false" />
 
+        <material id="cubeApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1 1 1 1.0"  
+            bumpref="cube_bump_ref"
+            bumpscale="0.3"
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="cube_texture_ref" 
+            texlength_s="20" 
+            texlength_t="20" 
+            twosided = "false" />
+
+        <material id="earthApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1 1 1 1.0"  
+            bumpref="earth_bumpref"
+            bumpscale="0.3"
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="earth_textureref" 
+            texlength_s="20" 
+            texlength_t="20" 
+            twosided = "false" />
+
     </materials> 
 
     <graph rootid="scene"> 
@@ -207,6 +239,10 @@
                 <noderef id="Wall_left" />
                 <noderef id="Wall_right" />
 				<noderef id="floor" />
+				
+                <!-- Used for texting bumping textures -->
+                <!--<noderef id="rectangle0" />-->
+
 
 				<noderef id="dumbbell_1" />
 				<noderef id="dumbbell_2" />
@@ -294,6 +330,20 @@
                     castshadow="false"
                     position="10 4 6" 
                 />-->
+            </children> 
+        </node>
+
+        <node id="rectangle0"> 
+            <transforms>
+				<translate value3="3 3 4" />
+            </transforms> 
+
+            <materialref id="earthApp" />
+
+            <children>   
+                <primitive>          
+                    <rectangle xy1="-2 -1.5" xy2="2 1.5" />
+                </primitive> 
             </children> 
         </node>
 		
@@ -1156,7 +1206,7 @@
 				<rotate value3="0.0 0.0 0.0" />
             </transforms> 
 
-			<materialref id="WallApp" />
+			<materialref id="cubeApp" />
 			
             <children>             
                 <primitive>
