@@ -134,21 +134,155 @@ class MyContentBuilder {
         return triangleMesh;
     }
 
-    buildBox(xyz1, xyz2, parts_x, parts_y, parts_z, material){
+    buildBox(box_elem, material){
 
-        let b = this.calculateRectangleProperties(xyz1, xyz2);
+        let xyz1 = box_elem.representations[0].xyz1
+        let xyz2 = box_elem.representations[0].xyz2
 
-        let box = new THREE.BoxGeometry(b.width, b.height, b_depth, parts_x, parts_y, parts_z);
+        const [x1, y1, z1] = xyz1;
+        const [x2, y2, z2] = xyz2;
 
-        let boxMesh = new THREE.Mesh(box, material);
-        boxMesh.position.set(b.position.x, b.position.y, b.position.z);
+        let lenght = x2 - x1;
+        let width = z2 - z1;
+        let height = y2 - y1;
 
-        return boxMesh;
+        /*console.log("--> ###")
+        console.log(lenght)
+        console.log(width)
+        console.log(height)*/
+
+
+        let parts_x = box_elem.representations[0].parts_x
+        let parts_y = box_elem.representations[0].parts_y
+        let parts_z = box_elem.representations[0].parts_z
+
+
+        let rect_group = new THREE.Group();
+
+        let back_rect = new THREE.PlaneGeometry(lenght, height, parts_x, parts_y);
+        let back_rect_mesh = new THREE.Mesh(back_rect, material);
+        back_rect_mesh.position.set(x1+(x2-x1)/2,y1+(y2-y1)/2,z1);
+        back_rect_mesh.rotation.set(0,Math.PI,0);
+        rect_group.add(back_rect_mesh);
+        
+        let front_rect = new THREE.PlaneGeometry(lenght, height, parts_x, parts_y);
+        let front_rect_mesh = new THREE.Mesh(front_rect, material);
+        front_rect_mesh.position.set(x1+(x2-x1)/2,y1+(y2-y1)/2,z2);
+        rect_group.add(front_rect_mesh);
+        
+
+        let bottom_rect = new THREE.PlaneGeometry(lenght, width, parts_x, parts_z);
+        let bottom_rect_mesh = new THREE.Mesh(bottom_rect, material);
+        bottom_rect_mesh.position.set(x1+(x2-x1)/2,y1,0);
+        bottom_rect_mesh.rotation.set(Math.PI/2,0,0);
+        rect_group.add(bottom_rect_mesh);
+        
+        let top_rect = new THREE.PlaneGeometry(lenght, width, parts_x, parts_z);
+        let top_rect_mesh = new THREE.Mesh(top_rect, material);
+        top_rect_mesh.position.set(x1+(x2-x1)/2,y2,0);
+        top_rect_mesh.rotation.set(-Math.PI/2,0,0);
+        rect_group.add(top_rect_mesh);
+        
+
+        let left_rect = new THREE.PlaneGeometry(width, height, parts_z, parts_y);
+        let left_rect_mesh = new THREE.Mesh(left_rect, material);
+        left_rect_mesh.position.set(x1,y1+(y2-y1)/2,0);
+        left_rect_mesh.rotation.set(0,-Math.PI/2,0);
+        rect_group.add(left_rect_mesh);
+        
+        let right_rect = new THREE.PlaneGeometry(width, height, parts_z, parts_y);
+        let right_rect_mesh = new THREE.Mesh(right_rect, material);
+        right_rect_mesh.position.set(x2,y1+(y2-y1)/2,0);
+        right_rect_mesh.rotation.set(0,Math.PI/2,0);
+        rect_group.add(right_rect_mesh);
+
+        return rect_group;
+    }
+
+    build_skybox_materials(skybox, scene_path){
+
+        let sides = [skybox.back, skybox.front, skybox.down, skybox.up, skybox.left, skybox.right];
+
+        let rgb_color = new THREE.Color(skybox.emissive.r, skybox.emissive.g, skybox.emissive.b); 
+
+        let skybox_materials = [];
+        let texture_path = scene_path + "./../";
+        
+        sides.forEach(side => {
+            let texture = new THREE.TextureLoader().load(texture_path + side);
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.RepeatWrapping;
+            let material = new THREE.MeshPhongMaterial({
+                color: rgb_color,
+                specular: rgb_color,
+                emissive: 0x000000, 
+                shininess: 1,
+                map: texture
+            })
+
+            skybox_materials.push(material);
+            
+        });
+
+        return skybox_materials;
+    }
+
+    buildSkyBox(skybox, scene_path){
+
+        const [lenght, width, height] = skybox.size;
+        const [x_pos, y_pos, z_pos] = skybox.center;
+
+        let materials_list = this.build_skybox_materials(skybox, scene_path);
+
+
+        let rect_group = new THREE.Group();
+
+        let back_rect = new THREE.PlaneGeometry(lenght, height);
+        let back_rect_mesh = new THREE.Mesh(back_rect, materials_list[0]);
+        back_rect_mesh.position.set(0,0,-width/2);
+        rect_group.add(back_rect_mesh);
+     
+        let front_rect = new THREE.PlaneGeometry(lenght, height);
+        let front_rect_mesh = new THREE.Mesh(front_rect, materials_list[1]);
+        front_rect_mesh.position.set(0,0,width/2);
+        front_rect_mesh.rotation.set(0,Math.PI,0);
+        rect_group.add(front_rect_mesh);
+        
+
+        let bottom_rect = new THREE.PlaneGeometry(lenght, width);
+        let bottom_rect_mesh = new THREE.Mesh(bottom_rect, materials_list[2]);
+        bottom_rect_mesh.position.set(0,-height/2,0);
+        bottom_rect_mesh.rotation.set(-Math.PI/2,0,0);
+        rect_group.add(bottom_rect_mesh);
+        
+        let top_rect = new THREE.PlaneGeometry(lenght, width);
+        let top_rect_mesh = new THREE.Mesh(top_rect, materials_list[3]);
+        top_rect_mesh.position.set(0,height/2,0);
+        top_rect_mesh.rotation.set(Math.PI/2,0,0);
+        rect_group.add(top_rect_mesh);
+        
+
+        let left_rect = new THREE.PlaneGeometry(width, height);
+        let left_rect_mesh = new THREE.Mesh(left_rect, materials_list[4]);
+        left_rect_mesh.position.set(-lenght/2,0,0);
+        left_rect_mesh.rotation.set(0,Math.PI/2,0);
+        rect_group.add(left_rect_mesh);
+        
+        
+        let right_rect = new THREE.PlaneGeometry(width, height);
+        let right_rect_mesh = new THREE.Mesh(right_rect, materials_list[5]);
+        right_rect_mesh.position.set(lenght/2,0,0);
+        right_rect_mesh.rotation.set(0,-Math.PI/2,0);
+        rect_group.add(right_rect_mesh);
+        
+
+        rect_group.position.set(x_pos, y_pos, z_pos);
+
+        return rect_group;
+
     }
 
     buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, material){
-
-
 
         let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, capsclose, thetastart, thetalength);
 

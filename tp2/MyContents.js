@@ -18,12 +18,14 @@ class MyContents  {
         this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-		this.reader.open("scenes/demo/demo.xml"); 
-        //this.reader.open("scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml");
-        //this.reader.open("scenes/t01g03/SGI_TP2_XML_T01_G03.xml");
-        //this.reader.open("scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml");
-        //this.reader.open("scenes/SGI_TP2_XML_T02_G08_v01/demo.xml");
-        //this.reader.open("scenes/SGI_TP2_XML_T07_G05_v01/SGI_TP2_XML_T07_G05_v01.xml");
+        //this.scene_path = "scenes/demo/demo.xml";
+        //this.scene_path = "scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml";
+        this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
+        //this.scene_path = "scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml";
+        //this.scene_path = "scenes/SGI_TP2_XML_T02_G08_v01/demo.xml";
+        //this.scene_path = "scenes/SGI_TP2_XML_T07_G05_v01/SGI_TP2_XML_T07_G05_v01.xml";
+		this.reader.open(this.scene_path); 
+
 
 
         console.log("MyContents constructor", this.cameras)
@@ -85,7 +87,6 @@ class MyContents  {
     {
         if (child.subtype == "rectangle")
         {
-
             let xy1 = child.representations[0].xy1
             let xy2 = child.representations[0].xy2
             let parts_x = child.representations[0].parts_x
@@ -112,69 +113,8 @@ class MyContents  {
         }
         if (child.subtype == "box")
         {
-            let xyz1 = child.representations[0].xyz1
-            let xyz2 = child.representations[0].xyz2
-
-            const [x1, y1, z1] = xyz1;
-            const [x2, y2, z2] = xyz2;
-
-            let lenght = x2 - x1;
-            let width = z2 - z1;
-            let height = y2 - y1;
-
-            /*console.log("--> ###")
-            console.log(lenght)
-            console.log(width)
-            console.log(height)*/
-
-
-            let parts_x = child.representations[0].parts_x
-            let parts_y = child.representations[0].parts_y
-            let parts_z = child.representations[0].parts_z
-
-
-            let rect_group = new THREE.Group();
-
-            let back_rect = new THREE.PlaneGeometry(lenght, height, parts_x, parts_y);
-            let back_rect_mesh = new THREE.Mesh(back_rect, material);
-            back_rect_mesh.position.set(x1+(x2-x1)/2,y1+(y2-y1)/2,z1);
-            back_rect_mesh.rotation.set(0,Math.PI,0);
-            rect_group.add(back_rect_mesh);
-            
-            let front_rect = new THREE.PlaneGeometry(lenght, height, parts_x, parts_y);
-            let front_rect_mesh = new THREE.Mesh(front_rect, material);
-            front_rect_mesh.position.set(x1+(x2-x1)/2,y1+(y2-y1)/2,z2);
-            rect_group.add(front_rect_mesh);
-            
-
-            let bottom_rect = new THREE.PlaneGeometry(lenght, width, parts_x, parts_z);
-            let bottom_rect_mesh = new THREE.Mesh(bottom_rect, material);
-            bottom_rect_mesh.position.set(x1+(x2-x1)/2,y1,0);
-            bottom_rect_mesh.rotation.set(Math.PI/2,0,0);
-            rect_group.add(bottom_rect_mesh);
-            
-            let top_rect = new THREE.PlaneGeometry(lenght, width, parts_x, parts_z);
-            let top_rect_mesh = new THREE.Mesh(top_rect, material);
-            top_rect_mesh.position.set(x1+(x2-x1)/2,y2,0);
-            top_rect_mesh.rotation.set(-Math.PI/2,0,0);
-            rect_group.add(top_rect_mesh);
-            
-
-            let left_rect = new THREE.PlaneGeometry(width, height, parts_z, parts_y);
-            let left_rect_mesh = new THREE.Mesh(left_rect, material);
-            left_rect_mesh.position.set(x1,y1+(y2-y1)/2,0);
-            left_rect_mesh.rotation.set(0,-Math.PI/2,0);
-            rect_group.add(left_rect_mesh);
-            
-            let right_rect = new THREE.PlaneGeometry(width, height, parts_z, parts_y);
-            let right_rect_mesh = new THREE.Mesh(right_rect, material);
-            right_rect_mesh.position.set(x2,y1+(y2-y1)/2,0);
-            right_rect_mesh.rotation.set(0,Math.PI/2,0);
-            rect_group.add(right_rect_mesh);
-
-
-            return rect_group;
-            //this.app.scene.add(boxTest);
+            let box_group = this.builder.buildBox(child, material);
+            return box_group;
 
         }
         if (child.subtype == "triangle")
@@ -209,10 +149,6 @@ class MyContents  {
         let nurbsTest = this.builder.buildNurbs(controlpoints, degree_u, degree_v, parts_u, parts_v, material, distance, type);
 
         return nurbsTest;
-
-    }
-
-    build_LOD() {
 
     }
 
@@ -435,15 +371,22 @@ class MyContents  {
         let rootGroup = new THREE.Group();
         console.log("Data " + Object.keys(data))
 
+
+        console.log("skybox:");
+        console.log(data.skyboxes.default);
+        let skybox_group = this.builder.buildSkyBox(data.skyboxes.default, this.scene_path);
+        rootGroup.add(skybox_group);
+
+
         //this.output(data.logs)
-        console.log("lods:")
+        //console.log("lods:")
         for (var key in data.lods) {
             let lod = data.lods[key]
             //console.log(lod)
         }
 
         this.lods = data.lods;
-        console.log(this.lods)
+        //console.log(this.lods)
 
 
         for (var key in data.lods) {
@@ -451,10 +394,8 @@ class MyContents  {
             let lod = data.lods[key];
 
             let lodGroup = this.lodExplorer(lod);
-            console.log("$ lodGroup")
-
-            console.log(lodGroup)
-
+            //console.log("$ lodGroup")
+            //console.log(lodGroup)
             
             rootGroup.add(lodGroup);
         
