@@ -577,9 +577,6 @@ class MyContentBuilder {
                 canvas.width = img.width;
                 canvas.height = img.height
 
-                console.log("## img.width")
-                console.log(img.width)
-
                 // first draw the image
                 ctx.drawImage(img, 0, 0 )
                              
@@ -680,16 +677,6 @@ class MyContentBuilder {
                 this.textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
                 this.textureTHREE.mipmaps = texture.mipmaps || true;
             }
-        
-
-            /*if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
-
-                    console.log("Warning here")
-                    
-                    this.textureTHREE.wrapS = material.texlength_s;
-                    this.textureTHREE.wrapT = material.texlength_t;
-
-            } */
 
             this.textureTHREE.repeat.set(material.texlength_s, material.texlength_t);
             this.textureTHREE.wrapS = this.textureTHREE.wrapT = THREE.RepeatWrapping;
@@ -717,12 +704,15 @@ class MyContentBuilder {
                     break;
                 }
             }
+
+            console.log("##.")
+            console.log(material)
+            console.log(material.bumpref)
+            console.log(object_texture)
+
+            console.log(object_texture.filepath)
+
             const bumpMapTHREE = new THREE.TextureLoader().load(object_texture.filepath);
-
-            console.log("material lenght:")
-            console.log(material.texlength_s)
-            console.log(material.texlength_s)
-
 
             bumpMapTHREE.repeat.set(material.texlength_s, material.texlength_t);
             bumpMapTHREE.wrapS = bumpMapTHREE.wrapT = THREE.RepeatWrapping;

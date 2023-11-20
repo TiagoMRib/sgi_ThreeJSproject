@@ -99,8 +99,8 @@
             specular="0 0 0 0" 
             shininess="30" 
             textureref="floorTex" 
-            texlength_s="3" 
-            texlength_t="3" 
+            texlength_s="1" 
+            texlength_t="1" 
             twosided = "false" />
 
         <material id="mattressApp" 

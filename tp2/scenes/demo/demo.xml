@@ -72,7 +72,7 @@
             texlength_s="15" 
             texlength_t="8" 
             twosided = "true"
-            bumpref = "vase"
+            bumpref = "vaseTex"
             bumpscale = "0.5"
             specularref = "vase" />
 		
