@@ -34,14 +34,14 @@
 		<texture id="mattressTex" filepath="scenes/t01g03/textures/mattress.jpg" />
 		<texture id="jumpBoxTex" filepath="scenes/t01g03/textures/jumpBox.jpg" />
 		<texture id="gymLogoTex" filepath="scenes/t01g03/textures/gym_logo.jpg"
-            mipmap0="scenes/t01g03/textures/gym_logo_8.jpg"
-            mipmap1="scenes/t01g03/textures/gym_logo_16.jpg"
-            mipmap2="scenes/t01g03/textures/gym_logo_32.jpg"
-            mipmap3="scenes/t01g03/textures/gym_logo_64.jpg"
-            mipmap4="scenes/t01g03/textures/gym_logo_128.jpg"
-            mipmap5="scenes/t01g03/textures/gym_logo_256.jpg"
-            mipmap6="scenes/t01g03/textures/gym_logo_512.jpg"
-            mipmap7="scenes/t01g03/textures/gym_logo_1024.jpg"
+            mipmap0="scenes/t01g03/textures/gym_logo_1024.jpg"
+            mipmap1="scenes/t01g03/textures/gym_logo_512.jpg"
+            mipmap2="scenes/t01g03/textures/gym_logo_256.jpg"
+            mipmap3="scenes/t01g03/textures/gym_logo_128.jpg"
+            mipmap4="scenes/t01g03/textures/gym_logo_64.jpg"
+            mipmap5="scenes/t01g03/textures/gym_logo_32.jpg"
+            mipmap6="scenes/t01g03/textures/gym_logo_16.jpg"
+            mipmap7="scenes/t01g03/textures/gym_logo_8.jpg"
         />
         <texture id="shelfTex" filepath="scenes/t01g03/textures/shelf.jpg" />
 		<texture id="bottleTex" filepath="scenes/t01g03/textures/water.webp" />
