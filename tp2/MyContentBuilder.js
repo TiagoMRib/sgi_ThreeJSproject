@@ -45,6 +45,11 @@ class MyContentBuilder {
 
             let orthographic = new THREE.OrthographicCamera(camera.left, camera.right, camera.top, camera.bottom, camera.near, camera.far);
 
+            console.log("window cam", camera)
+            console.log("window width: ", window.innerWidth)
+            console.log("window height: ", window.innerHeight)
+            //let orthographic = new THREE.OrthographicCamera(window.innerWidth / camera.left, window.innerWidth / camera.right, window.innerHeight / camera.top, window.innerHeight / camera.bottom, camera.near, camera.far);
+
             console.log("camera loc: ", camera.location)
             orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
 
