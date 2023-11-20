@@ -360,9 +360,13 @@ class MyContents  {
         
         //console.log("cameras:")
 
-        
-        for (var key in data.cameras) {
+        var keys = Object.keys(data.cameras);
+        keys.sort(); // Assuming keys are strings, this will sort them in lexicographical order
+
+        for (var i = 0; i < keys.length; i++) {
+            var key = keys[i];
             let camera = data.cameras[key]
+            console.log("CAMERA KEY: " + key)
 
             //console.log("camera:", Object.keys(camera))
             //this.output(camera, 1)

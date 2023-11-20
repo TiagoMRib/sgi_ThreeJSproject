@@ -331,22 +331,22 @@ class MyContentBuilder {
         }
     
         // Create box sides using BufferGeometry
-        const sideGeometryX = new THREE.PlaneBufferGeometry(length, height, parts_x, parts_y);
+        const sideGeometryX = new PlaneBufferGeometry(length, height, parts_x, parts_y);
         createBoxSide(sideGeometryX, new THREE.Vector3(x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2, z1), [0, Math.PI, 0]);
     
-        const sideGeometryY = new THREE.PlaneBufferGeometry(length, height, parts_x, parts_y);
+        const sideGeometryY = new PlaneBufferGeometry(length, height, parts_x, parts_y);
         createBoxSide(sideGeometryY, new THREE.Vector3(x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2, z2), [0, 0, 0]);
     
-        const sideGeometryBottom = new THREE.PlaneBufferGeometry(length, width, parts_x, parts_z);
+        const sideGeometryBottom = new PlaneBufferGeometry(length, width, parts_x, parts_z);
         createBoxSide(sideGeometryBottom, new THREE.Vector3(x1 + (x2 - x1) / 2, y1, 0), [Math.PI / 2, 0, 0]);
     
-        const sideGeometryTop = new THREE.PlaneBufferGeometry(length, width, parts_x, parts_z);
+        const sideGeometryTop = new PlaneBufferGeometry(length, width, parts_x, parts_z);
         createBoxSide(sideGeometryTop, new THREE.Vector3(x1 + (x2 - x1) / 2, y2, 0), [-Math.PI / 2, 0, 0]);
     
-        const sideGeometryLeft = new THREE.PlaneBufferGeometry(width, height, parts_z, parts_y);
+        const sideGeometryLeft = new PlaneBufferGeometry(width, height, parts_z, parts_y);
         createBoxSide(sideGeometryLeft, new THREE.Vector3(x1, y1 + (y2 - y1) / 2, 0), [0, -Math.PI / 2, 0]);
     
-        const sideGeometryRight = new THREE.PlaneBufferGeometry(width, height, parts_z, parts_y);
+        const sideGeometryRight = new PlaneBufferGeometry(width, height, parts_z, parts_y);
         createBoxSide(sideGeometryRight, new THREE.Vector3(x2, y1 + (y2 - y1) / 2, 0), [0, Math.PI / 2, 0]);
     
         return rect_group;
