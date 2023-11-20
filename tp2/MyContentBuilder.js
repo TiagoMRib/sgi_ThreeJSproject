@@ -406,6 +406,34 @@ class MyContentBuilder {
         }
     }
 
+    loadMipmap(parentTexture, level, path)
+    {
+        // load texture. On loaded call the function to create the mipmap for the specified level 
+        new THREE.TextureLoader().load(path, 
+            function(mipmapTexture)  // onLoad callback
+            { 
+                const canvas = document.createElement('canvas')
+                const ctx = canvas.getContext('2d')
+                ctx.scale(1, 1);
+                
+                // const fontSize = 48
+                const img = mipmapTexture.image         
+                canvas.width = img.width;
+                canvas.height = img.height
+
+                // first draw the image
+                ctx.drawImage(img, 0, 0 )
+                             
+                // set the mipmap image in the parent texture in the appropriate level
+                parentTexture.mipmaps[level] = canvas
+            },
+            undefined, // onProgress callback currently not supported
+            function(err) {
+                console.error('Unable to load the image ' + path + ' as mipmap level ' + level + ".", err)
+            }
+        )
+    }
+
     buildMaterial(material, texture){
 
         //Material: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
@@ -435,30 +463,53 @@ class MyContentBuilder {
             specular: material.specular,
             emissive: material.emissive,
         };
+
+       
     
         if (texture) {
-            const textureTHREE = new THREE.TextureLoader().load(texture.filepath);
+
+            this.textureTHREE = new THREE.TextureLoader().load(texture.filepath);
+
+            // dealing with mipmaps:
+            if (texture.mipmap0 != null){
+            
+                this.textureTHREE.generateMipmaps = false; // mipmaps will be manually defined
+
+                this.loadMipmap(this.textureTHREE, 0, texture.mipmap0);
+                this.loadMipmap(this.textureTHREE, 1, texture.mipmap1);
+                this.loadMipmap(this.textureTHREE, 2, texture.mipmap2);
+                this.loadMipmap(this.textureTHREE, 3, texture.mipmap3);
+                this.loadMipmap(this.textureTHREE, 4, texture.mipmap4);
+                this.loadMipmap(this.textureTHREE, 5, texture.mipmap5);
+                this.loadMipmap(this.textureTHREE, 6, texture.mipmap6);
+                this.loadMipmap(this.textureTHREE, 7, texture.mipmap7);
+
+                this.textureTHREE.needsUpdate = true;
+
+            }
+            else {
+                // Additional texture-related properties
+                this.textureTHREE.anisotropy = texture.anisotropy || 1;
+                this.textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
+                this.textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
+                this.textureTHREE.mipmaps = texture.mipmaps || true;
+            }
         
-            // Additional texture-related properties
-            textureTHREE.anisotropy = texture.anisotropy || 1;
-            textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
-            textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
-            textureTHREE.mipmaps = texture.mipmaps || true;
 
             /*if (material.texlength_s !== undefined && material.texlength_t !== undefined) {
 
                     console.log("Warning here")
                     
-                    textureTHREE.wrapS = material.texlength_s;
-                    textureTHREE.wrapT = material.texlength_t;
+                    this.textureTHREE.wrapS = material.texlength_s;
+                    this.textureTHREE.wrapT = material.texlength_t;
 
             } */
         
             // Assign custom properties to the texture object
             const customTexture = texture.custom || {};
-            Object.assign(textureTHREE, customTexture);
+            Object.assign(this.textureTHREE, customTexture);
         
-            materialParams.map = textureTHREE;
+            materialParams.map = this.textureTHREE;
         }
     
         if (material.twosided !== undefined) {
