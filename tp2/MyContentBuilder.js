@@ -113,8 +113,9 @@ class MyContentBuilder {
         return boxProperties;
     }
 
+    /*
 
-    buildRectangle(xy1, xy2, parts_x, parts_y, material){
+        buildRectangle(xy1, xy2, parts_x, parts_y, material){
 
         let rect = this.calculateRectangleProperties(xy1, xy2);
 
@@ -123,6 +124,53 @@ class MyContentBuilder {
         let rectangleMesh = new THREE.Mesh(rectangle, material);
 
         rectangleMesh.position.set(rect.position.x, rect.position.y, 0);
+
+        return rectangleMesh;
+    }
+    
+    */
+
+    buildRectangle(xy1, xy2, parts_x, parts_y, material){    // WITH BUFFER GEOMETERY 
+
+        //let rect = this.calculateRectangleProperties(xy1, xy2);
+
+        const [x1, y1] = xy1;
+        const [x2, y2] = xy2;
+
+        const vertices = new Float32Array([
+            x1, y1, 0,
+            x2, y1, 0,
+            x1, y2, 0,
+            x2, y2, 0,
+        ]);
+
+        const uvs = new Float32Array([
+
+            0, 0,
+            1, 0,
+            0, 1,
+            1, 1,
+            
+        ]);
+
+        
+
+        const indices = new Uint32Array([0, 1, 2, 1, 3, 2]);
+
+        const geometry = new THREE.BufferGeometry();
+        
+
+        geometry.setAttribute( 'position', new THREE.BufferAttribute( vertices, 3 ) );
+        geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); // texture
+        geometry.setIndex(new THREE.BufferAttribute(indices, 1));
+
+        geometry.computeVertexNormals();
+
+        //let rectangle = new THREE.PlaneGeometry(rect.width, rect.height, parts_x, parts_y);
+
+        let rectangleMesh = new THREE.Mesh(geometry, material);
+
+        //rectangleMesh.position.set(rect.position.x, rect.position.y, 0);
 
         return rectangleMesh;
     }
