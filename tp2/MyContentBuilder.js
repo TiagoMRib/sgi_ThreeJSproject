@@ -421,6 +421,9 @@ class MyContentBuilder {
                 canvas.width = img.width;
                 canvas.height = img.height
 
+                console.log("## img.width")
+                console.log(img.width)
+
                 // first draw the image
                 ctx.drawImage(img, 0, 0 )
                              
