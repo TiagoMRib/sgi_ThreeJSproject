@@ -296,7 +296,7 @@ class MyContentBuilder {
 
         let openended = !capsclose;
 
-        let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, openended, thetastart, thetalength);
+        let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, capsclose, thetastart, thetalength);
 
         let cylinderMesh = new THREE.Mesh(cylinder, material);
 
