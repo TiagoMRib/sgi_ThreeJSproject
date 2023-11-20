@@ -72,7 +72,7 @@ class MyNurbsBuilder  {
 
         let stackedPoints = []
 
-        console.log("Control Points: ", controlPoints)
+        //console.log("Control Points: ", controlPoints)
 
         for (var i = 0; i <= degree1; i++) {
 
@@ -81,7 +81,7 @@ class MyNurbsBuilder  {
             for (var j = 0; j <= degree2; j++) {
 
                 let row = controlPoints[i*(degree2+1)+j]
-                console.log("row: ", row)
+                //console.log("row: ", row)
 
                 let x = row.xx;
                 let y = row.yy;
@@ -95,7 +95,7 @@ class MyNurbsBuilder  {
 
         }
 
-        console.log("Stacked: ", stackedPoints)
+        //console.log("Stacked: ", stackedPoints)
         
         const nurbsSurface = new NURBSSurface( degree1, degree2,
 

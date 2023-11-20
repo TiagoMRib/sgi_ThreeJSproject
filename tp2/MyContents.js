@@ -24,7 +24,8 @@ class MyContents  {
         //this.scene_path = "scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T02_G08_v01/demo.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G05_v01/SGI_TP2_XML_T07_G05_v01.xml";
-		this.reader.open(this.scene_path); 
+		
+        this.reader.open(this.scene_path); 
 
 
 
@@ -181,7 +182,8 @@ class MyContents  {
             console.log("Material not found. Using default material.");
             object_material = this.defaultMaterial;
         }
-    
+
+
         return this.builder.buildMaterial(object_material, object_texture);
     }
     
@@ -323,11 +325,12 @@ class MyContents  {
         // to see the data structure for each item
 
         this.output(data.options)
-        //console.log("textures:")
+        console.log("textures:")
+        console.log(data.textures)
         for (var key in data.textures) {
             let texture = data.textures[key]
             // Texture keys: id,filepath,isVideo,magFilter,minFilter,mipmaps,anisotropy,type,custom
-            this.output(texture, 1)
+            //this.output(texture, 1)
         }
 
         this.textures = data.textures;        
@@ -335,7 +338,7 @@ class MyContents  {
         //console.log("lights:")
         for (var key in data.lights) {
             let light = data.lights[key]
-            this.output(light, 1)
+            //this.output(light, 1)
         }
 
         //console.log("materials:")
@@ -343,7 +346,7 @@ class MyContents  {
             let material = data.materials[key]
             //Material keys: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
             
-            this.output(material, 1)
+            //this.output(material, 1)
         }
 
         this.materials = data.materials;
@@ -355,12 +358,12 @@ class MyContents  {
         for (var key in data.cameras) {
             let camera = data.cameras[key]
 
-            console.log("camera:", Object.keys(camera))
-            this.output(camera, 1)
-            console.log("camera:", camera.type)
+            //console.log("camera:", Object.keys(camera))
+            //this.output(camera, 1)
+            //console.log("camera:", camera.type)
 
             let cameraObj = this.builder.buildCamera(camera);
-            console.log("cameraObj:", cameraObj)
+            //console.log("cameraObj:", cameraObj)
             this.cameras.push(cameraObj);
         }
 
@@ -368,12 +371,20 @@ class MyContents  {
 
         this.app.addCameras(this.cameras);
 
+
+
+
         let rootGroup = new THREE.Group();
         console.log("Data " + Object.keys(data))
 
+        for (var key in data.textures) {
+            let texture = data.textures[key]
+            
+        }
 
-        console.log("skybox:");
-        console.log(data.skyboxes.default);
+
+        //console.log("skybox:");
+        //console.log(data.skyboxes.default);
         let skybox_group = this.builder.buildSkyBox(data.skyboxes.default, this.scene_path);
         rootGroup.add(skybox_group);
 
@@ -419,6 +430,7 @@ class MyContents  {
         console.log("End of onAfterSceneLoadedAndBeforeRender")
 
     }
+    
 
     update() {
 
