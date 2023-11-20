@@ -187,8 +187,9 @@ class MyApp  {
 
         console.log("ADD CAMS", this.cameras);
 
+        console.log("KEYS", Object.keys(this.cameras))
 
-        this.setActiveCamera('PerspectiveCamera')
+        this.setActiveCamera(Object.keys(this.cameras)[1])
 
         delete this.cameras['PerspectiveDefault'];
 

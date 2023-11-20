@@ -23,7 +23,7 @@
             left="-5" 
             right="5" 
             bottom="-5" 
-            top="-5" /> 
+            top="5" /> 
     </cameras> 
 
     <skybox size="100 80 50" center="10 20 10" emissive="1.0 1.0 1.0 1.0" intensity="1.0" up="./textures/gym_logo.jpg" down="./textures/floor.jpg" left="./textures/marble.jpg" right="./textures/marble.jpg" front="./textures/marble.jpg" back="./textures/marble.jpg"/>

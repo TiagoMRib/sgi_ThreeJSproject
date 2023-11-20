@@ -37,17 +37,27 @@ class MyContentBuilder {
         if (camera.type == "orthogonal"){
 
 
-
+            console.log("Ortho camera builder")
             // 'id', 'near', 'far', 'location', 'target', 'left', 'right', 'bottom', 'top', 'type', 'custom'
+
+            console.log("cam near: ", camera.near)
+            console.log("cam far: ", camera.far)
 
             let orthographic = new THREE.OrthographicCamera(camera.left, camera.right, camera.top, camera.bottom, camera.near, camera.far);
 
-            orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
+            console.log("window cam", camera)
+            console.log("window width: ", window.innerWidth)
+            console.log("window height: ", window.innerHeight)
+            //let orthographic = new THREE.OrthographicCamera(window.innerWidth / camera.left, window.innerWidth / camera.right, window.innerHeight / camera.top, window.innerHeight / camera.bottom, camera.near, camera.far);
 
             console.log("camera loc: ", camera.location)
+            orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
+
+            
             console.log("camera taregt: ", camera.target)
 
             orthographic.lookAt(camera.target[0], camera.target[1], camera.target[2]);
+
 
             return orthographic;
         }
@@ -283,6 +293,8 @@ class MyContentBuilder {
     }
 
     buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, material){
+
+        let openended = !capsclose;
 
         let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, capsclose, thetastart, thetalength);
 
