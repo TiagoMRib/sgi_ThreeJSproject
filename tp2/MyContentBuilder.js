@@ -113,8 +113,9 @@ class MyContentBuilder {
         return boxProperties;
     }
 
+    /*
 
-    buildRectangle(xy1, xy2, parts_x, parts_y, material){
+        buildRectangle(xy1, xy2, parts_x, parts_y, material){
 
         let rect = this.calculateRectangleProperties(xy1, xy2);
 
@@ -126,6 +127,98 @@ class MyContentBuilder {
 
         return rectangleMesh;
     }
+    
+    */
+
+    buildRectangle(xy1, xy2, parts_x, parts_y, material){    // WITH BUFFER GEOMETERY 
+
+        //let rect = this.calculateRectangleProperties(xy1, xy2);
+
+        const [x1, y1] = xy1;
+        const [x2, y2] = xy2;
+
+        const vertices = new Float32Array([
+            x1, y1, 0,
+            x2, y1, 0,
+            x1, y2, 0,
+            x2, y2, 0,
+        ]);
+
+        const uvs = new Float32Array([
+
+            0, 0,
+            1, 0,
+            0, 1,
+            1, 1,
+            
+        ]);
+
+
+        const indices = new Uint32Array([0, 1, 2, 1, 3, 2]);
+
+        const geometry = new THREE.BufferGeometry();
+        
+
+        geometry.setAttribute( 'position', new THREE.BufferAttribute( vertices, 3 ) );
+        geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); // texture
+        geometry.setIndex(new THREE.BufferAttribute(indices, 1));
+
+        geometry.computeVertexNormals();
+
+        //let rectangle = new THREE.PlaneGeometry(rect.width, rect.height, parts_x, parts_y);
+
+        let rectangleMesh = new THREE.Mesh(geometry, material);
+
+        //rectangleMesh.position.set(rect.position.x, rect.position.y, 0);
+
+        return rectangleMesh;
+    }
+
+    /*  SEE IF TIME
+
+    lerp(start, end, t) {
+        return start * (1 - t) + end * t;
+    }
+
+    buildRectangle(xy1, xy2, parts_x, parts_y, material) {
+    const [x1, y1] = xy1;
+    const [x2, y2] = xy2;
+
+    const vertices = [];
+    const uvs = [];
+    const indices = [];
+
+    for (let i = 0; i <= parts_y; i++) {
+        for (let j = 0; j <= parts_x; j++) {
+            const u = j / parts_x;
+            const v = i / parts_y;
+
+            const xPos = this.lerp(x1, x2, u);
+            const yPos = this.lerp(y1, y2, v);
+
+            vertices.push(xPos, yPos, 0);
+            uvs.push(u, v);
+
+            if (j < parts_x && i < parts_y) {
+                const vertexIndex = i * (parts_x + 1) + j;
+                indices.push(vertexIndex, vertexIndex + parts_x + 1, vertexIndex + 1);
+                indices.push(vertexIndex + 1, vertexIndex + parts_x + 1, vertexIndex + parts_x + 2);
+            }
+        }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(vertices), 3));
+    geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs), 2));
+    geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(indices), 1));
+    geometry.computeVertexNormals();
+
+    let rectangleMesh = new THREE.Mesh(geometry, material);
+
+    return rectangleMesh;
+}
+
+    */
 
     buildTriangle(xyz1, xyz2, xyz3, material){
 
@@ -134,9 +227,15 @@ class MyContentBuilder {
             xyz2[0], xyz2[1], xyz2[2],     // vertex 2
             xyz3[0], xyz3[1], xyz3[2],      // vertex 3
         ]);
+
+        const uvs = new Float32Array([0, 0, 1, 0, 0.5, 1]);
+
+        const indices = new Uint32Array([0, 1, 2]);
         
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+        geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); // texture
+        geometry.setIndex(new THREE.BufferAttribute(indices, 1));
       
  
         const triangleMesh = new THREE.Mesh(geometry, material);
@@ -144,7 +243,7 @@ class MyContentBuilder {
         return triangleMesh;
     }
 
-    buildBox(box_elem, material){
+    /*buildBox(box_elem, material){
 
         let xyz1 = box_elem.representations[0].xyz1
         let xyz2 = box_elem.representations[0].xyz2
@@ -156,10 +255,7 @@ class MyContentBuilder {
         let width = z2 - z1;
         let height = y2 - y1;
 
-        /*console.log("--> ###")
-        console.log(lenght)
-        console.log(width)
-        console.log(height)*/
+
 
 
         let parts_x = box_elem.representations[0].parts_x
@@ -207,7 +303,55 @@ class MyContentBuilder {
         rect_group.add(right_rect_mesh);
 
         return rect_group;
+    } */
+
+    buildBox(box_elem, material) {
+        let xyz1 = box_elem.representations[0].xyz1;
+        let xyz2 = box_elem.representations[0].xyz2;
+    
+        const [x1, y1, z1] = xyz1;
+        const [x2, y2, z2] = xyz2;
+    
+        let length = x2 - x1;
+        let width = z2 - z1;
+        let height = y2 - y1;
+    
+        let parts_x = box_elem.representations[0].parts_x;
+        let parts_y = box_elem.representations[0].parts_y;
+        let parts_z = box_elem.representations[0].parts_z;
+    
+        let rect_group = new THREE.Group();
+    
+        // Function to create a single side of the box
+        function createBoxSide(geometry, position, rotation) {
+            let boxMesh = new THREE.Mesh(geometry, material);
+            boxMesh.position.copy(position);
+            boxMesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+            rect_group.add(boxMesh);
+        }
+    
+        // Create box sides using BufferGeometry
+        const sideGeometryX = new THREE.PlaneBufferGeometry(length, height, parts_x, parts_y);
+        createBoxSide(sideGeometryX, new THREE.Vector3(x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2, z1), [0, Math.PI, 0]);
+    
+        const sideGeometryY = new THREE.PlaneBufferGeometry(length, height, parts_x, parts_y);
+        createBoxSide(sideGeometryY, new THREE.Vector3(x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2, z2), [0, 0, 0]);
+    
+        const sideGeometryBottom = new THREE.PlaneBufferGeometry(length, width, parts_x, parts_z);
+        createBoxSide(sideGeometryBottom, new THREE.Vector3(x1 + (x2 - x1) / 2, y1, 0), [Math.PI / 2, 0, 0]);
+    
+        const sideGeometryTop = new THREE.PlaneBufferGeometry(length, width, parts_x, parts_z);
+        createBoxSide(sideGeometryTop, new THREE.Vector3(x1 + (x2 - x1) / 2, y2, 0), [-Math.PI / 2, 0, 0]);
+    
+        const sideGeometryLeft = new THREE.PlaneBufferGeometry(width, height, parts_z, parts_y);
+        createBoxSide(sideGeometryLeft, new THREE.Vector3(x1, y1 + (y2 - y1) / 2, 0), [0, -Math.PI / 2, 0]);
+    
+        const sideGeometryRight = new THREE.PlaneBufferGeometry(width, height, parts_z, parts_y);
+        createBoxSide(sideGeometryRight, new THREE.Vector3(x2, y1 + (y2 - y1) / 2, 0), [0, Math.PI / 2, 0]);
+    
+        return rect_group;
     }
+    
 
     build_skybox_materials(skybox, scene_path){
 
