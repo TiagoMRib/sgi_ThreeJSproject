@@ -402,7 +402,7 @@ class MyContentBuilder {
     }
     
 
-    build_skybox_materials(skybox, scene_path){
+    build_skybox_materials(skybox, scene_path){ // TODO - add bump textures also here and texLenght
 
         let sides = [skybox.back, skybox.front, skybox.down, skybox.up, skybox.left, skybox.right];
 
@@ -413,8 +413,6 @@ class MyContentBuilder {
         
         sides.forEach(side => {
             let texture = new THREE.TextureLoader().load(texture_path + side);
-            texture.wrapS = THREE.RepeatWrapping;
-            texture.wrapT = THREE.RepeatWrapping;
             let material = new THREE.MeshPhongMaterial({
                 color: rgb_color,
                 specular: rgb_color,
@@ -744,9 +742,7 @@ class MyContentBuilder {
             }
 
             if (texture.isVideo == false) {
-                this.textureTHREE.repeat.set(material.texlength_s, material.texlength_t);
-                this.textureTHREE.wrapS = this.textureTHREE.wrapT = THREE.RepeatWrapping;  
-                
+                     
                 // Assign custom properties to the texture object
                 const customTexture = texture.custom || {};
                 Object.assign(this.textureTHREE, customTexture);
@@ -771,18 +767,7 @@ class MyContentBuilder {
                 }
             }
 
-            console.log("##.")
-            console.log(material)
-            console.log(material.bumpref)
-            console.log(object_texture)
-
-            console.log(object_texture.filepath)
-
-            const bumpMapTHREE = new THREE.TextureLoader().load(object_texture.filepath);
-
-            bumpMapTHREE.repeat.set(material.texlength_s, material.texlength_t);
-            bumpMapTHREE.wrapS = bumpMapTHREE.wrapT = THREE.RepeatWrapping;
-        
+            const bumpMapTHREE = new THREE.TextureLoader().load(object_texture.filepath);        
         
             materialParams.bumpMap = bumpMapTHREE;
             materialParams.bumpScale = material.bumpscale || 1;
@@ -790,8 +775,31 @@ class MyContentBuilder {
     
         
         Object.assign(materialParams, customProperties);
+
+
+        let builded_material = new THREE.MeshPhongMaterial(materialParams);
+
+        // Deal with texLenght
+
+        if (material.map != null) {
+            // Update the texture matrix with new scaling factors
+            let elems = [material.texlength_s, 0, 0, 0, material.texlength_t, 0, 0, 0, 1];
+            builded_material.map.matrix.set(elems);
+
+            // Ensure the texture matrix is updated
+            builded_material.matrixWorldNeedsUpdate = true;
+        }  
+        if (material.bumpref != null) {
+            // Update the texture matrix with new scaling factors
+            let elems = [material.texlength_s, 0, 0, 0, material.texlength_t, 0, 0, 0, 1];
+            builded_material.bumpMap.matrix.set(elems);
+
+            // Ensure the texture matrix is updated
+            builded_material.matrixWorldNeedsUpdate = true;
+        }       
+
     
-        return new THREE.MeshPhongMaterial(materialParams);
+        return builded_material;
     }
     
 
