@@ -136,6 +136,92 @@ class MyContentBuilder {
     
     */
 
+    buildPolygon(radius, stacks, slices, color_c, color_p, material) {
+        
+
+
+        const geometry = new THREE.BufferGeometry();
+
+        // Arrays to hold the vertex positions and colors
+        const vertices = [];
+        const colors = [];
+
+        // Function to calculate the position of a vertex in a slice
+        function calculateVertexPosition(stack, slice, totalStacks, totalSlices) {
+            const theta = (slice / totalSlices) * Math.PI * 2;
+            console.log("Theta: ", (slice / totalSlices) * 2, " * PI")
+            const phi = (stack / totalStacks) * Math.PI;
+            console.log("Phi: ", (stack / totalStacks), " * PI")
+
+            const x = radius * Math.sin(phi) * Math.cos(theta);
+            const y = 0 //radius * Math.cos(phi);
+            const z =  radius * Math.sin(phi) * Math.sin(theta);
+
+            return new THREE.Vector3(x, y, z);
+        }
+
+        // Loop through stacks and slices to generate vertices and colors
+        for (let stack = 0; stack < stacks; stack++) {
+            for (let slice = 0; slice < slices; slice++) {
+                console.log("For stack: ", stack, " and slice: ", slice)
+                // Calculate positions for the three vertices of the current triangle
+                console.log("Vertex 1 calculation: ")
+                const vertex1 = calculateVertexPosition(stack, slice, stacks, slices);
+                console.log("Vertex1: ", vertex1)
+                console.log("Vertex 2 calculation: ")
+                const vertex2 = calculateVertexPosition(stack + 1, slice, stacks, slices);
+                console.log("Vertex2: ", vertex2)
+                console.log("Vertex 3 calculation: ")
+                const vertex3 = calculateVertexPosition(stack, (slice + 1) % slices, stacks, slices);
+                console.log("Vertex3: ", vertex3)
+
+                // Push vertices to the array
+                vertices.push(vertex1.x, vertex1.y, vertex1.z);
+                vertices.push(vertex3.x, vertex3.y, vertex3.z);
+                vertices.push(vertex2.x, vertex2.y, vertex2.z);
+                
+
+                // Interpolate colors based on the position in the polygon
+                const colorCenter = new THREE.Color(color_c);
+                console.log("Color center: ", colorCenter) // I get Color {isColor: true, r: 1, g: 1, b: 0}
+                const colorPeriphery = new THREE.Color(color_p);
+                console.log("Color periphery: ", colorPeriphery) //I get Color {isColor: true, r: 1, g: 1, b: 0}
+                const colorIntermediate = new THREE.Color();
+                
+                colorIntermediate.lerpColors(colorCenter, colorPeriphery, 0.5);
+                console.log("Color intermediate: ", colorIntermediate) //I get Color {isColor: true, r: 1, g: 0.5, b: 0}
+
+
+
+                // Push colors to the array
+                colors.push(colorCenter.r, colorCenter.g, colorCenter.b);
+                colors.push(colorCenter.r, colorCenter.g, colorCenter.b);
+                colors.push(colorIntermediate.r, colorIntermediate.g, colorIntermediate.b);
+
+                // Repeat for the next triangle
+                colors.push(colorCenter.r, colorCenter.g, colorCenter.b);
+                colors.push(colorIntermediate.r, colorIntermediate.g, colorIntermediate.b);
+                colors.push(colorIntermediate.r, colorIntermediate.g, colorIntermediate.b);
+            }
+        }
+
+        // Add the arrays to the geometry
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+        const colormaterial = new THREE.MeshBasicMaterial({ vertexColors: THREE.VertexColors });
+
+        // Create the mesh
+        const mesh = new THREE.Mesh(geometry, colormaterial);
+
+        return mesh;
+    }
+    
+    
+    
+    
+
+
     getRectangleGeometry(x_size, y_size, parts_x, parts_y) {
         const halfX = x_size / 2;
         const halfY = y_size / 2;
@@ -175,6 +261,8 @@ class MyContentBuilder {
     
         return geometry;
     }
+
+    
 
     buildRectangle(xy1, xy2, parts_x, parts_y, material){    // WITH BUFFER GEOMETERY 
 

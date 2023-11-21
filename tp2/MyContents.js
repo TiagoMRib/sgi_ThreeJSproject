@@ -18,15 +18,13 @@ class MyContents  {
         this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-        //this.scene_path = "scenes/demo/demo.xml";
-        this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
+        this.scene_path = "scenes/demo/demo.xml";
+        //this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
         this.reader.open(this.scene_path); 
 
 
-
-        console.log("MyContents constructor", this.cameras)
         
 
 
@@ -95,7 +93,6 @@ class MyContents  {
             let parts_y = child.representations[0].parts_y
             let rectTest = this.builder.buildRectangle(xy1, xy2, parts_x, parts_y, material);
             return rectTest;
-            //this.app.scene.add(rectTest);
         }
         if (child.subtype == "cylinder")
         {
@@ -110,7 +107,6 @@ class MyContents  {
 
             let cylTest = this.builder.buildCylinder(base, top, height, slices, stacks, thetastart, thetalength, capsclose, material);
             return cylTest;
-            //this.app.scene.add(cylTest);
 
         }
         if (child.subtype == "box")
@@ -129,6 +125,19 @@ class MyContents  {
             let triangle = this.builder.buildTriangle(xy1, xy2, xy3, material);
             return triangle;
 
+        }
+        if (child.subtype == "polygon")
+        {
+            let radius = child.representations[0].radius;
+            let stacks = child.representations[0].stacks;
+            let slices = child.representations[0].slices;
+            let color_c = child.representations[0].color_c;
+            let color_p = child.representations[0].color_p;
+
+            let polygon = this.builder.buildPolygon(radius, stacks, slices, color_c, color_p, material);
+
+            console.log("polygon:", polygon)
+            return polygon;
         }
     }
 
@@ -290,17 +299,6 @@ class MyContents  {
         }
         
 
-        if (node.hasOwnProperty("castshadows"))
-        {
-            console.log("enters here")
-            nodeGroup.castShadow = Boolean(node.castshadows)
-        }
-        if (node.receiveshadows)
-        {
-            nodeGroup.receiveShadow = Boolean(node.receiveshadows);
-            console.log("receiveShadow ", nodeGroup.receiveShadow);
-        }
-
         nodeGroup.castShadow = castShadows;
         nodeGroup.receiveShadow = receiveShadows;
 
@@ -328,7 +326,6 @@ class MyContents  {
 
     onAfterSceneLoadedAndBeforeRender(data) {
 
-        console.log("onAfterSceneLoadedAndBeforeRender")
        
         // refer to descriptors in class MySceneData.js
         // to see the data structure for each item
@@ -370,7 +367,6 @@ class MyContents  {
         for (var i = 0; i < keys.length; i++) {
             var key = keys[i];
             let camera = data.cameras[key]
-            console.log("CAMERA KEY: " + key)
 
             //console.log("camera:", Object.keys(camera))
             //this.output(camera, 1)
@@ -380,8 +376,6 @@ class MyContents  {
             //console.log("cameraObj:", cameraObj)
             this.cameras.push(cameraObj);
         }
-
-        console.log("Content cams:", this.cameras)
 
         this.app.addCameras(this.cameras);
 
@@ -440,8 +434,6 @@ class MyContents  {
         }
 
         this.app.scene.add(rootGroup);
-
-        console.log("End of onAfterSceneLoadedAndBeforeRender")
 
     }
     
