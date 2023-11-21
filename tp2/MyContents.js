@@ -206,7 +206,7 @@ class MyContents  {
 
 
         // Exploration of node;
-        console.log("exploration of node -> " + node.id)
+        //console.log("exploration of node -> " + node.id)
 
 
         let nodeGroup = new THREE.Group();
@@ -244,7 +244,19 @@ class MyContents  {
                 let light = this.builder.buildLight(child);
 
                 nodeGroup.add(light);
-             
+            
+            }
+            else if (child.type == "lod"){
+
+                for (var key in this.lods) {
+                    
+                    if (this.lods[key].id == child.id) {
+
+                        let lodGroup = this.lodExplorer(this.lods[key], material);                        
+                        nodeGroup.add(lodGroup);
+                    }
+                }                   
+
             }
             else {
                 
@@ -296,7 +308,17 @@ class MyContents  {
 
     }
 
-    lodExplorer(lod) {
+    lodExplorer(lod, fatherMaterial=this.defaultMaterial) {
+
+        let material;
+
+        if (lod.materialIds !== undefined && lod.materialIds !== null && lod.materialIds.length > 0) {
+            // If node.material is defined, use it
+            material = this.getMaterial(lod.materialIds);
+        } else {
+            // If node.material is null or undefined, use fatherMaterial
+            material = fatherMaterial;
+        }
 
         const lodGroup = new THREE.LOD();
 
@@ -304,7 +326,7 @@ class MyContents  {
             
             let child = lod.children[i];
 
-            let primitive = this.nodeExplorer(child.node);
+            let primitive = this.nodeExplorer(child.node, material);
 
             lodGroup.addLevel(primitive, child.mindist);
 
@@ -400,20 +422,6 @@ class MyContents  {
 
         this.lods = data.lods;
         //console.log(this.lods)
-
-
-        for (var key in data.lods) {
-
-            let lod = data.lods[key];
-
-            let lodGroup = this.lodExplorer(lod);
-            //console.log("$ lodGroup")
-            //console.log(lodGroup)
-            
-            rootGroup.add(lodGroup);
-        
-        }
-
         
 
         for (var key in data.nodes) {
