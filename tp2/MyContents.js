@@ -18,9 +18,9 @@ class MyContents  {
         this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-        this.scene_path = "scenes/demo/demo.xml";
+        //this.scene_path = "scenes/demo/demo.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml";
-        //this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
+        this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T02_G08_v01/demo.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G05_v01/SGI_TP2_XML_T07_G05_v01.xml";
@@ -196,7 +196,6 @@ class MyContents  {
 
     nodeExplorer(node, fatherMaterial = this.defaultMaterial)
     {
-        console.log("exploration of node -> " + node.id)
         
         let material;
 
@@ -208,13 +207,9 @@ class MyContents  {
             material = fatherMaterial;
         }
 
-        console.log("&& material")
-        console.log(material)
-    
-        
-
 
         // Exploration of node;
+        //console.log("exploration of node -> " + node.id)
 
 
         let nodeGroup = new THREE.Group();
@@ -246,6 +241,10 @@ class MyContents  {
                 else {
 
                     let mesh = this.buildPrimitive(child, material);
+
+                    if (node.id == "rectangle0.1") {
+                        console.log("videoMate => ", material)
+                    }
                     
                     nodeGroup.add(mesh);
 

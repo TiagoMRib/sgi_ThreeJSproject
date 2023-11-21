@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-16" standalone="yes"?>
 <yaf> 
 
-	<!-- Credits of the original file go to Group 1, class 1 of course LAIG school year 2013/2014, FEUP, University of Porto -->
-	
     <globals background="0 0 0 1" ambient="00 00 00 1" /> 
 
-    <fog color="1.0 1.0 1.0 1.0" near="0.0" far="100.0" />
+    <fog color="1.0 1.0 1.0 1.0" near="0.0" far="150.0" />
 
     <cameras initial="cam1" > 
         <perspective id="cam1" 
@@ -53,6 +51,7 @@
         <texture id="towel2_texture_ref" filepath="scenes/t01g03/textures/towel2.jpg" />
 		<texture id="towel2_bump_ref" filepath="scenes/t01g03/textures/towel2_bump.jpg" />
 
+		<texture id="some-video" isVideo="true" filepath="scenes/t01g03/videos/gym_pub.mp4" />
 
     </textures> 
 
@@ -192,8 +191,6 @@
             specular="0 0 0 0" 
             shininess="30" 
             textureref="earth_textureref" 
-            texlength_s="1" 
-            texlength_t="1" 
             twosided = "false" />
 
         <material id="towel2App" 
@@ -207,6 +204,13 @@
             texlength_s="1" 
             texlength_t="2" 
             twosided = "false" />
+
+        <material id="tvApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1 1 1 1.0"  
+            specular="0 0 0 0" 
+            shininess="30" 
+            textureref="some-video"/>
 
     </materials> 
 
@@ -241,6 +245,8 @@
 				
                 <!-- Used for texting bumping textures -->
                 <!--<noderef id="rectangle0" />-->
+                <!-- Used for texting video texture -->
+                <noderef id="rectangle0.1" />
 
 
 				<noderef id="dumbbell_1" />
@@ -329,6 +335,21 @@
                     castshadow="false"
                     position="10 4 6" 
                 />-->
+            </children> 
+        </node>
+
+        <node id="rectangle0.1"> 
+            <transforms>
+				<translate value3="12 7 0.2" />
+                <scale value3="3.5 2.5 1"/>
+            </transforms> 
+
+            <materialref id="tvApp" />
+
+            <children>   
+                <primitive>          
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" />
+                </primitive> 
             </children> 
         </node>
 
