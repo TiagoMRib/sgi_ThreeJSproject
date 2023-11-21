@@ -206,7 +206,7 @@ class MyContents  {
 
 
         // Exploration of node;
-        //console.log("exploration of node -> " + node.id)
+        console.log("exploration of node -> " + node.id)
 
 
         let nodeGroup = new THREE.Group();
@@ -322,8 +322,8 @@ class MyContents  {
         // to see the data structure for each item
 
         this.output(data.options)
-        console.log("textures:")
-        console.log(data.textures)
+        //console.log("textures:")
+        //console.log(data.textures)
         for (var key in data.textures) {
             let texture = data.textures[key]
             // Texture keys: id,filepath,isVideo,magFilter,minFilter,mipmaps,anisotropy,type,custom
@@ -338,7 +338,8 @@ class MyContents  {
             //this.output(light, 1)
         }
 
-        //console.log("materials:")
+        console.log("materials:")
+        console.log(data.materials)
         for (var key in data.materials) {
             let material = data.materials[key]
             //Material keys: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
