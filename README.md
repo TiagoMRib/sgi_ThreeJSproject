@@ -55,7 +55,7 @@
 
   - We had some difficults with texLenght values on textures. Although we made an implementation of it, we are not sure if it's correct.
   - Also LOD's give us some issues in the demo scene provided, but they work fine in our scene.
-  - We did not implement shadows in the parser
+  - The implementation of the shadows is not functional.
 ----
 
 ### [TP3 - ...](tp3)
