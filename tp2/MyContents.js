@@ -18,8 +18,8 @@ class MyContents  {
         this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-        this.scene_path = "scenes/demo/demo.xml";
-        //this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
+        //this.scene_path = "scenes/demo/demo.xml";
+        this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
         this.reader.open(this.scene_path); 
