@@ -528,7 +528,12 @@ class MyContentBuilder {
             let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, child.angle, child.penumbra, child.decay)
             spotlight.position.set(child.position[0], child.position[1], child.position[2]);
             spotlight.castShadow = Boolean(child.castshadow);
-            console.log("Spotlight: ", spotlight.castShadow)
+            console.log("Spotlight: ", spotlight.castShadow);
+
+            spotlight.shadow.mapSize.width = child.shadowmapsize;
+            spotlight.shadow.mapSize.height = child.shadowmapsize;
+
+            spotlight.shadow.camera.far = child.shadowfar;
 
             const targetObject = new THREE.Object3D();
             targetObject.position.set(child.target[0], child.target[1], child.target[2])

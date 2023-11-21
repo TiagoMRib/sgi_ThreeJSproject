@@ -211,15 +211,13 @@ class MyContents  {
 
         let nodeGroup = new THREE.Group();
 
+        let castShadows = node.castshadows;
+        let receiveShadows = node.receiveshadows;
+
 
         for (let i=0; i< node.children.length; i++) {
             
             let child = node.children[i]
-            /*if (child.id == undefined){
-                console.log("type:"+ child.type)
-            }else {
-                console.log("id:"+ child.id)
-            }*/
 
             
             if (child.type === "primitive") {
@@ -233,6 +231,9 @@ class MyContents  {
                     console.log(nurbMesh)
                     //console.log(material)
 
+                    nurbMesh.castShadow = castShadows;
+                    nurbMesh.receiveShadow = receiveShadows;
+
                     nodeGroup.add(nurbMesh);
                 }
                 else {
@@ -242,6 +243,9 @@ class MyContents  {
                     if (node.id == "rectangle0.1") {
                         console.log("videoMate => ", material)
                     }
+
+                    mesh.castShadow = castShadows;
+                    mesh.receiveShadow = receiveShadows;
                     
                     nodeGroup.add(mesh);
 
@@ -257,6 +261,8 @@ class MyContents  {
             }
             else {
                 
+                child.castshadows = castShadows;
+                child.receiveshadows = receiveShadows;
                 let childGroup = this.nodeExplorer(child, material);
 
                 nodeGroup.add(childGroup);
@@ -300,6 +306,9 @@ class MyContents  {
             nodeGroup.receiveShadow = Boolean(node.receiveshadows);
             console.log("receiveShadow ", nodeGroup.receiveShadow);
         }
+
+        nodeGroup.castShadow = castShadows;
+        nodeGroup.receiveShadow = receiveShadows;
 
         return nodeGroup;
 
