@@ -229,20 +229,11 @@ class MyContents  {
                     //console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
                     
                     let nurbMesh = this.buildNurbs(child, material);
-                    console.log("It's a nurb:")
-                    console.log(nurbMesh)
-                    //console.log(material)
-
                     nodeGroup.add(nurbMesh);
                 }
                 else {
 
                     let mesh = this.buildPrimitive(child, material);
-
-                    if (node.id == "rectangle0.1") {
-                        console.log("videoMate => ", material)
-                    }
-                    
                     nodeGroup.add(mesh);
 
                 }

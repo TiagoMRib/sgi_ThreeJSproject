@@ -53,6 +53,7 @@
         <texture id="towel2_texture_ref" filepath="scenes/t01g03/textures/towel2.jpg" />
 		<texture id="towel2_bump_ref" filepath="scenes/t01g03/textures/towel2_bump.jpg" />
 
+		<texture id="gym_pub_lod" filepath="scenes/t01g03/textures/gym_pub_lod.jpg" />
 		<texture id="some-video" isVideo="true" filepath="scenes/t01g03/videos/gym_pub.mp4" />
 
     </textures> 
@@ -72,6 +73,16 @@
             specular="0 0 0 0" 
             shininess="100" 
             textureref="tv_logoTex" 
+            texlength_s="1" 
+            texlength_t="1" 
+            twosided = "false" />
+
+        <material id="tv_lodApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1.0 1.0 1.0 1.0"  
+            specular="0 0 0 0" 
+            shininess="100" 
+            textureref="gym_pub_lod" 
             texlength_s="1" 
             texlength_t="1" 
             twosided = "false" />
@@ -248,6 +259,11 @@
             <noderef id="bottle_2" mindist="25"/>
             <noderef id="bottle_3" mindist="35"/>
         </lod>
+
+        <lod id="lod_tv" near="0" far="1000" > 
+            <noderef id="television" mindist="0"/>
+            <noderef id="television_lod" mindist="40"/>
+        </lod>
 		
 		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
@@ -258,7 +274,6 @@
                 <!-- Used for texting bumping textures -->
                 <!--<noderef id="rectangle0" />-->
 
-				<noderef id="television" />
 
 				<noderef id="dumbbell_1" />
 				<noderef id="dumbbell_2" />
@@ -436,6 +451,33 @@
             <children>             
                 <noderef id="television_body" />
                 <noderef id="tv_screen" />
+            </children> 
+        </node>
+
+        <node id="tv_screen_lod"> 
+            <transforms>
+				<translate value3="0 0 0.051" />
+                <scale value3="3.5 2.5 1"/>
+            </transforms> 
+
+            <materialref id="tv_lodApp" />
+
+            <children>   
+                <primitive>          
+                    <rectangle xy1="-0.5 -0.5" xy2="0.5 0.5" />
+                </primitive> 
+            </children> 
+        </node>
+        
+
+        <node id="television_lod">
+            <transforms>
+				<translate value3="12 7 0.05" />
+            </transforms> 
+
+            <children>             
+                <noderef id="television_body" />
+                <noderef id="tv_screen_lod" />
             </children> 
         </node>
 
