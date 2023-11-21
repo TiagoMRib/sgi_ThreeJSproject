@@ -28,6 +28,10 @@ class MyContentBuilder {
             let aspect = window.innerWidth / window.innerHeight;
 
             let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
+
+            console.log("Perpective keys", Object.keys(perspective))
+
+            perspective.name = camera.id;
             perspective.position.set(camera.location[0], camera.location[1], camera.location[2]);
 
             perspective.lookAt(camera.target[0], camera.target[1], camera.target[2]);
@@ -52,7 +56,9 @@ class MyContentBuilder {
 
             console.log("camera loc: ", camera.location)
             orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
+            console.log("ortho keys: ", Object.keys(orthographic))
 
+            orthographic.name = camera.id;
             
             console.log("camera taregt: ", camera.target)
 

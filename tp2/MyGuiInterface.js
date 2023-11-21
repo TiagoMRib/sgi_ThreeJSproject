@@ -36,7 +36,7 @@ class MyGuiInterface  {
         
         let cameraOptions = this.app.cameras
 
-        console.log(this.app.cameras["PerspectiveCamera"])
+        console.log(this.app.cameras["cam1"])
         let cameraKeys = Object.keys(this.app.cameras);
 
         console.log(cameraKeys);

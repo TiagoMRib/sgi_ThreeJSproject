@@ -19,11 +19,8 @@ class MyContents  {
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
         //this.scene_path = "scenes/demo/demo.xml";
-        //this.scene_path = "scenes/SGI_TP2_XML_T08_G04_v01/SGI_TP2_XML_T08_G04_v01.xml";
         this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
-        //this.scene_path = "scenes/SGI_TP2_XML_T03_G03_v01/SGI_TP2_XML_T03_G03_v01.xml";
-        //this.scene_path = "scenes/SGI_TP2_XML_T02_G08_v01/demo.xml";
-        //this.scene_path = "scenes/SGI_TP2_XML_T07_G05_v01/SGI_TP2_XML_T07_G05_v01.xml";
+        //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
         this.reader.open(this.scene_path); 
 

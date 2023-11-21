@@ -181,7 +181,7 @@ class MyApp  {
     addCameras(cameras){
         cameras.forEach(camera => {
             if (!this.cameras.includes(camera)) {
-                this.cameras[camera.type] = camera;
+                this.cameras[camera.name] = camera;
             }
         });
 
