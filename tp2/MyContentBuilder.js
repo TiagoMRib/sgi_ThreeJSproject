@@ -17,7 +17,7 @@ class MyContentBuilder {
 
     buildCamera(camera) {
 
-        console.log("Camera builder:", camera.type)
+        //console.log("Camera builder:", camera.type)
 
         if (camera.type == "perspective"){
 
@@ -29,7 +29,7 @@ class MyContentBuilder {
 
             let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
 
-            console.log("Perpective keys", Object.keys(perspective))
+            //console.log("Perpective keys", Object.keys(perspective))
 
             perspective.name = camera.id;
             perspective.position.set(camera.location[0], camera.location[1], camera.location[2]);
@@ -41,26 +41,26 @@ class MyContentBuilder {
         if (camera.type == "orthogonal"){
 
 
-            console.log("Ortho camera builder")
+            //console.log("Ortho camera builder")
             // 'id', 'near', 'far', 'location', 'target', 'left', 'right', 'bottom', 'top', 'type', 'custom'
 
-            console.log("cam near: ", camera.near)
-            console.log("cam far: ", camera.far)
+            //console.log("cam near: ", camera.near)
+            //console.log("cam far: ", camera.far)
 
             let orthographic = new THREE.OrthographicCamera(camera.left, camera.right, camera.top, camera.bottom, camera.near, camera.far);
 
-            console.log("window cam", camera)
-            console.log("window width: ", window.innerWidth)
-            console.log("window height: ", window.innerHeight)
+            //console.log("window cam", camera)
+            //console.log("window width: ", window.innerWidth)
+            //console.log("window height: ", window.innerHeight)
             //let orthographic = new THREE.OrthographicCamera(window.innerWidth / camera.left, window.innerWidth / camera.right, window.innerHeight / camera.top, window.innerHeight / camera.bottom, camera.near, camera.far);
 
-            console.log("camera loc: ", camera.location)
+            //console.log("camera loc: ", camera.location)
             orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
-            console.log("ortho keys: ", Object.keys(orthographic))
+            //console.log("ortho keys: ", Object.keys(orthographic))
 
             orthographic.name = camera.id;
             
-            console.log("camera taregt: ", camera.target)
+            //console.log("camera taregt: ", camera.target)
 
             orthographic.lookAt(camera.target[0], camera.target[1], camera.target[2]);
 
@@ -163,7 +163,7 @@ class MyContentBuilder {
             }
         }
 
-        console.log("Vertices: ", vertices)
+        //console.log("Vertices: ", vertices)
     
         const geometry = new THREE.BufferGeometry();
     
@@ -358,8 +358,8 @@ class MyContentBuilder {
         const [x1, y1, z1] = xyz1;
         const [x2, y2, z2] = xyz2;
 
-        console.log("BOX XYZ1: ", xyz1)
-        console.log("BOX XYZ2: ", xyz2)
+        //console.log("BOX XYZ1: ", xyz1)
+        //console.log("BOX XYZ2: ", xyz2)
     
         let length = x2 - x1;
         let width = z2 - z1;
@@ -402,7 +402,7 @@ class MyContentBuilder {
     }
     
 
-    build_skybox_materials(skybox, scene_path){ // TODO - add bump textures also here and texLenght
+    build_skybox_materials(skybox, scene_path){
 
         let sides = [skybox.back, skybox.front, skybox.down, skybox.up, skybox.left, skybox.right];
 
@@ -422,6 +422,7 @@ class MyContentBuilder {
             })
 
             skybox_materials.push(material);
+
             
         });
 
@@ -526,7 +527,7 @@ class MyContentBuilder {
             let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, child.angle, child.penumbra, child.decay)
             spotlight.position.set(child.position[0], child.position[1], child.position[2]);
             spotlight.castShadow = Boolean(child.castshadow);
-            console.log("Spotlight: ", spotlight.castShadow)
+            //console.log("Spotlight: ", spotlight.castShadow)
 
             const targetObject = new THREE.Object3D();
             targetObject.position.set(child.target[0], child.target[1], child.target[2])
@@ -701,8 +702,6 @@ class MyContentBuilder {
                 video.preload = "auto";
                 video.muted = true; 
                 video.autoplay = true;
-
-                //console.log("-->video:", video)
 
                 this.textureTHREE = new THREE.VideoTexture(video);
                 this.textureTHREE.colorSpace = THREE.SRGBColorSpace;

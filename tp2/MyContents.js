@@ -25,10 +25,7 @@ class MyContents  {
         this.reader.open(this.scene_path); 
 
 
-
-        console.log("MyContents constructor", this.cameras)
-        
-
+        //console.log("MyContents constructor", this.cameras)
 
         this.defaultMaterial = new THREE.MeshLambertMaterial({
             color: 0xdddbcc,
@@ -52,11 +49,6 @@ class MyContents  {
             this.axis = new MyAxis(this)
             //this.app.scene.add(this.axis)
         }
-
-        
-
-        //let ambLight = new THREE.AmbientLight(0x000000, 25);
-        //this.app.scene.add(ambLight);
     }
 
     getCameras() {
@@ -295,13 +287,12 @@ class MyContents  {
 
         if (node.hasOwnProperty("castshadows"))
         {
-            console.log("enters here")
             nodeGroup.castShadow = Boolean(node.castshadows)
         }
         if (node.receiveshadows)
         {
             nodeGroup.receiveShadow = Boolean(node.receiveshadows);
-            console.log("receiveShadow ", nodeGroup.receiveShadow);
+            //console.log("receiveShadow ", nodeGroup.receiveShadow);
         }
 
         return nodeGroup;
@@ -338,7 +329,7 @@ class MyContents  {
 
     onAfterSceneLoadedAndBeforeRender(data) {
 
-        console.log("onAfterSceneLoadedAndBeforeRender")
+        //console.log("onAfterSceneLoadedAndBeforeRender")
        
         // refer to descriptors in class MySceneData.js
         // to see the data structure for each item
@@ -360,8 +351,8 @@ class MyContents  {
             //this.output(light, 1)
         }
 
-        console.log("materials:")
-        console.log(data.materials)
+        //console.log("materials:")
+        //console.log(data.materials)
         for (var key in data.materials) {
             let material = data.materials[key]
             //Material keys: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
@@ -380,7 +371,7 @@ class MyContents  {
         for (var i = 0; i < keys.length; i++) {
             var key = keys[i];
             let camera = data.cameras[key]
-            console.log("CAMERA KEY: " + key)
+            //console.log("CAMERA KEY: " + key)
 
             //console.log("camera:", Object.keys(camera))
             //this.output(camera, 1)
@@ -391,7 +382,7 @@ class MyContents  {
             this.cameras.push(cameraObj);
         }
 
-        console.log("Content cams:", this.cameras)
+        //console.log("Content cams:", this.cameras)
 
         this.app.addCameras(this.cameras);
 
@@ -422,7 +413,7 @@ class MyContents  {
 
         this.lods = data.lods;
         //console.log(this.lods)
-        
+
 
         for (var key in data.nodes) {
 
@@ -437,7 +428,7 @@ class MyContents  {
 
         this.app.scene.add(rootGroup);
 
-        console.log("End of onAfterSceneLoadedAndBeforeRender")
+        //console.log("End of onAfterSceneLoadedAndBeforeRender")
 
     }
     
