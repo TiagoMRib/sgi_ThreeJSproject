@@ -39,6 +39,7 @@
 - We have implemented many features to make it easier to render computationally heavy scenes:
   - One example is the use od LOD (level of detail). It's used to render objects based on their distance from the camera. We implement LOD's in the weights, and in the water bottle, as well as in the television screen
   - We've implemented Mipmaps in the gym logo panel: when they're enabled, the GPU will use different sized versions of a texture to render a surface, depending on how far it is from the camera.
+  - buffer geometry??
   - ...
 - 
 
@@ -46,6 +47,7 @@
   - Our scene represents a gym room. Here we can see multiple dumbbells spread all over the floor, as well as a random matress. Filling the room, we can see a tipic squat gym machine with a towel hanged by a weights bar, a jump box of wood, and a free weights bar on the floor.
   - There is also a water bottle lost over a  shelf, illuminated by a lamp with a welcoming light. More in the corner, exists another lamp, this one illuminating the gym zone with a purple light.
   - Fixed to the wall, we have a highlighted panel with the gym logo and a television that shows a simple gym video program.
+  - talk about fog and skybox here??
 
   - Relative link to the scene: ./tp2/
 
@@ -53,7 +55,9 @@
 
   - We had some difficults with texLenght values. Although we made an implementation of it, we are not sure if it's done in the right way.
   - Also LOD's give us some issues in the demo scene provided, but they work fine in our scene.
-  - [falar na dificuldade das cameras que foi ultrapassada??]
+  - *falar de dificuldades no polygon?
+  - falar de nao conseguir por as sombras?
+  - falar na dificuldade das cameras que foi ultrapassada??
   - ...
 ----
 
