@@ -50,11 +50,6 @@ class MyContents  {
             this.axis = new MyAxis(this)
             //this.app.scene.add(this.axis)
         }
-
-        
-
-        //let ambLight = new THREE.AmbientLight(0x000000, 25);
-        //this.app.scene.add(ambLight);
     }
 
     getCameras() {
@@ -215,7 +210,7 @@ class MyContents  {
 
 
         // Exploration of node;
-        console.log("exploration of node -> " + node.id)
+        //console.log("exploration of node -> " + node.id)
 
 
         let nodeGroup = new THREE.Group();
@@ -260,7 +255,19 @@ class MyContents  {
                 let light = this.builder.buildLight(child);
 
                 nodeGroup.add(light);
-             
+            
+            }
+            else if (child.type == "lod"){
+
+                for (var key in this.lods) {
+                    
+                    if (this.lods[key].id == child.id) {
+
+                        let lodGroup = this.lodExplorer(this.lods[key], material);                        
+                        nodeGroup.add(lodGroup);
+                    }
+                }                   
+
             }
             else {
                 
@@ -299,14 +306,32 @@ class MyContents  {
         }
         
 
-        nodeGroup.castShadow = castShadows;
-        nodeGroup.receiveShadow = receiveShadows;
+        if (node.hasOwnProperty("castshadows"))
+        {
+            console.log("enters here")
+            nodeGroup.castShadow = Boolean(node.castshadows)
+        }
+        if (node.receiveshadows)
+        {
+            nodeGroup.receiveShadow = Boolean(node.receiveshadows);
+            console.log("receiveShadow ", nodeGroup.receiveShadow);
+        }
 
         return nodeGroup;
 
     }
 
-    lodExplorer(lod) {
+    lodExplorer(lod, fatherMaterial=this.defaultMaterial) {
+
+        let material;
+
+        if (lod.materialIds !== undefined && lod.materialIds !== null && lod.materialIds.length > 0) {
+            // If node.material is defined, use it
+            material = this.getMaterial(lod.materialIds);
+        } else {
+            // If node.material is null or undefined, use fatherMaterial
+            material = fatherMaterial;
+        }
 
         const lodGroup = new THREE.LOD();
 
@@ -314,7 +339,7 @@ class MyContents  {
             
             let child = lod.children[i];
 
-            let primitive = this.nodeExplorer(child.node);
+            let primitive = this.nodeExplorer(child.node, material);
 
             lodGroup.addLevel(primitive, child.mindist);
 
@@ -326,6 +351,7 @@ class MyContents  {
 
     onAfterSceneLoadedAndBeforeRender(data) {
 
+        console.log("onAfterSceneLoadedAndBeforeRender")
        
         // refer to descriptors in class MySceneData.js
         // to see the data structure for each item
@@ -347,8 +373,8 @@ class MyContents  {
             //this.output(light, 1)
         }
 
-        console.log("materials:")
-        console.log(data.materials)
+        //console.log("materials:")
+        //console.log(data.materials)
         for (var key in data.materials) {
             let material = data.materials[key]
             //Material keys: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
@@ -367,6 +393,7 @@ class MyContents  {
         for (var i = 0; i < keys.length; i++) {
             var key = keys[i];
             let camera = data.cameras[key]
+            console.log("CAMERA KEY: " + key)
 
             //console.log("camera:", Object.keys(camera))
             //this.output(camera, 1)
@@ -376,6 +403,8 @@ class MyContents  {
             //console.log("cameraObj:", cameraObj)
             this.cameras.push(cameraObj);
         }
+
+        console.log("Content cams:", this.cameras)
 
         this.app.addCameras(this.cameras);
 
@@ -408,20 +437,6 @@ class MyContents  {
         //console.log(this.lods)
 
 
-        for (var key in data.lods) {
-
-            let lod = data.lods[key];
-
-            let lodGroup = this.lodExplorer(lod);
-            //console.log("$ lodGroup")
-            //console.log(lodGroup)
-            
-            rootGroup.add(lodGroup);
-        
-        }
-
-        
-
         for (var key in data.nodes) {
 
             let node = data.nodes[key];
@@ -434,6 +449,8 @@ class MyContents  {
         }
 
         this.app.scene.add(rootGroup);
+
+        console.log("End of onAfterSceneLoadedAndBeforeRender")
 
     }
     

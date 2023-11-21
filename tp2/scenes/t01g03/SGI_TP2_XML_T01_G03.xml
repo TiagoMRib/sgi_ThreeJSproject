@@ -3,7 +3,7 @@
 
     <globals background="0 0 0 1" ambient="00 00 00 1" /> 
 
-    <fog color="1.0 1.0 1.0 1.0" near="0.0" far="150.0" />
+    <fog color="1.0 1.0 1.0 1.0" near="0.0" far="175.0" />
 
     <cameras initial="cam1" > 
         <perspective id="cam1" 
@@ -92,6 +92,13 @@
 			color="0 0 0 1.0" 
             specular="0 0 0 0" 
             shininess="30"  
+            twosided = "false" />
+
+        <material id="cablesApp" 
+            emissive="0.0 0.0 0.0 1.0" 
+			color="0.2 0.2 0.2 1.0" 
+            specular="0 0 0 0" 
+            shininess="50"  
             twosided = "false" />
 
         <material id="smallWeightsApp" 
@@ -239,11 +246,6 @@
 
     <graph rootid="scene"> 
 
-        <!--<lod id="lod_gymLogo" near="0" far="1000" > 
-            <noderef id="gymLogo" mindist="0"/>
-            <noderef id="gymLogo_2" mindist="80"/>
-        </lod>-->
-
         <lod id="lod_weights_bar" near="0" far="1000" > 
             <noderef id="weights_bar" mindist="0"/>
             <noderef id="weights_bar_2" mindist="30"/>
@@ -290,6 +292,12 @@
 				<noderef id="lamp2" />
 
 				<noderef id="towel" />
+
+                <lodref id="lod_weights_bar" />
+                <lodref id="lod_gym_machine" />
+                <lodref id="lod_bottle" />
+                <lodref id="lod_tv" />
+
 
 
                 <pointlight id="light1" enabled="true" 
@@ -366,7 +374,7 @@
 
         <node id="television_box">
 			<transforms>
-				<scale value3="3.8 2.75 0.1" />
+				<scale value3="3.8 3 0.1" />
             </transforms> 
 
             <children>             
@@ -398,6 +406,8 @@
         </node>
 
         <node id="television_cables">
+            <materialref id="cablesApp" />
+
             <children>             
                 <noderef id="television_cable1" />
                 <noderef id="television_cable2" />
@@ -407,8 +417,8 @@
         <node id="television_logo">
 
 			<transforms>
-				<scale value3="0.5 0.3 0.051" />
-				<translate value3="0 -1.2 0.06" />
+				<scale value3="0.5 0.35 0.051" />
+				<translate value3="0 -1.31 0.06" />
             </transforms> 
 
             <children>             
@@ -418,7 +428,7 @@
 
         <node id="tv_screen"> 
             <transforms>
-				<translate value3="0 0 0.051" />
+				<translate value3="0 0.11 0.051" />
                 <scale value3="3.5 2.5 1"/>
             </transforms> 
 

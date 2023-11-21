@@ -17,7 +17,7 @@ class MyContentBuilder {
 
     buildCamera(camera) {
 
-        console.log("Camera builder:", camera.type)
+        //console.log("Camera builder:", camera.type)
 
         if (camera.type == "perspective"){
 
@@ -29,7 +29,7 @@ class MyContentBuilder {
 
             let perspective = new THREE.PerspectiveCamera(fov, aspect, camera.near, camera.far);
 
-            console.log("Perpective keys", Object.keys(perspective))
+            //console.log("Perpective keys", Object.keys(perspective))
 
             perspective.name = camera.id;
             perspective.position.set(camera.location[0], camera.location[1], camera.location[2]);
@@ -41,26 +41,26 @@ class MyContentBuilder {
         if (camera.type == "orthogonal"){
 
 
-            console.log("Ortho camera builder")
+            //console.log("Ortho camera builder")
             // 'id', 'near', 'far', 'location', 'target', 'left', 'right', 'bottom', 'top', 'type', 'custom'
 
-            console.log("cam near: ", camera.near)
-            console.log("cam far: ", camera.far)
+            //console.log("cam near: ", camera.near)
+            //console.log("cam far: ", camera.far)
 
             let orthographic = new THREE.OrthographicCamera(camera.left, camera.right, camera.top, camera.bottom, camera.near, camera.far);
 
-            console.log("window cam", camera)
-            console.log("window width: ", window.innerWidth)
-            console.log("window height: ", window.innerHeight)
+            //console.log("window cam", camera)
+            //console.log("window width: ", window.innerWidth)
+            //console.log("window height: ", window.innerHeight)
             //let orthographic = new THREE.OrthographicCamera(window.innerWidth / camera.left, window.innerWidth / camera.right, window.innerHeight / camera.top, window.innerHeight / camera.bottom, camera.near, camera.far);
 
-            console.log("camera loc: ", camera.location)
+            //console.log("camera loc: ", camera.location)
             orthographic.position.set(camera.location[0], camera.location[1], camera.location[2]);
-            console.log("ortho keys: ", Object.keys(orthographic))
+            //console.log("ortho keys: ", Object.keys(orthographic))
 
             orthographic.name = camera.id;
             
-            console.log("camera taregt: ", camera.target)
+            //console.log("camera taregt: ", camera.target)
 
             orthographic.lookAt(camera.target[0], camera.target[1], camera.target[2]);
 
@@ -249,7 +249,7 @@ class MyContentBuilder {
             }
         }
 
-        console.log("Vertices: ", vertices)
+        //console.log("Vertices: ", vertices)
     
         const geometry = new THREE.BufferGeometry();
     
@@ -446,8 +446,8 @@ class MyContentBuilder {
         const [x1, y1, z1] = xyz1;
         const [x2, y2, z2] = xyz2;
 
-        console.log("BOX XYZ1: ", xyz1)
-        console.log("BOX XYZ2: ", xyz2)
+        //console.log("BOX XYZ1: ", xyz1)
+        //console.log("BOX XYZ2: ", xyz2)
     
         let length = x2 - x1;
         let width = z2 - z1;
@@ -490,7 +490,7 @@ class MyContentBuilder {
     }
     
 
-    build_skybox_materials(skybox, scene_path){ // TODO - add bump textures also here and texLenght
+    build_skybox_materials(skybox, scene_path){
 
         let sides = [skybox.back, skybox.front, skybox.down, skybox.up, skybox.left, skybox.right];
 
@@ -510,6 +510,7 @@ class MyContentBuilder {
             })
 
             skybox_materials.push(material);
+
             
         });
 
@@ -614,7 +615,7 @@ class MyContentBuilder {
             let spotlight = new THREE.SpotLight(color, child.intensity, child.distance, child.angle, child.penumbra, child.decay)
             spotlight.position.set(child.position[0], child.position[1], child.position[2]);
             spotlight.castShadow = Boolean(child.castshadow);
-            console.log("Spotlight: ", spotlight.castShadow);
+            //console.log("Spotlight: ", spotlight.castShadow);
 
             spotlight.shadow.mapSize.width = child.shadowmapsize;
             spotlight.shadow.mapSize.height = child.shadowmapsize;
@@ -781,7 +782,10 @@ class MyContentBuilder {
             shininess: material.shininess,
             specular: material.specular,
             emissive: material.emissive,
-        };       
+        };  
+        
+        console.log(">> texture:");
+        console.log(texture);
     
         if (texture) {
 
@@ -795,8 +799,6 @@ class MyContentBuilder {
                 video.muted = true; 
                 video.autoplay = true;
 
-                //console.log("-->video:", video)
-
                 this.textureTHREE = new THREE.VideoTexture(video);
                 this.textureTHREE.colorSpace = THREE.SRGBColorSpace;
                 // Now you can use this.textureTHREE in your Three.js scene
@@ -807,31 +809,45 @@ class MyContentBuilder {
             }
 
             // dealing with mipmaps:
-            if (texture.mipmap0 != null){
+            /**
+             * Se indicam "mipmaps" a falso mas não passam nenhum mipmap, podem apresentar erro na consola 
+             * e fazer generateMipmaps=true. Ao contrário, ignoram os mipmaps fornecidos, e fica generateMipmaps=true.
+             */
+            if (texture.mipmaps == false){
 
-                this.textureTHREE.generateMipmaps = false; // mipmaps will be manually defined
+                if (texture.mipmap0 != null && texture.mipmap1 != null && texture.mipmap2 != null &&
+                    texture.mipmap3 != null && texture.mipmap4 != null && texture.mipmap5 != null &&
+                    texture.mipmap6 != null && texture.mipmap7 != null){
+                    
+                        // mipmaps will be manually defined
 
-                this.loadMipmap(this.textureTHREE, 0, texture.mipmap0);
-                this.loadMipmap(this.textureTHREE, 1, texture.mipmap1);
-                this.loadMipmap(this.textureTHREE, 2, texture.mipmap2);
-                this.loadMipmap(this.textureTHREE, 3, texture.mipmap3);
-                this.loadMipmap(this.textureTHREE, 4, texture.mipmap4);
-                this.loadMipmap(this.textureTHREE, 5, texture.mipmap5);
-                this.loadMipmap(this.textureTHREE, 6, texture.mipmap6);
-                this.loadMipmap(this.textureTHREE, 7, texture.mipmap7);
+                        this.textureTHREE.generateMipmaps = false; 
 
+                        this.loadMipmap(this.textureTHREE, 0, texture.mipmap0);
+                        this.loadMipmap(this.textureTHREE, 1, texture.mipmap1);
+                        this.loadMipmap(this.textureTHREE, 2, texture.mipmap2);
+                        this.loadMipmap(this.textureTHREE, 3, texture.mipmap3);
+                        this.loadMipmap(this.textureTHREE, 4, texture.mipmap4);
+                        this.loadMipmap(this.textureTHREE, 5, texture.mipmap5);
+                        this.loadMipmap(this.textureTHREE, 6, texture.mipmap6);
+                        this.loadMipmap(this.textureTHREE, 7, texture.mipmap7);
+
+                    }
+                else {
+                    this.textureTHREE.generateMipmaps = true; 
+                    // Additional texture-related properties
+                    this.textureTHREE.anisotropy = texture.anisotropy || 1;
+                    this.textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
+                    this.textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
+                }
+    
             }
-            else if (texture.isVideo == false) {
+            else {
+                this.textureTHREE.generateMipmaps = true; 
                 // Additional texture-related properties
                 this.textureTHREE.anisotropy = texture.anisotropy || 1;
                 this.textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
                 this.textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
-                this.textureTHREE.mipmaps = texture.mipmaps || true;
-            }
-
-            if (texture.isVideo == false) {
-                     
-                // Assign custom properties to the texture object
                 const customTexture = texture.custom || {};
                 Object.assign(this.textureTHREE, customTexture);
             }
@@ -847,7 +863,6 @@ class MyContentBuilder {
         if (material.bumpref !== null && material.bumpref !== undefined) {
     
             let object_texture = null;
-
             for (const texture of allTextures) {
                 if (texture.id == material.bumpref) {
                     object_texture = texture;
