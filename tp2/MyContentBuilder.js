@@ -216,6 +216,7 @@ class MyContentBuilder {
         const vertices = [];
         const uvs = [];
         const indices = [];
+        const normals = [];
     
         for (let i = 0; i <= parts_y; i++) {
             const v = i / parts_y; // vertical parameter [0, 1]
@@ -228,6 +229,10 @@ class MyContentBuilder {
                 vertices.push(x, y, 0); // Assuming z is 0 for simplicity
                 uvs.push(u, v);
     
+                // Compute normals
+                const normal = new THREE.Vector3(0, 0, 1); // Assuming face is in the XY plane
+                normals.push(normal.x, normal.y, normal.z);
+    
                 if (i < parts_y && j < parts_x) {
                     const vertexIndex = i * (parts_x + 1) + j;
                     indices.push(vertexIndex, vertexIndex + parts_x + 1, vertexIndex + 1);
@@ -235,65 +240,64 @@ class MyContentBuilder {
                 }
             }
         }
-
-        //console.log("Vertices: ", vertices)
     
         const geometry = new THREE.BufferGeometry();
     
         geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(vertices), 3));
         geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs), 2));
+        geometry.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(normals), 3)); // Add normals
         geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(indices), 1));
     
-        geometry.computeVertexNormals();
+        geometry.computeVertexNormals(); // This is optional, as we've already provided the normals
     
         return geometry;
     }
+    
 
     
 
-    buildRectangle(xy1, xy2, parts_x, parts_y, material){    // WITH BUFFER GEOMETERY 
-
-        //let rect = this.calculateRectangleProperties(xy1, xy2);
-
+    buildRectangle(xy1, xy2, parts_x, parts_y, material) {
         const [x1, y1] = xy1;
         const [x2, y2] = xy2;
-
+    
         const vertices = new Float32Array([
             x1, y1, 0,
             x2, y1, 0,
             x1, y2, 0,
             x2, y2, 0,
         ]);
-
+    
         const uvs = new Float32Array([
-
             0, 0,
             1, 0,
             0, 1,
             1, 1,
-            
         ]);
-
-
+    
         const indices = new Uint32Array([0, 1, 2, 1, 3, 2]);
-
+    
+        const normals = new Float32Array([
+            0, 0, 1, // Normal pointing in the positive Z direction (assuming face is in the XY plane)
+            0, 0, 1,
+            0, 0, 1,
+            0, 0, 1,
+        ]);
+    
         const geometry = new THREE.BufferGeometry();
-        
-
-        geometry.setAttribute( 'position', new THREE.BufferAttribute( vertices, 3 ) );
+    
+        geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
         geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); // texture
+        geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3)); // Add normals
         geometry.setIndex(new THREE.BufferAttribute(indices, 1));
-
+    
+        // Optional: compute vertex normals
         geometry.computeVertexNormals();
-
-        //let rectangle = new THREE.PlaneGeometry(rect.width, rect.height, parts_x, parts_y);
-
+    
         let rectangleMesh = new THREE.Mesh(geometry, material);
-
-        //rectangleMesh.position.set(rect.position.x, rect.position.y, 0);
-
+    
         return rectangleMesh;
     }
+    
 
     /*  SEE IF TIME
 

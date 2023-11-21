@@ -18,8 +18,8 @@ class MyContents  {
         this.cameras = [];
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-        this.scene_path = "scenes/demo/demo.xml";
-        //this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
+        //this.scene_path = "scenes/demo/demo.xml";
+        this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
         this.reader.open(this.scene_path); 
@@ -235,6 +235,9 @@ class MyContents  {
                     console.log(nurbMesh)
                     //console.log(material)
 
+                    nurbMesh.castShadow = castShadows;
+                    nurbMesh.receiveShadow = receiveShadows;
+
                     nodeGroup.add(nurbMesh);
                 }
                 else {
@@ -244,6 +247,9 @@ class MyContents  {
                     if (node.id == "rectangle0.1") {
                         console.log("videoMate => ", material)
                     }
+
+                    mesh.castShadow = castShadows;
+                    mesh.receiveShadow = receiveShadows;
                     
                     nodeGroup.add(mesh);
 
@@ -263,7 +269,11 @@ class MyContents  {
                     
                     if (this.lods[key].id == child.id) {
 
-                        let lodGroup = this.lodExplorer(this.lods[key], material);                        
+                        let lodGroup = this.lodExplorer(this.lods[key], material);   
+                        
+                        lodGroup.castShadow = castShadows;
+                        lodGroup.receiveShadow = receiveShadows;
+
                         nodeGroup.add(lodGroup);
                     }
                 }                   
