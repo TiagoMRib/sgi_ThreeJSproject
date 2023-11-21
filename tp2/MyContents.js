@@ -193,7 +193,6 @@ class MyContents  {
 
     nodeExplorer(node, fatherMaterial = this.defaultMaterial)
     {
-        console.log("exploration of node -> " + node.id)
         
         let material;
 
@@ -205,13 +204,9 @@ class MyContents  {
             material = fatherMaterial;
         }
 
-        console.log("&& material")
-        console.log(material)
-    
-        
-
 
         // Exploration of node;
+        //console.log("exploration of node -> " + node.id)
 
 
         let nodeGroup = new THREE.Group();
@@ -243,6 +238,10 @@ class MyContents  {
                 else {
 
                     let mesh = this.buildPrimitive(child, material);
+
+                    if (node.id == "rectangle0.1") {
+                        console.log("videoMate => ", material)
+                    }
                     
                     nodeGroup.add(mesh);
 

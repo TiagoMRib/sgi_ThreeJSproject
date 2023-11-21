@@ -649,13 +649,7 @@ class MyContentBuilder {
             return null;
         }
 
-        if (material.id == "earthApp") {
-            console.log("---> material");
-            console.log(material);
-        }
-        
-    
-        if (material.color === undefined) {
+        if (material.color === undefined || material.color === null) {
             material.color = 0xffffff;
         }
         else {
@@ -700,7 +694,26 @@ class MyContentBuilder {
     
         if (texture) {
 
-            this.textureTHREE = new THREE.TextureLoader().load(texture.filepath);
+            this.textureTHREE = null;
+
+            if (texture.isVideo == true) {
+                const video = document.createElement('video');
+                video.crossOrigin = 'anonymous';
+                video.src = texture.filepath;
+                video.preload = "auto";
+                video.muted = true; 
+                video.autoplay = true;
+
+                //console.log("-->video:", video)
+
+                this.textureTHREE = new THREE.VideoTexture(video);
+                this.textureTHREE.colorSpace = THREE.SRGBColorSpace;
+                // Now you can use this.textureTHREE in your Three.js scene
+                
+            }
+            else {
+                this.textureTHREE = new THREE.TextureLoader().load(texture.filepath);
+            }
 
             // dealing with mipmaps:
             if (texture.mipmap0 != null){
@@ -716,10 +729,8 @@ class MyContentBuilder {
                 this.loadMipmap(this.textureTHREE, 6, texture.mipmap6);
                 this.loadMipmap(this.textureTHREE, 7, texture.mipmap7);
 
-                //this.textureTHREE.needsUpdate = true;
-
             }
-            else {
+            else if (texture.isVideo == false) {
                 // Additional texture-related properties
                 this.textureTHREE.anisotropy = texture.anisotropy || 1;
                 this.textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
@@ -727,13 +738,14 @@ class MyContentBuilder {
                 this.textureTHREE.mipmaps = texture.mipmaps || true;
             }
 
-            this.textureTHREE.repeat.set(material.texlength_s, material.texlength_t);
-            this.textureTHREE.wrapS = this.textureTHREE.wrapT = THREE.RepeatWrapping;
-        
-        
-            // Assign custom properties to the texture object
-            const customTexture = texture.custom || {};
-            Object.assign(this.textureTHREE, customTexture);
+            if (texture.isVideo == false) {
+                this.textureTHREE.repeat.set(material.texlength_s, material.texlength_t);
+                this.textureTHREE.wrapS = this.textureTHREE.wrapT = THREE.RepeatWrapping;  
+                
+                // Assign custom properties to the texture object
+                const customTexture = texture.custom || {};
+                Object.assign(this.textureTHREE, customTexture);
+            }
         
             materialParams.map = this.textureTHREE;
         }
