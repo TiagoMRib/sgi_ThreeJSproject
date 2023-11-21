@@ -689,7 +689,10 @@ class MyContentBuilder {
             shininess: material.shininess,
             specular: material.specular,
             emissive: material.emissive,
-        };       
+        };  
+        
+        console.log(">> texture:");
+        console.log(texture);
     
         if (texture) {
 
@@ -713,31 +716,45 @@ class MyContentBuilder {
             }
 
             // dealing with mipmaps:
-            if (texture.mipmap0 != null){
+            /**
+             * Se indicam "mipmaps" a falso mas não passam nenhum mipmap, podem apresentar erro na consola 
+             * e fazer generateMipmaps=true. Ao contrário, ignoram os mipmaps fornecidos, e fica generateMipmaps=true.
+             */
+            if (texture.mipmaps == false){
 
-                this.textureTHREE.generateMipmaps = false; // mipmaps will be manually defined
+                if (texture.mipmap0 != null && texture.mipmap1 != null && texture.mipmap2 != null &&
+                    texture.mipmap3 != null && texture.mipmap4 != null && texture.mipmap5 != null &&
+                    texture.mipmap6 != null && texture.mipmap7 != null){
+                    
+                        // mipmaps will be manually defined
 
-                this.loadMipmap(this.textureTHREE, 0, texture.mipmap0);
-                this.loadMipmap(this.textureTHREE, 1, texture.mipmap1);
-                this.loadMipmap(this.textureTHREE, 2, texture.mipmap2);
-                this.loadMipmap(this.textureTHREE, 3, texture.mipmap3);
-                this.loadMipmap(this.textureTHREE, 4, texture.mipmap4);
-                this.loadMipmap(this.textureTHREE, 5, texture.mipmap5);
-                this.loadMipmap(this.textureTHREE, 6, texture.mipmap6);
-                this.loadMipmap(this.textureTHREE, 7, texture.mipmap7);
+                        this.textureTHREE.generateMipmaps = false; 
 
+                        this.loadMipmap(this.textureTHREE, 0, texture.mipmap0);
+                        this.loadMipmap(this.textureTHREE, 1, texture.mipmap1);
+                        this.loadMipmap(this.textureTHREE, 2, texture.mipmap2);
+                        this.loadMipmap(this.textureTHREE, 3, texture.mipmap3);
+                        this.loadMipmap(this.textureTHREE, 4, texture.mipmap4);
+                        this.loadMipmap(this.textureTHREE, 5, texture.mipmap5);
+                        this.loadMipmap(this.textureTHREE, 6, texture.mipmap6);
+                        this.loadMipmap(this.textureTHREE, 7, texture.mipmap7);
+
+                    }
+                else {
+                    this.textureTHREE.generateMipmaps = true; 
+                    // Additional texture-related properties
+                    this.textureTHREE.anisotropy = texture.anisotropy || 1;
+                    this.textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
+                    this.textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
+                }
+    
             }
-            else if (texture.isVideo == false) {
+            else {
+                this.textureTHREE.generateMipmaps = true; 
                 // Additional texture-related properties
                 this.textureTHREE.anisotropy = texture.anisotropy || 1;
                 this.textureTHREE.magFilter = this.getTextureFilterConstant(texture.magFilter) || THREE.LinearFilter;
                 this.textureTHREE.minFilter = this.getTextureFilterConstant(texture.minFilter) || THREE.LinearMipmapLinearFilter;
-                this.textureTHREE.mipmaps = texture.mipmaps || true;
-            }
-
-            if (texture.isVideo == false) {
-                     
-                // Assign custom properties to the texture object
                 const customTexture = texture.custom || {};
                 Object.assign(this.textureTHREE, customTexture);
             }
@@ -753,7 +770,6 @@ class MyContentBuilder {
         if (material.bumpref !== null && material.bumpref !== undefined) {
     
             let object_texture = null;
-
             for (const texture of allTextures) {
                 if (texture.id == material.bumpref) {
                     object_texture = texture;
