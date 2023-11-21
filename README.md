@@ -35,13 +35,13 @@
 
 - The GUI allows the user to select from the cameras described in the xml file.
 - Display of video textures
-- Use of bump textures
+- Display of bump textures
 - Reference to bump textures, specially in the gym towel, so that it appears to be more realistic.
 - We have implemented many features to make it easier to render computationally heavy scenes:
   - One example is the use od LOD (level of detail). It's used to render objects based on their distance from the camera. We implement LOD's in the weights, and in the water bottle, as well as in the television screen
   - We've implemented Mipmaps in the gym logo panel: when they're enabled, the GPU will use different sized versions of a texture to render a surface, depending on how far it is from the camera.
-  - The use of the Buffer Geometry technique, working on a lower level and sending vertices, normals and colors directly to the GPU, on the rectangles, box, triangle and polygon geometries.
-- Skybox and fog implemented
+  - The Buffer Geometry technique, working on a lower level and sending vertices, normals and colors directly to the GPU, was used for rectangles, boxes, triangles and polygon geometries.
+- Skybox and fog was also implemented
 
 - Scene:
   - Our scene represents a gym room. Here we can see multiple dumbbells spread all over the floor, as well as a matress. Filling the room, we can see a tipic squat gym machine with a ondulated towel hanged by a weights bar, a jump box of wood, and a free weights bar on the floor.
@@ -55,9 +55,7 @@
 
   - We had some difficults with texLenght values. Although we made an implementation of it, we are not sure if it's done in the right way.
   - Also LOD's give us some issues in the demo scene provided, but they work fine in our scene.
-  - falar de nao conseguir por as sombras?
-  - falar na dificuldade das cameras que foi ultrapassada??
-  - ...
+  - We did not implement shadows in the scene
 ----
 
 ### [TP3 - ...](tp3)
