@@ -45,6 +45,8 @@
 		<texture id="bottleTex" filepath="scenes/t01g03/textures/water.webp" />
 		<texture id="towelTex" filepath="scenes/t01g03/textures/towel.jpg" />
 
+		<texture id="tv_logoTex" filepath="scenes/t01g03/textures/tv_logo.jpg" />
+
 		<texture id="earth_textureref" filepath="scenes/t01g03/textures/4_no_ice_clouds_mts_8k.jpg" />
 		<texture id="earth_bumpref" filepath="scenes/t01g03/textures/elev_bump_16k.jpg" />
 
@@ -62,6 +64,16 @@
 			color="0.5 0.6 0.6 1.0" 
             specular="0 0 0 0" 
             shininess="30"  
+            twosided = "false" />
+
+        <material id="tv_logoApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1.0 1.0 1.0 1.0"  
+            specular="0 0 0 0" 
+            shininess="100" 
+            textureref="tv_logoTex" 
+            texlength_s="1" 
+            texlength_t="1" 
             twosided = "false" />
 
         <material id="dumbbellApp" 
@@ -245,9 +257,8 @@
 				
                 <!-- Used for texting bumping textures -->
                 <!--<noderef id="rectangle0" />-->
-                <!-- Used for texting video texture -->
-                <noderef id="rectangle0.1" />
 
+				<noderef id="television" />
 
 				<noderef id="dumbbell_1" />
 				<noderef id="dumbbell_2" />
@@ -338,9 +349,61 @@
             </children> 
         </node>
 
-        <node id="rectangle0.1"> 
+        <node id="television_box">
+			<transforms>
+				<scale value3="3.8 2.75 0.1" />
+            </transforms> 
+
+            <children>             
+                <noderef id="unitCube" />
+
+            </children> 
+        </node>
+
+        <node id="television_cable1">
+			<transforms>
+				<translate value3="0 -2.1 0" />
+				<scale value3="0.1 1.7 0.1" />
+            </transforms> 
+
+            <children>             
+                <noderef id="rectangle2" />
+            </children> 
+        </node>
+
+        <node id="television_cable2">
+			<transforms>
+				<scale value3="3.05 0.1 0.1" />
+				<translate value3="1.47 -3 0" />
+            </transforms> 
+
+            <children>             
+                <noderef id="rectangle2" />
+            </children> 
+        </node>
+
+        <node id="television_cables">
+            <children>             
+                <noderef id="television_cable1" />
+                <noderef id="television_cable2" />
+            </children> 
+        </node>
+
+        <node id="television_logo">
+
+			<transforms>
+				<scale value3="0.5 0.3 0.051" />
+				<translate value3="0 -1.2 0.06" />
+            </transforms> 
+
+            <children>             
+                <noderef id="rectangle2" />
+            </children> 
+        </node>
+
+        <node id="tv_screen"> 
             <transforms>
-				<translate value3="12 7 0.2" />
+				<translate value3="0 0 0.051" />
                 <scale value3="3.5 2.5 1"/>
             </transforms> 
 
@@ -352,6 +415,30 @@
                 </primitive> 
             </children> 
         </node>
+
+        <node id="television_body">
+
+            <materialref id="tv_logoApp" />
+
+            <children>             
+                <noderef id="television_box" />
+                <noderef id="television_logo" />
+                <noderef id="television_cables" />
+
+            </children> 
+        </node>
+
+        <node id="television">
+            <transforms>
+				<translate value3="12 7 0.05" />
+            </transforms> 
+
+            <children>             
+                <noderef id="television_body" />
+                <noderef id="tv_screen" />
+            </children> 
+        </node>
+
 
         <node id="rectangle0"> 
             <transforms>
