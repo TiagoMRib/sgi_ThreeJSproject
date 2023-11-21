@@ -33,7 +33,7 @@
 
 ### [TP2 - ThreeJS Parser](tp2)
 
-![screenshot2](./tp2/screenshots/screenshot2.png)
+![screenshot2](./tp2/screenshots/screenshot1.png)
 
 - The GUI allows the user to select from the cameras described in the xml file.
 
