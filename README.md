@@ -34,9 +34,9 @@
 ### [TP2 - ThreeJS Parser](tp2)
 
 - The GUI allows the user to select from the cameras described in the xml file.
-- Display of video textures
-- Display of bump textures
-- Reference to bump textures, specially in the gym towel, so that it appears to be more realistic.
+- Video Textures and Bump textures implemented
+  - Reference to the video texture used on the TV
+  - Reference to bump textures, namely the gym towel, so that it appears to be more realistic.
 - We have implemented many features to make it easier to render computationally heavy scenes:
   - One example is the use od LOD (level of detail). It's used to render objects based on their distance from the camera. We implement LOD's in the weights, and in the water bottle, as well as in the television screen
   - We've implemented Mipmaps in the gym logo panel: when they're enabled, the GPU will use different sized versions of a texture to render a surface, depending on how far it is from the camera.
