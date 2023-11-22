@@ -461,7 +461,7 @@
 		<node id="support">
             <children>             
                 <primitive>
-                    <cylinder base="0.2" top="0.2" height="3" slices="32" stacks="32" />
+                    <cylinder base="0.2" top="0.2" height="3" slices="32" stacks="32" capsclose="true"/>
                 </primitive>
             </children> 
         </node>
@@ -538,7 +538,7 @@
 			
             <children>             
                 <primitive>
-                    <cylinder base="0.75" top="1.3" height="1.9" slices="32" stacks="32" />
+                    <cylinder base="0.75" top="1.3" height="1.9" slices="32" stacks="32" capsclose="true"/>
                 </primitive>
             </children> 
         </node>
@@ -552,7 +552,7 @@
 			
             <children>             
                 <primitive>
-                    <cylinder base="0.4" top="0.4" height="3" slices="32" stacks="32" />
+                    <cylinder base="0.4" top="0.4" height="3" slices="32" stacks="32" capsclose="true"/>
                 </primitive>
             </children> 
         </node>
@@ -566,7 +566,7 @@
 			
             <children>             
                 <primitive>
-                    <cylinder base="2" top="1" height="1.9" slices="32" stacks="32" />
+                    <cylinder base="2" top="1" height="1.9" slices="32" stacks="32" capsclose="true"/>
                 </primitive>
             </children> 
         </node>
@@ -580,7 +580,7 @@
 			
             <children>
                 <primitive >
-                    <cylinder base="1.5" top="0.75" height="2" slices="32" stacks="32" />
+                    <cylinder base="1.5" top="0.75" height="2" slices="32" stacks="32" capsclose="true"/>
                 </primitive>
             </children> 
         </node>
@@ -594,7 +594,7 @@
 			
             <children>             
                 <primitive>
-                    <cylinder base="0.9" top="0" height="2" slices="32" stacks="32" />
+                    <cylinder base="0.9" top="0" height="2" slices="32" stacks="32" capsclose="true"/>
                 </primitive>
 
             </children> 
