@@ -53,6 +53,7 @@ class MyApp  {
 
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.shadowMap.size = 4096;
 
         // Configure renderer size
         this.renderer.setSize( window.innerWidth, window.innerHeight );

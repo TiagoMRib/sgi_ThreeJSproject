@@ -848,10 +848,17 @@ class MyContentBuilder {
     
         if (material.twosided !== undefined) {
             materialParams.side = material.twosided ? THREE.DoubleSide : THREE.FrontSide;
-        }    
+        }   
+        
+        if (material.wireframe != undefined){
+
+            console.log("Material wireframe", material.wireframe)
+            materialParams.wireframe = material.wireframe;
+        }
     
         // BUMP TEXTURES
         if (material.bumpref !== null && material.bumpref !== undefined) {
+
     
             let object_texture = null;
             for (const texture of allTextures) {
