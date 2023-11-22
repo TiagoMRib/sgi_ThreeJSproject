@@ -618,7 +618,7 @@ class MyContentBuilder {
             spotlight.target = targetObject;
 
             const spotLightHelper = new THREE.SpotLightHelper( spotlight, 0x0000ff);
-            //this.app.scene.add( spotLightHelper );
+            this.app.scene.add( spotLightHelper );
 
 
             return spotlight;               
