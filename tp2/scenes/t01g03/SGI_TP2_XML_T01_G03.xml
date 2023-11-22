@@ -92,7 +92,7 @@
 			color="0 0 0 1.0" 
             specular="0 0 0 0" 
             shininess="30"  
-            twosided = "false" />
+            twosided = "true" />
 
         <material id="cablesApp" 
             emissive="0.0 0.0 0.0 1.0" 
@@ -1264,7 +1264,7 @@
         <node id="lamp_body">
 
             <transforms>
-				<scale value3="0.7 0.8 0.7" />
+				<scale value3="0.7 1 0.7" />
             </transforms>
 
             <children>

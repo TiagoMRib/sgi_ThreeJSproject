@@ -94,7 +94,7 @@ class MyContentBuilder {
     }
 
     calculateBoxProperties(xyz1, xyz2) {
-        // Parse the input arrays to extract the coordinates
+        
         const [x1, y1, z1] = xyz1;
         const [x2, y2, z2] = xyz2;
     
@@ -219,18 +219,18 @@ class MyContentBuilder {
         const normals = [];
     
         for (let i = 0; i <= parts_y; i++) {
-            const v = i / parts_y; // vertical parameter [0, 1]
+            const v = i / parts_y; 
             const y = -halfY + v * y_size;
     
             for (let j = 0; j <= parts_x; j++) {
-                const u = j / parts_x; // horizontal parameter [0, 1]
+                const u = j / parts_x; 
                 const x = -halfX + u * x_size;
     
-                vertices.push(x, y, 0); // Assuming z is 0 for simplicity
+                vertices.push(x, y, 0); 
                 uvs.push(u, v);
     
                 // Compute normals
-                const normal = new THREE.Vector3(0, 0, 1); // Assuming face is in the XY plane
+                const normal = new THREE.Vector3(0, 0, 1); 
                 normals.push(normal.x, normal.y, normal.z);
     
                 if (i < parts_y && j < parts_x) {
@@ -248,7 +248,7 @@ class MyContentBuilder {
         geometry.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(normals), 3)); // Add normals
         geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(indices), 1));
     
-        geometry.computeVertexNormals(); // This is optional, as we've already provided the normals
+        geometry.computeVertexNormals(); 
     
         return geometry;
     }
@@ -277,7 +277,7 @@ class MyContentBuilder {
         const indices = new Uint32Array([0, 1, 2, 1, 3, 2]);
     
         const normals = new Float32Array([
-            0, 0, 1, // Normal pointing in the positive Z direction (assuming face is in the XY plane)
+            0, 0, 1, 
             0, 0, 1,
             0, 0, 1,
             0, 0, 1,
@@ -457,8 +457,7 @@ class MyContentBuilder {
             boxMesh.rotation.set(rotation[0], rotation[1], rotation[2]);
             rect_group.add(boxMesh);
         }
-    
-        // Create box sides using BufferGeometry
+
         const sideGeometryX = this.getRectangleGeometry(length, height, parts_x, parts_y);
         createBoxSide(sideGeometryX, new THREE.Vector3(x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2, z1), [0, Math.PI, 0]);
     
@@ -657,8 +656,8 @@ class MyContentBuilder {
             targetObject.position.set(child.target[0], child.target[1], child.target[2])
             spotlight.target = targetObject;
 
-            const spotLightHelper = new THREE.SpotLightHelper( spotlight, 0x0000ff);
-            this.app.scene.add( spotLightHelper );
+            const spotLightHelper = new THREE.SpotLightHelper( spotlight, 0x0000ff); // se eu comentar isto, o spotlight roda mas o valor nunca é lido. Evidencia do Paranormal
+            //this.app.scene.add( spotLightHelper );
 
 
             return spotlight;               

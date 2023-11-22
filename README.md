@@ -40,13 +40,13 @@
 ![screenshot2](./tp2/screenshots/orthocam.png)
 
 - Video Textures and Bump textures implemented
-  - Reference to the video texture used on the TV
-  - Reference to bump textures, namely the gym towel, so that it appears to be more realistic.
+  - Video texture used on the TV
+  - Use of bump textures, namely in the gym towel, so that it appears to be more realistic.
 - We have implemented many features to make it easier to render computationally heavy scenes:
   - One example is the use of LOD (level of detail). It's used to render objects based on their distance from the camera. We implement LOD's in the weights, simplifying the shape, in the water bottle, removing the texture and then simplifying the shape too, as well as in the television screen, so it stops showing the video at certain distance
   ![screenshot2](./tp2/screenshots/screenshot2.png)
   - We've implemented Mipmaps in the gym logo panel: when they're enabled, the GPU will use different sized versions of a texture to render a surface, depending on how far it is from the camera.
-  - The Buffer Geometry technique, working on a lower level and sending vertices, normals and colors directly to the GPU, was used for rectangles, boxes, triangles and polygon geometries.
+  - The Buffer Geometry technique, working on a lower level and sending vertices, normals and colors directly to the GPU, was used for rectangles, boxes, spheres, triangles and polygon geometries.
 - Skybox and fog was also implemented
 ![skyboxandfog](./tp2/screenshots/skyboxandfog.png)
 - The GUI has a switch that allows the user to toggle between the "fill" mode and the "wireframe" mode, also facilitating the programmers when debugging.
@@ -66,7 +66,6 @@
 
   - We had some difficults with texLenght values on textures. Although we made an implementation of it, we are not sure if it's correct.
   - Also LOD's give us some issues in the demo scene provided, but they work fine in our scene.
-  - The implementation of the shadows is not functional.
 ----
 
 ### [TP3 - ...](tp3)
