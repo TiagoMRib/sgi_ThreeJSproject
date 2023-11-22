@@ -16,6 +16,7 @@ class MyContents  {
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
         this.cameras = [];
+        this.group = null;
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
         this.scene_path = "scenes/demo/demo.xml";
@@ -37,6 +38,7 @@ class MyContents  {
         this.textures = null;
         this.cameras = null;
         this.logs = null;        
+        this.wireframemode = false;
 
     }
 
@@ -158,6 +160,17 @@ class MyContents  {
 
     }
 
+    changeMaterial(){
+
+        if (this.group != null) {
+            this.group.traverse((child) => {
+                if (child instanceof THREE.Mesh) {
+                    child.material.wireframe = this.wireframemode;
+                }
+            });
+        }
+    }
+
     getMaterial(materialId) {
         let object_material = null;
         let object_texture = null;
@@ -190,7 +203,11 @@ class MyContents  {
 
         let alltexturesArray = Object.values(this.textures);
         
-        return this.builder.buildMaterial(object_material, object_texture, alltexturesArray);
+        let material = this.builder.buildMaterial(object_material, object_texture, alltexturesArray);
+
+        material.wireframe = this.wireframemode;
+
+        return material;
     }
     
 
@@ -454,8 +471,8 @@ class MyContents  {
             let node = data.nodes[key];
 
             if (node.id == data.rootId) {
-                let group = this.nodeExplorer(node);
-                rootGroup.add(group);
+                this.group = this.nodeExplorer(node);
+                rootGroup.add(this.group);
             }
             
         }

@@ -201,6 +201,12 @@ class MyApp  {
 
     }
 
+    toggleWireframe(on)
+    {
+        this.contents.wireframemode = on;
+        this.contents.changeMaterial();
+    }
+
     /**
     * the main render function. Called in a requestAnimationFrame loop
     */

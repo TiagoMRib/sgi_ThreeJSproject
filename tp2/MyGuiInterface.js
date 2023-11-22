@@ -57,6 +57,17 @@ class MyGuiInterface  {
 
         cameraFolder.open()
 
+        const wireframeFolder = this.datgui.addFolder('Wireframe');
+
+        // Add a boolean parameter to represent the state of wireframe
+        const wireframeToggle = { wireframe: false };
+
+        // Add a toggle switch for wireframe
+        wireframeFolder.add(wireframeToggle, 'wireframe').name('Toggle Wireframe').onChange((value) => {
+            this.app.toggleWireframe(value);
+        });
+
+        wireframeFolder.open();
 
     }
 
