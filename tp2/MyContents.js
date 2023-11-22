@@ -19,8 +19,8 @@ class MyContents  {
         this.group = null;
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-        this.scene_path = "scenes/demo/demo.xml";
-        //this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
+        //this.scene_path = "scenes/demo/demo.xml";
+        this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
         this.reader.open(this.scene_path); 
@@ -241,16 +241,20 @@ class MyContents  {
             material = fatherMaterial;
         }
 
-        node.receiveshadows = true;
 
         // Exploration of node;
         //console.log("exploration of node -> " + node.id)
 
+        console.log("node: ", node.id)
+        console.log("node", node)
+        console.log("node cast: ", node.castShadows)
+        console.log("node receive: ", node.receiveShadows)
+
 
         let nodeGroup = new THREE.Group();
 
-        let castShadows = node.castshadows;
-        let receiveShadows = node.receiveshadows;
+        let castShadows = node.castShadows;
+        let receiveShadows = node.receiveShadows;
 
 
         for (let i=0; i< node.children.length; i++) {
@@ -303,7 +307,7 @@ class MyContents  {
                     
                     if (this.lods[key].id == child.id) {
 
-                        let lodGroup = this.lodExplorer(this.lods[key], material);   
+                        let lodGroup = this.lodExplorer(this.lods[key], material, castShadows, receiveShadows);   
                         
                         lodGroup.castShadow = castShadows;
                         lodGroup.receiveShadow = receiveShadows;
@@ -315,8 +319,8 @@ class MyContents  {
             }
             else {
                 
-                child.castshadows = castShadows;
-                child.receiveshadows = receiveShadows;
+                child.castShadows = castShadows;
+                child.receiveShadows = receiveShadows;
                 let childGroup = this.nodeExplorer(child, material);
 
                 nodeGroup.add(childGroup);
@@ -365,7 +369,7 @@ class MyContents  {
 
     }
 
-    lodExplorer(lod, fatherMaterial=this.defaultMaterial) {
+    lodExplorer(lod, fatherMaterial=this.defaultMaterial, castShadows, receiveShadows) {
 
         let material;
 
@@ -382,6 +386,9 @@ class MyContents  {
         for (let i=0; i< lod.children.length; i++) {
             
             let child = lod.children[i];
+
+            child.node.castShadows = castShadows;
+            child.node.receiveShadows = receiveShadows;
 
             let primitive = this.nodeExplorer(child.node, material);
 
