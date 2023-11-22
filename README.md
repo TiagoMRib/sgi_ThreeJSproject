@@ -48,8 +48,11 @@
   - We've implemented Mipmaps in the gym logo panel: when they're enabled, the GPU will use different sized versions of a texture to render a surface, depending on how far it is from the camera.
   - The Buffer Geometry technique, working on a lower level and sending vertices, normals and colors directly to the GPU, was used for rectangles, boxes, triangles and polygon geometries.
 - Skybox and fog was also implemented
-
 ![skyboxandfog](./tp2/screenshots/skyboxandfog.png)
+- The GUI has a switch that allows the user to toggle between the "fill" mode and the "wireframe" mode, also facilitating the programmers when debugging.
+![wireframe](./tp2/screenshots/wireframe.png)
+![wireframe2](./tp2/screenshots/wireframe2.png)
+
 
 - Scene:
   - Our scene represents a gym room. Here we can see multiple dumbbells spread all over the floor, as well as a matress. Filling the room, we can see a tipic squat gym machine with a ondulated towel hanged by a weights bar, a jump box of wood, and a free weights bar on the floor.
