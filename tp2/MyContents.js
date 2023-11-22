@@ -112,6 +112,22 @@ class MyContents  {
             return box_group;
 
         }
+        if (child.subtype == "sphere")
+        {
+            let radius = child.representations[0].radius;
+            let slices = child.representations[0].slices;
+            let stacks = child.representations[0].stacks;
+            let thetaStart = child.representations[0].thetastart;
+            let thetalength = child.representations[0].thetalength;
+            let phiStart = child.representations[0].phistart;
+            let philength = child.representations[0].philength;
+            
+
+            let sphereTest = this.builder.buildSphere(radius, slices, stacks, thetaStart,thetalength,phiStart,philength, material);
+            return sphereTest;
+
+        }
+
         if (child.subtype == "triangle")
         {
 

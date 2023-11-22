@@ -567,12 +567,52 @@ class MyContentBuilder {
 
         let openended = !capsclose;
 
-        let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, capsclose, thetastart, thetalength);
+        let cylinder = new THREE.CylinderGeometry(top, base, height, slices, stacks, openended, thetastart, thetalength);
 
         let cylinderMesh = new THREE.Mesh(cylinder, material);
 
         return cylinderMesh;
     }
+
+    buildSphere(radius,slices,stacks,thetaStart,thetalength,phiStart,philength, material){
+        const geometry = new THREE.BufferGeometry();
+        const vertices = [];
+        const indices = [];
+    
+    
+        for (let phiIndex = 0; phiIndex <= stacks; phiIndex++) {
+        const phi = phiStart + (phiIndex / stacks) * philength;
+    
+        for (let thetaIndex = 0; thetaIndex <= slices; thetaIndex++) {
+            const theta = thetaStart + (thetaIndex / slices) * thetalength;
+    
+            const x = radius * Math.sin(phi) * Math.cos(theta);
+            const y = radius * Math.sin(phi) * Math.sin(theta);
+            const z = radius * Math.cos(phi);
+    
+            vertices.push(x, y, z);
+        }
+        }
+    
+        for (let phiIndex = 0; phiIndex < stacks; phiIndex++) {
+        for (let thetaIndex = 0; thetaIndex < slices; thetaIndex++) {
+            const first = phiIndex * (slices + 1) + thetaIndex;
+            const second = first + slices + 1;
+    
+            indices.push(first, second, first + 1);
+            indices.push(second, second + 1, first + 1);
+        }
+        }
+    
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        geometry.setIndex(indices);
+    
+
+        const sphereMesh = new THREE.Mesh(geometry, material);
+    
+    
+        return sphereMesh;
+  }
 
     buildNurbs(controlpoints, degree_u, degree_v, parts_u, parts_v, material, distance, type){
 
