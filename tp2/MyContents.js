@@ -208,6 +208,7 @@ class MyContents  {
             material = fatherMaterial;
         }
 
+        node.receiveshadows = true;
 
         // Exploration of node;
         //console.log("exploration of node -> " + node.id)
@@ -377,11 +378,12 @@ class MyContents  {
 
         this.textures = data.textures;        
 
-        //console.log("lights:")
+        console.log("lights:")
         for (var key in data.lights) {
             let light = data.lights[key]
             //this.output(light, 1)
         }
+        console.log(data.lights)
 
         //console.log("materials:")
         //console.log(data.materials)

@@ -839,6 +839,9 @@ class MyFileReader  {
 			let child = childrenElement.childNodes[i];
 			if (child.nodeType == 1) {
 				const id = child.tagName;
+				console.log("tagName:")
+				console.log(id)
+				console.log(nodeObj)
 				if (lightIds.includes(id)) {
 					let lightObj = this.loadLight(child)					
 					this.data.addChildToNode(nodeObj, lightObj)
