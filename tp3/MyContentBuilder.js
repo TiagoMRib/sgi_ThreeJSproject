@@ -668,6 +668,10 @@ class MyContentBuilder {
 
             pointLight.castShadow = Boolean(child.castshadow);
 
+            // add a point light helper for the previous point light
+            const pointLightHelper = new THREE.PointLightHelper(pointLight, 0.5);
+            this.app.scene.add(pointLightHelper);
+
             return pointLight;
         }
         else if (child.type == "directionallight"){
@@ -682,6 +686,7 @@ class MyContentBuilder {
             return directionallight;
         }
     }
+
 
 
 
@@ -937,7 +942,6 @@ class MyContentBuilder {
             builded_material.matrixWorldNeedsUpdate = true;
         }       
 
-    
         return builded_material;
     }
 
@@ -946,20 +950,13 @@ class MyContentBuilder {
     //////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////// NEW STUFF FOR TP3 ////////////////////////////////////////
 
-    buildCurve(track) {
-        let materials = this.createCurveMaterialsTextures();
+    buildCurve(track, material) {
+        let materials = this.createCurveMaterialsTextures(material);
         return this.createCurveObjects(track, materials);
       }
 
-    createCurveMaterialsTextures() {
-        const texture = new THREE.TextureLoader().load("./textures/uvmapping.jpg");
-        texture.wrapS = THREE.RepeatWrapping;
-
-        let material = new THREE.MeshBasicMaterial({ map: texture });
-        material.map.repeat.set(3, 3);
-        material.map.wrapS = THREE.RepeatWrapping;
-        material.map.wrapT = THREE.RepeatWrapping;
-
+    createCurveMaterialsTextures(material) {
+        
         let wireframeMaterial = new THREE.MeshBasicMaterial({
             color: 0x0000ff,
             opacity: 0.3,
@@ -1007,6 +1004,7 @@ class MyContentBuilder {
         return curve
         
       }
+    
 
 
 }

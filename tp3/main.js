@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { MyApp } from './MyApp.js';
 import { MyGuiInterface } from './MyGuiInterface.js';
 import { MyContents } from './MyContents.js';
@@ -11,9 +10,15 @@ app.init()
 // create the contents object
 let contents = new MyContents(app)
 // initializes the contents
+
+console.log("contents init")
 contents.init()
 // hooks the contents object in the application object
+
+
 app.setContents(contents);
+
+
 
 // create the gui interface object
 let gui = new MyGuiInterface(app)
@@ -27,3 +32,4 @@ gui.init();
 
 // main animation loop - calls every 50-60 ms.
 app.render()
+

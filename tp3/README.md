@@ -1,20 +1,73 @@
-# SGI 2023/2024 - TP3
+# SGI 2023/2024
 
-## Group: T0xG0y
+## Group T01G03
 
 | Name             | Number    | E-Mail             |
 | ---------------- | --------- | ------------------ |
-| John Doe         | 201901010 | ...                |
-| Jane Doe         | 201901011 | ...                |
+| Bárbara Rodrigues        | 202007163 | up202007163@fe.up.pt  |
+| Tiago Ribeiro        | 202007589 | up202007589@fe.up.pt |
 
 ----
-## Project information
 
-- (items describing main strong points)
-- Scene
-  - (Brief description of the created scene)
-  - (relative link to the scene)
+## Projects
+
+### [TP1 - ThreeJS Basics](tp1)
+
+- Interactive Spotlight above the scene to which the user can modify the color and intensity in the GUI
+- Interactive Window to which the user can change the landscape in the GUI
+- Interactive PointLight power On and Off in the lamp, to which the user can change it state in the GUI
+ 
+
+- Scene:
+  - In the scene, we can see a table with several objects on top, namely a cake with a candle that illuminates it with a reddish light, a folded newspaper, a red spring and two vases, one of which with dirt inside and a flower. Filling the room, we can see two chairs, a bigger vase with some decoration plants, a standing lamp, that can be turned on and off in the GUI, partially illuminating the wall behind it, a football and a chest. Hovering near the table, there's a red semi-transparent baloon. In the walls surrounding the scene, there's a painting of a beetle car, two photo frames, a window and a door.
+
+  - Relative link to the scene: ./tp1/
+
+- Issues/Problems:
+
+  - We have implemented all the mandatory items
+  - No difficulties were found that could not be overcome
+
+
+-----
+
+### [TP2 - ThreeJS Parser](tp2)
+
+![screenshot2](./tp2/screenshots/screenshot1.png)
+
+- The GUI allows the user to select from the cameras described in the xml file.
+
+![screenshot2](./tp2/screenshots/orthocam.png)
+
+- Video Textures and Bump textures implemented
+  - Video texture used on the TV
+  - Use of bump textures, namely in the gym towel, so that it appears to be more realistic.
+- We have implemented many features to make it easier to render computationally heavy scenes:
+  - One example is the use of LOD (level of detail). It's used to render objects based on their distance from the camera. We implement LOD's in the weights, simplifying the shape, in the water bottle, removing the texture and then simplifying the shape too, as well as in the television screen, so it stops showing the video at certain distance
+  ![screenshot2](./tp2/screenshots/screenshot2.png)
+  - We've implemented Mipmaps in the gym logo panel: when they're enabled, the GPU will use different sized versions of a texture to render a surface, depending on how far it is from the camera.
+  - The Buffer Geometry technique, working on a lower level and sending vertices, normals and colors directly to the GPU, was used for rectangles, boxes, spheres, triangles and polygon geometries.
+- Skybox and fog was also implemented
+![skyboxandfog](./tp2/screenshots/skyboxandfog.png)
+- The GUI has a switch that allows the user to toggle between the "fill" mode and the "wireframe" mode, also facilitating the programmers when debugging.
+![wireframe](./tp2/screenshots/wireframe.png)
+![wireframe2](./tp2/screenshots/wireframe2.png)
+
+
+- Scene:
+  - Our scene represents a gym room. Here we can see multiple dumbbells spread all over the floor, as well as a matress. Filling the room, we can see a tipic squat gym machine with a ondulated towel hanged by a weights bar, a jump box of wood, and a free weights bar on the floor.
+  - There is also a water bottle lost over a  shelf, illuminated by a lamp with a welcoming light. More in the corner, exists another lamp, this one illuminating the gym zone with a purple light.
+  - Fixed to the wall, we have a highlighted panel with the gym logo and a television that shows a simple gym video program.
+  - the environment in the gym is slightly foggy and the room is surrounded by a sky box
+
+  - Relative link to the scene: ./tp2/
+
+- Issues/Problems:
+
+  - We had some difficults with texLenght values on textures. Although we made an implementation of it, we are not sure if it's correct.
+  - Also LOD's give us some issues in the demo scene provided, but they work fine in our scene.
 ----
-## Issues/Problems
 
-- (items describing unimplemented features, bugs, problems, etc.)
+### [TP3 - ...](tp3)
+- (items briefly describing main strong points)
+
