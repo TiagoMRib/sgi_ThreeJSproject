@@ -28,18 +28,18 @@
 
     <!-- bloco de texturas. Este bloco tem de existir mas pode estar vazio, se nao forem usadas texturas --> 
     <textures>        
-		<texture id="trackTex" filepath="scenes/t01g03/textures/track.jpg" />
+		<texture id="start_trackTex" filepath="scenes/t01g03/textures/start.jpg" />
 
     </textures> 
 
     <materials> 
 
-        <material id="trackApp" 
+        <material id="start_trackApp" 
             emissive="0.0 0.0 0.0 1" 
             color="1.0 1.0 1.0 1.0"  
             specular="0 0 0 0" 
             shininess="100" 
-            textureref="trackTex" 
+            textureref="start_trackTex" 
             texlength_s="1" 
             texlength_t="1" 
             twosided = "false" />
@@ -57,7 +57,7 @@
 		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
 
-                <!--<noderef id="track"/>-->                
+                <noderef id="start_track"/>               
 
                 <pointlight id="light1" enabled="true" 
                     color="1 1 1 1" 
@@ -71,13 +71,15 @@
             </children> 
         </node>
 
-        <node id="track">
+        <node id="start_track">
 			<transforms>
-				<translate value3="0 0 15" />
-				<rotate value3="-90 0.0 0.0" />
+				<translate value3="2.35 0.06 16" />
+				<scale value3="0.03 0.215 1" />
+				<rotate value3="-90 0 90" />
+
             </transforms> 
 
-			<materialref id="trackApp" />
+			<materialref id="start_trackApp" />
 			
             <children>             
                 <primitive>

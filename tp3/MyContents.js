@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
 import {MyContentBuilder} from './MyContentBuilder.js';
+import {MyTrack} from './MyTrack.js';
+
 /**
  *  This class contains the contents of out application
  */
@@ -15,6 +17,8 @@ class MyContents  {
         this.app = app
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
+        this.track = new MyTrack(this.app);
+
         this.cameras = [];
         this.group = null;
 
@@ -52,64 +56,7 @@ class MyContents  {
             this.app.scene.add(this.axis)
         }
 
-        this.track = {
-            segments: 100,
-            width: 1,
-            scale: [2,0.1,2], 
-            textureRepeat: 1,
-            showWireframe: false,
-            showMesh: true,
-            showLine: true,
-            closedCurve: true,
-            path: new THREE.CatmullRomCurve3([
-              new THREE.Vector3(0, 0, 2),
-      
-              new THREE.Vector3(0, 0, 1),
-              new THREE.Vector3(1, 0, 0),
-              new THREE.Vector3(5, 0, 0),
-              new THREE.Vector3(6, 0, 1),
-              new THREE.Vector3(6, 0, 2),
-              new THREE.Vector3(5, 0, 3),
-              new THREE.Vector3(4, 0, 4),
-              new THREE.Vector3(4, 0, 5),
-              new THREE.Vector3(5, 0, 6),
-              new THREE.Vector3(6, 0, 6),
-              new THREE.Vector3(7, 0, 7),
-              new THREE.Vector3(7, 0, 9),
-              new THREE.Vector3(6, 0, 10),
-              new THREE.Vector3(5, 0, 11),
-              new THREE.Vector3(2, 0, 11),
-              new THREE.Vector3(0, 0, 10),
-      
-              new THREE.Vector3(0, 0, 2)
-          ])             
-        };
-
-        //Material: id,color,specular,emissive,shininess,wireframe,shading,textureref,texlength_s,texlength_t,twosided,bump_ref,bump_scale,type,custom
-        //Texture: id,filepath,isVideo,magFilter,minFilter,mipmaps,anisotropy,type,custom
-        this.texture = {
-            id: "trackTex",
-            filepath: "./scenes/t01g03/textures/track.jpg",
-        }
-        this.material = {
-            emissive: "0.0 0.0 0.0 1",
-            color: "1.0 1.0 1.0 1.0", 
-            specular: "0 0 0 0",
-            shininess: "30",
-            textureref: "trackTex",
-            texlength_s: "1",
-            texlength_t: "1",
-            twoside: "false"
-        }
-        const trackTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/track.jpg");
-        let trackMaterial = new THREE.MeshBasicMaterial({ map: trackTex });
-        trackMaterial.map.repeat.set(6, 3);
-        trackMaterial.map.wrapS = THREE.RepeatWrapping;
-        trackMaterial.map.wrapT = THREE.RepeatWrapping;        
-      
-        this.curve = this.builder.buildCurve(this.track, trackMaterial);
-    
-        this.app.scene.add(this.curve);
+        this.track.buildTrack();
 
     }
 
