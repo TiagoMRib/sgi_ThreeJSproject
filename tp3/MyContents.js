@@ -42,23 +42,40 @@ class MyContents {
     const ambientLight = new THREE.AmbientLight(0x555555);
     this.app.scene.add(ambientLight);
 
+
+
+
     this.track = {
       segments: 100,
       width: 1,
+      scale: [2,1,2], 
       textureRepeat: 1,
-      showWireframe: true,
+      showWireframe: false,
       showMesh: true,
       showLine: true,
       closedCurve: true,
       path: new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-5, 0, 5),
-        new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(5, 0, 5),
-        new THREE.Vector3(4, 0, 10),
-        new THREE.Vector3(0, 0, 13),
-        new THREE.Vector3(-4, 0, 10),
-        new THREE.Vector3(-5, 0, 5)
-      ])
+        new THREE.Vector3(0, 0, 2),
+
+        new THREE.Vector3(0, 0, 1),
+        new THREE.Vector3(1, 0, 0),
+        new THREE.Vector3(5, 0, 0),
+        new THREE.Vector3(6, 0, 1),
+        new THREE.Vector3(6, 0, 2),
+        new THREE.Vector3(5, 0, 3),
+        new THREE.Vector3(4, 0, 4),
+        new THREE.Vector3(4, 0, 5),
+        new THREE.Vector3(5, 0, 6),
+        new THREE.Vector3(6, 0, 6),
+        new THREE.Vector3(7, 0, 7),
+        new THREE.Vector3(7, 0, 9),
+        new THREE.Vector3(6, 0, 10),
+        new THREE.Vector3(5, 0, 11),
+        new THREE.Vector3(2, 0, 11),
+        new THREE.Vector3(0, 0, 10),
+
+        new THREE.Vector3(0, 0, 2)
+    ])             
     };
 
     this.curve = this.builder.buildCurve(this.track);

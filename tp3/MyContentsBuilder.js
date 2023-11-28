@@ -974,7 +974,7 @@ class MyContentBuilder {
 
     createCurveObjects(track, materials) {
         let geometry = new THREE.TubeGeometry(
-          track.path,
+          track.path, //curve
           track.segments,
           track.width,
           3,
@@ -982,26 +982,27 @@ class MyContentBuilder {
         );
 
         let mesh = new THREE.Mesh(geometry, materials.material);
-       let wireframe = new THREE.Mesh(geometry, materials.wireframeMaterial);
+        let wireframe = new THREE.Mesh(geometry, materials.wireframeMaterial);
     
-        let points = track.path.getPoints(track.segments);
-        let bGeometry = new THREE.BufferGeometry().setFromPoints(points);
+        let sampledPoints = track.path.getPoints(track.segments);
+        let bGeometry = new THREE.BufferGeometry().setFromPoints(sampledPoints);
     
         // Create the final object to add to the scene
-        let line = new THREE.Line(bGeometry, materials.lineMaterial);
+        let curve_line_obj = new THREE.Line(bGeometry, materials.lineMaterial);
     
         let curve = new THREE.Group();
     
         mesh.visible = track.showMesh;
         wireframe.visible = track.showWireframe;
-        line.visible = track.showLine;
+        curve_line_obj.visible = track.showLine;
     
         curve.add(mesh);
         curve.add(wireframe);
-        curve.add(line);
+        curve.add(curve_line_obj);
     
-        curve.rotateZ(Math.PI);
-        curve.scale.set(1,0.2,1);
+        curve.scale.set(track.scale[0], track.scale[1], track.scale[2]);
+        curve.rotateZ(Math.PI)
+
 
         return curve
         
