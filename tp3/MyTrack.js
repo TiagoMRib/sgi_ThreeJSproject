@@ -78,39 +78,8 @@ class MyTrack  {
         
       }
 
-    buildTrack() {
-        this.track = {
-            segments: 100,
-            width: 1.9,
-            scale: [1,0.1,1], 
-            textureRepeat: 1,
-            showWireframe: false,
-            showMesh: true,
-            showLine: true,
-            closedCurve: true,
-            path: new THREE.CatmullRomCurve3([
-              new THREE.Vector3(0, 0, 4),
-      
-              new THREE.Vector3(0, 0, 2),
-              new THREE.Vector3(2, 0, 0),
-              new THREE.Vector3(10, 0, 0),
-              new THREE.Vector3(12, 0, 2),
-              new THREE.Vector3(12, 0, 4),
-              new THREE.Vector3(10, 0, 6),
-              new THREE.Vector3(8, 0, 8),
-              new THREE.Vector3(8, 0, 10),
-              new THREE.Vector3(10, 0, 12),
-              new THREE.Vector3(12, 0, 12),
-              new THREE.Vector3(14, 0, 14),
-              new THREE.Vector3(14, 0, 18),
-              new THREE.Vector3(12, 0, 20),
-              new THREE.Vector3(10, 0, 22),
-              new THREE.Vector3(4, 0, 22),
-              new THREE.Vector3(0, 0, 20),
-      
-              new THREE.Vector3(0, 0, 4)
-          ])             
-        };
+    buildTrack(track) {
+        
 
         const trackTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/track.jpg");
         let trackMaterial = new THREE.MeshBasicMaterial({ map: trackTex });
@@ -118,9 +87,10 @@ class MyTrack  {
         trackMaterial.map.wrapS = THREE.RepeatWrapping;
         trackMaterial.map.wrapT = THREE.RepeatWrapping;        
       
-        this.curve = this.buildCurve(this.track, trackMaterial);
+        this.curve = this.buildCurve(track, trackMaterial);
     
         this.app.scene.add(this.curve);
+
     }
 
 }

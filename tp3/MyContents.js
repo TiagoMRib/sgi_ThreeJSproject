@@ -3,6 +3,8 @@ import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
 import {MyContentBuilder} from './MyContentBuilder.js';
 import {MyTrack} from './MyTrack.js';
+import {MyRoute} from './MyRoute.js';
+
 
 /**
  *  This class contains the contents of out application
@@ -18,6 +20,8 @@ class MyContents  {
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
         this.track = new MyTrack(this.app);
+        this.route = new MyRoute(this.app);
+
 
         this.cameras = [];
         this.group = null;
@@ -56,7 +60,53 @@ class MyContents  {
             this.app.scene.add(this.axis)
         }
 
-        this.track.buildTrack();
+        let track1 = {
+            segments: 100,
+            width: 1.9,
+            scale: [1,0.1,1], 
+            textureRepeat: 1,
+            showWireframe: false,
+            showMesh: true,
+            showLine: true,
+            closedCurve: true,
+            path: new THREE.CatmullRomCurve3([
+              new THREE.Vector3(0, 0, 4),
+      
+              new THREE.Vector3(0, 0, 2),
+              new THREE.Vector3(2, 0, 0),
+              new THREE.Vector3(10, 0, 0),
+              new THREE.Vector3(12, 0, 2),
+              new THREE.Vector3(12, 0, 4),
+              new THREE.Vector3(10, 0, 6),
+              new THREE.Vector3(8, 0, 8),
+              new THREE.Vector3(8, 0, 10),
+              new THREE.Vector3(10, 0, 12),
+              new THREE.Vector3(12, 0, 12),
+              new THREE.Vector3(14, 0, 14),
+              new THREE.Vector3(14, 0, 18),
+              new THREE.Vector3(12, 0, 20),
+              new THREE.Vector3(10, 0, 22),
+              new THREE.Vector3(4, 0, 22),
+              new THREE.Vector3(0, 0, 20),
+      
+              new THREE.Vector3(0, 0, 4)
+          ])             
+        };
+        
+        this.track.buildTrack(track1);
+
+
+        let routePoints = this.route.generateRoutePoints(track1);
+        let routePointsMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        let point = new THREE.PlaneGeometry( 0.5, 0.5 );
+
+        for (let i = 0; i < routePoints.length; i++) {
+            this.pointMesh = new THREE.Mesh(point, routePointsMaterial);
+            this.pointMesh.position.set(-routePoints[i].x, routePoints[i].y + 0.1, routePoints[i].z)
+            this.pointMesh.rotateX(-Math.PI/2)
+            this.app.scene.add(this.pointMesh)
+        }
+
 
     }
 

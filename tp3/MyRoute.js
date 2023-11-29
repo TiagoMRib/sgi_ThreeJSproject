@@ -17,7 +17,7 @@ class MyRoute  {
      */
     init() {
 
-        let route_points = [
+        /*let route_points0 = [
             [-0.5, 0.1, 1.5],
             [-2, 0.1, -0.2],
             [-6, 0.1, -0.2],
@@ -34,8 +34,20 @@ class MyRoute  {
             [-3, 0.1, 22],
             [1, 0.1, 19.5],
             [0.5, 0.1, 7]
-        ]
+        ]   */     
 
+    }
+
+    generateRoutePoints(track){
+        let routePoints = [];
+        const numberOfPoints = 50;
+        for (let i = 0; i < numberOfPoints; i++) {
+            const t = i / (numberOfPoints - 1);
+            const point = track.path.getPoint(t);
+            routePoints.push(point);
+        }
+
+        return routePoints;
     }
 
 }
