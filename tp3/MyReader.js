@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import {MyTrack} from './MyTrack.js';
 import {MyRoute} from './MyRoute.js';
+import {MyObstacle} from './MyObstacle.js';
+
 /**
  *  This class contains the contents of out application
  */
@@ -14,7 +16,9 @@ class MyReader  {
         this.app = app;
 
         this.trackBuilder = new MyTrack(this.app);
-        this.route = new MyRoute(this.app);
+        this.routePointsBuilder = new MyRoute(this.app);
+        this.obstaclesBuilder = new MyObstacle(this.app);
+
     }
 
     /**
@@ -31,7 +35,7 @@ class MyReader  {
             showMesh: true,
             showLine: true,
             closedCurve: true,
-            path: new THREE.CatmullRomCurve3([
+            path: [
               new THREE.Vector3(0, 0, 4),
       
               new THREE.Vector3(0, 0, 2),
@@ -52,21 +56,25 @@ class MyReader  {
               new THREE.Vector3(0, 0, 20),
       
               new THREE.Vector3(0, 0, 4)
-          ])             
+          ]      
         };
         
         this.track = track1;
 
-        this.getTrack();
-        this.getRoutePoints();        
-    }
+        let trackMesh = this.trackBuilder.buildTrack(this.track);
+        this.app.scene.add(trackMesh);
 
-    getTrack(){
-        this.trackBuilder.buildTrack(this.track);
+        this.routePoints = this.getRoutePoints();   
+
+        this.obstaclesPoints = this.getObstaclesPoints();
+        
+        
     }
 
     getRoutePoints(){
-        let routePoints = this.route.generateRoutePoints(this.track);
+        let routePoints = this.routePointsBuilder.generateRoutePoints(this.track);
+        
+        // The following code is only to show those points on the scene
         let routePointsMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
         let point = new THREE.PlaneGeometry( 0.25, 0.25 );
 
@@ -77,6 +85,26 @@ class MyReader  {
             // comment the following line to hide routePoints
             this.app.scene.add(this.pointMesh)
         }
+
+        return routePoints;
+    }
+
+    getObstaclesPoints(){
+        let obstaclesPoints = this.obstaclesBuilder.generateObstacles(this.track.path);
+        
+        // The following code is only to show those points on the scene
+        let obstaclesPointsMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+        let point = new THREE.PlaneGeometry( 0.25, 0.25 );
+
+        for (let i = 0; i < obstaclesPoints.length; i++) {
+            this.pointMesh = new THREE.Mesh(point, obstaclesPointsMaterial);
+            this.pointMesh.position.set(-obstaclesPoints[i].x, obstaclesPoints[i].y + 0.1, obstaclesPoints[i].z)
+            this.pointMesh.rotateX(-Math.PI/2)
+            // comment the following line to hide routePoints
+            this.app.scene.add(this.pointMesh)
+        }
+
+        return obstaclesPoints;
     }
 }
 export {MyReader};

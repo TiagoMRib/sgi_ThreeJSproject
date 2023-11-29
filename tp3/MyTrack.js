@@ -42,8 +42,10 @@ class MyTrack  {
     }
 
     createCurveObjects(track, materials) {
+      let catmull = new THREE.CatmullRomCurve3(track.path);
+
       let geometry = new THREE.TubeGeometry(
-        track.path, //curve
+        catmull,
         track.segments,
         track.width,
         3,
@@ -53,7 +55,7 @@ class MyTrack  {
       let mesh = new THREE.Mesh(geometry, materials.material);
       let wireframe = new THREE.Mesh(geometry, materials.wireframeMaterial);
   
-      let sampledPoints = track.path.getPoints(track.segments);
+      let sampledPoints = catmull.getPoints(track.segments);
       let bGeometry = new THREE.BufferGeometry().setFromPoints(sampledPoints);
   
       // Create the final object to add to the scene
@@ -85,8 +87,7 @@ class MyTrack  {
     
       this.curve = this.buildCurve(track, trackMaterial);
   
-      this.app.scene.add(this.curve);
-
+      return this.curve
     }
 
 }

@@ -39,11 +39,13 @@ class MyRoute  {
     }
 
     generateRoutePoints(track){
+        let catmull = new THREE.CatmullRomCurve3(track.path);
+
         let routePoints = [];
         const numberOfPoints = 50;
         for (let i = 0; i < numberOfPoints; i++) {
             const t = i / (numberOfPoints - 1);
-            const point = track.path.getPoint(t);
+            const point = catmull.getPoint(t);
             routePoints.push(point);
         }
 
