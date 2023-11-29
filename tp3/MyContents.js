@@ -19,7 +19,7 @@ class MyContents  {
         this.app = app
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
-        this.track = new MyTrack(this.app);
+        this.trackBuilder = new MyTrack(this.app);
         this.route = new MyRoute(this.app);
 
 
@@ -93,17 +93,20 @@ class MyContents  {
           ])             
         };
         
-        this.track.buildTrack(track1);
+        this.track = track1;
+
+        this.trackBuilder.buildTrack(this.track);
 
 
-        let routePoints = this.route.generateRoutePoints(track1);
+        let routePoints = this.route.generateRoutePoints(this.track);
         let routePointsMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        let point = new THREE.PlaneGeometry( 0.5, 0.5 );
+        let point = new THREE.PlaneGeometry( 0.25, 0.25 );
 
         for (let i = 0; i < routePoints.length; i++) {
             this.pointMesh = new THREE.Mesh(point, routePointsMaterial);
             this.pointMesh.position.set(-routePoints[i].x, routePoints[i].y + 0.1, routePoints[i].z)
             this.pointMesh.rotateX(-Math.PI/2)
+            // comment the following line to hide routePoints
             this.app.scene.add(this.pointMesh)
         }
 
