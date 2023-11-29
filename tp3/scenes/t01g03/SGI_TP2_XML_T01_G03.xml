@@ -78,7 +78,7 @@
 
         <node id="start_track">
 			<transforms>
-				<translate value3="2.35 0.06 16" />
+				<translate value3="2.2 0.1 13" />
 				<scale value3="0.03 0.215 1" />
 				<rotate value3="-90 0 90" />
             </transforms> 
