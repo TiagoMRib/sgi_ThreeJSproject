@@ -12,6 +12,27 @@ class MyTrack  {
     constructor(app) {
         this.app = app
         this.builder = new MyContentBuilder(this.app);
+
+        this.path = [
+          new THREE.Vector3(0, 0, 2),
+          new THREE.Vector3(0, 0, 1),
+          new THREE.Vector3(1, 0, 0),
+          new THREE.Vector3(5, 0, 0),
+          new THREE.Vector3(6, 0, 1),
+          new THREE.Vector3(6, 0, 2),
+          new THREE.Vector3(5, 0, 3),
+          new THREE.Vector3(4, 0, 4),
+          new THREE.Vector3(4, 0, 5),
+          new THREE.Vector3(5, 0, 6),
+          new THREE.Vector3(6, 0, 6),
+          new THREE.Vector3(7, 0, 7),
+          new THREE.Vector3(7, 0, 9),
+          new THREE.Vector3(6, 0, 10),
+          new THREE.Vector3(5, 0, 11),
+          new THREE.Vector3(2, 0, 11),
+          new THREE.Vector3(0, 0, 10),
+          new THREE.Vector3(0, 0, 2)
+      ]
     }
 
     /**

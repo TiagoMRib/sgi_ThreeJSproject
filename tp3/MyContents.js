@@ -27,7 +27,7 @@ class MyContents  {
         this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
-        this.reader.open(this.scene_path); 
+        //this.reader.open(this.scene_path); 
 
 
         
@@ -57,6 +57,131 @@ class MyContents  {
         }
 
         this.track.buildTrack();
+
+
+
+        /////////////////////////// ANIMATION DRAFT ////////////////////////////
+
+        this.keyPoints = [
+            new THREE.Vector3(0, 2, 0),
+            new THREE.Vector3(2, 2, 0),
+            new THREE.Vector3(2, 2, 2),
+            new THREE.Vector3(0.5, 2, 2),
+            new THREE.Vector3(0, 2, 0),
+        ];
+
+        this.clock = new THREE.Clock()
+
+        this.mixerTime = 0
+        this.mixerPause = false
+
+        this.enableAnimationPosition = true
+        this.animationMaxDuration = 45 //seconds
+
+        // BUILD BOX
+        let boxMaterial = new THREE.MeshPhongMaterial({
+            color: "#ffff77",
+            specular: "#000000",
+            emissive: "#000000",
+            shininess: 90
+        })
+
+        // Create a Cube Mesh with basic material
+        let box = new THREE.BoxGeometry(1, 1, 1 + 0.3);
+        let boxDisplacement = this.track.path[0]
+        this.boxMesh = new THREE.Mesh(box, boxMaterial);
+        this.boxMesh.rotation.x = -Math.PI / 2;
+        this.boxMesh.position.y = boxDisplacement.y;
+
+        this.app.scene.add(this.boxMesh)
+
+        const calculateAngle = (currentPoint, nextPoint) => {
+            console.log("currentPoint", currentPoint)
+            console.log("nextPoint", nextPoint)
+            const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
+            const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
+            return angle;
+        };
+
+        //visual debuging the path and the controls points
+        this.debugKeyFrames()
+
+        
+        const numPoints = this.track.path.length;
+
+        console.log("this track path", this.track.path);
+        
+        // Check if there are enough points for calculation
+        if (numPoints < 2) {
+            console.error("Not enough points for calculation");
+        } else {
+            // Create position keyframe track
+            const positionKF = new THREE.VectorKeyframeTrack('.position', Array.from({ length: numPoints }, (_, index) => index),
+                this.track.path.flatMap(point => [point.x, point.y, point.z]),
+                THREE.InterpolateSmooth
+            );
+        
+            // Create quaternion keyframe track
+            const yAxis = new THREE.Vector3(0, 1, 0);
+            const quaternionKeyframes = this.track.path.slice(0).map((currentPoint, index, array) => {
+
+                let nextPoint = array[index + 1];
+                if (index === numPoints - 1) 
+                    nextPoint = array[1];
+                const angle = calculateAngle(currentPoint, nextPoint);
+                return new THREE.Quaternion().setFromAxisAngle(yAxis, angle).toArray();
+            }).flat();
+
+            console.log("GOT QUATERNION KEYFRAMES", quaternionKeyframes)
+        
+        
+            // Assign quaternion keyframes to values property
+            const quaternionKF = new THREE.QuaternionKeyframeTrack('.quaternion', Array.from({ length: numPoints }, (_, index) => index), quaternionKeyframes);
+            console.log("1")
+            const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
+            console.log("2")
+            const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
+            console.log("3")
+            // Create an AnimationMixer
+            this.mixer = new THREE.AnimationMixer(this.boxMesh);
+            console.log("4")
+        
+            // Create AnimationActions for each clip
+            const positionAction = this.mixer.clipAction(positionClip);
+            const rotationAction = this.mixer.clipAction(rotationClip);
+        
+            // Play both animations
+            positionAction.play();
+            rotationAction.play();
+        }
+        
+
+    }
+
+        /**
+     * Build control points and a visual path for debug
+     */
+    debugKeyFrames() {
+
+        let spline = new THREE.CatmullRomCurve3([...this.track.path])
+
+        // Setup visual control points
+
+        for (let i = 0; i < this.track.path.length; i++) {
+            const geometry = new THREE.SphereGeometry(1, 32, 32)
+            const material = new THREE.MeshBasicMaterial({ color: 0x0000ff })
+            const sphere = new THREE.Mesh(geometry, material)
+            sphere.scale.set(0.2, 0.2, 0.2)
+            sphere.position.set(... this.track.path[i])
+
+            this.app.scene.add(sphere)
+        }
+
+        const tubeGeometry = new THREE.TubeGeometry(spline, 100, 0.05, 10, false)
+        const tubeMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 })
+        const tubeMesh = new THREE.Mesh(tubeGeometry, tubeMaterial)
+
+        this.app.scene.add(tubeMesh)
 
     }
 
@@ -516,6 +641,9 @@ class MyContents  {
     
 
     update() {
+
+        const delta = this.clock.getDelta()
+        this.mixer.update(delta)
 
 
 
