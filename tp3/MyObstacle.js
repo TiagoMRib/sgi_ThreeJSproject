@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {MyContentBuilder} from './MyContentBuilder.js';
 
 class MyObstacle{
-
+    
         constructor(app) {
             this.app = app
             this.builder = new MyContentBuilder(this.app);
@@ -15,7 +15,7 @@ class MyObstacle{
             let obstacleGroup = new THREE.Group();
     
             // Obstacle body
-            var bodyGeometry = new THREE.BoxGeometry(1, 1, 1);
+            var bodyGeometry = new THREE.BoxGeometry(0.5, 0.5, 0.5);
             var bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x3366aa });
             var bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
     
