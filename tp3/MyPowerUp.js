@@ -24,3 +24,5 @@ class MyPowerUp{
             return powerUpGroup;
         }
 }
+
+export {MyPowerUp};

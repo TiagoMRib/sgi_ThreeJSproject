@@ -24,3 +24,4 @@ class MyObstacle{
             return obstacleGroup;
         }
 }
+export {MyObstacle};
