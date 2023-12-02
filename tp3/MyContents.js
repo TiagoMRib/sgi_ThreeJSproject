@@ -3,6 +3,7 @@ import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
 import {MyContentBuilder} from './MyContentBuilder.js';
 import {MyTrack} from './MyTrack.js';
+import {MyVehicle} from './MyVehicle.js';
 
 /**
  *  This class contains the contents of out application
@@ -18,13 +19,14 @@ class MyContents  {
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
         this.track = new MyTrack(this.app);
+        this.vehicle = new MyVehicle(this.app)
 
         this.cameras = [];
         this.group = null;
 
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
         //this.scene_path = "scenes/demo/demo.xml";
-        this.scene_path = "scenes/t01g03/SGI_TP2_XML_T01_G03.xml";
+        this.scene_path = "scenes/t01g03/SGI_TP3_XML_T01_G03.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
         //this.reader.open(this.scene_path); 
@@ -58,17 +60,18 @@ class MyContents  {
 
         this.track.buildTrack();
 
+        // DEBUG LIGHT
+        this.light = new THREE.PointLight(0xffffff, 100, 100);
+        this.light.position.set(0, 10, 0);
+        this.app.scene.add(this.light);
+
+        //////////////////////////////// DEBUG OBJECTS ///////////////////////
+
+        this.addCar();
+
 
 
         /////////////////////////// ANIMATION DRAFT ////////////////////////////
-
-        this.keyPoints = [
-            new THREE.Vector3(0, 2, 0),
-            new THREE.Vector3(2, 2, 0),
-            new THREE.Vector3(2, 2, 2),
-            new THREE.Vector3(0.5, 2, 2),
-            new THREE.Vector3(0, 2, 0),
-        ];
 
         this.clock = new THREE.Clock()
 
@@ -86,14 +89,8 @@ class MyContents  {
             shininess: 90
         })
 
-        // Create a Cube Mesh with basic material
-        let box = new THREE.BoxGeometry(1, 1, 1 + 0.3);
-        let boxDisplacement = this.track.path[0]
-        this.boxMesh = new THREE.Mesh(box, boxMaterial);
-        this.boxMesh.rotation.x = -Math.PI / 2;
-        this.boxMesh.position.y = boxDisplacement.y;
 
-        this.app.scene.add(this.boxMesh)
+
 
         const calculateAngle = (currentPoint, nextPoint) => {
             console.log("currentPoint", currentPoint)
@@ -143,16 +140,43 @@ class MyContents  {
             const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
             console.log("3")
             // Create an AnimationMixer
-            this.mixer = new THREE.AnimationMixer(this.boxMesh);
+            this.mixer = new THREE.AnimationMixer(this.car);
             console.log("4")
         
             // Create AnimationActions for each clip
             const positionAction = this.mixer.clipAction(positionClip);
             const rotationAction = this.mixer.clipAction(rotationClip);
+
+            positionAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth motion
+            rotationAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth rotation
+
         
             // Play both animations
             positionAction.play();
             rotationAction.play();
+
+            const update = () => {
+                const delta = this.clock.getDelta();
+            
+                // Update the mixer with the time delta
+                this.mixer.update(delta);
+            
+                // Check if the animation has completed a full loop
+                if (this.mixer.time >= this.animationMaxDuration) {
+                    // Reset the clock to continue the animation
+                    this.clock.start();
+                }
+            
+                // Request the next animation frame
+                requestAnimationFrame(update);
+            };
+
+
+
+
+
+            update();
+            
         }
         
 
@@ -187,6 +211,15 @@ class MyContents  {
 
     getCameras() {
         return this.cameras;
+    }
+
+    addCar(){
+
+        this.car = this.vehicle.buildCar();
+
+        this.car.position.set(0, 4, 0);
+
+        this.app.scene.add(this.car);
     }
 
 
