@@ -88,7 +88,7 @@ class MyContents  {
         this.mixerPause = false
 
         this.enableAnimationPosition = true
-        this.animationMaxDuration = 45 //seconds
+        this.animationMaxDuration = 48 //seconds
 
         // BUILD BOX
         let boxMaterial = new THREE.MeshPhongMaterial({
@@ -144,14 +144,10 @@ class MyContents  {
         
             // Assign quaternion keyframes to values property
             const quaternionKF = new THREE.QuaternionKeyframeTrack('.quaternion', Array.from({ length: numPoints }, (_, index) => index), quaternionKeyframes);
-            console.log("1")
             const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
-            console.log("2")
             const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
-            console.log("3")
             // Create an AnimationMixer
             this.mixer = new THREE.AnimationMixer(this.car);
-            console.log("4")
         
             // Create AnimationActions for each clip
             const positionAction = this.mixer.clipAction(positionClip);
@@ -200,7 +196,7 @@ class MyContents  {
             const geometry = new THREE.SphereGeometry(1, 32, 32)
             const material = new THREE.MeshBasicMaterial({ color: 0x0000ff })
             const sphere = new THREE.Mesh(geometry, material)
-            sphere.scale.set(0.2, 0.2, 0.2)
+            sphere.scale.set(0.1, 0.1, 0.1)
             sphere.position.set(... this.routePoints[i])
 
             this.app.scene.add(sphere)
@@ -210,7 +206,7 @@ class MyContents  {
         const tubeMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 })
         const tubeMesh = new THREE.Mesh(tubeGeometry, tubeMaterial)
 
-        this.app.scene.add(tubeMesh)
+        //this.app.scene.add(tubeMesh)
 
     }
 
@@ -673,9 +669,6 @@ class MyContents  {
 
         const delta = this.clock.getDelta()
         this.mixer.update(delta)
-
-
-
         
     }
 }

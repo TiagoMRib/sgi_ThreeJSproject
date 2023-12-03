@@ -12,8 +12,6 @@ class MyVehicle  {
     constructor(app) {
         this.app = app
         this.builder = new MyContentBuilder(this.app);
-
-
     }
 
     /**
@@ -31,7 +29,7 @@ class MyVehicle  {
       
         // Car body
         var bodyGeometry = new THREE.BoxGeometry(2, 0.7, 4);
-        var bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x3366aa });
+        var bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
         var bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
 
         
@@ -67,6 +65,8 @@ class MyVehicle  {
       
         carGroup.add(frontGroup);
         carGroup.add(backGroup);
+
+        carGroup.scale.set(0.35, 0.35, 0.35);
       
         return carGroup;
       }

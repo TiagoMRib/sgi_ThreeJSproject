@@ -116,10 +116,8 @@ class MyReader  {
     addCar(){
 
         this.car = this.vehicle.buildCar();
-
-        this.car.position.set(0, 4, 0);
-
         this.app.scene.add(this.car);
+        
     }
 }
 export {MyReader};
