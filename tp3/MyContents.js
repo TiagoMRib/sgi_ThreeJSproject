@@ -4,7 +4,6 @@ import { MyFileReader } from './parser/MyFileReader.js';
 import {MyContentBuilder} from './MyContentBuilder.js';
 import {MyTrack} from './MyTrack.js';
 import {MyVehicle} from './MyVehicle.js';
-import { MyContentBuilder } from './MyContentBuilder.js';
 import { MyReader } from './MyReader.js';
 
 
@@ -60,7 +59,6 @@ class MyContents  {
             this.app.scene.add(this.axis)
         }
 
-        this.track.buildTrack();
 
         // DEBUG LIGHT
         this.light = new THREE.PointLight(0xffffff, 100, 100);
@@ -71,11 +69,7 @@ class MyContents  {
 
         this.addCar();
 
-
-
-
         this.animatePath();
-
 
             
     }

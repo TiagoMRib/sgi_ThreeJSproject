@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {MyContentBuilder} from './MyContentBuilder.js';
 
-class MyObstacle{
+/*class MyObstacle{
     
         constructor(app) {
             this.app = app
@@ -24,7 +24,7 @@ class MyObstacle{
             return obstacleGroup;
         }
 }
-export {MyObstacle};
+export {MyObstacle};*/
 /**
  *  This class contains the contents of out application
  */
