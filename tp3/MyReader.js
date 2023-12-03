@@ -3,6 +3,8 @@ import {MyTrack} from './MyTrack.js';
 import {MyRoute} from './MyRoute.js';
 import {MyObstacle} from './MyObstacle.js';
 import {MyVehicle} from './MyVehicle.js';
+import {MyPowerUp} from './MyPowerUp.js';
+
 
 
 /**
@@ -20,7 +22,9 @@ class MyReader  {
         this.trackBuilder = new MyTrack(this.app);
         this.routePointsBuilder = new MyRoute(this.app);
         this.obstaclesBuilder = new MyObstacle(this.app);
-        this.vehicle = new MyVehicle(this.app)
+        this.vehicleBuilder = new MyVehicle(this.app)
+        this.powerUpsBuilder = new MyPowerUp(this.app)
+
 
         this.car = null;
 
@@ -69,54 +73,38 @@ class MyReader  {
         let trackMesh = this.trackBuilder.buildTrack(this.track);
         this.app.scene.add(trackMesh);
 
-        this.routePoints = this.getRoutePoints();   
 
-        this.obstaclesPoints = this.getObstaclesPoints();
+        this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track);
+        //this.showPoints(this.routePoints, new THREE.PlaneGeometry( 0.25, 0.25 ), 0xffffff);   
+
+        this.obstaclesPoints = this.obstaclesBuilder.generateObstacles(this.track.path);
+        let cubeSize = 0.35;
+        this.showPoints(this.obstaclesPoints, new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize), 0xff0000);  
         
+        this.powerUpsPoints = this.obstaclesBuilder.generateObstacles(this.track.path);
+        this.showPoints(this.powerUpsPoints, new THREE.SphereGeometry(0.25, 20), 0x00ff00);  
+
+
         this.addCar();
 
     }
 
-    getRoutePoints(){
-        let routePoints = this.routePointsBuilder.generateRoutePoints(this.track);
+    showPoints(points, geometry, color){
         
         // The following code is only to show those points on the scene
-        let routePointsMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        let point = new THREE.PlaneGeometry( 0.25, 0.25 );
+        let material = new THREE.MeshBasicMaterial({ color: color });
 
-        for (let i = 0; i < routePoints.length; i++) {
-            this.pointMesh = new THREE.Mesh(point, routePointsMaterial);
-            this.pointMesh.position.set(routePoints[i].x, routePoints[i].y, routePoints[i].z)
+        for (let i = 0; i < points.length; i++) {
+            this.pointMesh = new THREE.Mesh(geometry, material);
+            this.pointMesh.position.set(points[i].x, points[i].y, points[i].z)
             this.pointMesh.rotateX(-Math.PI/2)
-            // comment the following line to hide routePoints
-            //this.app.scene.add(this.pointMesh)
-        }
-
-        return routePoints;
-    }
-
-    getObstaclesPoints(){
-        let obstaclesPoints = this.obstaclesBuilder.generateObstacles(this.track.path);
-        
-        // The following code is only to show those points on the scene
-        let obstaclesPointsMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
-        let cubeSize = 0.40; // Set the size of the cube
-        let point = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
-
-        for (let i = 0; i < obstaclesPoints.length; i++) {
-            this.pointMesh = new THREE.Mesh(point, obstaclesPointsMaterial);
-            this.pointMesh.position.set(obstaclesPoints[i].x, obstaclesPoints[i].y, obstaclesPoints[i].z)
-            this.pointMesh.rotateX(-Math.PI/2)
-            // comment the following line to hide routePoints
             this.app.scene.add(this.pointMesh)
         }
-
-        return obstaclesPoints;
     }
 
     addCar(){
 
-        this.car = this.vehicle.buildCar();
+        this.car = this.vehicleBuilder.buildCar();
         this.app.scene.add(this.car);
 
     }

@@ -90,17 +90,6 @@ class MyContents  {
         this.enableAnimationPosition = true
         this.animationMaxDuration = 48 //seconds
 
-        // BUILD BOX
-        let boxMaterial = new THREE.MeshPhongMaterial({
-            color: "#ffff77",
-            specular: "#000000",
-            emissive: "#000000",
-            shininess: 90
-        })
-
-
-
-
         const calculateAngle = (currentPoint, nextPoint) => {
             console.log("currentPoint", currentPoint)
             console.log("nextPoint", nextPoint)
