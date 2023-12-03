@@ -86,10 +86,10 @@ class MyReader  {
 
         for (let i = 0; i < routePoints.length; i++) {
             this.pointMesh = new THREE.Mesh(point, routePointsMaterial);
-            this.pointMesh.position.set(-routePoints[i].x, routePoints[i].y + 0.1, routePoints[i].z)
+            this.pointMesh.position.set(routePoints[i].x, routePoints[i].y, routePoints[i].z)
             this.pointMesh.rotateX(-Math.PI/2)
             // comment the following line to hide routePoints
-            this.app.scene.add(this.pointMesh)
+            //this.app.scene.add(this.pointMesh)
         }
 
         return routePoints;

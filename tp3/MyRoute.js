@@ -45,7 +45,9 @@ class MyRoute  {
         const numberOfPoints = 50;
         for (let i = 0; i < numberOfPoints; i++) {
             const t = i / (numberOfPoints - 1);
-            const point = catmull.getPoint(t);
+            let point = catmull.getPoint(t);
+            point.x = -point.x;
+            point.y = point.y + 1;
             routePoints.push(point);
         }
 

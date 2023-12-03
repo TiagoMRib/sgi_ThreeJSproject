@@ -63,143 +63,145 @@ class MyContents  {
         this.light.position.set(0, 10, 0);
         this.app.scene.add(this.light);
 
+
         //////////////////////////////// DEBUG OBJECTS ///////////////////////
 
+        this.gameReader.init();
+
+        this.car = this.gameReader.car;
+        this.track = this.gameReader.track;
+        this.routePoints = this.gameReader.routePoints;
 
         this.animatePath();
 
+
+    }
+        
+
+    animatePath() {
+
+        /////////////////////////// ANIMATION DRAFT ////////////////////////////
+
+        this.clock = new THREE.Clock()
+
+        this.mixerTime = 0
+        this.mixerPause = false
+
+        this.enableAnimationPosition = true
+        this.animationMaxDuration = 45 //seconds
+
+        // BUILD BOX
+        let boxMaterial = new THREE.MeshPhongMaterial({
+            color: "#ffff77",
+            specular: "#000000",
+            emissive: "#000000",
+            shininess: 90
+        })
+
+
+
+
+        const calculateAngle = (currentPoint, nextPoint) => {
+            console.log("currentPoint", currentPoint)
+            console.log("nextPoint", nextPoint)
+            const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
+            const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
+            return angle;
+        };
+
+        //visual debuging the path and the controls points
+        this.debugKeyFrames()
+
+
+        
+        const numPoints = this.routePoints.length;
+
+        console.log("this track path", this.routePoints);
+        
+        // Check if there are enough points for calculation
+        if (numPoints < 2) {
+            console.error("Not enough points for calculation");
+        } else {
+            // Create position keyframe track
+            const positionKF = new THREE.VectorKeyframeTrack('.position', Array.from({ length: numPoints }, (_, index) => index),
+                this.routePoints.flatMap(point => [point.x, point.y, point.z]),
+                THREE.InterpolateSmooth
+            );
+        
+            // Create quaternion keyframe track
+            const yAxis = new THREE.Vector3(0, 1, 0);
+            const quaternionKeyframes = this.routePoints.slice(0).map((currentPoint, index, array) => {
+
+                let nextPoint = array[index + 1];
+                if (index === numPoints - 1) 
+                    nextPoint = array[1];
+                const angle = calculateAngle(currentPoint, nextPoint);
+                return new THREE.Quaternion().setFromAxisAngle(yAxis, angle).toArray();
+            }).flat();
+
+            console.log("GOT QUATERNION KEYFRAMES", quaternionKeyframes)
+        
+        
+            // Assign quaternion keyframes to values property
+            const quaternionKF = new THREE.QuaternionKeyframeTrack('.quaternion', Array.from({ length: numPoints }, (_, index) => index), quaternionKeyframes);
+            console.log("1")
+            const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
+            console.log("2")
+            const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
+            console.log("3")
+            // Create an AnimationMixer
+            this.mixer = new THREE.AnimationMixer(this.car);
+            console.log("4")
+        
+            // Create AnimationActions for each clip
+            const positionAction = this.mixer.clipAction(positionClip);
+            const rotationAction = this.mixer.clipAction(rotationClip);
+
+            positionAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth motion
+            rotationAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth rotation
+
+        
+            // Play both animations
+            positionAction.play();
+            rotationAction.play();
+
+            const update = () => {
+                const delta = this.clock.getDelta();
             
-    }
-        
-
-
-
-    animatePath()
-    {
-
-                /////////////////////////// ANIMATION DRAFT ////////////////////////////
-
-                this.clock = new THREE.Clock()
-
-                this.mixerTime = 0
-                this.mixerPause = false
-        
-                this.enableAnimationPosition = true
-                this.animationMaxDuration = 45 //seconds
-        
-                // BUILD BOX
-                let boxMaterial = new THREE.MeshPhongMaterial({
-                    color: "#ffff77",
-                    specular: "#000000",
-                    emissive: "#000000",
-                    shininess: 90
-                })
-        
-        
-        
-        
-                const calculateAngle = (currentPoint, nextPoint) => {
-                    console.log("currentPoint", currentPoint)
-                    console.log("nextPoint", nextPoint)
-                    const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
-                    const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
-                    return angle;
-                };
-        
-                //visual debuging the path and the controls points
-                this.debugKeyFrames()
-        
-                
-                const numPoints = this.track.path.length;
-        
-                console.log("this track path", this.track.path);
-                
-                // Check if there are enough points for calculation
-                if (numPoints < 2) {
-                    console.error("Not enough points for calculation");
-                } else {
-                    // Create position keyframe track
-                    const positionKF = new THREE.VectorKeyframeTrack('.position', Array.from({ length: numPoints }, (_, index) => index),
-                        this.track.path.flatMap(point => [point.x, point.y, point.z]),
-                        THREE.InterpolateSmooth
-                    );
-                
-                    // Create quaternion keyframe track
-                    const yAxis = new THREE.Vector3(0, 1, 0);
-                    const quaternionKeyframes = this.track.path.slice(0).map((currentPoint, index, array) => {
-        
-                        let nextPoint = array[index + 1];
-                        if (index === numPoints - 1) 
-                            nextPoint = array[1];
-                        const angle = calculateAngle(currentPoint, nextPoint);
-                        return new THREE.Quaternion().setFromAxisAngle(yAxis, angle).toArray();
-                    }).flat();
-        
-                    console.log("GOT QUATERNION KEYFRAMES", quaternionKeyframes)
-                
-                
-                    // Assign quaternion keyframes to values property
-                    const quaternionKF = new THREE.QuaternionKeyframeTrack('.quaternion', Array.from({ length: numPoints }, (_, index) => index), quaternionKeyframes);
-                    console.log("1")
-                    const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
-                    console.log("2")
-                    const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
-                    console.log("3")
-                    // Create an AnimationMixer
-                    this.mixer = new THREE.AnimationMixer(this.car);
-                    console.log("4")
-                
-                    // Create AnimationActions for each clip
-                    const positionAction = this.mixer.clipAction(positionClip);
-                    const rotationAction = this.mixer.clipAction(rotationClip);
-        
-                    positionAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth motion
-                    rotationAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth rotation
-        
-                
-                    // Play both animations
-                    positionAction.play();
-                    rotationAction.play();
-        
-                    const update = () => {
-                        const delta = this.clock.getDelta();
-                    
-                        // Update the mixer with the time delta
-                        this.mixer.update(delta);
-                    
-                        // Check if the animation has completed a full loop
-                        if (this.mixer.time >= this.animationMaxDuration) {
-                            // Reset the clock to continue the animation
-                            this.clock.start();
-                        }
-                    
-                        // Request the next animation frame
-                        requestAnimationFrame(update);
-                    };
-
-                    
-
-
-                    update();
+                // Update the mixer with the time delta
+                this.mixer.update(delta);
+            
+                // Check if the animation has completed a full loop
+                if (this.mixer.time >= this.animationMaxDuration) {
+                    // Reset the clock to continue the animation
+                    this.clock.start();
                 }
+            
+                // Request the next animation frame
+                requestAnimationFrame(update);
+            };
+
+
+            update();
+        }
 
     }
 
-        /**
+    /**
      * Build control points and a visual path for debug
      */
     debugKeyFrames() {
 
-        let spline = new THREE.CatmullRomCurve3([...this.track.path])
+        let spline = new THREE.CatmullRomCurve3([...this.routePoints])
 
         // Setup visual control points
 
-        for (let i = 0; i < this.track.path.length; i++) {
+        for (let i = 0; i < this.routePoints.length; i++) {
             const geometry = new THREE.SphereGeometry(1, 32, 32)
             const material = new THREE.MeshBasicMaterial({ color: 0x0000ff })
             const sphere = new THREE.Mesh(geometry, material)
             sphere.scale.set(0.2, 0.2, 0.2)
-            sphere.position.set(... this.track.path[i])
+            sphere.position.set(... this.routePoints[i])
 
             this.app.scene.add(sphere)
         }
@@ -210,9 +212,6 @@ class MyContents  {
 
         this.app.scene.add(tubeMesh)
 
-        this.gameReader.init();
-
-        this.car = this.gameReader.car;
     }
 
     getCameras() {
