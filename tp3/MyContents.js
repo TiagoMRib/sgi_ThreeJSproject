@@ -3,7 +3,6 @@ import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
 import {MyContentBuilder} from './MyContentBuilder.js';
 import {MyTrack} from './MyTrack.js';
-import {MyVehicle} from './MyVehicle.js';
 import { MyReader } from './MyReader.js';
 
 
@@ -21,7 +20,6 @@ class MyContents  {
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
         this.track = new MyTrack(this.app);
-        this.vehicle = new MyVehicle(this.app)
         this.gameReader = new MyReader(this.app);
 
 
@@ -67,7 +65,6 @@ class MyContents  {
 
         //////////////////////////////// DEBUG OBJECTS ///////////////////////
 
-        this.addCar();
 
         this.animatePath();
 
@@ -214,19 +211,12 @@ class MyContents  {
         this.app.scene.add(tubeMesh)
 
         this.gameReader.init();
+
+        this.car = this.gameReader.car;
     }
 
     getCameras() {
         return this.cameras;
-    }
-
-    addCar(){
-
-        this.car = this.vehicle.buildCar();
-
-        this.car.position.set(0, 4, 0);
-
-        this.app.scene.add(this.car);
     }
 
 

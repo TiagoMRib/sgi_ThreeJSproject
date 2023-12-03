@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import {MyTrack} from './MyTrack.js';
 import {MyRoute} from './MyRoute.js';
 import {MyObstacle} from './MyObstacle.js';
+import {MyVehicle} from './MyVehicle.js';
+
 
 /**
  *  This class contains the contents of out application
@@ -18,6 +20,9 @@ class MyReader  {
         this.trackBuilder = new MyTrack(this.app);
         this.routePointsBuilder = new MyRoute(this.app);
         this.obstaclesBuilder = new MyObstacle(this.app);
+        this.vehicle = new MyVehicle(this.app)
+
+        this.car = null;
 
     }
 
@@ -68,7 +73,8 @@ class MyReader  {
 
         this.obstaclesPoints = this.getObstaclesPoints();
         
-        
+        this.addCar();
+
     }
 
     getRoutePoints(){
@@ -105,6 +111,15 @@ class MyReader  {
         }
 
         return obstaclesPoints;
+    }
+
+    addCar(){
+
+        this.car = this.vehicle.buildCar();
+
+        this.car.position.set(0, 4, 0);
+
+        this.app.scene.add(this.car);
     }
 }
 export {MyReader};
