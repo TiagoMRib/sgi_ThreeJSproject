@@ -4,6 +4,9 @@ import { MyFileReader } from './parser/MyFileReader.js';
 import {MyContentBuilder} from './MyContentBuilder.js';
 import {MyTrack} from './MyTrack.js';
 import {MyVehicle} from './MyVehicle.js';
+import { MyContentBuilder } from './MyContentBuilder.js';
+import { MyReader } from './MyReader.js';
+
 
 /**
  *  This class contains the contents of out application
@@ -20,6 +23,8 @@ class MyContents  {
         this.builder = new MyContentBuilder(this.app);
         this.track = new MyTrack(this.app);
         this.vehicle = new MyVehicle(this.app)
+        this.gameReader = new MyReader(this.app);
+
 
         this.cameras = [];
         this.group = null;
@@ -30,9 +35,6 @@ class MyContents  {
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
         //this.reader.open(this.scene_path); 
-
-
-        
 
 
         this.defaultMaterial = new THREE.MeshLambertMaterial({
@@ -217,6 +219,7 @@ class MyContents  {
 
         this.app.scene.add(tubeMesh)
 
+        this.gameReader.init();
     }
 
     getCameras() {
