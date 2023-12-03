@@ -194,7 +194,7 @@ class MyContents  {
 
         for (let i = 0; i < this.routePoints.length; i++) {
             const geometry = new THREE.SphereGeometry(1, 32, 32)
-            const material = new THREE.MeshBasicMaterial({ color: 0x0000ff })
+            const material = new THREE.MeshBasicMaterial({ color: 0xffffff })
             const sphere = new THREE.Mesh(geometry, material)
             sphere.scale.set(0.1, 0.1, 0.1)
             sphere.position.set(... this.routePoints[i])

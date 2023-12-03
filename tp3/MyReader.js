@@ -100,11 +100,12 @@ class MyReader  {
         
         // The following code is only to show those points on the scene
         let obstaclesPointsMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
-        let point = new THREE.PlaneGeometry( 0.25, 0.25 );
+        let cubeSize = 0.40; // Set the size of the cube
+        let point = new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize);
 
         for (let i = 0; i < obstaclesPoints.length; i++) {
             this.pointMesh = new THREE.Mesh(point, obstaclesPointsMaterial);
-            this.pointMesh.position.set(-obstaclesPoints[i].x, obstaclesPoints[i].y + 0.1, obstaclesPoints[i].z)
+            this.pointMesh.position.set(obstaclesPoints[i].x, obstaclesPoints[i].y, obstaclesPoints[i].z)
             this.pointMesh.rotateX(-Math.PI/2)
             // comment the following line to hide routePoints
             this.app.scene.add(this.pointMesh)
@@ -117,7 +118,7 @@ class MyReader  {
 
         this.car = this.vehicle.buildCar();
         this.app.scene.add(this.car);
-        
+
     }
 }
 export {MyReader};
