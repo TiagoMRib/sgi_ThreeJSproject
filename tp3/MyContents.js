@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 import { MyFileReader } from './parser/MyFileReader.js';
-import {MyContentBuilder} from './MyContentBuilder.js';
-import {MyTrack} from './MyTrack.js';
+import { MyContentBuilder } from './MyContentBuilder.js';
+import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
 
 
@@ -75,6 +75,9 @@ class MyContents  {
         this.car = this.gameReader.car;
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
+        this.obstacles = this.gameReader.obstaclesPoints;
+        this.powerUps = this.gameReader.powerUpsPoints;
+
 
         this.animatePath();
 
@@ -91,7 +94,7 @@ class MyContents  {
         this.mixerPause = false;
 
         this.enableAnimationPosition = true;
-        this.animationMaxDuration = 30; //seconds
+        this.animationMaxDuration = 29; //seconds
 
         const calculateAngle = (currentPoint, nextPoint) => {
             console.log("currentPoint", currentPoint)
@@ -656,13 +659,56 @@ class MyContents  {
 
     }
     
+    getCurrentCarPosition() {
+        return this.car.position.clone();
+    }
+    
 
     update() {
-
-        const delta = this.clock.getDelta()
-        this.mixer.update(delta)
-        
+        const delta = this.clock.getDelta();
+        this.mixer.update(delta);
+    
+        // Get the current position of the car
+        const carPosition = this.getCurrentCarPosition();
+    
+        // Check for collisions with obstacles
+        this.checkCollisions(carPosition);
+    
     }
+    
+    checkCollisions(carPosition) {
+
+        // Iterate through your obstacles and check for collisions
+        for (let i = 0; i < this.obstacles.length; i++) {
+
+            const obstacle = this.obstacles[i];
+            const obstaclePosition = obstacle.position;
+
+            // Assuming a simple collision check using distance
+            const distance = carPosition.distanceTo(obstaclePosition);
+    
+            if (distance < 0.75) { // for now stay 0.75 - later may need to adapt this value
+                // Collision detected, handle accordingly
+                console.log("Collision with obstacle!");
+            }
+        }
+
+        // Iterate through your powerUps and check for collisions
+        for (let i = 0; i < this.powerUps.length; i++) {
+
+            const powerUp = this.powerUps[i];
+            const powerUpPosition = powerUp.position;
+
+            // Assuming a simple collision check using distance
+            const distance = carPosition.distanceTo(powerUpPosition);
+    
+            if (distance < 0.75) { // for now stay 0.75 - later may need to adapt this value
+                // Collision detected, handle accordingly
+                console.log("Collision with powerUp!");
+            }
+        }
+    }
+    
 }
 
 export { MyContents };

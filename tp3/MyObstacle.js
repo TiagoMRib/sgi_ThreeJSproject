@@ -33,7 +33,20 @@ class MyObstacle  {
             const random_width_x = (Math.random() * trackWidth) - (trackWidth / 2);
             const random_width_z = (Math.random() * trackWidth) - (trackWidth / 2);
 
-            obstaclesPoints.push(new THREE.Vector3(-trackPoints[i].x + random_width_x, trackPoints[i].y + 0.3, trackPoints[i].z + random_width_z));
+            const obstaclePosition = new THREE.Vector3(-trackPoints[i].x + random_width_x, trackPoints[i].y + 0.3, trackPoints[i].z + random_width_z);
+
+            // Create an object with a 'position' property
+            const obstacle = {
+                position: obstaclePosition,
+            };
+
+            if (!obstacle.position || !(obstacle.position instanceof THREE.Vector3)) {
+                console.error(`ALERT: Invalid obstacle at index ${i}:`, obstacle);
+                continue;
+            }
+
+            obstaclesPoints.push(obstacle);
+            
         }
     
         // Randomly select 5 obstacle points

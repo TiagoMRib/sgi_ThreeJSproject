@@ -13,26 +13,38 @@ class MyTrack  {
         this.app = app
         this.builder = new MyContentBuilder(this.app);
 
-        this.path = [
-          new THREE.Vector3(0, 0, 2),
-          new THREE.Vector3(0, 0, 1),
-          new THREE.Vector3(1, 0, 0),
-          new THREE.Vector3(5, 0, 0),
-          new THREE.Vector3(6, 0, 1),
-          new THREE.Vector3(6, 0, 2),
-          new THREE.Vector3(5, 0, 3),
-          new THREE.Vector3(4, 0, 4),
-          new THREE.Vector3(4, 0, 5),
-          new THREE.Vector3(5, 0, 6),
-          new THREE.Vector3(6, 0, 6),
-          new THREE.Vector3(7, 0, 7),
-          new THREE.Vector3(7, 0, 9),
-          new THREE.Vector3(6, 0, 10),
-          new THREE.Vector3(5, 0, 11),
-          new THREE.Vector3(2, 0, 11),
-          new THREE.Vector3(0, 0, 10),
-          new THREE.Vector3(0, 0, 2)
-      ]
+        this.track1 = {
+          segments: 100,
+          width: 1.9,
+          scale: [1,0.1,1], 
+          textureRepeat: 1,
+          showWireframe: false,
+          showMesh: true,
+          showLine: true,
+          closedCurve: true,
+          path: [
+            new THREE.Vector3(0, 0, 4),
+    
+            new THREE.Vector3(0, 0, 2),
+            new THREE.Vector3(2, 0, 0),
+            new THREE.Vector3(10, 0, 0),
+            new THREE.Vector3(12, 0, 2),
+            new THREE.Vector3(12, 0, 4),
+            new THREE.Vector3(10, 0, 6),
+            new THREE.Vector3(8, 0, 8),
+            new THREE.Vector3(8, 0, 10),
+            new THREE.Vector3(10, 0, 12),
+            new THREE.Vector3(12, 0, 12),
+            new THREE.Vector3(14, 0, 14),
+            new THREE.Vector3(14, 0, 18),
+            new THREE.Vector3(12, 0, 20),
+            new THREE.Vector3(10, 0, 22),
+            new THREE.Vector3(4, 0, 22),
+            new THREE.Vector3(0, 0, 20),
+    
+            new THREE.Vector3(0, 0, 4)
+        ]      
+      };
     }
 
     /**
@@ -41,6 +53,21 @@ class MyTrack  {
     init() {
 
 
+    }
+
+    buildTrack() {
+        
+      let track = this.track1;
+      const trackTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/track.jpg");
+      let trackMaterial = new THREE.MeshBasicMaterial({ map: trackTex });
+      trackMaterial.map.repeat.set(6, 3);
+      trackMaterial.map.wrapS = THREE.RepeatWrapping;
+      trackMaterial.map.wrapT = THREE.RepeatWrapping;        
+    
+      this.curve = this.buildCurve(track, trackMaterial);
+      this.app.scene.add(this.curve); // show track in the scene
+  
+      return track;
     }
 
     buildCurve(track, material) {
@@ -96,19 +123,6 @@ class MyTrack  {
       curve.rotateZ(Math.PI)
 
       return curve 
-    }
-
-    buildTrack(track) {
-        
-      const trackTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/track.jpg");
-      let trackMaterial = new THREE.MeshBasicMaterial({ map: trackTex });
-      trackMaterial.map.repeat.set(6, 3);
-      trackMaterial.map.wrapS = THREE.RepeatWrapping;
-      trackMaterial.map.wrapT = THREE.RepeatWrapping;        
-    
-      this.curve = this.buildCurve(track, trackMaterial);
-  
-      return this.curve
     }
 
 }

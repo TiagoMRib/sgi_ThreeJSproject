@@ -23,6 +23,23 @@ class MyVehicle  {
 
     }
 
+    buildPlaneCar() {
+
+        let carGroup = new THREE.Group();
+
+        var bodyGeometry = new THREE.PlaneGeometry(0.7, 1.4);
+        var bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
+        var boxCarMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
+        boxCarMesh.rotation.set(-Math.PI/2, 0, 0)
+        //boxCarMesh.position.set(boxCarMesh.position.x, boxCarMesh.position.y + 1, boxCarMesh.position.z)
+
+
+        carGroup.add(boxCarMesh);
+
+
+        return carGroup;
+    }
+
     buildCar() {
         
         let carGroup = new THREE.Group();
