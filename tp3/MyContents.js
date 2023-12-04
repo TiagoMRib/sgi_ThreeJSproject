@@ -62,6 +62,10 @@ class MyContents  {
         this.light = new THREE.PointLight(0xffffff, 100, 100);
         this.light.position.set(0, 10, 0);
         this.app.scene.add(this.light);
+        this.light2 = this.light.clone();
+        this.light2.position.set(-10, 10, 20);
+        this.app.scene.add(this.light2);
+
 
 
         //////////////////////////////// DEBUG OBJECTS ///////////////////////
@@ -81,13 +85,13 @@ class MyContents  {
 
         /////////////////////////// ANIMATION DRAFT ////////////////////////////
 
-        this.clock = new THREE.Clock()
+        this.clock = new THREE.Clock();
 
         this.mixerTime = 0
-        this.mixerPause = false
+        this.mixerPause = false;
 
-        this.enableAnimationPosition = true
-        this.animationMaxDuration = 28 //seconds
+        this.enableAnimationPosition = true;
+        this.animationMaxDuration = 30; //seconds
 
         const calculateAngle = (currentPoint, nextPoint) => {
             console.log("currentPoint", currentPoint)
@@ -98,7 +102,7 @@ class MyContents  {
         };
 
         //visual debuging the path and the controls points
-        this.debugKeyFrames()
+        this.debugKeyFrames();
 
 
         
