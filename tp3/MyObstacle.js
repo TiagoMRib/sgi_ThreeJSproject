@@ -12,20 +12,28 @@ class MyObstacle  {
        @param {MyApp} app The application object
     */ 
     constructor(app) {
-        this.app = app
+        this.app = app;
+
+        this.init();
     }
 
     /**
      * initializes the contents
      */
     init() {
-   
+        
+        this.obstacles = {
+            width: 0.35,
+            numberOfObstacles: 8, 
+            color: 0xff0000,
+            obstaclesPoints: null
+        }
 
     }
     
     generateObstacles(trackPoints) {
         let obstaclesPoints = [];
-        const numberOfObstacles = 8;
+        const numberOfObstacles = this.obstacles.numberOfObstacles;
         const trackWidth = 2;
     
         for (let i = 0; i < trackPoints.length; i++) {
@@ -55,8 +63,10 @@ class MyObstacle  {
             const randomIndex = Math.floor(Math.random() * obstaclesPoints.length);
             selectedObstacles.push(obstaclesPoints[randomIndex]);
         }
+
+        this.obstacles.obstaclesPoints = selectedObstacles;
     
-        return selectedObstacles;
+        return this.obstacles;
     }
     
     

@@ -72,11 +72,11 @@ class MyContents  {
 
         this.gameReader.init();
 
-        this.car = this.gameReader.car;
+        this.car = this.gameReader.car_elements.mesh;        
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
-        this.obstacles = this.gameReader.obstaclesPoints;
-        this.powerUps = this.gameReader.powerUpsPoints;
+        this.obstacle_elements = this.gameReader.obstacle_elements;
+        this.powerUps_elements = this.gameReader.powerUps_elements;
 
 
         this.animatePath();
@@ -678,31 +678,36 @@ class MyContents  {
     
     checkCollisions(carPosition) {
 
-        // Iterate through your obstacles and check for collisions
-        for (let i = 0; i < this.obstacles.length; i++) {
+        const carWidth = this.gameReader.car_elements.width;
+        const obstacleWidth = this.obstacle_elements.width;
+        const powerUpWidth = this.powerUps_elements.width;
 
-            const obstacle = this.obstacles[i];
+
+        // Iterate through your obstacles and check for collisions
+        for (let i = 0; i < this.obstacle_elements.obstaclesPoints.length; i++) {
+            const obstacle = this.obstacle_elements.obstaclesPoints[i];
             const obstaclePosition = obstacle.position;
 
             // Assuming a simple collision check using distance
             const distance = carPosition.distanceTo(obstaclePosition);
-    
-            if (distance < 0.75) { // for now stay 0.75 - later may need to adapt this value
+
+            // Adjust the threshold based on the car's width
+            if (distance < (carWidth/2 + obstacleWidth)) {
                 // Collision detected, handle accordingly
                 console.log("Collision with obstacle!");
             }
         }
 
         // Iterate through your powerUps and check for collisions
-        for (let i = 0; i < this.powerUps.length; i++) {
+        for (let i = 0; i < this.powerUps_elements.powerUpsPoints.length; i++) {
 
-            const powerUp = this.powerUps[i];
+            const powerUp = this.powerUps_elements.powerUpsPoints[i];
             const powerUpPosition = powerUp.position;
 
             // Assuming a simple collision check using distance
             const distance = carPosition.distanceTo(powerUpPosition);
     
-            if (distance < 0.75) { // for now stay 0.75 - later may need to adapt this value
+            if (distance < (carWidth/2 + powerUpWidth)) { 
                 // Collision detected, handle accordingly
                 console.log("Collision with powerUp!");
             }

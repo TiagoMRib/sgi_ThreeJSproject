@@ -12,20 +12,28 @@ class MyPowerUp {
        @param {MyApp} app The application object
     */ 
     constructor(app) {
-        this.app = app
+        this.app = app;
+
+        this.init();
     }
 
     /**
      * initializes the contents
      */
     init() {
-   
+        
+        this.powerUps = {
+            width: 0.25,
+            numberOfObstacles: 4, 
+            color: 0x00ff00,
+            powerUpsPoints: null
+        }
 
     }
     
     generatePowerUps(trackPoints) {
         let powerUpPoints = [];
-        const numberOfPowerUps = 4;
+        const numberOfPowerUps = this.powerUps.numberOfObstacles;
         const trackWidth = 2;
     
         for (let i = 0; i < trackPoints.length; i++) {
@@ -55,7 +63,9 @@ class MyPowerUp {
             selectedPowerUps.push(powerUpPoints[randomIndex]);
         }
     
-        return selectedPowerUps;
+        this.powerUps.powerUpsPoints = selectedPowerUps;
+    
+        return this.powerUps;
     }
     
     

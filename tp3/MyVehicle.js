@@ -12,6 +12,8 @@ class MyVehicle  {
     constructor(app) {
         this.app = app
         this.builder = new MyContentBuilder(this.app);
+
+        this.init();
     }
 
     /**
@@ -19,7 +21,21 @@ class MyVehicle  {
      */
     init() {
 
-        
+        this.planeCar = {
+            width: 0.7,
+            geometry: new THREE.PlaneGeometry(0.7, 1.4), 
+            rotation: [-Math.PI/2, 0, 0], 
+            color: 0x5C85BB,
+            mesh: null
+        }
+
+        this.car1 = {
+            width: 0.7,
+            geometry: null, // tem muitas, por isso depois ver se compensa fazer desta maneira
+            rotation: null, 
+            color: null, // tem muitas
+            mesh: null
+        }
 
     }
 
@@ -27,17 +43,16 @@ class MyVehicle  {
 
         let carGroup = new THREE.Group();
 
-        var bodyGeometry = new THREE.PlaneGeometry(0.7, 1.4);
-        var bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
-        var boxCarMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
-        boxCarMesh.rotation.set(-Math.PI/2, 0, 0)
-        //boxCarMesh.position.set(boxCarMesh.position.x, boxCarMesh.position.y + 1, boxCarMesh.position.z)
+        var bodyGeometry = this.planeCar.geometry;
+        var bodyMaterial = new THREE.MeshPhongMaterial({ color: this.planeCar.color });
+        var planeCarMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
+        planeCarMesh.rotation.set(this.planeCar.rotation[0], this.planeCar.rotation[1], this.planeCar.rotation[2]);
+       
+        carGroup.add(planeCarMesh);
+        this.planeCar.mesh = carGroup;
+        this.app.scene.add(carGroup);
 
-
-        carGroup.add(boxCarMesh);
-
-
-        return carGroup;
+        return this.planeCar;
     }
 
     buildCar() {
@@ -86,8 +101,11 @@ class MyVehicle  {
         carGroup.add(backGroup);
 
         carGroup.scale.set(0.35, 0.35, 0.35);
-      
-        return carGroup;
+
+        this.car1.mesh = carGroup;
+        this.app.scene.add(carGroup);
+
+        return this.car1;
       }
 
 

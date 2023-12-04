@@ -25,9 +25,6 @@ class MyReader  {
         this.vehicleBuilder = new MyVehicle(this.app)
         this.powerUpsBuilder = new MyPowerUp(this.app)
 
-
-        this.car = null;
-
     }
 
     /**
@@ -35,24 +32,19 @@ class MyReader  {
      */
     init() {
 
-        
-        
         this.track = this.trackBuilder.buildTrack();
-
 
         this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track);
 
-        this.obstaclesPoints = this.obstaclesBuilder.generateObstacles(this.track.path);
-        let cubeSize = 0.35;
-        this.showPoints(this.obstaclesPoints, new THREE.BoxGeometry(cubeSize, cubeSize, cubeSize), 0xff0000);  
+        this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path);
+        this.showPoints(this.obstacle_elements.obstaclesPoints, new THREE.BoxGeometry(this.obstacle_elements.width, this.obstacle_elements.width, this.obstacle_elements.width), this.obstacle_elements.color);  
         
-        this.powerUpsPoints = this.powerUpsBuilder.generatePowerUps(this.track.path);
-        this.showPoints(this.powerUpsPoints, new THREE.SphereGeometry(0.25, 20), 0x00ff00);  
+        this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path);
+        this.showPoints(this.powerUps_elements.powerUpsPoints, new THREE.SphereGeometry(this.powerUps_elements.width, 20), 0x00ff00);  
 
         
-        //this.car = this.vehicleBuilder.buildCar();
-        this.car = this.vehicleBuilder.buildPlaneCar();
-        this.app.scene.add(this.car);
+        this.car_elements = this.vehicleBuilder.buildCar();
+        //this.car_elements = this.vehicleBuilder.buildPlaneCar();    
 
     }
 
