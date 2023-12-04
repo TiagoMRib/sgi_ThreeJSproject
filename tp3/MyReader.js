@@ -84,8 +84,9 @@ class MyReader  {
         this.powerUpsPoints = this.obstaclesBuilder.generateObstacles(this.track.path);
         this.showPoints(this.powerUpsPoints, new THREE.SphereGeometry(0.25, 20), 0x00ff00);  
 
-
-        this.addCar();
+        
+        this.car = this.vehicleBuilder.buildCar();
+        this.app.scene.add(this.car);
 
     }
 
@@ -102,11 +103,5 @@ class MyReader  {
         }
     }
 
-    addCar(){
-
-        this.car = this.vehicleBuilder.buildCar();
-        this.app.scene.add(this.car);
-
-    }
 }
 export {MyReader};

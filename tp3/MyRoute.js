@@ -42,7 +42,7 @@ class MyRoute  {
         let catmull = new THREE.CatmullRomCurve3(track.path);
 
         let routePoints = [];
-        const numberOfPoints = 50;
+        const numberOfPoints = 30;
         for (let i = 0; i < numberOfPoints; i++) {
             const t = i / (numberOfPoints - 1);
             let point = catmull.getPoint(t);

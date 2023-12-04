@@ -74,7 +74,6 @@ class MyContents  {
 
         this.animatePath();
 
-
     }
         
 
@@ -88,7 +87,7 @@ class MyContents  {
         this.mixerPause = false
 
         this.enableAnimationPosition = true
-        this.animationMaxDuration = 48 //seconds
+        this.animationMaxDuration = 28 //seconds
 
         const calculateAngle = (currentPoint, nextPoint) => {
             console.log("currentPoint", currentPoint)

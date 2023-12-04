@@ -59,6 +59,8 @@ class MyVehicle  {
         let frontGroup = new THREE.Group();
         frontGroup.add(rightWheel);
         frontGroup.add(leftWheel);
+        frontGroup.position.set(0, 0, 0.75);
+
 
         let backGroup = frontGroup.clone();
         backGroup.position.set(0, 0, -2);
