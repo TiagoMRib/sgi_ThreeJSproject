@@ -61,8 +61,6 @@
                 <!-- uncomment to see where are our route points -->
                 <!--<noderef id="route_points"/> -->  
 
-                    
-
 
                 <pointlight id="light1" enabled="true" 
                     color="1 1 1 1" 
@@ -71,6 +69,15 @@
                     decay="1.0"
                     castshadow="false"
                     position="0 20 0" 
+                /> 
+
+                <pointlight id="light2" enabled="true" 
+                    color="1 1 1 1" 
+                    intensity="500"
+                    distance="0"
+                    decay="1.0"
+                    castshadow="false"
+                    position="20 5 0" 
                 /> 
 
             </children> 

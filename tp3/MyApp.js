@@ -207,6 +207,10 @@ class MyApp  {
         this.contents.changeMaterial();
     }
 
+    getActiveCamera() {
+        return this.cameras[this.activeCameraName]
+    }
+
     /**
     * the main render function. Called in a requestAnimationFrame loop
     */

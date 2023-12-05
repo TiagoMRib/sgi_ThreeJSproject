@@ -44,6 +44,63 @@ class MyContents  {
         this.cameras = null;
         this.logs = null;        
         this.wireframemode = false;
+
+
+        this.show = false;
+
+        // box related attributes
+        this.boxMesh = null;
+
+        // plane related attributes
+        this.diffusePlaneColor = "#00ffff";
+        this.specularPlaneColor = "#777777";
+        this.planeShininess = 30;
+        this.planeMaterial = new THREE.MeshPhongMaterial({
+            color: this.diffusePlaneColor,
+            specular: this.specularPlaneColor,
+            emissive: "#000000",
+            shininess: this.planeShininess,
+        });
+
+        //picking: read documentation of THREE.Raycaster
+
+        this.raycaster = new THREE.Raycaster()
+        this.raycaster.near = 1
+        this.raycaster.far = 20
+
+        this.pointer = new THREE.Vector2()
+        this.intersectedObj = null
+        this.pickingColor = "0x00ff00"
+
+
+        // structure of layers: each layer will contain its objects
+        // this can be used to select objects that are pickeable     
+        this.availableLayers = ['none', 1, 2, 3]
+        this.selectedLayer = this.availableLayers[0]    // change this in interface
+
+        // define the objects ids that are not to be pickeable
+        // NOTICE: not a ThreeJS facility
+        this.notPickableObjIds = []
+        // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
+        // this.notPickableObjIds = ["myplane", "col_0_0", "col_2_0", "col_1_1"]
+      
+        //register events
+
+        document.addEventListener(
+            "pointermove",
+            // "mousemove",
+            //"pointerdown",
+            this.onPointerMove.bind(this)
+        );
+
+
+
+        let plane = new THREE.PlaneGeometry(10, 10);
+        this.planeMesh = new THREE.Mesh(plane, this.planeMaterial);
+        this.planeMesh.name = "myplane"
+        this.planeMesh.rotation.set(0, 0, 0);
+        this.planeMesh.position.x = 3;
+
     }
 
     /**
@@ -78,9 +135,181 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
-
         this.animatePath();
 
+        //build boxes by columnS
+        //this.buildBoxColumn("col_0_", "#ffff00", this.availableLayers[1], 4)
+        //this.buildBoxColumn("col_1_", "#ff0000", this.availableLayers[2], 2)
+        //this.buildBoxColumn("col_2_", "#0000ff", this.availableLayers[3], 0)
+
+    }
+
+
+    /*
+    *
+    * Setup plane
+    *
+    */
+    buildPlane() {
+
+        //console.log('this.show:', this.show);  // Add this line
+    
+        if (this.show) {
+            this.app.scene.add(this.planeMesh);   // plane is not in any layer
+        }
+        else {
+            this.app.scene.remove(this.planeMesh);
+        }
+        
+    }
+
+
+    /*
+    *
+    * Build a colums full of boxes
+    *
+    */
+    buildBoxColumn(name, color, layer, posz) {
+        for (let i = 0; i < 3; i++) {
+            this.buildBox(name + i, color, layer, i * 2, 2, posz)
+        }
+    }
+
+    /**
+     * builds the box mesh with material assigned
+     */
+    buildBox(name, color, layer, xpos, ypos, zpos) {
+
+        this.boxMeshSize = 1.0;
+        let boxMaterial = new THREE.MeshPhongMaterial({
+            color: color,
+            specular: "#000000",
+            emissive: "#000000",
+            shininess: 90,
+        });
+
+        // Create a Cube Mesh with basic material
+        let box = new THREE.BoxGeometry(
+            this.boxMeshSize,
+            this.boxMeshSize,
+            this.boxMeshSize
+        );
+        this.boxMesh = new THREE.Mesh(box, boxMaterial);
+        this.boxMesh.name = name
+        this.boxMesh.layers.enable(layer)
+        this.boxMesh.position.x = xpos;
+        this.boxMesh.position.y = ypos;
+        this.boxMesh.position.z = zpos;
+
+        this.app.scene.add(this.boxMesh)
+        
+    }
+
+    /*
+    *
+    * Only object from selected layer will be eligible for selection
+    * when 'none' is selected no layer is active, so all objects can be selected
+    */
+    updateSelectedLayer() {
+        this.raycaster.layers.enableAll()
+        if (this.selectedLayer !== 'none') {
+            const selectedIndex = this.availableLayers[parseInt(this.selectedLayer)]
+            this.raycaster.layers.set(selectedIndex)
+        }
+    }
+
+    /*
+    * Update the color of selected object
+    *
+    */
+    updatePickingColor(value) {
+        this.pickingColor = value.replace('#', '0x');
+    }
+
+    /*
+    * Change the color of the first intersected object
+    *
+    */
+    changeColorOfFirstPickedObj(obj) {
+        if (this.lastPickedObj != obj) {
+            if (this.lastPickedObj)
+                this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
+            this.lastPickedObj = obj;
+            this.lastPickedObj.currentHex = this.lastPickedObj.material.color.getHex();
+            this.lastPickedObj.material.color.setHex(this.pickingColor);
+        }
+    }
+
+    /*
+     * Restore the original color of the intersected object
+     *
+     */
+    restoreColorOfFirstPickedObj() {
+        if (this.lastPickedObj)
+            this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
+        this.lastPickedObj = null;
+    }
+
+    /*
+    * Helper to visualize the intersected object
+    *
+    */
+    pickingHelper(intersects) {
+        if (intersects.length > 0) {
+            const obj = intersects[0].object
+            if (this.notPickableObjIds.includes(obj.name)) {
+                this.restoreColorOfFirstPickedObj()
+                console.log("Object cannot be picked !")
+            }
+            else
+                this.changeColorOfFirstPickedObj(obj)
+        } else {
+            this.restoreColorOfFirstPickedObj()
+        }
+    }
+
+
+    /**
+     * Print to console information about the intersected objects
+     */
+    transverseRaycastProperties(intersects) {
+        for (var i = 0; i < intersects.length; i++) {
+
+            //console.log(intersects[i]);
+
+            /*
+            An intersection has the following properties :
+                - object : intersected object (THREE.Mesh)
+                - distance : distance from camera to intersection (number)
+                - face : intersected face (THREE.Face3)
+                - faceIndex : intersected face index (number)
+                - point : intersection point (THREE.Vector3)
+                - uv : intersection point in the object's UV coordinates (THREE.Vector2)
+            */
+        }
+    }
+
+
+    onPointerMove(event) {
+
+        // calculate pointer position in normalized device coordinates
+        // (-1 to +1) for both components
+
+        //of the screen is the origin
+        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+        //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
+
+        //2. set the picking ray from the camera position and mouse coordinates
+        this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
+
+        //3. compute intersections
+        var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+
+        this.pickingHelper(intersects)
+
+        this.transverseRaycastProperties(intersects)
     }
         
 
@@ -97,8 +326,8 @@ class MyContents  {
         this.animationMaxDuration = 29; //seconds
 
         const calculateAngle = (currentPoint, nextPoint) => {
-            console.log("currentPoint", currentPoint)
-            console.log("nextPoint", nextPoint)
+            //console.log("currentPoint", currentPoint)
+            //console.log("nextPoint", nextPoint)
             const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
             const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
             return angle;
@@ -111,7 +340,7 @@ class MyContents  {
         
         const numPoints = this.routePoints.length;
 
-        console.log("this track path", this.routePoints);
+        //console.log("this track path", this.routePoints);
         
         // Check if there are enough points for calculation
         if (numPoints < 2) {
@@ -134,7 +363,7 @@ class MyContents  {
                 return new THREE.Quaternion().setFromAxisAngle(yAxis, angle).toArray();
             }).flat();
 
-            console.log("GOT QUATERNION KEYFRAMES", quaternionKeyframes)
+            //console.log("GOT QUATERNION KEYFRAMES", quaternionKeyframes)
         
         
             // Assign quaternion keyframes to values property
@@ -220,7 +449,7 @@ class MyContents  {
 
         const backgroundColor = new THREE.Color(data.options.backgroundColor);
 
-        console.log("SCENE KEYS ", data.fog)
+        //console.log("SCENE KEYS ", data.fog)
 
         this.app.scene.fog = new THREE.Fog(data.fog.color, data.fog.near, data.fog.far);
         //this.app.scene.background = backgroundColor;
@@ -301,7 +530,7 @@ class MyContents  {
 
             let polygon = this.builder.buildPolygon(radius, stacks, slices, color_c, color_p, material);
 
-            console.log("polygon:", polygon)
+            //console.log("polygon:", polygon)
             return polygon;
         }
     }
@@ -397,10 +626,10 @@ class MyContents  {
         // Exploration of node;
         //console.log("exploration of node -> " + node.id)
 
-        console.log("node: ", node.id)
-        console.log("node", node)
-        console.log("node cast: ", node.castShadows)
-        console.log("node receive: ", node.receiveShadows)
+        //console.log("node: ", node.id)
+        //console.log("node", node)
+        //console.log("node cast: ", node.castShadows)
+        //console.log("node receive: ", node.receiveShadows)
 
 
         let nodeGroup = new THREE.Group();
@@ -421,8 +650,8 @@ class MyContents  {
                     //console.log("" + new Array(3 * 4).join(' ') + " - " + child.representations[0].controlpoints.length + " control points")
                     
                     let nurbMesh = this.buildNurbs(child, material);
-                    console.log("It's a nurb:")
-                    console.log(nurbMesh)
+                    //console.log("It's a nurb:")
+                    //console.log(nurbMesh)
                     //console.log(material)
 
                     nurbMesh.castShadow = castShadows;
@@ -435,7 +664,7 @@ class MyContents  {
                     let mesh = this.buildPrimitive(child, material);
 
                     if (node.id == "rectangle0.1") {
-                        console.log("videoMate => ", material)
+                        //console.log("videoMate => ", material)
                     }
 
                     mesh.castShadow = castShadows;
@@ -508,13 +737,13 @@ class MyContents  {
 
         if (node.hasOwnProperty("castshadows"))
         {
-            console.log("enters here")
+            //console.log("enters here")
             nodeGroup.castShadow = Boolean(node.castshadows)
         }
         if (node.receiveshadows)
         {
             nodeGroup.receiveShadow = Boolean(node.receiveshadows);
-            console.log("receiveShadow ", nodeGroup.receiveShadow);
+            //console.log("receiveShadow ", nodeGroup.receiveShadow);
         }
 
         return nodeGroup;
@@ -554,7 +783,7 @@ class MyContents  {
 
     onAfterSceneLoadedAndBeforeRender(data) {
 
-        console.log("onAfterSceneLoadedAndBeforeRender")
+        //console.log("onAfterSceneLoadedAndBeforeRender")
        
         // refer to descriptors in class MySceneData.js
         // to see the data structure for each item
@@ -570,14 +799,14 @@ class MyContents  {
 
         this.textures = data.textures;        
 
-        console.log("lights:")
+        //console.log("lights:")
         for (var key in data.lights) {
             let light = data.lights[key]
 
-            console.log("LIGHT", light)
+            //console.log("LIGHT", light)
             this.output(light, 1)
         }
-        console.log(data.lights)
+        //console.log(data.lights)
 
         //console.log("materials:")
         //console.log(data.materials)
@@ -655,7 +884,7 @@ class MyContents  {
 
         this.app.scene.add(rootGroup);
 
-        console.log("End of onAfterSceneLoadedAndBeforeRender")
+        //console.log("End of onAfterSceneLoadedAndBeforeRender")
 
     }
     
@@ -673,6 +902,8 @@ class MyContents  {
     
         // Check for collisions with obstacles
         this.checkCollisions(carPosition);
+
+        this.buildPlane();
     
     }
     
@@ -694,8 +925,10 @@ class MyContents  {
             // Adjust the threshold based on the car's width
             if (distance < (carWidth/2 + obstacleWidth)) {
                 // Collision detected, handle accordingly
-                console.log("Collision with obstacle!");
+                //console.log("Collision with obstacle!");
+                this.show = false;
             }
+     
         }
 
         // Iterate through your powerUps and check for collisions
@@ -709,11 +942,12 @@ class MyContents  {
     
             if (distance < (carWidth/2 + powerUpWidth)) { 
                 // Collision detected, handle accordingly
-                console.log("Collision with powerUp!");
+                //console.log("Collision with powerUp!");
+                // Create a Plane Mesh with basic material
+                this.show = true;
             }
         }
     }
     
 }
-
 export { MyContents };
