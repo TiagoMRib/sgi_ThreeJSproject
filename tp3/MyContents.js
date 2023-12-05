@@ -55,12 +55,7 @@ class MyContents  {
         this.diffusePlaneColor = "#00ffff";
         this.specularPlaneColor = "#777777";
         this.planeShininess = 30;
-        this.planeMaterial = new THREE.MeshPhongMaterial({
-            color: this.diffusePlaneColor,
-            specular: this.specularPlaneColor,
-            emissive: "#000000",
-            shininess: this.planeShininess,
-        });
+        
 
         //picking: read documentation of THREE.Raycaster
 
@@ -82,24 +77,28 @@ class MyContents  {
         // NOTICE: not a ThreeJS facility
         this.notPickableObjIds = []
         // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
-        // this.notPickableObjIds = ["myplane", "col_0_0", "col_2_0", "col_1_1"]
+        // this.notPickableObjIds = ["myPowerUpPlane", "col_0_0", "col_2_0", "col_1_1"]
       
         //register events
 
         document.addEventListener(
-            "pointermove",
+            //"pointermove",
             // "mousemove",
-            //"pointerdown",
+            "pointerdown",
             this.onPointerMove.bind(this)
         );
 
+        const powerUpTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/powerUp.jpg");
+        let powerUpMaterial = new THREE.MeshBasicMaterial({ map: powerUpTex });
+        //powerUpMaterial.map.repeat.set(6, 3);
+        powerUpMaterial.map.wrapS = THREE.RepeatWrapping;
+        powerUpMaterial.map.wrapT = THREE.RepeatWrapping; 
 
-
-        let plane = new THREE.PlaneGeometry(10, 10);
-        this.planeMesh = new THREE.Mesh(plane, this.planeMaterial);
-        this.planeMesh.name = "myplane"
+        let plane = new THREE.PlaneGeometry(8, 5);
+        this.planeMesh = new THREE.Mesh(plane, powerUpMaterial);
+        this.planeMesh.name = "myPowerUpPlane"
         this.planeMesh.rotation.set(0, 0, 0);
-        this.planeMesh.position.x = 3;
+        this.planeMesh.position.x = 5;
 
     }
 
@@ -275,7 +274,7 @@ class MyContents  {
     transverseRaycastProperties(intersects) {
         for (var i = 0; i < intersects.length; i++) {
 
-            //console.log(intersects[i]);
+            console.log(intersects[i]);
 
             /*
             An intersection has the following properties :
@@ -286,6 +285,10 @@ class MyContents  {
                 - point : intersection point (THREE.Vector3)
                 - uv : intersection point in the object's UV coordinates (THREE.Vector2)
             */
+
+            if (intersects[i].object.name == "myPowerUpPlane") {
+                this.show = false;
+            }
         }
     }
 
@@ -926,7 +929,7 @@ class MyContents  {
             if (distance < (carWidth/2 + obstacleWidth)) {
                 // Collision detected, handle accordingly
                 //console.log("Collision with obstacle!");
-                this.show = false;
+                //this.show = false;
             }
      
         }
