@@ -76,7 +76,7 @@ class MyContents  {
 
         // define the objects ids that are not to be pickeable
         // NOTICE: not a ThreeJS facility
-        this.notPickableObjIds = []
+        this.notPickableObjIds = ["myPowerUpPlane"]
         // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
         // this.notPickableObjIds = ["myPowerUpPlane", "col_0_0", "col_2_0", "col_1_1"]
       
@@ -95,14 +95,24 @@ class MyContents  {
         powerUpMaterial.map.wrapS = THREE.RepeatWrapping;
         powerUpMaterial.map.wrapT = THREE.RepeatWrapping; 
 
+        this.powerUpChoiceGroup = new THREE.Group();
+
         let plane = new THREE.PlaneGeometry(8, 5);
         this.planeMesh = new THREE.Mesh(plane, powerUpMaterial);
         this.planeMesh.name = "myPowerUpPlane"
         this.planeMesh.rotation.set(0, 0, 0);
         this.planeMesh.position.z = 45;
 
-        this.animationPaused = false;
+        let powerUp1Material = new THREE.MeshBasicMaterial( { color: 0xffffff})
+        let plane1 = new THREE.PlaneGeometry(2, 2);
+        this.plane1Mesh = new THREE.Mesh(plane1, powerUp1Material);
+        this.plane1Mesh.name = "myPowerUpChoice1"
+        this.plane1Mesh.position.z = 45.1;
 
+
+
+        this.animationPaused = false;
+        this.counter = 0;
     }
 
     /**
@@ -158,9 +168,13 @@ class MyContents  {
     
         if (this.show) {
             this.app.scene.add(this.planeMesh);   // plane is not in any layer
+            this.app.scene.add(this.plane1Mesh);   // plane is not in any layer
+
         }
         else {
             this.app.scene.remove(this.planeMesh);
+            this.app.scene.remove(this.plane1Mesh);
+
         }
         
     }
@@ -277,7 +291,7 @@ class MyContents  {
     transverseRaycastProperties(intersects) {
         for (var i = 0; i < intersects.length; i++) {
 
-            console.log(intersects[i]);
+            //console.log(intersects[i]);
 
             /*
             An intersection has the following properties :
@@ -289,17 +303,32 @@ class MyContents  {
                 - uv : intersection point in the object's UV coordinates (THREE.Vector2)
             */
 
-            if (intersects[i].object.name == "myPowerUpPlane") {
-                this.show = false;
+            if (intersects[i].object.name == "myPowerUpChoice1") {
                 const pickedObject = intersects[0].object;
-                //this.handlePickableObjectClick(pickedObject);
+                this.handlePickableObjectClick(pickedObject);
             }
         }
     }
 
     handlePickableObjectClick(object) {
-        // Implement your logic here
-        // For example, focus the camera on the clicked object
+        // Implement your logic here - continue the game
+
+        // Optionally, you can add a delay and then resume the animation
+        setTimeout(() => {
+            this.mixerPause = false;
+            this.animationPaused = false;
+    
+            // Reset camera focus to the car
+            this.resetCameraFocus();
+    
+            // Continue with other game logic
+            // ...
+            this.show = false;
+            this.restoreColorOfFirstPickedObj();
+            this.counter = 0;
+
+        }, 200);
+        
         
     }
 
@@ -320,8 +349,8 @@ class MyContents  {
     
         // Set the camera position
         this.app.getActiveCamera().position.copy(newCameraPosition);
-        console.log("> newCameraPosition:");
-        console.log(this.app.getActiveCamera().position);
+        //console.log("> newCameraPosition:");
+        //console.log(this.app.getActiveCamera().position);
     
         // Set the camera orientation to look at the object        
         // Set the camera orientation to look at the object        
@@ -940,6 +969,8 @@ class MyContents  {
     
 
     update() {
+        this.counter += 1;
+
         this.delta = this.clock.getDelta();
         if (!this.animationPaused) {
             // Update the mixer and check for collisions with obstacles
@@ -950,7 +981,9 @@ class MyContents  {
         const carPosition = this.getCurrentCarPosition();
     
         // Check for collisions with obstacles
-        this.checkCollisions(carPosition);
+        if (this.counter > 75) {
+            this.checkCollisions(carPosition);
+        }
 
         this.buildPlane();
 
@@ -999,15 +1032,6 @@ class MyContents  {
                 this.mixerPause = true;
                 this.animationPaused = true;
                 this.focusCameraOnObject(this.planeMesh);
-
-
-                // Optionally, you can add a delay and then resume the animation
-                setTimeout(() => {
-                    this.mixerPause = false;
-                    this.animationPaused = false;
-                    this.resetCameraFocus();
-
-                }, 1000); // Adjust the delay (in milliseconds) as needed
                 
                 this.show = true;
             }
