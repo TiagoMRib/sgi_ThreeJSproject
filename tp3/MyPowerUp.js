@@ -62,7 +62,21 @@ class MyPowerUp {
             const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
             selectedPowerUps.push(powerUpPoints[randomIndex]);
         }
-    
+        
+        
+        // hard coded to test picking and camera
+        const pos1 = new THREE.Vector3(-0.07706450266800902, 0.3, 1.5558824833001954);
+        const powerUp1 = {
+            position: pos1,
+        };
+        const pos2 = new THREE.Vector3(-2.504442328170677, 0.3, 0.21025645262903625);
+        const powerUp2 = {
+            position: pos2,
+        };
+        selectedPowerUps.push(powerUp1);
+        selectedPowerUps.push(powerUp2);
+
+
         this.powerUps.powerUpsPoints = selectedPowerUps;
     
         return this.powerUps;

@@ -6,6 +6,7 @@ import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
 
 
+
 /**
  *  This class contains the contents of out application
  */
@@ -98,7 +99,9 @@ class MyContents  {
         this.planeMesh = new THREE.Mesh(plane, powerUpMaterial);
         this.planeMesh.name = "myPowerUpPlane"
         this.planeMesh.rotation.set(0, 0, 0);
-        this.planeMesh.position.x = 5;
+        this.planeMesh.position.z = 45;
+
+        this.animationPaused = false;
 
     }
 
@@ -288,9 +291,45 @@ class MyContents  {
 
             if (intersects[i].object.name == "myPowerUpPlane") {
                 this.show = false;
+                const pickedObject = intersects[0].object;
+                //this.handlePickableObjectClick(pickedObject);
             }
         }
     }
+
+    handlePickableObjectClick(object) {
+        // Implement your logic here
+        // For example, focus the camera on the clicked object
+        
+    }
+
+    resetCameraFocus(){
+
+        const newCameraPosition = new THREE.Vector3(10, 10, 3);
+        
+        // Set the camera position
+        this.app.getActiveCamera().position.copy(newCameraPosition);
+        this.app.getActiveCamera().lookAt( new THREE.Vector3(0, 0, 0));
+    }
+
+    focusCameraOnObject(object) {
+
+        // Set the new camera position and target based on the clicked object
+        const newCameraPosition = new THREE.Vector3(0, 0, 50);
+    
+    
+        // Set the camera position
+        this.app.getActiveCamera().position.copy(newCameraPosition);
+        console.log("> newCameraPosition:");
+        console.log(this.app.getActiveCamera().position);
+    
+        // Set the camera orientation to look at the object        
+        // Set the camera orientation to look at the object        
+        this.app.getActiveCamera().lookAt(object.position);
+
+    }
+    
+    
 
 
     onPointerMove(event) {
@@ -389,10 +428,14 @@ class MyContents  {
             rotationAction.play();
 
             const update = () => {
-                const delta = this.clock.getDelta();
+                this.delta  = this.clock.getDelta();
             
                 // Update the mixer with the time delta
-                this.mixer.update(delta);
+                //this.mixer.update(this.delta);
+                if (!this.animationPaused) {
+                    // Update the mixer and check for collisions with obstacles
+                    this.mixer.update(this.delta);
+                }
             
                 // Check if the animation has completed a full loop
                 if (this.mixer.time >= this.animationMaxDuration) {
@@ -897,8 +940,11 @@ class MyContents  {
     
 
     update() {
-        const delta = this.clock.getDelta();
-        this.mixer.update(delta);
+        this.delta = this.clock.getDelta();
+        if (!this.animationPaused) {
+            // Update the mixer and check for collisions with obstacles
+            this.mixer.update(this.delta);
+        }
     
         // Get the current position of the car
         const carPosition = this.getCurrentCarPosition();
@@ -907,6 +953,9 @@ class MyContents  {
         this.checkCollisions(carPosition);
 
         this.buildPlane();
+
+        // Continue with the animation logic only if it's not paused
+           
     
     }
     
@@ -946,10 +995,25 @@ class MyContents  {
             if (distance < (carWidth/2 + powerUpWidth)) { 
                 // Collision detected, handle accordingly
                 //console.log("Collision with powerUp!");
-                // Create a Plane Mesh with basic material
+                // Stop the animation
+                this.mixerPause = true;
+                this.animationPaused = true;
+                this.focusCameraOnObject(this.planeMesh);
+
+
+                // Optionally, you can add a delay and then resume the animation
+                setTimeout(() => {
+                    this.mixerPause = false;
+                    this.animationPaused = false;
+                    this.resetCameraFocus();
+
+                }, 1000); // Adjust the delay (in milliseconds) as needed
+                
                 this.show = true;
             }
         }
+
+
     }
     
 }
