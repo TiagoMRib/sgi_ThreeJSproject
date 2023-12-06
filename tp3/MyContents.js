@@ -75,7 +75,7 @@ class MyContents  {
 
         // define the objects ids that are not to be pickeable
         // NOTICE: not a ThreeJS facility
-        this.notPickableObjIds = ["myPowerUpBackground", "myPowerUpTitle"]
+        this.notPickableObjIds = ["myPowerUpBackground", "mySpeedPowerUpTitle", "myGhostPowerUpTitle"]
         // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
         // this.notPickableObjIds = ["myPowerUpPlane", "col_0_0", "col_2_0", "col_1_1"]
       
@@ -91,47 +91,56 @@ class MyContents  {
         // POWER UP MATERIALS
         let backgroundMaterial = new THREE.MeshBasicMaterial({ color: 0xEFC050 });
         
-        const titleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/title.png");
-        let titleMaterial = new THREE.MeshBasicMaterial({ map: titleTex, transparent: true });
-
-        const powerUpTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/powerUp.jpg");
-        let powerUpMaterial = new THREE.MeshBasicMaterial({ map: powerUpTex });
+        const speedTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
+        let speedTitleMaterial = new THREE.MeshBasicMaterial({ map: speedTitleTex, transparent: true });
 
         const speedUpTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speed.png");
         let speedUpMaterial = new THREE.MeshBasicMaterial({ map: speedUpTex });
 
+        const ghostPowerTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/ghost.jpg");
+        let ghostPowerMaterial = new THREE.MeshBasicMaterial({ map: ghostPowerTex });
 
-        this.powerUpChoiceGroup = new THREE.Group();
+
+        this.speedPowerUpGroup = new THREE.Group();
 
         let background = new THREE.PlaneGeometry(8, 5);
         this.backgroundMesh = new THREE.Mesh(background, backgroundMaterial);
         this.backgroundMesh.name = "myPowerUpBackground"
         this.backgroundMesh.position.z = 45;
-        this.powerUpChoiceGroup.add(this.backgroundMesh);
+        this.speedPowerUpGroup.add(this.backgroundMesh);
 
         let title = new THREE.PlaneGeometry(7, 2);
-        this.titleMesh = new THREE.Mesh(title, titleMaterial);
-        this.titleMesh.name = "myPowerUpTitle"
-        this.titleMesh.position.y = 1;
-        this.titleMesh.position.z = 45.1;
-        this.powerUpChoiceGroup.add(this.titleMesh);
+        this.title1Mesh = new THREE.Mesh(title, speedTitleMaterial);
+        this.title1Mesh.name = "mySpeedPowerUpTitle"
+        this.title1Mesh.position.y = 1;
+        this.title1Mesh.position.z = 45.1;
+        this.speedPowerUpGroup.add(this.title1Mesh);
 
         let plane = new THREE.PlaneGeometry(2, 2);
-
         this.plane1Mesh = new THREE.Mesh(plane, speedUpMaterial);
         this.plane1Mesh.name = "speedUp"
-        this.plane1Mesh.position.x = -1.7;
         this.plane1Mesh.position.y = -0.7;
         this.plane1Mesh.position.z = 45.1;
-        this.powerUpChoiceGroup.add(this.plane1Mesh);
+        this.speedPowerUpGroup.add(this.plane1Mesh);
 
 
-        this.plane2Mesh = new THREE.Mesh(plane, powerUpMaterial);
-        this.plane2Mesh.name = "powerUp"
-        this.plane2Mesh.position.x = 1.7;
+
+        this.ghostPowerUpGroup = new THREE.Group();
+
+        this.ghostPowerUpGroup.add(this.backgroundMesh);
+
+        this.title2Mesh = new THREE.Mesh(title, speedTitleMaterial);
+        this.title2Mesh.name = "myGhostPowerUpTitle"
+        this.title2Mesh.position.y = 1;
+        this.title2Mesh.position.z = 45.1;
+        this.ghostPowerUpGroup.add(this.title2Mesh);
+
+        this.plane2Mesh = new THREE.Mesh(plane, ghostPowerMaterial);
+        this.plane2Mesh.name = "ghostPower"
         this.plane2Mesh.position.y = -0.7;
         this.plane2Mesh.position.z = 45.1;
-        this.powerUpChoiceGroup.add(this.plane2Mesh);
+        this.ghostPowerUpGroup.add(this.plane2Mesh);
+
 
         // initialize vars
         this.show = false;
@@ -195,15 +204,16 @@ class MyContents  {
         //console.log('this.show:', this.show);  // Add this line
     
         if (this.show) {
-            this.app.scene.add(this.powerUpChoiceGroup);   // plane is not in any layer
-            //this.app.scene.add(this.plane1Mesh);   // plane is not in any layer
-
+            if (this.activePowerUp.type == "speed"){
+                this.app.scene.add(this.speedPowerUpGroup);   // plane is not in any layer
+            }
+            else if (this.activePowerUp.type == "ghost"){
+                this.app.scene.add(this.ghostPowerUpGroup);   // plane is not in any layer
+            }
         }
         else {
-            
-            this.app.scene.remove(this.powerUpChoiceGroup);
-            //this.app.scene.remove(this.plane1Mesh);
-
+            this.app.scene.remove(this.speedPowerUpGroup);
+            this.app.scene.remove(this.ghostPowerUpGroup);
         }
         
     }
@@ -332,7 +342,7 @@ class MyContents  {
                 - uv : intersection point in the object's UV coordinates (THREE.Vector2)
             */
 
-            if (intersects[i].object.name == "speedUp" || intersects[i].object.name == "powerUp") {
+            if (intersects[i].object.name == "speedUp" || intersects[i].object.name == "ghostPower") {
                 const pickedObject = intersects[0].object;
                 this.handlePickableObjectClick(pickedObject);
             }
@@ -380,6 +390,7 @@ class MyContents  {
         const newCameraPosition = new THREE.Vector3(0, 0, 50);
     
     
+        
         // Set the camera position
         this.app.getActiveCamera().position.copy(newCameraPosition);
         //console.log("> newCameraPosition:");
@@ -1066,7 +1077,7 @@ class MyContents  {
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
-                this.focusCameraOnObject(this.powerUpChoiceGroup);
+                this.focusCameraOnObject(this.speedPowerUpGroup);
                 
                 this.show = true;
             }
