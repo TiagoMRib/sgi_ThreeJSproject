@@ -75,7 +75,7 @@ class MyContents  {
 
         // define the objects ids that are not to be pickeable
         // NOTICE: not a ThreeJS facility
-        this.notPickableObjIds = ["myPowerUpBackground", "mySpeedPowerUpTitle", "myGhostPowerUpTitle"]
+        this.notPickableObjIds = ["mySpeedPowerUpBackground", "myGhostPowerUpBackground", "mySpeedPowerUpTitle", "myGhostPowerUpTitle"]
         // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
         // this.notPickableObjIds = ["myPowerUpPlane", "col_0_0", "col_2_0", "col_1_1"]
       
@@ -92,6 +92,7 @@ class MyContents  {
         // POWER UP MATERIALS
         let backgroundMaterial = new THREE.MeshBasicMaterial({ color: 0xEFC050 });
         
+        
         const speedTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
         let speedTitleMaterial = new THREE.MeshBasicMaterial({ map: speedTitleTex, transparent: true });
 
@@ -107,9 +108,12 @@ class MyContents  {
 
         // MESHES
         let background = new THREE.PlaneGeometry(8, 5);
-        this.backgroundMesh = new THREE.Mesh(background, backgroundMaterial);
-        this.backgroundMesh.name = "myPowerUpBackground"
-        this.backgroundMesh.position.z = 45;
+        this.background1Mesh = new THREE.Mesh(background, backgroundMaterial);
+        this.background1Mesh.name = "mySpeedPowerUpBackground"
+        this.background1Mesh.position.z = 45;
+        this.background2Mesh = new THREE.Mesh(background, backgroundMaterial);
+        this.background2Mesh.name = "myGhostPowerUpBackground"
+        this.background2Mesh.position.z = 45;
 
         let title = new THREE.PlaneGeometry(7, 2);
         this.title1Mesh = new THREE.Mesh(title, speedTitleMaterial);
@@ -133,12 +137,12 @@ class MyContents  {
 
         // GROUPS
         this.speedPowerUpGroup = new THREE.Group();
-        this.speedPowerUpGroup.add(this.backgroundMesh);
+        this.speedPowerUpGroup.add(this.background1Mesh);
         this.speedPowerUpGroup.add(this.title1Mesh);
         this.speedPowerUpGroup.add(this.plane1Mesh);
 
         this.ghostPowerUpGroup = new THREE.Group();
-        this.ghostPowerUpGroup.add(this.backgroundMesh);
+        this.ghostPowerUpGroup.add(this.background2Mesh);
         this.ghostPowerUpGroup.add(this.title2Mesh);
         this.ghostPowerUpGroup.add(this.plane2Mesh);
 
