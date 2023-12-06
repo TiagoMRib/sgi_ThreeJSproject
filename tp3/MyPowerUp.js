@@ -23,9 +23,8 @@ class MyPowerUp {
     init() {
         
         this.powerUps = {
-            width: 0.25,
-            numberOfObstacles: 4, 
-            color: 0x00ff00,
+            numberOfSpeedPowerUps: 2, 
+            numberOfGhostPowerUps: 1,
             powerUpsPoints: null
         }
 
@@ -33,7 +32,9 @@ class MyPowerUp {
     
     generatePowerUps(trackPoints) {
         let powerUpPoints = [];
-        const numberOfPowerUps = this.powerUps.numberOfObstacles;
+        const numberOfSpeedPowerUps = this.powerUps.numberOfSpeedPowerUps;
+        const numberOfGhostPowerUps = this.powerUps.numberOfGhostPowerUps;
+
         const trackWidth = 2;
     
         for (let i = 0; i < trackPoints.length; i++) {
@@ -58,9 +59,39 @@ class MyPowerUp {
     
         // Randomly select 'numberOfPowerUps' obstacle points
         const selectedPowerUps = [];
-        for (let i = 0; i < numberOfPowerUps; i++) {
+        for (let i = 0; i < numberOfSpeedPowerUps; i++) {
             const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
-            selectedPowerUps.push(powerUpPoints[randomIndex]);
+            const speedPowerUp = {
+                position: powerUpPoints[randomIndex].position,
+                type: "speed",
+                material: new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(0x0000ff),          // Set the base color to blue
+                    metalness: 0.5,               // Set to 1 for a fully metallic appearance
+                    roughness: 0.2,             // Adjust the roughness for shininess
+                    emissive: 0x000000,         // No emissive color (black)
+                    side: THREE.DoubleSide,     // Render both sides of the geometry
+                }),
+                width: 0.25,
+                geometry: new THREE.SphereGeometry(0.25, 20)
+            }
+            selectedPowerUps.push(speedPowerUp);
+        }
+        for (let i = 0; i < numberOfGhostPowerUps; i++) {
+            const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
+            const ghostPowerUp = {
+                position: powerUpPoints[randomIndex].position,
+                type: "ghost",
+                material: new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(0xFFF224),          // Set the base color to blue
+                    metalness: 1,               // Set to 1 for a fully metallic appearance
+                    roughness: 0.2,             // Adjust the roughness for shininess
+                    emissive: 0x000000,         // No emissive color (black)
+                    side: THREE.DoubleSide,     // Render both sides of the geometry
+                }),
+                width: 0.25,
+                geometry: new THREE.SphereGeometry(0.25, 20)
+            }
+            selectedPowerUps.push(ghostPowerUp);
         }
         
         
@@ -68,10 +99,30 @@ class MyPowerUp {
         const pos1 = new THREE.Vector3(-0.07706450266800902, 0.3, 1.5558824833001954);
         const powerUp1 = {
             position: pos1,
+            type: "speed",
+            material: new THREE.MeshStandardMaterial({
+                color: new THREE.Color(0x0000ff),          // Set the base color to blue
+                metalness: 0.5,               // Set to 1 for a fully metallic appearance
+                roughness: 0.2,             // Adjust the roughness for shininess
+                emissive: 0x000000,         // No emissive color (black)
+                side: THREE.DoubleSide,     // Render both sides of the geometry
+            }),
+            width: 0.25,
+            geometry: new THREE.SphereGeometry(0.25, 20)
         };
         const pos2 = new THREE.Vector3(-2.504442328170677, 0.3, 0.21025645262903625);
         const powerUp2 = {
             position: pos2,
+            type: "ghost",
+            material: new THREE.MeshStandardMaterial({
+                color: new THREE.Color(0xFFF224),          // Set the base color to blue
+                metalness: 1,               // Set to 1 for a fully metallic appearance
+                roughness: 0.2,             // Adjust the roughness for shininess
+                emissive: 0x000000,         // No emissive color (black)
+                side: THREE.DoubleSide,     // Render both sides of the geometry
+            }),
+            width: 0.25,
+            geometry: new THREE.SphereGeometry(0.25, 20)
         };
         selectedPowerUps.push(powerUp1);
         selectedPowerUps.push(powerUp2);
