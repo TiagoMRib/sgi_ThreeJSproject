@@ -4,6 +4,7 @@ import { MyFileReader } from './parser/MyFileReader.js';
 import { MyContentBuilder } from './MyContentBuilder.js';
 import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
+import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 
 
 
@@ -22,6 +23,7 @@ class MyContents  {
         this.builder = new MyContentBuilder(this.app);
         this.track = new MyTrack(this.app);
         this.gameReader = new MyReader(this.app);
+        this.bhvRoot = null;
 
 
         this.cameras = [];
@@ -177,6 +179,14 @@ class MyContents  {
         //this.buildBoxColumn("col_0_", "#ffff00", this.availableLayers[1], 4)
         //this.buildBoxColumn("col_1_", "#ff0000", this.availableLayers[2], 2)
         //this.buildBoxColumn("col_2_", "#0000ff", this.availableLayers[3], 0)
+
+        //////////////////// DEBUG COLLISIONS /////////////////////
+
+        console.log("this.obstacle_elements", this.obstacle_elements)
+
+        this.bvhRoot = buildBVH(this.obstacle_elements);
+
+
 
     }
 
@@ -1006,9 +1016,11 @@ class MyContents  {
         const carPosition = this.getCurrentCarPosition();
     
         // Check for collisions with obstacles
-        if (this.counter > 75) {
+       /* if (this.counter > 75) {
             this.checkCollisions(carPosition);
-        }
+        }*/
+
+        traverseBVH(this.bvhRoot, this.car.collisionBox);
 
         this.buildPlane();
 
