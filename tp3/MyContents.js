@@ -137,6 +137,7 @@ class MyContents  {
         this.show = false;
         this.animationPaused = false;
         this.counter = 0;
+        this.activePowerUp = null
     }
 
     /**
@@ -170,6 +171,9 @@ class MyContents  {
         this.routePoints = this.gameReader.routePoints;
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
+
+        console.log("--> this.powerUps_elements");
+        console.log(this.powerUps_elements);
 
         this.animatePath();
 
@@ -337,6 +341,10 @@ class MyContents  {
 
     handlePickableObjectClick(object) {
         // Implement your logic here - continue the game
+        console.log(object.name)
+        console.log(this.activePowerUp)
+
+
 
         // Optionally, you can add a delay and then resume the animation
         setTimeout(() => {
@@ -1021,7 +1029,6 @@ class MyContents  {
 
         const carWidth = this.gameReader.car_elements.width;
         const obstacleWidth = this.obstacle_elements.width;
-        const powerUpWidth = this.powerUps_elements.width;
 
 
         // Iterate through your obstacles and check for collisions
@@ -1035,7 +1042,7 @@ class MyContents  {
             // Adjust the threshold based on the car's width
             if (distance < (carWidth/2 + obstacleWidth)) {
                 // Collision detected, handle accordingly
-                //console.log("Collision with obstacle!");
+                console.log("Collision with obstacle!");
                 //this.show = false;
             }
      
@@ -1043,16 +1050,19 @@ class MyContents  {
 
         // Iterate through your powerUps and check for collisions
         for (let i = 0; i < this.powerUps_elements.powerUpsPoints.length; i++) {
-
             const powerUp = this.powerUps_elements.powerUpsPoints[i];
+
+            const powerUpWidth = powerUp.width;
             const powerUpPosition = powerUp.position;
 
             // Assuming a simple collision check using distance
             const distance = carPosition.distanceTo(powerUpPosition);
+
     
             if (distance < (carWidth/2 + powerUpWidth)) { 
+                this.activePowerUp = powerUp
                 // Collision detected, handle accordingly
-                //console.log("Collision with powerUp!");
+                console.log("Collision with powerUp!");
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;

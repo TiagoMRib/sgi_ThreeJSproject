@@ -40,7 +40,7 @@ class MyReader  {
         this.showPoints(this.obstacle_elements.obstaclesPoints, new THREE.BoxGeometry(this.obstacle_elements.width, this.obstacle_elements.width, this.obstacle_elements.width), this.obstacle_elements.color);  
         
         this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path);
-        this.showPoints(this.powerUps_elements.powerUpsPoints, new THREE.SphereGeometry(this.powerUps_elements.width, 20), 0x00ff00);  
+        this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
 
         
         this.car_elements = this.vehicleBuilder.buildCar();
@@ -56,6 +56,17 @@ class MyReader  {
         for (let i = 0; i < points.length; i++) {
             this.pointMesh = new THREE.Mesh(geometry, material);
             console.log(points[i])
+            this.pointMesh.position.set(points[i].position.x, points[i].position.y, points[i].position.z)
+            this.pointMesh.rotateX(-Math.PI/2)
+            this.app.scene.add(this.pointMesh)
+        }
+    }
+
+    showPowerUps(points){
+        
+        // The following code is only to show those points on the scene
+        for (let i = 0; i < points.length; i++) {
+            this.pointMesh = new THREE.Mesh(points[i].geometry, points[i].material);
             this.pointMesh.position.set(points[i].position.x, points[i].position.y, points[i].position.z)
             this.pointMesh.rotateX(-Math.PI/2)
             this.app.scene.add(this.pointMesh)
