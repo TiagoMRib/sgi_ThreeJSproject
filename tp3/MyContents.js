@@ -88,11 +88,15 @@ class MyContents  {
             this.onPointerMove.bind(this)
         );
 
+
         // POWER UP MATERIALS
         let backgroundMaterial = new THREE.MeshBasicMaterial({ color: 0xEFC050 });
         
         const speedTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
         let speedTitleMaterial = new THREE.MeshBasicMaterial({ map: speedTitleTex, transparent: true });
+
+        const ghostTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
+        let ghostTitleMaterial = new THREE.MeshBasicMaterial({ map: ghostTitleTex, transparent: true });
 
         const speedUpTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speed.png");
         let speedUpMaterial = new THREE.MeshBasicMaterial({ map: speedUpTex });
@@ -101,44 +105,41 @@ class MyContents  {
         let ghostPowerMaterial = new THREE.MeshBasicMaterial({ map: ghostPowerTex });
 
 
-        this.speedPowerUpGroup = new THREE.Group();
-
+        // MESHES
         let background = new THREE.PlaneGeometry(8, 5);
         this.backgroundMesh = new THREE.Mesh(background, backgroundMaterial);
         this.backgroundMesh.name = "myPowerUpBackground"
         this.backgroundMesh.position.z = 45;
-        this.speedPowerUpGroup.add(this.backgroundMesh);
 
         let title = new THREE.PlaneGeometry(7, 2);
         this.title1Mesh = new THREE.Mesh(title, speedTitleMaterial);
         this.title1Mesh.name = "mySpeedPowerUpTitle"
         this.title1Mesh.position.y = 1;
         this.title1Mesh.position.z = 45.1;
-        this.speedPowerUpGroup.add(this.title1Mesh);
+        this.title2Mesh = new THREE.Mesh(title, speedTitleMaterial);
+        this.title2Mesh.name = "myGhostPowerUpTitle"
+        this.title2Mesh.position.y = 1;
+        this.title2Mesh.position.z = 45.1;
 
         let plane = new THREE.PlaneGeometry(2, 2);
         this.plane1Mesh = new THREE.Mesh(plane, speedUpMaterial);
         this.plane1Mesh.name = "speedUp"
         this.plane1Mesh.position.y = -0.7;
         this.plane1Mesh.position.z = 45.1;
-        this.speedPowerUpGroup.add(this.plane1Mesh);
-
-
-
-        this.ghostPowerUpGroup = new THREE.Group();
-
-        this.ghostPowerUpGroup.add(this.backgroundMesh);
-
-        this.title2Mesh = new THREE.Mesh(title, speedTitleMaterial);
-        this.title2Mesh.name = "myGhostPowerUpTitle"
-        this.title2Mesh.position.y = 1;
-        this.title2Mesh.position.z = 45.1;
-        this.ghostPowerUpGroup.add(this.title2Mesh);
-
         this.plane2Mesh = new THREE.Mesh(plane, ghostPowerMaterial);
         this.plane2Mesh.name = "ghostPower"
         this.plane2Mesh.position.y = -0.7;
         this.plane2Mesh.position.z = 45.1;
+
+        // GROUPS
+        this.speedPowerUpGroup = new THREE.Group();
+        this.speedPowerUpGroup.add(this.backgroundMesh);
+        this.speedPowerUpGroup.add(this.title1Mesh);
+        this.speedPowerUpGroup.add(this.plane1Mesh);
+
+        this.ghostPowerUpGroup = new THREE.Group();
+        this.ghostPowerUpGroup.add(this.backgroundMesh);
+        this.ghostPowerUpGroup.add(this.title2Mesh);
         this.ghostPowerUpGroup.add(this.plane2Mesh);
 
 
