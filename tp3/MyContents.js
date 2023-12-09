@@ -6,6 +6,8 @@ import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 
+import { MyObstacle } from './MyObstacle.js';
+
 
 
 /**
@@ -188,7 +190,14 @@ class MyContents  {
 
         console.log("this.obstacle_elements", this.obstacle_elements)
 
-        this.bvhRoot = buildBVH(this.obstacle_elements);
+        this.obstacle_objects = this.obstacle_elements.obstaclesPoints.map((element) => { 
+            let obstacle = new MyObstacle(this.app);
+            return obstacle.buildObstacle(element);
+        });
+
+        console.log("this.obstacle_objects", this.obstacle_objects)
+
+        this.bvhRoot = buildBVH(this.obstacle_objects);
 
 
 

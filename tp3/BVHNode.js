@@ -7,6 +7,26 @@ class BVHNode {
     }
   }
 
+
+  function calculateBoundingBox(powerUps) {
+    if (powerUps.length === 0) {
+      // Return an empty bounding box if there are no power-ups.
+      return new THREE.Box3();
+    }
+  
+    // Initialize the bounding box with the first power-up's position.
+    const initialPosition = powerUps[0].position.clone();
+    let boundingBox = new THREE.Box3().setFromCenterAndSize(initialPosition, new THREE.Vector3());
+  
+    // Expand the bounding box to include the positions of all power-ups.
+    for (let i = 1; i < powerUps.length; i++) {
+      const position = powerUps[i].position;
+      boundingBox.expandByPoint(position);
+    }
+  
+    return boundingBox;
+  }
+  
   
   function buildBVH(powerUps, depth = 0) {
   
@@ -17,7 +37,7 @@ class BVHNode {
     const leftPowerUps = powerUps.slice(0, medianIndex);
     const rightPowerUps = powerUps.slice(medianIndex);
   
-    const boundingBox = calculateBoundingBox(powerUps); // See this later
+    const boundingBox = calculateBoundingBox(powerUps); // DEFINE THIS FUNCTION
     const node = new BVHNode(boundingBox, powerUps);
   
     if (leftPowerUps.length > 0) {
