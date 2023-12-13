@@ -68,6 +68,20 @@ class MyObstacle  {
     
         return this.obstacles;
     }
+
+    buildObstacle(element){
+
+
+        let position = element.position;
+
+
+        const obstacleGeometry = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+        const obstacleMaterial = new THREE.MeshPhongMaterial({ color: 0xFF0000 });
+        const obstacleMesh = new THREE.Mesh(obstacleGeometry, obstacleMaterial);
+        obstacleMesh.position.set(position.x, position.y, position.z);
+        
+        return obstacleMesh;
+    }
     
     
 

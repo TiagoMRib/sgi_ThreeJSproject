@@ -60,9 +60,13 @@ class MyVehicle  {
         let carGroup = new THREE.Group();
       
         // Car body
-        var bodyGeometry = new THREE.BoxGeometry(2, 0.7, 4);
-        var bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
-        var bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
+        let bodyGeometry = new THREE.BoxGeometry(2, 0.7, 4);
+        let bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
+        let bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
+
+        bodyMesh.geometry.computeBoundingBox();
+        this.collisionBox = new THREE.Box3();
+        this.collisionBox.copy( bodyMesh.geometry.boundingBox ).applyMatrix4( bodyMesh.matrixWorld );
 
         
         carGroup.add(bodyMesh);
@@ -102,11 +106,21 @@ class MyVehicle  {
 
         carGroup.scale.set(0.35, 0.35, 0.35);
 
+        
         this.car1.mesh = carGroup;
+
         this.app.scene.add(carGroup);
+
+        
 
         return this.car1;
       }
+
+
+    checkColision(secondObject) {
+
+        return this.collisionBox.intersectsBox(secondObject)
+    }
 
 
 
