@@ -43,7 +43,7 @@ class MyReader  {
         this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
 
         
-        this.car_elements = this.vehicleBuilder.buildCar();
+        //this.car_elements = this.vehicleBuilder.buildCar();
         //this.car_elements = this.vehicleBuilder.buildPlaneCar();    
 
     }

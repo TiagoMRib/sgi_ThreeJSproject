@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {MyContentBuilder} from './MyContentBuilder.js';
+import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 /**
  *  This class contains the contents of out application
  */
@@ -12,6 +13,7 @@ class MyVehicle  {
     constructor(app) {
         this.app = app
         this.builder = new MyContentBuilder(this.app);
+        this.mesh = null;
 
         this.init();
     }
@@ -107,19 +109,19 @@ class MyVehicle  {
         carGroup.scale.set(0.35, 0.35, 0.35);
 
         
-        this.car1.mesh = carGroup;
+        this.mesh = carGroup;
 
         this.app.scene.add(carGroup);
 
         
 
-        return this.car1;
+        return this.mesh;
       }
 
 
-    checkColision(secondObject) {
+    checkCollision(bvh) {
 
-        return this.collisionBox.intersectsBox(secondObject)
+        return traverseBVH(bvh, this.collisionBox);
     }
 
 

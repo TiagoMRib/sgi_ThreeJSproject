@@ -7,6 +7,7 @@ import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 
 import { MyObstacle } from './MyObstacle.js';
+import { MyVehicle } from './MyVehicle.js';
 
 
 
@@ -49,6 +50,9 @@ class MyContents  {
         this.cameras = null;
         this.logs = null;        
         this.wireframemode = false;
+
+        // HERE FOR TESTING ONLY DPS VER COM O Q A BARABARA TÁ A FAZER
+        this.vehicle = new MyVehicle(app);
 
 
 
@@ -170,7 +174,7 @@ class MyContents  {
 
         this.gameReader.init();
 
-        this.car = this.gameReader.car_elements.mesh;        
+        //this.car = this.gameReader.car_elements.mesh;        
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
         this.obstacle_elements = this.gameReader.obstacle_elements;
@@ -178,6 +182,11 @@ class MyContents  {
 
         console.log("--> this.powerUps_elements");
         console.log(this.powerUps_elements);
+
+        console.log("--> this.obstacle_elements");
+        console.log(this.obstacle_elements);
+
+        this.vehicle.buildCar();
 
         this.animatePath();
 
@@ -188,6 +197,7 @@ class MyContents  {
 
         //////////////////// DEBUG COLLISIONS /////////////////////
 
+        
         console.log("this.obstacle_elements", this.obstacle_elements)
 
         this.obstacle_objects = this.obstacle_elements.obstaclesPoints.map((element) => { 
@@ -197,8 +207,7 @@ class MyContents  {
 
         console.log("this.obstacle_objects", this.obstacle_objects)
 
-        this.bvhRoot = buildBVH(this.obstacle_objects);
-
+        this.bvhRoot = buildBVH(this.obstacle_objects, 5);
 
 
     }
@@ -494,7 +503,9 @@ class MyContents  {
             const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
             const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
             // Create an AnimationMixer
-            this.mixer = new THREE.AnimationMixer(this.car);
+            console.log("O Car", this.car)
+            console.log("O vehic", this.vehicle.mesh)
+            this.mixer = new THREE.AnimationMixer(this.vehicle.mesh);
         
             // Create AnimationActions for each clip
             const positionAction = this.mixer.clipAction(positionClip);
@@ -1016,7 +1027,7 @@ class MyContents  {
     }
     
     getCurrentCarPosition() {
-        return this.car.position.clone();
+        return this.vehicle.mesh.position.clone();
     }
     
 
@@ -1037,7 +1048,7 @@ class MyContents  {
             this.checkCollisions(carPosition);
         }*/
 
-        traverseBVH(this.bvhRoot, this.car.collisionBox);
+        this.vehicle.checkCollision(this.bvhRoot);
 
         this.buildPlane();
 

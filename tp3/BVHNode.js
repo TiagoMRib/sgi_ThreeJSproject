@@ -1,3 +1,7 @@
+import * as THREE from 'three';
+
+
+
 class BVHNode {
     constructor(boundingBox, powerUps = []) {
       this.boundingBox = boundingBox;
@@ -32,19 +36,23 @@ class BVHNode {
   
     const splitAxis = depth % 3; // Alternating between x, y, and z.
     powerUps.sort((a, b) => a.position.getComponent(splitAxis) - b.position.getComponent(splitAxis));
+
+    console.log("Power ups all sorted up: ", powerUps)
   
     const medianIndex = Math.floor(powerUps.length / 2);
     const leftPowerUps = powerUps.slice(0, medianIndex);
     const rightPowerUps = powerUps.slice(medianIndex);
   
-    const boundingBox = calculateBoundingBox(powerUps); // DEFINE THIS FUNCTION
+    const boundingBox = calculateBoundingBox(leftPowerUps.concat(rightPowerUps)); // DEFINE THIS FUNCTION
     const node = new BVHNode(boundingBox, powerUps);
   
-    if (leftPowerUps.length > 0) {
+    if (leftPowerUps.length > 1) {
+      console.log("Left power ups: ", leftPowerUps)
       node.left = buildBVH(leftPowerUps, depth + 1);
     }
   
-    if (rightPowerUps.length > 0) {
+    if (rightPowerUps.length > 1) {
+      console.log("Right power ups: ", rightPowerUps)
       node.right = buildBVH(rightPowerUps, depth + 1);
     }
   
@@ -56,7 +64,7 @@ class BVHNode {
     if (carBox.intersectsBox(node.boundingBox)) {
       // Check for collisions with power-ups in this node.
       for (const powerUp of node.powerUps) {
-        if (carBox.intersectsBox(powerUp.box)) {
+        if (carBox.intersectsBox(powerUp.collisionBox)) {
           // Collision detected
           console.log('COLLISION DETECTED')
         }
