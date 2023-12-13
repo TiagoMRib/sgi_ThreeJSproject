@@ -69,6 +69,35 @@ class MyObstacle  {
         return this.obstacles;
     }
 
+
+    
+    
+
+}
+
+class MyObstacleObject {
+
+        /**
+       constructs the object
+       @param {MyApp} app The application object
+    */ 
+       constructor(app) {
+        this.app = app;
+
+        this.init();
+    }
+
+    /**
+     * initializes the contents
+     */
+    init() {
+        
+        this.mesh = null;
+        this.collisionBox = null;
+
+    }
+
+
     buildObstacle(element){
 
 
@@ -84,10 +113,8 @@ class MyObstacle  {
         this.collisionBox = new THREE.Box3();
         this.collisionBox.copy( obstacleMesh.geometry.boundingBox ).applyMatrix4( obstacleMesh.matrixWorld );
         
+        this.mesh = obstacleMesh;
         return obstacleMesh;
     }
-    
-    
-
 }
-export { MyObstacle };
+export { MyObstacle, MyObstacleObject };

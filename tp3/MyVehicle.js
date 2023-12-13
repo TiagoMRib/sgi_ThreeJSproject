@@ -121,7 +121,8 @@ class MyVehicle  {
 
     checkCollision(bvh) {
 
-        return traverseBVH(bvh, this.collisionBox);
+        console.log("Checking for Collisions");
+        return traverseBVH(bvh, this.collisionBox)
     }
 
 

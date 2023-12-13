@@ -6,7 +6,7 @@ import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 
-import { MyObstacle } from './MyObstacle.js';
+import { MyObstacle, MyObstacleObject } from './MyObstacle.js';
 import { MyVehicle } from './MyVehicle.js';
 
 
@@ -201,8 +201,9 @@ class MyContents  {
         console.log("this.obstacle_elements", this.obstacle_elements)
 
         this.obstacle_objects = this.obstacle_elements.obstaclesPoints.map((element) => { 
-            let obstacle = new MyObstacle(this.app);
-            return obstacle.buildObstacle(element);
+            let obstacle = new MyObstacleObject(this.app);
+            obstacle.buildObstacle(element);
+            return obstacle;
         });
 
         console.log("this.obstacle_objects", this.obstacle_objects)

@@ -19,12 +19,12 @@ class BVHNode {
     }
   
     // Initialize the bounding box with the first power-up's position.
-    const initialPosition = powerUps[0].position.clone();
+    const initialPosition = powerUps[0].mesh.position.clone();
     let boundingBox = new THREE.Box3().setFromCenterAndSize(initialPosition, new THREE.Vector3());
   
     // Expand the bounding box to include the positions of all power-ups.
     for (let i = 1; i < powerUps.length; i++) {
-      const position = powerUps[i].position;
+      const position = powerUps[i].mesh.position;
       boundingBox.expandByPoint(position);
     }
   
@@ -35,7 +35,7 @@ class BVHNode {
   function buildBVH(powerUps, depth = 0) {
   
     const splitAxis = depth % 3; // Alternating between x, y, and z.
-    powerUps.sort((a, b) => a.position.getComponent(splitAxis) - b.position.getComponent(splitAxis));
+    powerUps.sort((a, b) => a.mesh.position.getComponent(splitAxis) - b.mesh.position.getComponent(splitAxis));
 
     console.log("Power ups all sorted up: ", powerUps)
   
@@ -60,13 +60,16 @@ class BVHNode {
   }
   
   function traverseBVH(node, carBox) {
+    console.log("Traversing BVH")
     // Check if the car's bounding box intersects with the node's bounding box.
     if (carBox.intersectsBox(node.boundingBox)) {
+      console.log("Inside bounding box")
       // Check for collisions with power-ups in this node.
       for (const powerUp of node.powerUps) {
         if (carBox.intersectsBox(powerUp.collisionBox)) {
           // Collision detected
           console.log('COLLISION DETECTED')
+          return true;
         }
       }
   
@@ -79,6 +82,8 @@ class BVHNode {
         traverseBVH(node.right, carBox);
       }
     }
+
+    return false;
   }
 
   export { BVHNode, buildBVH, traverseBVH };
