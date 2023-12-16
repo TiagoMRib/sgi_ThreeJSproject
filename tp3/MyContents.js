@@ -208,7 +208,7 @@ class MyContents  {
 
         console.log("this.obstacle_objects", this.obstacle_objects)
 
-        this.bvhRoot = buildBVH(this.obstacle_objects, 5);
+        this.bvhRoot = buildBVH(this.obstacle_objects, 12);
 
 
     }
@@ -526,6 +526,15 @@ class MyContents  {
                 // Update the mixer with the time delta
                 //this.mixer.update(this.delta);
                 if (!this.animationPaused) {
+
+
+
+                    // Compute the bounding box based on the car's geometry
+                    const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
+
+                    // Update collision box based on the computed bounding box
+                    this.vehicle.collisionBox.max.copy(carBoundingBox.max);
+                    this.vehicle.collisionBox.min.copy(carBoundingBox.min);
                     // Update the mixer and check for collisions with obstacles
                     this.mixer.update(this.delta);
                 }
@@ -1049,7 +1058,13 @@ class MyContents  {
             this.checkCollisions(carPosition);
         }*/
 
-        this.vehicle.checkCollision(this.bvhRoot);
+        if (this.vehicle.checkCollision(this.bvhRoot)) {
+
+            console.log("CRAAAAAAAAAAAAAASH")
+            let new_car = this.vehicle.mesh.clone();
+            this.app.scene.add(new_car);
+
+        }
 
         this.buildPlane();
 

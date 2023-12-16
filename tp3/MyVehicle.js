@@ -14,6 +14,7 @@ class MyVehicle  {
         this.app = app
         this.builder = new MyContentBuilder(this.app);
         this.mesh = null;
+        this.collisionBox = null;
 
         this.init();
     }
@@ -121,7 +122,6 @@ class MyVehicle  {
 
     checkCollision(bvh) {
 
-        console.log("Checking for Collisions");
         return traverseBVH(bvh, this.collisionBox)
     }
 

@@ -60,13 +60,16 @@ class BVHNode {
   }
   
   function traverseBVH(node, carBox) {
-    console.log("Traversing BVH")
+    
     // Check if the car's bounding box intersects with the node's bounding box.
     if (carBox.intersectsBox(node.boundingBox)) {
       console.log("Inside bounding box")
       // Check for collisions with power-ups in this node.
       for (const powerUp of node.powerUps) {
+        
         if (carBox.intersectsBox(powerUp.collisionBox)) {
+          console.log("Power up: ", powerUp.collisionBox)
+          console.log("carBox position: ", carBox.min, carBox.max)
           // Collision detected
           console.log('COLLISION DETECTED')
           return true;
