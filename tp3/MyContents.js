@@ -93,8 +93,8 @@ class MyContents  {
         const speedTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
         let speedTitleMaterial = new THREE.MeshBasicMaterial({ map: speedTitleTex, transparent: true });
 
-        const ghostTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
-        let ghostTitleMaterial = new THREE.MeshBasicMaterial({ map: ghostTitleTex, transparent: true });
+        //const ghostTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
+        //let ghostTitleMaterial = new THREE.MeshBasicMaterial({ map: ghostTitleTex, transparent: true });
 
         const speedUpTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speed.png");
         let speedUpMaterial = new THREE.MeshBasicMaterial({ map: speedUpTex });
@@ -115,26 +115,22 @@ class MyContents  {
         this.background1Mesh.name = "mySpeedPowerUpBackground"
         this.background1Mesh.position.z = 45;
         this.background2Mesh = new THREE.Mesh(background, backgroundMaterial);
-        this.background2Mesh.name = "myGhostPowerUpBackground"
         this.background2Mesh.position.z = 45;
 
         let title = new THREE.PlaneGeometry(7, 3);
         this.title1Mesh = new THREE.Mesh(title, speedTitleMaterial);
-        this.title1Mesh.name = "mySpeedPowerUpTitle"
         this.title1Mesh.position.y = 1.2;
         this.title1Mesh.position.z = 45.1;
-        this.title2Mesh = new THREE.Mesh(title, speedTitleMaterial);
-        this.title2Mesh.name = "myGhostPowerUpTitle"
-        this.title2Mesh.position.y = 1;
-        this.title2Mesh.position.z = 45.1;
 
-        let plane = new THREE.PlaneGeometry(1.6, 1.6);
-        this.plane1Mesh = new THREE.Mesh(plane, speedUpMaterial);
+        let plane1 = new THREE.PlaneGeometry(1.6, 1.6);
+        this.plane1Mesh = new THREE.Mesh(plane1, speedUpMaterial);
         this.plane1Mesh.name = "speedUp";
         this.plane1Mesh.position.x = 1.3;
         this.plane1Mesh.position.y = -0.9;
         this.plane1Mesh.position.z = 45.1;
-        this.plane2Mesh = new THREE.Mesh(plane, ghostPowerMaterial);
+
+        let plane2 = new THREE.PlaneGeometry(2.3, 2.3);
+        this.plane2Mesh = new THREE.Mesh(plane2, ghostPowerMaterial);
         this.plane2Mesh.name = "ghostPower";
         this.plane2Mesh.position.y = -0.7;
         this.plane2Mesh.position.z = 45.1;
@@ -176,7 +172,7 @@ class MyContents  {
         this.timeDisplayElement = document.getElementById('timeDisplay');
 
         this.validSpeedInput = false;
-        this.superSpeedTime = null;
+        this.powerUpTime = null;
         this.isAnyPowerUpActive = false;
 
     }
@@ -225,7 +221,7 @@ class MyContents  {
 
     }
 
-    handleUserInput() {
+    handleSpeedInput() {
 
         this.overlay.style.display = 'block';
 
@@ -237,11 +233,11 @@ class MyContents  {
 
         if (userInput > 0 && userInput <= 30){
             this.validSpeedInput = true;
-            this.superSpeedTime = userInput;
+            this.powerUpTime = userInput;
         }
         else {
             this.validSpeedInput = false;
-            this.superSpeedTime = null;
+            this.powerUpTime = null;
         }
 
     }
@@ -258,7 +254,7 @@ class MyContents  {
         if (this.show) {         
             if (this.activePowerUp.type == "speed"){
                 this.app.scene.add(this.speedPowerUpGroup);   // plane is not in any layer
-                this.handleUserInput()
+                this.handleSpeedInput()
             }
             else if (this.activePowerUp.type == "ghost"){
                 this.app.scene.add(this.ghostPowerUpGroup);   // plane is not in any layer
@@ -368,6 +364,9 @@ class MyContents  {
             const obj = intersects[0].object
             if (this.pickableObjIds.includes(obj.name)) {
                 this.changeColorOfFirstPickedObj(obj)
+                if (this.activePowerUp.type == "ghost"){
+                    this.powerUpTime = 5; // pre defined 5 seconds for now
+                }
             }
             else {
                 this.restoreColorOfFirstPickedObj()
@@ -1079,12 +1078,12 @@ class MyContents  {
         const deltaTimeInSeconds = (now - this.lastFrameTime) / 1000; // Convert to seconds
         this.lastFrameTime = now;
 
-        if (this.isAnyPowerUpActive && this.activePowerUp.type == "speed") {
-            if (this.superSpeedTime > 0){
+        if (this.isAnyPowerUpActive) {
+            if (this.powerUpTime > 0){
                 // Update the speed time
-                this.superSpeedTime -= deltaTimeInSeconds;
+                this.powerUpTime -= deltaTimeInSeconds;
                 // Display the remaining time
-                this.timeDisplayElement.textContent = `Time left: ${Math.max(0, Math.ceil(this.superSpeedTime))} seconds`;
+                this.timeDisplayElement.textContent = `Time left: ${Math.max(0, Math.ceil(this.powerUpTime))} seconds`;
             }
             else {
                 this.isAnyPowerUpActive = false;
