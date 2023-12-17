@@ -23,6 +23,17 @@
             border: 1px solid #ccc;
             border-radius: 5px;
         }
+        #timeDisplay {
+            position: absolute;
+            top: 50px;
+            left: 15px;
+            color: whitesmoke;
+            font-size: 18px;
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            /* Add any additional styles you want */
+            padding: 10px;
+            font-family: "Helvetica";
+        }
     </style>
 
     <link rel="shortcut icon" href="image/favicon/3d.png" />
@@ -48,6 +59,7 @@
     <div id="overlay">
       <textarea id="userInput" rows="1" cols="3"></textarea>
   </div>
+  <div id="timeDisplay"></div>
 </body>
 
 </html>

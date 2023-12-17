@@ -173,6 +173,7 @@ class MyContents  {
 
         this.userInputTextArea = document.getElementById('userInput');
         this.overlay = document.getElementById('overlay');
+        this.timeDisplayElement = document.getElementById('timeDisplay');
 
         this.validSpeedInput = false;
         this.superSpeedTime = null;
@@ -1082,10 +1083,14 @@ class MyContents  {
             if (this.superSpeedTime > 0){
                 // Update the speed time
                 this.superSpeedTime -= deltaTimeInSeconds;
+                // Display the remaining time
+                this.timeDisplayElement.textContent = `Time left: ${Math.max(0, Math.ceil(this.superSpeedTime))} seconds`;
             }
             else {
                 this.isAnyPowerUpActive = false;
                 this.activePowerUp.type == null;
+                this.timeDisplayElement.textContent = "";
+
             }
         }
 
