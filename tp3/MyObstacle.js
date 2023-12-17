@@ -83,6 +83,8 @@ class MyObstacleObject {
     */ 
        constructor(app) {
         this.app = app;
+        this.mesh = null;
+        this.collisionBox = null;
 
         this.init();
     }
@@ -92,8 +94,7 @@ class MyObstacleObject {
      */
     init() {
         
-        this.mesh = null;
-        this.collisionBox = null;
+        
 
     }
 
@@ -109,9 +110,20 @@ class MyObstacleObject {
         const obstacleMesh = new THREE.Mesh(obstacleGeometry, obstacleMaterial);
         obstacleMesh.position.set(position.x, position.y, position.z);
 
+        /*
         obstacleMesh.geometry.computeBoundingBox();
         this.collisionBox = new THREE.Box3();
-        this.collisionBox.copy( obstacleMesh.geometry.boundingBox ).applyMatrix4( obstacleMesh.matrixWorld );
+        this.collisionBox.copy( obstacleMesh.geometry.boundingBox ).applyMatrix4( obstacleMesh.matrix );
+
+        */
+
+        // Manually compute bounding box
+        const box = new THREE.Box3().setFromObject(obstacleMesh);
+
+        this.collisionBox = box;
+
+        console.log("Obstacle position: ", position)
+        console.log("Obstacle collision box: ", this.collisionBox)
         
         this.mesh = obstacleMesh;
         return obstacleMesh;

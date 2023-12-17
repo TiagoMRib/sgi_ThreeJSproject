@@ -44,6 +44,14 @@
             texlength_t="1" 
             twosided = "false" />
 
+
+        	<material id="floor" 
+                emissive="0.0 0.0 0.0 1.0" 
+                color="0.5 0.6 0.6 1.0" 
+                specular="0 0 0 0" 
+                shininess="30"  
+                twosided = "false" />
+
     </materials> 
 
     <graph rootid="scene"> 
@@ -57,7 +65,8 @@
 		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
 
-                <noderef id="start_track"/>  
+                <noderef id="start_track"/> 
+                <noderef id="world"/> 
                 <!-- uncomment to see where are our route points -->
                 <!--<noderef id="route_points"/> -->  
 
@@ -379,6 +388,71 @@
                     <rectangle xy1="0 0" xy2="15 15" />
                 </primitive>
             </children> 
+        </node>
+
+        <node id="world">
+
+            <children> 
+                <noderef id="terrain" /> 
+                <noderef id="objects" />
+            </children>
+
+        </node>
+
+        <node id="terrain"> 
+
+            <materialref id="floor" />
+
+            <children> 
+            
+            <primitive>
+                    <box xyz1="-50 -20 -50" xyz2="50 0 50" />
+            </primitive>
+            </children>
+
+        </node>
+
+        <node id="objects"> 
+
+            <children> 
+                <noderef id="finish_line" />
+            </children>
+
+        <node id="finish_line">
+            <children>
+                <noderef id="pilar_1" />
+                <noderef id="pilar_2" />
+                <noderef id="banner" />
+
+            </children>
+
+        </node>
+
+        <node id="pilar_1">
+            <children>
+
+                <primitive>
+                    <box xyz1="-0.5 -0.5 -0.5" xyz2="0.5 0.5 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <node id="pilar_2">
+            <children>
+
+                <primitive>
+                    <box xyz1="-0.5 -0.5 -0.5" xyz2="0.5 0.5 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <node id="banner">
+            <children>
+
+                <primitive>
+                    <box xyz1="-0.5 -0.5 -0.5" xyz2="0.5 0.5 0.5" />
+                </primitive>
+            </children>
         </node>
 		
 		

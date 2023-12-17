@@ -63,7 +63,7 @@ class BVHNode {
     
     // Check if the car's bounding box intersects with the node's bounding box.
     if (carBox.intersectsBox(node.boundingBox)) {
-      console.log("Inside bounding box")
+      //console.log("Inside bounding box")
       // Check for collisions with power-ups in this node.
       for (const powerUp of node.powerUps) {
         
