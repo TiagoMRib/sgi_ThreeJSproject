@@ -128,11 +128,11 @@ class MyContents  {
         this.title2Mesh.position.y = 1;
         this.title2Mesh.position.z = 45.1;
 
-        let plane = new THREE.PlaneGeometry(2, 2);
+        let plane = new THREE.PlaneGeometry(1.6, 1.6);
         this.plane1Mesh = new THREE.Mesh(plane, speedUpMaterial);
         this.plane1Mesh.name = "speedUp";
-        this.plane1Mesh.position.x = 1;
-        this.plane1Mesh.position.y = -0.95;
+        this.plane1Mesh.position.x = 1.3;
+        this.plane1Mesh.position.y = -0.9;
         this.plane1Mesh.position.z = 45.1;
         this.plane2Mesh = new THREE.Mesh(plane, ghostPowerMaterial);
         this.plane2Mesh.name = "ghostPower";
@@ -141,8 +141,8 @@ class MyContents  {
 
         let timeLable = new THREE.PlaneGeometry(1, 0.4);
         this.timeLabelMesh = new THREE.Mesh(timeLable, speedLabelMaterial);
-        this.timeLabelMesh.position.x = -2.1;
-        this.timeLabelMesh.position.y = -0.4;
+        this.timeLabelMesh.position.x = -1.8;
+        this.timeLabelMesh.position.y = -0.35;
         this.timeLabelMesh.position.z = 45.1;
 
         let timeRange = new THREE.PlaneGeometry(1.3, 0.4);
@@ -158,8 +158,6 @@ class MyContents  {
         this.speedPowerUpGroup.add(this.plane1Mesh);
         this.speedPowerUpGroup.add(this.timeLabelMesh);
         this.speedPowerUpGroup.add(this.timeRangeMesh);
-
-
 
         this.ghostPowerUpGroup = new THREE.Group();
         this.ghostPowerUpGroup.add(this.background2Mesh);
@@ -178,6 +176,7 @@ class MyContents  {
 
         this.validSpeedInput = false;
         this.superSpeedTime = null;
+        this.isAnyPowerUpActive = false;
 
     }
 
@@ -235,7 +234,7 @@ class MyContents  {
         // You can use the user input to control the car or perform other actions in your game
         //console.log('User Input:', userInput);
 
-        if (userInput > 0 && userInput < 30){
+        if (userInput > 0 && userInput <= 30){
             this.validSpeedInput = true;
             this.superSpeedTime = userInput;
         }
@@ -1073,6 +1072,23 @@ class MyContents  {
     
 
     update() {
+
+        // Get the time passed since the last frame
+        const now = Date.now();
+        const deltaTimeInSeconds = (now - this.lastFrameTime) / 1000; // Convert to seconds
+        this.lastFrameTime = now;
+
+        if (this.isAnyPowerUpActive && this.activePowerUp.type == "speed") {
+            if (this.superSpeedTime > 0){
+                // Update the speed time
+                this.superSpeedTime -= deltaTimeInSeconds;
+            }
+            else {
+                this.isAnyPowerUpActive = false;
+                this.activePowerUp.type == null;
+            }
+        }
+
         this.counter += 1;
 
         this.delta = this.clock.getDelta();
@@ -1119,30 +1135,32 @@ class MyContents  {
      
         }
 
-        // Iterate through your powerUps and check for collisions
-        for (let i = 0; i < this.powerUps_elements.powerUpsPoints.length; i++) {
-            const powerUp = this.powerUps_elements.powerUpsPoints[i];
+        if (!this.isAnyPowerUpActive) {
+             // Iterate through your powerUps and check for collisions
+            for (let i = 0; i < this.powerUps_elements.powerUpsPoints.length; i++) {
+                const powerUp = this.powerUps_elements.powerUpsPoints[i];
 
-            const powerUpWidth = powerUp.width;
-            const powerUpPosition = powerUp.position;
+                const powerUpWidth = powerUp.width;
+                const powerUpPosition = powerUp.position;
 
-            // Assuming a simple collision check using distance
-            const distance = carPosition.distanceTo(powerUpPosition);
+                // Assuming a simple collision check using distance
+                const distance = carPosition.distanceTo(powerUpPosition);
 
-    
-            if (distance < (carWidth/2 + powerUpWidth)) { 
-                this.activePowerUp = powerUp
-                // Collision detected, handle accordingly
-                //console.log("Collision with powerUp!");
-                // Stop the animation
-                this.mixerPause = true;
-                this.animationPaused = true;
-                this.focusCameraOnObject(this.speedPowerUpGroup);
-                
-                this.show = true;
+        
+                if (distance < (carWidth/2 + powerUpWidth)) {
+                    this.isAnyPowerUpActive = true;
+                    this.activePowerUp = powerUp;
+                    // Collision detected, handle accordingly
+                    //console.log("Collision with powerUp!");
+                    // Stop the animation
+                    this.mixerPause = true;
+                    this.animationPaused = true;
+                    this.focusCameraOnObject(this.speedPowerUpGroup);
+                    
+                    this.show = true;
+                }
             }
         }
-
 
     }
     
