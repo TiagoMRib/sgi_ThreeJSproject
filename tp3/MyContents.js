@@ -65,7 +65,7 @@ class MyContents  {
 
         this.pointer = new THREE.Vector2()
         this.intersectedObj = null
-        this.pickingColor = "0x92A8D1"
+        this.pickingColor = "0xFFA500"
 
 
         // structure of layers: each layer will contain its objects
@@ -75,12 +75,9 @@ class MyContents  {
 
         // define the objects ids that are not to be pickeable
         // NOTICE: not a ThreeJS facility
-        this.notPickableObjIds = ["mySpeedPowerUpBackground", "myGhostPowerUpBackground", "mySpeedPowerUpTitle", "myGhostPowerUpTitle"]
-        // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
-        // this.notPickableObjIds = ["myPowerUpPlane", "col_0_0", "col_2_0", "col_1_1"]
-      
-        //register events
+        this.pickableObjIds = ["speedUp", "ghostPower"]
 
+        //register events
         document.addEventListener(
             //"pointermove",
             //"mousemove",
@@ -105,6 +102,12 @@ class MyContents  {
         const ghostPowerTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/ghost.jpg");
         let ghostPowerMaterial = new THREE.MeshBasicMaterial({ map: ghostPowerTex });
 
+        const speedLabelTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/textAreaLabel.png");
+        let speedLabelMaterial = new THREE.MeshBasicMaterial({ map: speedLabelTex, transparent: true });
+
+        const speedTimeRangeTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/timeRange.png");
+        let speedTimeRangeMaterial = new THREE.MeshBasicMaterial({ map: speedTimeRangeTex, transparent: true });
+
 
         // MESHES
         let background = new THREE.PlaneGeometry(8, 5);
@@ -115,10 +118,10 @@ class MyContents  {
         this.background2Mesh.name = "myGhostPowerUpBackground"
         this.background2Mesh.position.z = 45;
 
-        let title = new THREE.PlaneGeometry(7, 2);
+        let title = new THREE.PlaneGeometry(7, 3);
         this.title1Mesh = new THREE.Mesh(title, speedTitleMaterial);
         this.title1Mesh.name = "mySpeedPowerUpTitle"
-        this.title1Mesh.position.y = 1;
+        this.title1Mesh.position.y = 1.2;
         this.title1Mesh.position.z = 45.1;
         this.title2Mesh = new THREE.Mesh(title, speedTitleMaterial);
         this.title2Mesh.name = "myGhostPowerUpTitle"
@@ -127,19 +130,36 @@ class MyContents  {
 
         let plane = new THREE.PlaneGeometry(2, 2);
         this.plane1Mesh = new THREE.Mesh(plane, speedUpMaterial);
-        this.plane1Mesh.name = "speedUp"
-        this.plane1Mesh.position.y = -0.7;
+        this.plane1Mesh.name = "speedUp";
+        this.plane1Mesh.position.x = 1;
+        this.plane1Mesh.position.y = -0.95;
         this.plane1Mesh.position.z = 45.1;
         this.plane2Mesh = new THREE.Mesh(plane, ghostPowerMaterial);
-        this.plane2Mesh.name = "ghostPower"
+        this.plane2Mesh.name = "ghostPower";
         this.plane2Mesh.position.y = -0.7;
         this.plane2Mesh.position.z = 45.1;
+
+        let timeLable = new THREE.PlaneGeometry(1, 0.4);
+        this.timeLabelMesh = new THREE.Mesh(timeLable, speedLabelMaterial);
+        this.timeLabelMesh.position.x = -2.1;
+        this.timeLabelMesh.position.y = -0.4;
+        this.timeLabelMesh.position.z = 45.1;
+
+        let timeRange = new THREE.PlaneGeometry(1.3, 0.4);
+        this.timeRangeMesh = new THREE.Mesh(timeRange, speedTimeRangeMaterial);
+        this.timeRangeMesh.position.y = 0.7;
+        this.timeRangeMesh.position.z = 45.1;
+
 
         // GROUPS
         this.speedPowerUpGroup = new THREE.Group();
         this.speedPowerUpGroup.add(this.background1Mesh);
         this.speedPowerUpGroup.add(this.title1Mesh);
         this.speedPowerUpGroup.add(this.plane1Mesh);
+        this.speedPowerUpGroup.add(this.timeLabelMesh);
+        this.speedPowerUpGroup.add(this.timeRangeMesh);
+
+
 
         this.ghostPowerUpGroup = new THREE.Group();
         this.ghostPowerUpGroup.add(this.background2Mesh);
@@ -152,6 +172,13 @@ class MyContents  {
         this.animationPaused = false;
         this.counter = 0;
         this.activePowerUp = null
+
+        this.userInputTextArea = document.getElementById('userInput');
+        this.overlay = document.getElementById('overlay');
+
+        this.validSpeedInput = false;
+        this.superSpeedTime = null;
+
     }
 
     /**
@@ -198,6 +225,26 @@ class MyContents  {
 
     }
 
+    handleUserInput() {
+
+        this.overlay.style.display = 'block';
+
+        // Get user input from the text area
+        const userInput = this.userInputTextArea.value;
+        
+        // You can use the user input to control the car or perform other actions in your game
+        //console.log('User Input:', userInput);
+
+        if (userInput > 0 && userInput < 30){
+            this.validSpeedInput = true;
+            this.superSpeedTime = userInput;
+        }
+        else {
+            this.validSpeedInput = false;
+            this.superSpeedTime = null;
+        }
+
+    }
 
     /*
     *
@@ -208,15 +255,17 @@ class MyContents  {
 
         //console.log('this.show:', this.show);  // Add this line
     
-        if (this.show) {
+        if (this.show) {         
             if (this.activePowerUp.type == "speed"){
                 this.app.scene.add(this.speedPowerUpGroup);   // plane is not in any layer
+                this.handleUserInput()
             }
             else if (this.activePowerUp.type == "ghost"){
                 this.app.scene.add(this.ghostPowerUpGroup);   // plane is not in any layer
             }
         }
         else {
+            this.overlay.style.display = 'none';
             this.app.scene.remove(this.speedPowerUpGroup);
             this.app.scene.remove(this.ghostPowerUpGroup);
         }
@@ -317,12 +366,14 @@ class MyContents  {
     pickingHelper(intersects) {
         if (intersects.length > 0) {
             const obj = intersects[0].object
-            if (this.notPickableObjIds.includes(obj.name)) {
+            if (this.pickableObjIds.includes(obj.name)) {
+                this.changeColorOfFirstPickedObj(obj)
+            }
+            else {
                 this.restoreColorOfFirstPickedObj()
                 console.log("Object cannot be picked !")
             }
-            else
-                this.changeColorOfFirstPickedObj(obj)
+                
         } else {
             this.restoreColorOfFirstPickedObj()
         }
@@ -360,20 +411,24 @@ class MyContents  {
         console.log(this.activePowerUp)
 
 
-
         // Optionally, you can add a delay and then resume the animation
         setTimeout(() => {
-            this.mixerPause = false;
-            this.animationPaused = false;
-    
-            // Reset camera focus to the car
-            this.resetCameraFocus();
-    
-            // Continue with other game logic
-            // ...
-            this.show = false;
-            this.restoreColorOfFirstPickedObj();
-            this.counter = 0;
+            if (this.validSpeedInput == true || this.activePowerUp.type == "ghost") {
+
+                this.userInputTextArea.value = "";
+
+                this.mixerPause = false;
+                this.animationPaused = false;
+        
+                // Reset camera focus to the car
+                this.resetCameraFocus();
+        
+                // Continue with other game logic
+                // ...
+                this.show = false;
+                this.restoreColorOfFirstPickedObj();
+                this.counter = 0;
+            }
 
         }, 200);
         
@@ -1078,7 +1133,7 @@ class MyContents  {
             if (distance < (carWidth/2 + powerUpWidth)) { 
                 this.activePowerUp = powerUp
                 // Collision detected, handle accordingly
-                console.log("Collision with powerUp!");
+                //console.log("Collision with powerUp!");
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
