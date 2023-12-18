@@ -10,39 +10,38 @@ class MyTrack  {
        @param {MyApp} app The application object
     */ 
     constructor(app) {
-        this.app = app
-        this.builder = new MyContentBuilder(this.app);
+      this.app = app
+      this.builder = new MyContentBuilder(this.app);
 
-        this.track1 = {
-          segments: 100,
-          width: 1.9,
-          scale: [1,0.1,1], 
-          textureRepeat: 1,
-          showWireframe: false,
-          showMesh: true,
-          showLine: true,
-          closedCurve: true,
-          path: [
-            new THREE.Vector3(-8, 0, -6),
-    
-            new THREE.Vector3(-8, 0, -8),
-            new THREE.Vector3(-6, 0, -10),
-            new THREE.Vector3(2, 0, -10),
-            new THREE.Vector3(4, 0, -8),
-            new THREE.Vector3(4, 0, -6),
-            new THREE.Vector3(2, 0, -4),
-            new THREE.Vector3(0, 0, -2),
-            new THREE.Vector3(0, 0, 0),
-            new THREE.Vector3(2, 0, 2),
-            new THREE.Vector3(4, 0, 2),
-            new THREE.Vector3(6, 0, 4),
-            new THREE.Vector3(6, 0, 8),
-            new THREE.Vector3(4, 0, 10),
-            new THREE.Vector3(2, 0, 12),
-            new THREE.Vector3(-4, 0, 12),
-            new THREE.Vector3(-8, 0, 10),
-    
-            new THREE.Vector3(-8, 0, -6)
+      this.track1 = {
+        segments: 100,
+        width: 1.9,
+        scale: [1,0.1,1], 
+        textureRepeat: 1,
+        showWireframe: false,
+        showMesh: true,
+        showLine: true,
+        closedCurve: true,
+        path: [
+          new THREE.Vector3(-8, 0, 5),
+          new THREE.Vector3(-8, 0, -6),
+          new THREE.Vector3(-8, 0, -8),
+          new THREE.Vector3(-6, 0, -10),
+          new THREE.Vector3(2, 0, -10),
+          new THREE.Vector3(4, 0, -8),
+          new THREE.Vector3(4, 0, -6),
+          new THREE.Vector3(2, 0, -4),
+          new THREE.Vector3(0, 0, -2),
+          new THREE.Vector3(0, 0, 0),
+          new THREE.Vector3(2, 0, 2),
+          new THREE.Vector3(4, 0, 2),
+          new THREE.Vector3(6, 0, 4),
+          new THREE.Vector3(6, 0, 8),
+          new THREE.Vector3(4, 0, 10),
+          new THREE.Vector3(2, 0, 12),
+          new THREE.Vector3(-4, 0, 12),
+          new THREE.Vector3(-8, 0, 10),
+          new THREE.Vector3(-8, 0, 5),
         ]      
       };
 
@@ -68,6 +67,16 @@ class MyTrack  {
     
       this.curve = this.buildCurve(track, trackMaterial);
       this.app.scene.add(this.curve); // show track in the scene
+
+      const startTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/start.jpg");
+      let startMaterial = new THREE.MeshBasicMaterial({ map: startTex });
+
+      let plane = new THREE.PlaneGeometry(1, 3);
+      let startMesh = new THREE.Mesh(plane, startMaterial)
+      startMesh.rotation.set(-Math.PI/2,0,Math.PI/2);
+      startMesh.position.set(8,0.1,3.5);
+
+      this.app.scene.add(startMesh); // show start in the scene track
   
       return track;
     }
