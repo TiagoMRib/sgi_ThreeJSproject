@@ -5,24 +5,7 @@
     <title>SGI Hello world TP1</title>
     <style>
         body { margin: 0; overflow: hidden; }
-        #overlay {
-            position: absolute;
-            top: 55%;
-            left: 45%;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-            display: none;
-        }
-        #userInput {
-            font-size: 18px;
-            width: 100%; /* Make the textarea fill the parent container */
-            box-sizing: border-box; /* Include padding and border in the element's total width and height */
-            resize: none; /* Disable textarea resizing */
-            /* Add any additional styles you want */
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+
         #timeDisplay {
             position: absolute;
             top: 50px;
@@ -34,6 +17,7 @@
             padding: 10px;
             font-family: "Helvetica";
         }
+
         #carPicker {
           position: fixed;
           top: 50%;
@@ -47,36 +31,31 @@
           background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
           color: antiquewhite;
         }
-
-        .carPickerTitle {
+        #carPickerTitle {
             margin-bottom: 20px; /* Add some spacing between title and options */
         }
-
         #carOptionsContainer {
             display: flex;
             justify-content: space-around;
             align-items: center;
         }
-
         .carOption {
             cursor: pointer;
             transition: transform 0.2s;
             padding: 30px;
             color: antiquewhite;
         }
-
         .carOption:hover {
             transform: scale(1.1);
         }
 
         #superSpeedPicker {
-          display: 'none';
+          display: none;
           position: fixed;
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
           padding: 30px;
-          display: flex;
           justify-content: center;
           align-items: center;
           background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
@@ -91,6 +70,27 @@
             padding: 10px;
             border: 1px solid #ccc;
             border-radius: 5px;
+        }
+
+        #ghostPowerAlert {
+          display: none;
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          padding: 30px;
+          justify-content: center;
+          align-items: center;
+          background-color: rgba(171, 51, 133, 0.2);
+          color: antiquewhite;
+        }
+        #ghostPowerTitle {
+            font-size: 22px;
+            width: 100%; /* Make the textarea fill the parent container */
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            resize: none; /* Disable textarea resizing */
+            /* Add any additional styles you want */
+            padding: 10px;
         }
 
     </style>
@@ -121,16 +121,20 @@
   </div>
 
   <div id="superSpeedPicker">
-    <h2 class="superSpeedTitle">Enter the life time of super speed</h2>
+    <h2 id="superSpeedTitle">Enter the life time of super speed</h2>
     <textarea id="timeInput" rows="1" cols="3"></textarea>
     <button id="goBTN">GO!</button>
+  </div>
+
+  <div id="ghostPowerAlert">
+    <h2 id="ghostPowerTitle">You now have the power of ghosts for 10 seconds!</h2>
   </div>
 
 
   <div id="timeDisplay"></div>
 
   <div id="carPicker">
-    <h2 class="carPickerTitle">Choose a Car to play against</h2>
+    <h2 id="carPickerTitle">Choose a Car to play against</h2>
     <div id="carOptionsContainer">
         <!-- Car options go here -->
     </div>

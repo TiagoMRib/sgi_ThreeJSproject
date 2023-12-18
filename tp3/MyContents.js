@@ -95,13 +95,14 @@ class MyContents  {
         this.counter = 0;
         this.activePowerUp = null
 
-        this.userInputTextArea = document.getElementById('timeInput');
-        this.overlay = document.getElementById('overlay');
         this.timeDisplayElement = document.getElementById('timeDisplay');
+        this.userInputTextArea = document.getElementById('timeInput');
 
         this.superSpeedPicker = document.getElementById('superSpeedPicker');
         this.goBTN = document.getElementById('goBTN');
         this.goBTN.addEventListener('click', () => this.pressButton());
+
+        this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
 
 
 
@@ -206,9 +207,7 @@ class MyContents  {
 
     handleSpeedInput() {
 
-        //this.overlay.style.display = 'block';
         this.superSpeedPicker.style.display = 'block';
-
 
         // Get user input from the text area
         const userInput = this.userInputTextArea.value;
@@ -238,11 +237,20 @@ class MyContents  {
     
         if (this.show) {         
             if (this.activePowerUp.type == "speed"){
-                //this.app.scene.add(this.speedPowerUpGroup);   // plane is not in any layer
+                // Stop the animation
+                this.mixerPause = true;
+                this.animationPaused = true;
                 this.handleSpeedInput()
             }
             else if (this.activePowerUp.type == "ghost"){
-                this.app.scene.add(this.ghostPowerUpGroup);   // plane is not in any layer
+                this.ghostPowerAlert.style.display = 'block';
+                this.powerUpTime = 10; // pre defined 10 seconds for now
+                // Hide the element after 2 seconds
+                setTimeout(() => {
+                    this.ghostPowerAlert.style.display = 'none';
+                }, 1500); // 2000 milliseconds = 2 seconds
+                this.show = false
+
             }
         }
         else {
@@ -295,9 +303,6 @@ class MyContents  {
             const obj = intersects[0].object
             if (this.pickableObjIds.includes(obj.name)) {
                 this.changeColorOfFirstPickedObj(obj)
-                if (this.activePowerUp.type == "ghost"){
-                    this.powerUpTime = 5; // pre defined 5 seconds for now
-                }
             }
             else {
                 this.restoreColorOfFirstPickedObj()
@@ -338,30 +343,7 @@ class MyContents  {
     handlePickableObjectClick(object) {
         // Implement your logic here - continue the game
         console.log(object.name)
-        console.log(this.activePowerUp)
-
-
-        // Optionally, you can add a delay and then resume the animation
-        setTimeout(() => {
-            if (this.validSpeedInput == true || this.activePowerUp.type == "ghost") {
-
-                this.userInputTextArea.value = "";
-
-                this.mixerPause = false;
-                this.animationPaused = false;
-        
-                // Reset camera focus to the car
-                this.resetCameraFocus();
-        
-                // Continue with other game logic
-                // ...
-                this.show = false;
-                this.restoreColorOfFirstPickedObj();
-                this.counter = 0;
-            }
-
-        }, 200);
-        
+        console.log(this.activePowerUp)        
         
     }
 
@@ -1087,9 +1069,7 @@ class MyContents  {
                     this.activePowerUp = powerUp;
                     // Collision detected, handle accordingly
                     //console.log("Collision with powerUp!");
-                    // Stop the animation
-                    this.mixerPause = true;
-                    this.animationPaused = true;
+                    
                     //this.focusCameraOnObject(this.speedPowerUpGroup);
                     
                     this.show = true;
