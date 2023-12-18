@@ -34,7 +34,7 @@ class MyReader  {
 
         this.track = this.trackBuilder.buildTrack();
 
-        this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track);
+        this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);
 
         this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path);
         this.showPoints(this.obstacle_elements.obstaclesPoints, new THREE.BoxGeometry(this.obstacle_elements.width, this.obstacle_elements.width, this.obstacle_elements.width), this.obstacle_elements.color);  
