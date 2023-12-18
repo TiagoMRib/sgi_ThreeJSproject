@@ -180,6 +180,7 @@ class MyContents  {
         
         // You can use the user input to control the car or perform other actions in your game
         //console.log('User Input:', userInput);
+        
 
         if (userInput > 0 && userInput <= 30){
             this.validSpeedInput = true;
@@ -215,7 +216,7 @@ class MyContents  {
                 // Hide the element after 2 seconds
                 setTimeout(() => {
                     this.ghostPowerAlert.style.display = 'none';
-                }, 1500); // 2000 milliseconds = 2 seconds
+                }, 2000); // 2000 milliseconds = 2 seconds
                 this.show = false
             }
         }

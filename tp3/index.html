@@ -4,94 +4,153 @@
     <meta charset="UTF-8" />
     <title>SGI Hello world TP1</title>
     <style>
-        body { margin: 0; overflow: hidden; }
+      body { margin: 0; overflow: hidden; }
 
-        #timeDisplay {
-            position: absolute;
-            top: 50px;
-            left: 15px;
-            color: whitesmoke;
-            font-size: 18px;
-            box-sizing: border-box; /* Include padding and border in the element's total width and height */
-            /* Add any additional styles you want */
-            padding: 10px;
-            font-family: "Helvetica";
-        }
+      #timeDisplay {
+          position: absolute;
+          top: 50px;
+          left: 15px;
+          color: whitesmoke;
+          font-size: 18px;
+          box-sizing: border-box; /* Include padding and border in the element's total width and height */
+          /* Add any additional styles you want */
+          padding: 10px;
+          font-family: "Helvetica";
+      }
 
-        #carPicker {
-          position: fixed;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          padding: 30px;
-          display: flex;
-          flex-direction: column; /* Stack items vertically */
-          justify-content: center;
-          align-items: center;
-          background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
-          color: antiquewhite;
-        }
-        #carPickerTitle {
-            margin-bottom: 20px; /* Add some spacing between title and options */
-        }
-        #carOptionsContainer {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-        }
-        .carOption {
-            cursor: pointer;
-            transition: transform 0.2s;
-            padding: 30px;
-            color: antiquewhite;
-        }
-        .carOption:hover {
-            transform: scale(1.1);
-        }
+      #carPicker {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        display: flex;
+        flex-direction: column; /* Stack items vertically */
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
+        color: antiquewhite;
+      }
+      #carPickerTitle {
+        font-family: sans-serif;
+        margin-bottom: 20px; /* Add some spacing between title and options */
+      }
+      #carOptionsContainer {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+      .carOption {
+        cursor: pointer;
+        transition: transform 0.2s;
+        padding: 30px;
+        color: antiquewhite;
+      }
+      .carOption:hover {
+        transform: scale(1.1);
+      }
 
-        #superSpeedPicker {
-          display: none;
-          position: fixed;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          padding: 30px;
-          justify-content: center;
-          align-items: center;
-          background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
-          color: antiquewhite;
-        }
-        #timeInput {
-            font-size: 18px;
-            width: 100%; /* Make the textarea fill the parent container */
-            box-sizing: border-box; /* Include padding and border in the element's total width and height */
-            resize: none; /* Disable textarea resizing */
-            /* Add any additional styles you want */
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+      #superSpeedPicker {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        width: 500px; 
+        height: 300px; 
+        text-align: center;
+        color: antiquewhite;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background-color: rgba(0, 0, 0, 0.8);
+        overflow: hidden;
+      }
+      /* Set background image */
+      #superSpeedPicker::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('./scenes/t01g03/textures/powerUp.jpg') center center/cover;
+        opacity: 0.3;
+        border-radius: 10px;
+        z-index: -1;
+      }
+      #superSpeedTitle {
+        font-family: sans-serif;
+        font-size: 24px;
+        margin-bottom: 15px;
+      }
+      #timeInput {
+        font-size: 18px;
+        width: calc(100% - 20px); /* Adjust width to allow for padding */
+        box-sizing: border-box;
+        resize: none;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      #goBTN {
+          background-color: #4CAF50;
+          color: white;
+          font-size: 16px;
+          padding: 10px 15px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+      }
+      #goBTN:hover {
+          background-color: #45a049;
+      }
 
-        #ghostPowerAlert {
-          display: none;
-          position: fixed;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          padding: 30px;
-          justify-content: center;
-          align-items: center;
-          background-color: rgba(171, 51, 133, 0.2);
-          color: antiquewhite;
-        }
-        #ghostPowerTitle {
-            font-size: 22px;
-            width: 100%; /* Make the textarea fill the parent container */
-            box-sizing: border-box; /* Include padding and border in the element's total width and height */
-            resize: none; /* Disable textarea resizing */
-            /* Add any additional styles you want */
-            padding: 10px;
-        }
+      #ghostPowerAlert {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        width: 500px;
+        height: 300px; 
+        text-align: center;
+        color: antiquewhite;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background-color: rgba(138, 77, 113, 0.1);
+        overflow: hidden;
+      }
+      /* Set background image */
+      #ghostPowerAlert::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('./scenes/t01g03/textures/ghost.jpg') center center/cover;
+        opacity: 0.1;
+        border-radius: 10px;
+        z-index: -1;
+      }
+
+      #ghostPowerTitle {
+        font-family: sans-serif;
+        font-size: 22px;
+        width: 100%; /* Make the textarea fill the parent container */
+        box-sizing: border-box; /* Include padding and border in the element's total width and height */
+        resize: none; /* Disable textarea resizing */
+        /* Add any additional styles you want */
+        padding: 10px;
+        position: fixed;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
 
     </style>
 
@@ -121,13 +180,33 @@
   </div>
 
   <div id="superSpeedPicker">
-    <h2 id="superSpeedTitle">Enter the life time of super speed</h2>
-    <textarea id="timeInput" rows="1" cols="3"></textarea>
-    <button id="goBTN">GO!</button>
+    <h2 id="superSpeedTitle">Enter the lifetime of super speed:</h2>
+    <h4>(1 to 30)</h4>
+    <input type="number" id="timeInput" min="1" max="30" />
+    <button id="goBTN" onclick="validateInput()">GO!</button>
+    <p id="errorText" style="color: red; display: none;">Please enter a valid number between 1 and 30.</p>
   </div>
 
+  <script>
+    function validateInput() {
+        var inputElement = document.getElementById('timeInput');
+        var errorTextElement = document.getElementById('errorText');
+
+        var enteredValue = parseInt(inputElement.value);
+
+        if (!isNaN(enteredValue) && enteredValue >= 1 && enteredValue <= 30) {
+            // Valid input, proceed with your logic
+            errorTextElement.style.display = 'none';
+            // ... (your code)
+        } else {
+            // Invalid input, show error message
+            errorTextElement.style.display = 'block';
+        }
+    }
+</script>
+
   <div id="ghostPowerAlert">
-    <h2 id="ghostPowerTitle">You now have the power of ghosts for 10 seconds!</h2>
+    <h2 id="ghostPowerTitle">You now have the power of ghosts<br/> for 10 seconds!</h2>
   </div>
 
 
