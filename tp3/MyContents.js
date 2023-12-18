@@ -247,13 +247,13 @@ class MyContents  {
         //console.log('this.show:', this.show);  // Add this line
     
         if (this.show) {         
-            if (this.activePowerUp.type == "speed"){
+            if (this.activePowerUp == "speed"){
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
                 this.handleSpeedInput()
             }
-            else if (this.activePowerUp.type == "ghost"){
+            else if (this.activePowerUp == "ghost"){
                 this.ghostPowerAlert.style.display = 'block';
                 this.powerUpTime = 10; // pre defined 10 seconds for now
 
@@ -909,7 +909,7 @@ class MyContents  {
             }
             else {
                 this.isAnyPowerUpActive = false;
-                this.activePowerUp.type == null;
+                this.activePowerUp = null;
                 this.timeDisplayElement.textContent = "";
 
             }
