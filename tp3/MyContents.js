@@ -103,6 +103,9 @@ class MyContents  {
         this.powerUpTime = null;
         this.isAnyPowerUpActive = false;
 
+        // Call the function to create the car picker
+        this.createCarPicker();
+
     }
 
     /**
@@ -141,6 +144,44 @@ class MyContents  {
         //console.log(this.powerUps_elements);
 
         this.animatePath();
+
+    }
+
+    createCarPicker() {
+        this.cars = [
+            { name: 'Car 1', image: './scenes/t01g03/textures/ghost.jpg' },
+            { name: 'Car 2', image: './scenes/t01g03/textures/powerUp.jpg' },
+            { name: 'Car 3', image: './scenes/t01g03/textures/speed.png' },
+            // Add more cars as needed
+        ];
+
+        const carPicker = document.getElementById('carOptionsContainer');
+
+        this.cars.forEach((car, index) => {
+            const carOption = document.createElement('div');
+            carOption.className = 'carOption';
+            carOption.innerHTML = `
+                <img src="${car.image}" alt="${car.name}" width="100">
+                <p>${car.name}</p>
+            `;
+            
+            // Add a click event listener to handle car selection
+            carOption.addEventListener('click', () => this.selectCar(index));
+    
+            carPicker.appendChild(carOption);
+        });
+    }
+
+    selectCar(index) {
+        const selectedCar = this.cars[index];
+        console.log(`You selected ${selectedCar.name}!`);
+
+
+        // Hide the car picker after a car is selected
+        const carPicker = document.getElementById('carPicker');
+        carPicker.style.display = 'none';
+
+        this.animationPaused = false;
 
     }
 

@@ -34,6 +34,41 @@
             padding: 10px;
             font-family: "Helvetica";
         }
+        #carPicker {
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          padding: 30px;
+          display: flex;
+          flex-direction: column; /* Stack items vertically */
+          justify-content: center;
+          align-items: center;
+          background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
+          color: antiquewhite;
+        }
+
+        .carPickerTitle {
+            margin-bottom: 20px; /* Add some spacing between title and options */
+        }
+
+        #carOptionsContainer {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .carOption {
+            cursor: pointer;
+            transition: transform 0.2s;
+            padding: 30px;
+            color: antiquewhite;
+        }
+
+        .carOption:hover {
+            transform: scale(1.1);
+        }
+
     </style>
 
     <link rel="shortcut icon" href="image/favicon/3d.png" />
@@ -53,13 +88,19 @@
 </head>
 
 <body>
-    <div id="canvas"></div>
-    <div id="camera"></div>
-    <script type="module" src="main.js"></script>
-    <div id="overlay">
-      <textarea id="userInput" rows="1" cols="3"></textarea>
+  <div id="canvas"></div>
+  <div id="camera"></div>
+  <script type="module" src="main.js"></script>
+  <div id="overlay">
+    <textarea id="userInput" rows="1" cols="3"></textarea>
   </div>
   <div id="timeDisplay"></div>
+  <div id="carPicker">
+    <h2 class="carPickerTitle">Choose a Car to play against</h2>
+    <div id="carOptionsContainer">
+        <!-- Car options go here -->
+    </div>
+  </div>
 </body>
 
 </html>
