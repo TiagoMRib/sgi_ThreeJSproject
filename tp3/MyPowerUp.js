@@ -135,4 +135,60 @@ class MyPowerUp {
     
     
 }
-export { MyPowerUp };
+
+class MyPowerUpObject {
+
+    /**
+   constructs the object
+   @param {MyApp} app The application object
+*/ 
+   constructor(app) {
+    this.app = app;
+    this.mesh = null;
+    this.collisionBox = null;
+
+    this.init();
+}
+
+/**
+ * initializes the contents
+ */
+init() {
+    
+    
+
+}
+
+
+buildPowerUp(element){
+
+
+    let position = element.position;
+
+
+    const powerupGeometry = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+    const powerupMaterial = new THREE.MeshPhongMaterial({ color: 0xFF0000 });
+    const powerupMesh = new THREE.Mesh(powerupGeometry, powerupMaterial);
+    powerupMesh.position.set(position.x, position.y, position.z);
+
+    /*
+    obstacleMesh.geometry.computeBoundingBox();
+    this.collisionBox = new THREE.Box3();
+    this.collisionBox.copy( obstacleMesh.geometry.boundingBox ).applyMatrix4( obstacleMesh.matrix );
+
+    */
+
+    // Manually compute bounding box
+    const box = new THREE.Box3().setFromObject(powerupMesh);
+
+    this.collisionBox = box;
+
+    console.log("PowerUp position: ", position)
+    console.log("PowerUp collision box: ", this.collisionBox)
+    
+    this.mesh = powerupMesh;
+    return powerupMesh;
+}
+}
+
+export { MyPowerUp, MyPowerUpObject };

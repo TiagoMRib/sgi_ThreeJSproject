@@ -591,7 +591,7 @@ class MyContents  {
             rotationAction.play();
 
             const update = () => {
-                this.delta  = this.clock.getDelta();
+                this.delta  = this.clock.getDelta();this.vehicle
             
                 // Update the mixer with the time delta
                 //this.mixer.update(this.delta);
@@ -1162,8 +1162,8 @@ class MyContents  {
             
             this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
 
-            //let new_car = this.vehicle.mesh.clone();
-            //this.app.scene.add(new_car);
+            let new_car = this.vehicle.mesh.clone();
+            this.app.scene.add(new_car);
 
         }
 
