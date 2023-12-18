@@ -95,9 +95,16 @@ class MyContents  {
         this.counter = 0;
         this.activePowerUp = null
 
-        this.userInputTextArea = document.getElementById('userInput');
+        this.userInputTextArea = document.getElementById('timeInput');
         this.overlay = document.getElementById('overlay');
         this.timeDisplayElement = document.getElementById('timeDisplay');
+
+        this.superSpeedPicker = document.getElementById('superSpeedPicker');
+        this.goBTN = document.getElementById('goBTN');
+        this.goBTN.addEventListener('click', () => this.pressButton());
+
+
+
 
         this.validSpeedInput = false;
         this.powerUpTime = null;
@@ -184,10 +191,24 @@ class MyContents  {
         this.animationPaused = false;
 
     }
+    pressButton() {
+
+        if (this.validSpeedInput) {
+            this.superSpeedPicker.style.display = 'none';
+            this.animationPaused = false;
+            this.show = false;
+            this.userInputTextArea.value = "";
+
+        }
+
+    }
+
 
     handleSpeedInput() {
 
-        this.overlay.style.display = 'block';
+        //this.overlay.style.display = 'block';
+        this.superSpeedPicker.style.display = 'block';
+
 
         // Get user input from the text area
         const userInput = this.userInputTextArea.value;
@@ -217,7 +238,7 @@ class MyContents  {
     
         if (this.show) {         
             if (this.activePowerUp.type == "speed"){
-                this.app.scene.add(this.speedPowerUpGroup);   // plane is not in any layer
+                //this.app.scene.add(this.speedPowerUpGroup);   // plane is not in any layer
                 this.handleSpeedInput()
             }
             else if (this.activePowerUp.type == "ghost"){
@@ -225,8 +246,9 @@ class MyContents  {
             }
         }
         else {
-            this.overlay.style.display = 'none';
-            this.app.scene.remove(this.speedPowerUpGroup);
+            this.superSpeedPicker.style.display = 'none';
+        
+            //this.app.scene.remove(this.speedPowerUpGroup);
             this.app.scene.remove(this.ghostPowerUpGroup);
         }
         
@@ -1068,7 +1090,7 @@ class MyContents  {
                     // Stop the animation
                     this.mixerPause = true;
                     this.animationPaused = true;
-                    this.focusCameraOnObject(this.speedPowerUpGroup);
+                    //this.focusCameraOnObject(this.speedPowerUpGroup);
                     
                     this.show = true;
                 }

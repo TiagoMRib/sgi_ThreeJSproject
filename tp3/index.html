@@ -69,6 +69,30 @@
             transform: scale(1.1);
         }
 
+        #superSpeedPicker {
+          display: 'none';
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          padding: 30px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
+          color: antiquewhite;
+        }
+        #timeInput {
+            font-size: 18px;
+            width: 100%; /* Make the textarea fill the parent container */
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            resize: none; /* Disable textarea resizing */
+            /* Add any additional styles you want */
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
     </style>
 
     <link rel="shortcut icon" href="image/favicon/3d.png" />
@@ -91,10 +115,20 @@
   <div id="canvas"></div>
   <div id="camera"></div>
   <script type="module" src="main.js"></script>
+
   <div id="overlay">
     <textarea id="userInput" rows="1" cols="3"></textarea>
   </div>
+
+  <div id="superSpeedPicker">
+    <h2 class="superSpeedTitle">Enter the life time of super speed</h2>
+    <textarea id="timeInput" rows="1" cols="3"></textarea>
+    <button id="goBTN">GO!</button>
+  </div>
+
+
   <div id="timeDisplay"></div>
+
   <div id="carPicker">
     <h2 class="carPickerTitle">Choose a Car to play against</h2>
     <div id="carOptionsContainer">
