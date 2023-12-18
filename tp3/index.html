@@ -3,6 +3,38 @@
 <head>
     <meta charset="UTF-8" />
     <title>SGI Hello world TP1</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        #overlay {
+            position: absolute;
+            top: 55%;
+            left: 45%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: none;
+        }
+        #userInput {
+            font-size: 18px;
+            width: 100%; /* Make the textarea fill the parent container */
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            resize: none; /* Disable textarea resizing */
+            /* Add any additional styles you want */
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #timeDisplay {
+            position: absolute;
+            top: 50px;
+            left: 15px;
+            color: whitesmoke;
+            font-size: 18px;
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            /* Add any additional styles you want */
+            padding: 10px;
+            font-family: "Helvetica";
+        }
+    </style>
 
     <link rel="shortcut icon" href="image/favicon/3d.png" />
     <link rel="stylesheet" href="styles.css">
@@ -17,12 +49,17 @@
     }
   </script>
 
+
 </head>
 
 <body>
     <div id="canvas"></div>
     <div id="camera"></div>
     <script type="module" src="main.js"></script>
+    <div id="overlay">
+      <textarea id="userInput" rows="1" cols="3"></textarea>
+  </div>
+  <div id="timeDisplay"></div>
 </body>
 
 </html>
