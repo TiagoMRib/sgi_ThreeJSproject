@@ -245,7 +245,7 @@ class MyContents  {
 
         console.log("this.obstacle_objects", this.obstacle_objects)
 
-        this.bvhRoot = buildBVH(this.obstacle_objects, 12);
+        this.bvhRoot = buildBVH(this.obstacle_objects, 60);
 
 
     }
@@ -1136,6 +1136,13 @@ class MyContents  {
         this.counter += 1;
 
         this.delta = this.clock.getDelta();
+        if (this.collisionCooldown > 0) {
+            this.collisionCooldown -= this.delta;
+    
+            // If cooldown is still active, skip collision checking
+            return;
+        }
+
         if (!this.animationPaused) {
             // Update the mixer and check for collisions with obstacles
             this.mixer.update(this.delta);
@@ -1152,8 +1159,11 @@ class MyContents  {
         if (this.vehicle.checkCollision(this.bvhRoot)) {
 
             console.log("CRAAAAAAAAAAAAAASH")
-            let new_car = this.vehicle.mesh.clone();
-            this.app.scene.add(new_car);
+            
+            this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
+
+            //let new_car = this.vehicle.mesh.clone();
+            //this.app.scene.add(new_car);
 
         }
 
