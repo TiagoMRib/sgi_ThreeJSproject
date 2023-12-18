@@ -72,7 +72,10 @@ class BVHNode {
           console.log("carBox position: ", carBox.min, carBox.max)
           // Collision detected
           console.log('COLLISION DETECTED')
-          return true;
+
+          if (powerUp.type)
+            return powerUp.type;
+          
         }
       }
   

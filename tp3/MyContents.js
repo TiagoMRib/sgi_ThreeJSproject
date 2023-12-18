@@ -949,7 +949,9 @@ class MyContents  {
 
         }
 
-        if (this.vehicle.checkCollision(this.bvsRootPowerUps)) {
+        let powerUp = this.vehicle.checkCollision(this.bvsRootPowerUps);
+        console.log("powerUp collision", powerUp)
+        if (powerUp) {
                 
                 console.log("POWER UP")
                 
@@ -957,6 +959,11 @@ class MyContents  {
     
                 //let new_car = this.vehicle.mesh.clone();
                 //this.app.scene.add(new_car);
+
+                this.isAnyPowerUpActive = true;
+                this.activePowerUp = powerUp;
+                this.show = true;
+
     
             }
 
