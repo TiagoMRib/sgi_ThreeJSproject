@@ -4,6 +4,8 @@ import { MyFileReader } from './parser/MyFileReader.js';
 import { MyContentBuilder } from './MyContentBuilder.js';
 import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
+import { MyPickerInit } from './MyPickerInit.js';
+
 
 
 
@@ -22,6 +24,7 @@ class MyContents  {
         this.builder = new MyContentBuilder(this.app);
         this.track = new MyTrack(this.app);
         this.gameReader = new MyReader(this.app);
+        this.pickerBuilder = new MyPickerInit(this.app);
 
 
         this.cameras = [];
@@ -57,6 +60,7 @@ class MyContents  {
         this.planeShininess = 30;
         
 
+        
         //picking: read documentation of THREE.Raycaster
 
         this.raycaster = new THREE.Raycaster()
@@ -67,14 +71,7 @@ class MyContents  {
         this.intersectedObj = null
         this.pickingColor = "0xFFA500"
 
-
-        // structure of layers: each layer will contain its objects
-        // this can be used to select objects that are pickeable     
-        this.availableLayers = ['none', 1, 2, 3]
-        this.selectedLayer = this.availableLayers[0]    // change this in interface
-
-        // define the objects ids that are not to be pickeable
-        // NOTICE: not a ThreeJS facility
+        // define the objects ids that can be pickeable
         this.pickableObjIds = ["speedUp", "ghostPower"]
 
         //register events
@@ -85,85 +82,16 @@ class MyContents  {
             this.onPointerMove.bind(this)
         );
 
-
-        // POWER UP MATERIALS
-        let backgroundMaterial = new THREE.MeshBasicMaterial({ color: 0xEFC050 });
-        
-        
-        const speedTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
-        let speedTitleMaterial = new THREE.MeshBasicMaterial({ map: speedTitleTex, transparent: true });
-
-        //const ghostTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
-        //let ghostTitleMaterial = new THREE.MeshBasicMaterial({ map: ghostTitleTex, transparent: true });
-
-        const speedUpTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speed.png");
-        let speedUpMaterial = new THREE.MeshBasicMaterial({ map: speedUpTex });
-
-        const ghostPowerTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/ghost.jpg");
-        let ghostPowerMaterial = new THREE.MeshBasicMaterial({ map: ghostPowerTex });
-
-        const speedLabelTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/textAreaLabel.png");
-        let speedLabelMaterial = new THREE.MeshBasicMaterial({ map: speedLabelTex, transparent: true });
-
-        const speedTimeRangeTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/timeRange.png");
-        let speedTimeRangeMaterial = new THREE.MeshBasicMaterial({ map: speedTimeRangeTex, transparent: true });
+        // initialize pickers
+        let pickers = this.pickerBuilder.createPickerGroups()
+        this.speedPowerUpGroup = pickers.superSpeed;
+        this.ghostPowerUpGroup = pickers.ghostPower;
 
 
-        // MESHES
-        let background = new THREE.PlaneGeometry(8, 5);
-        this.background1Mesh = new THREE.Mesh(background, backgroundMaterial);
-        this.background1Mesh.name = "mySpeedPowerUpBackground"
-        this.background1Mesh.position.z = 45;
-        this.background2Mesh = new THREE.Mesh(background, backgroundMaterial);
-        this.background2Mesh.position.z = 45;
-
-        let title = new THREE.PlaneGeometry(7, 3);
-        this.title1Mesh = new THREE.Mesh(title, speedTitleMaterial);
-        this.title1Mesh.position.y = 1.2;
-        this.title1Mesh.position.z = 45.1;
-
-        let plane1 = new THREE.PlaneGeometry(1.6, 1.6);
-        this.plane1Mesh = new THREE.Mesh(plane1, speedUpMaterial);
-        this.plane1Mesh.name = "speedUp";
-        this.plane1Mesh.position.x = 1.3;
-        this.plane1Mesh.position.y = -0.9;
-        this.plane1Mesh.position.z = 45.1;
-
-        let plane2 = new THREE.PlaneGeometry(2.3, 2.3);
-        this.plane2Mesh = new THREE.Mesh(plane2, ghostPowerMaterial);
-        this.plane2Mesh.name = "ghostPower";
-        this.plane2Mesh.position.y = -0.7;
-        this.plane2Mesh.position.z = 45.1;
-
-        let timeLable = new THREE.PlaneGeometry(1, 0.4);
-        this.timeLabelMesh = new THREE.Mesh(timeLable, speedLabelMaterial);
-        this.timeLabelMesh.position.x = -1.8;
-        this.timeLabelMesh.position.y = -0.35;
-        this.timeLabelMesh.position.z = 45.1;
-
-        let timeRange = new THREE.PlaneGeometry(1.3, 0.4);
-        this.timeRangeMesh = new THREE.Mesh(timeRange, speedTimeRangeMaterial);
-        this.timeRangeMesh.position.y = 0.7;
-        this.timeRangeMesh.position.z = 45.1;
-
-
-        // GROUPS
-        this.speedPowerUpGroup = new THREE.Group();
-        this.speedPowerUpGroup.add(this.background1Mesh);
-        this.speedPowerUpGroup.add(this.title1Mesh);
-        this.speedPowerUpGroup.add(this.plane1Mesh);
-        this.speedPowerUpGroup.add(this.timeLabelMesh);
-        this.speedPowerUpGroup.add(this.timeRangeMesh);
-
-        this.ghostPowerUpGroup = new THREE.Group();
-        this.ghostPowerUpGroup.add(this.background2Mesh);
-        this.ghostPowerUpGroup.add(this.title2Mesh);
-        this.ghostPowerUpGroup.add(this.plane2Mesh);
-
-
+    
         // initialize vars
         this.show = false;
-        this.animationPaused = false;
+        this.animationPaused = true; // start with animation paused
         this.counter = 0;
         this.activePowerUp = null
 
@@ -209,15 +137,10 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
-        console.log("--> this.powerUps_elements");
-        console.log(this.powerUps_elements);
+        //console.log("--> this.powerUps_elements");
+        //console.log(this.powerUps_elements);
 
         this.animatePath();
-
-        //build boxes by columnS
-        //this.buildBoxColumn("col_0_", "#ffff00", this.availableLayers[1], 4)
-        //this.buildBoxColumn("col_1_", "#ff0000", this.availableLayers[2], 2)
-        //this.buildBoxColumn("col_2_", "#0000ff", this.availableLayers[3], 0)
 
     }
 
@@ -266,61 +189,6 @@ class MyContents  {
             this.app.scene.remove(this.ghostPowerUpGroup);
         }
         
-    }
-
-
-    /*
-    *
-    * Build a colums full of boxes
-    *
-    */
-    buildBoxColumn(name, color, layer, posz) {
-        for (let i = 0; i < 3; i++) {
-            this.buildBox(name + i, color, layer, i * 2, 2, posz)
-        }
-    }
-
-    /**
-     * builds the box mesh with material assigned
-     */
-    buildBox(name, color, layer, xpos, ypos, zpos) {
-
-        this.boxMeshSize = 1.0;
-        let boxMaterial = new THREE.MeshPhongMaterial({
-            color: color,
-            specular: "#000000",
-            emissive: "#000000",
-            shininess: 90,
-        });
-
-        // Create a Cube Mesh with basic material
-        let box = new THREE.BoxGeometry(
-            this.boxMeshSize,
-            this.boxMeshSize,
-            this.boxMeshSize
-        );
-        this.boxMesh = new THREE.Mesh(box, boxMaterial);
-        this.boxMesh.name = name
-        this.boxMesh.layers.enable(layer)
-        this.boxMesh.position.x = xpos;
-        this.boxMesh.position.y = ypos;
-        this.boxMesh.position.z = zpos;
-
-        this.app.scene.add(this.boxMesh)
-        
-    }
-
-    /*
-    *
-    * Only object from selected layer will be eligible for selection
-    * when 'none' is selected no layer is active, so all objects can be selected
-    */
-    updateSelectedLayer() {
-        this.raycaster.layers.enableAll()
-        if (this.selectedLayer !== 'none') {
-            const selectedIndex = this.availableLayers[parseInt(this.selectedLayer)]
-            this.raycaster.layers.set(selectedIndex)
-        }
     }
 
     /*
@@ -497,7 +365,7 @@ class MyContents  {
         this.mixerPause = false;
 
         this.enableAnimationPosition = true;
-        this.animationMaxDuration = 24; //seconds
+        this.animationMaxDuration = 24; //seconds -> vai depender da rota do carro autonomo escolhido
 
         const calculateAngle = (currentPoint, nextPoint) => {
             //console.log("currentPoint", currentPoint)
