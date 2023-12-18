@@ -5,7 +5,7 @@ import { MyContentBuilder } from './MyContentBuilder.js';
 import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
-
+import { MyPowerUp, MyPowerUpObject } from './MyPowerUp.js';
 import { MyObstacle, MyObstacleObject } from './MyObstacle.js';
 import { MyVehicle } from './MyVehicle.js';
 
@@ -123,8 +123,8 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
-        //console.log("--> this.powerUps_elements");
-        //console.log(this.powerUps_elements);
+        console.log("--> this.powerUps_elements");
+        console.log(this.powerUps_elements);
 
         console.log("--> this.obstacle_elements");
         console.log(this.obstacle_elements);
@@ -148,6 +148,20 @@ class MyContents  {
         console.log("this.obstacle_objects", this.obstacle_objects)
 
         this.bvhRoot = buildBVH(this.obstacle_objects, 60);
+
+        console.log("this.powerup_elements", this.powerUps_elements)
+
+        this.power_up_objects = this.powerUps_elements.powerUpsPoints.map((element) => { 
+            let powerUp = new MyPowerUpObject(this.app);
+            powerUp.buildPowerUp(element);
+            return powerUp;
+        });
+
+        console.log("this.power_up_objects", this.power_up_objects);
+
+        this.bvsRootPowerUps = buildBVH(this.power_up_objects, 60);
+
+
 
     }
 
@@ -930,10 +944,21 @@ class MyContents  {
             
             this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
 
-            let new_car = this.vehicle.mesh.clone();
-            this.app.scene.add(new_car);
+            //let new_car = this.vehicle.mesh.clone();
+            //this.app.scene.add(new_car);
 
         }
+
+        if (this.vehicle.checkCollision(this.bvsRootPowerUps)) {
+                
+                console.log("POWER UP")
+                
+                this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
+    
+                //let new_car = this.vehicle.mesh.clone();
+                //this.app.scene.add(new_car);
+    
+            }
 
         this.buildPicker();
 

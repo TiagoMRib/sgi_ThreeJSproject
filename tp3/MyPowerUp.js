@@ -146,6 +146,7 @@ class MyPowerUpObject {
     this.app = app;
     this.mesh = null;
     this.collisionBox = null;
+    this.type = null
 
     this.init();
 }
@@ -162,11 +163,13 @@ init() {
 
 buildPowerUp(element){
 
-
+    // element = {position: Vector3, type: 'speed', material: MeshStandardMaterial, width: 0.25, geometry: SphereGeometry}
     let position = element.position;
 
+    this.type = element.type;
 
-    const powerupGeometry = new THREE.BoxGeometry(0.35, 0.35, 0.35);
+
+    const powerupGeometry = new THREE.SphereGeometry(element.width, 20);
     const powerupMaterial = new THREE.MeshPhongMaterial({ color: 0xFF0000 });
     const powerupMesh = new THREE.Mesh(powerupGeometry, powerupMaterial);
     powerupMesh.position.set(position.x, position.y, position.z);
@@ -178,10 +181,9 @@ buildPowerUp(element){
 
     */
 
-    // Manually compute bounding box
-    const box = new THREE.Box3().setFromObject(powerupMesh);
+    const sphere = new THREE.Box3().setFromObject(powerupMesh);
 
-    this.collisionBox = box;
+    this.collisionBox = sphere;
 
     console.log("PowerUp position: ", position)
     console.log("PowerUp collision box: ", this.collisionBox)
