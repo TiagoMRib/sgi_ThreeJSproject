@@ -497,7 +497,7 @@ class MyContents  {
         this.mixerPause = false;
 
         this.enableAnimationPosition = true;
-        this.animationMaxDuration = 31; //seconds
+        this.animationMaxDuration = 24; //seconds
 
         const calculateAngle = (currentPoint, nextPoint) => {
             //console.log("currentPoint", currentPoint)
