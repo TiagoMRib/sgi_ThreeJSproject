@@ -29,7 +29,6 @@
     <!-- bloco de texturas. Este bloco tem de existir mas pode estar vazio, se nao forem usadas texturas --> 
     <textures>        
 		<texture id="start_trackTex" filepath="scenes/t01g03/textures/start.jpg" />
-
     </textures> 
 
     <materials> 
@@ -65,8 +64,7 @@
 		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
 
-                <noderef id="start_track"/> 
-                <noderef id="world"/> 
+                <!--<noderef id="start_track"/>  -->
                 <!-- uncomment to see where are our route points -->
                 <!--<noderef id="route_points"/> -->  
 
@@ -94,9 +92,6 @@
 
         <node id="start_track">
 			<transforms>
-				<translate value3="2.2 0.1 13" />
-				<scale value3="0.03 0.215 1" />
-				<rotate value3="-90 0 90" />
             </transforms> 
 
 			<materialref id="start_trackApp" />

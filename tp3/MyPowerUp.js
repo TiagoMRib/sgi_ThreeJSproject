@@ -95,8 +95,8 @@ class MyPowerUp {
         }
         
         
-        // hard coded to test picking and camera
-        const pos1 = new THREE.Vector3(-0.07706450266800902, 0.3, 1.5558824833001954);
+        // hard coded to test collisions
+        const pos1 = new THREE.Vector3(8, 0.3, -7);
         const powerUp1 = {
             position: pos1,
             type: "speed",
@@ -110,7 +110,7 @@ class MyPowerUp {
             width: 0.25,
             geometry: new THREE.SphereGeometry(0.25, 20)
         };
-        const pos2 = new THREE.Vector3(-2.504442328170677, 0.3, 0.21025645262903625);
+        const pos2 = new THREE.Vector3(5, 0.3, -10);
         const powerUp2 = {
             position: pos2,
             type: "ghost",

@@ -11,6 +11,7 @@ import { MyVehicle } from './MyVehicle.js';
 
 
 
+
 /**
  *  This class contains the contents of out application
  */
@@ -65,123 +66,28 @@ class MyContents  {
         this.planeShininess = 30;
         
 
-        //picking: read documentation of THREE.Raycaster
-
-        this.raycaster = new THREE.Raycaster()
-        this.raycaster.near = 1
-        this.raycaster.far = 20
-
-        this.pointer = new THREE.Vector2()
-        this.intersectedObj = null
-        this.pickingColor = "0xFFA500"
-
-
-        // structure of layers: each layer will contain its objects
-        // this can be used to select objects that are pickeable     
-        this.availableLayers = ['none', 1, 2, 3]
-        this.selectedLayer = this.availableLayers[0]    // change this in interface
-
-        // define the objects ids that are not to be pickeable
-        // NOTICE: not a ThreeJS facility
-        this.pickableObjIds = ["speedUp", "ghostPower"]
-
-        //register events
-        document.addEventListener(
-            //"pointermove",
-            //"mousemove",
-            "pointerdown",
-            this.onPointerMove.bind(this)
-        );
-
-
-        // POWER UP MATERIALS
-        let backgroundMaterial = new THREE.MeshBasicMaterial({ color: 0xEFC050 });
-        
-        
-        const speedTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
-        let speedTitleMaterial = new THREE.MeshBasicMaterial({ map: speedTitleTex, transparent: true });
-
-        //const ghostTitleTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speedTitle.png");
-        //let ghostTitleMaterial = new THREE.MeshBasicMaterial({ map: ghostTitleTex, transparent: true });
-
-        const speedUpTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/speed.png");
-        let speedUpMaterial = new THREE.MeshBasicMaterial({ map: speedUpTex });
-
-        const ghostPowerTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/ghost.jpg");
-        let ghostPowerMaterial = new THREE.MeshBasicMaterial({ map: ghostPowerTex });
-
-        const speedLabelTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/textAreaLabel.png");
-        let speedLabelMaterial = new THREE.MeshBasicMaterial({ map: speedLabelTex, transparent: true });
-
-        const speedTimeRangeTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/timeRange.png");
-        let speedTimeRangeMaterial = new THREE.MeshBasicMaterial({ map: speedTimeRangeTex, transparent: true });
-
-
-        // MESHES
-        let background = new THREE.PlaneGeometry(8, 5);
-        this.background1Mesh = new THREE.Mesh(background, backgroundMaterial);
-        this.background1Mesh.name = "mySpeedPowerUpBackground"
-        this.background1Mesh.position.z = 45;
-        this.background2Mesh = new THREE.Mesh(background, backgroundMaterial);
-        this.background2Mesh.position.z = 45;
-
-        let title = new THREE.PlaneGeometry(7, 3);
-        this.title1Mesh = new THREE.Mesh(title, speedTitleMaterial);
-        this.title1Mesh.position.y = 1.2;
-        this.title1Mesh.position.z = 45.1;
-
-        let plane1 = new THREE.PlaneGeometry(1.6, 1.6);
-        this.plane1Mesh = new THREE.Mesh(plane1, speedUpMaterial);
-        this.plane1Mesh.name = "speedUp";
-        this.plane1Mesh.position.x = 1.3;
-        this.plane1Mesh.position.y = -0.9;
-        this.plane1Mesh.position.z = 45.1;
-
-        let plane2 = new THREE.PlaneGeometry(2.3, 2.3);
-        this.plane2Mesh = new THREE.Mesh(plane2, ghostPowerMaterial);
-        this.plane2Mesh.name = "ghostPower";
-        this.plane2Mesh.position.y = -0.7;
-        this.plane2Mesh.position.z = 45.1;
-
-        let timeLable = new THREE.PlaneGeometry(1, 0.4);
-        this.timeLabelMesh = new THREE.Mesh(timeLable, speedLabelMaterial);
-        this.timeLabelMesh.position.x = -1.8;
-        this.timeLabelMesh.position.y = -0.35;
-        this.timeLabelMesh.position.z = 45.1;
-
-        let timeRange = new THREE.PlaneGeometry(1.3, 0.4);
-        this.timeRangeMesh = new THREE.Mesh(timeRange, speedTimeRangeMaterial);
-        this.timeRangeMesh.position.y = 0.7;
-        this.timeRangeMesh.position.z = 45.1;
-
-
-        // GROUPS
-        this.speedPowerUpGroup = new THREE.Group();
-        this.speedPowerUpGroup.add(this.background1Mesh);
-        this.speedPowerUpGroup.add(this.title1Mesh);
-        this.speedPowerUpGroup.add(this.plane1Mesh);
-        this.speedPowerUpGroup.add(this.timeLabelMesh);
-        this.speedPowerUpGroup.add(this.timeRangeMesh);
-
-        this.ghostPowerUpGroup = new THREE.Group();
-        this.ghostPowerUpGroup.add(this.background2Mesh);
-        this.ghostPowerUpGroup.add(this.title2Mesh);
-        this.ghostPowerUpGroup.add(this.plane2Mesh);
-
-
+    
         // initialize vars
         this.show = false;
-        this.animationPaused = false;
+        this.animationPaused = true; // start with animation paused
         this.counter = 0;
         this.activePowerUp = null
 
-        this.userInputTextArea = document.getElementById('userInput');
-        this.overlay = document.getElementById('overlay');
         this.timeDisplayElement = document.getElementById('timeDisplay');
+        this.userInputTextArea = document.getElementById('timeInput');
+
+        this.superSpeedPicker = document.getElementById('superSpeedPicker');
+        this.goBTN = document.getElementById('goBTN');
+        this.goBTN.addEventListener('click', () => this.pressButton());
+        this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
+
 
         this.validSpeedInput = false;
         this.powerUpTime = null;
         this.isAnyPowerUpActive = false;
+
+        // Call the function to create the car picker
+        this.createCarPicker();
 
     }
 
@@ -193,7 +99,7 @@ class MyContents  {
         if (this.axis === null) {
             // create and attach the axis to the scene
             this.axis = new MyAxis(this)
-            this.app.scene.add(this.axis)
+            //this.app.scene.add(this.axis)
         }
 
 
@@ -217,8 +123,8 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
-        console.log("--> this.powerUps_elements");
-        console.log(this.powerUps_elements);
+        //console.log("--> this.powerUps_elements");
+        //console.log(this.powerUps_elements);
 
         console.log("--> this.obstacle_elements");
         console.log(this.obstacle_elements);
@@ -227,10 +133,6 @@ class MyContents  {
 
         this.animatePath();
 
-        //build boxes by columnS
-        //this.buildBoxColumn("col_0_", "#ffff00", this.availableLayers[1], 4)
-        //this.buildBoxColumn("col_1_", "#ff0000", this.availableLayers[2], 2)
-        //this.buildBoxColumn("col_2_", "#0000ff", this.availableLayers[3], 0)
 
         //////////////////// DEBUG COLLISIONS /////////////////////
 
@@ -247,18 +149,68 @@ class MyContents  {
 
         this.bvhRoot = buildBVH(this.obstacle_objects, 60);
 
+    }
 
+
+    createCarPicker() {
+
+        // just an example 4 now
+        this.cars = [
+            { name: 'Car 1', image: './scenes/t01g03/textures/ghost.jpg' },
+            { name: 'Car 2', image: './scenes/t01g03/textures/powerUp.jpg' },
+            { name: 'Car 3', image: './scenes/t01g03/textures/speed.png' },
+            // Add more cars as needed
+        ];
+
+        const carPicker = document.getElementById('carOptionsContainer');
+
+        this.cars.forEach((car, index) => {
+            const carOption = document.createElement('div');
+            carOption.className = 'carOption';
+            carOption.innerHTML = `
+                <img src="${car.image}" alt="${car.name}" width="100">
+                <p>${car.name}</p>`;
+            
+            // Add a click event listener to handle car selection
+            carOption.addEventListener('click', () => this.selectCar(index));
+    
+            carPicker.appendChild(carOption);
+        });
+    }
+
+    selectCar(index) {
+        const selectedCar = this.cars[index];
+        console.log(`You selected ${selectedCar.name}!`);
+
+
+        // Hide the car picker after a car is selected
+        const carPicker = document.getElementById('carPicker');
+        carPicker.style.display = 'none';
+
+        this.animationPaused = false;
+
+    }
+
+    pressButton() {
+
+        if (this.validSpeedInput) {
+            this.superSpeedPicker.style.display = 'none';
+            this.animationPaused = false;
+            this.show = false;
+            this.userInputTextArea.value = "";
+        }
     }
 
     handleSpeedInput() {
 
-        this.overlay.style.display = 'block';
+        this.superSpeedPicker.style.display = 'block';
 
         // Get user input from the text area
         const userInput = this.userInputTextArea.value;
         
         // You can use the user input to control the car or perform other actions in your game
         //console.log('User Input:', userInput);
+        
 
         if (userInput > 0 && userInput <= 30){
             this.validSpeedInput = true;
@@ -276,193 +228,35 @@ class MyContents  {
     * Setup plane
     *
     */
-    buildPlane() {
+    buildPicker() {
 
         //console.log('this.show:', this.show);  // Add this line
     
         if (this.show) {         
             if (this.activePowerUp.type == "speed"){
-                this.app.scene.add(this.speedPowerUpGroup);   // plane is not in any layer
+                // Stop the animation
+                this.mixerPause = true;
+                this.animationPaused = true;
                 this.handleSpeedInput()
             }
             else if (this.activePowerUp.type == "ghost"){
-                this.app.scene.add(this.ghostPowerUpGroup);   // plane is not in any layer
+                this.ghostPowerAlert.style.display = 'block';
+                this.powerUpTime = 10; // pre defined 10 seconds for now
+
+                // Hide the element after 2 seconds
+                setTimeout(() => {
+                    this.ghostPowerAlert.style.display = 'none';
+                }, 2000); // 2000 milliseconds = 2 seconds
+                this.show = false
             }
         }
         else {
-            this.overlay.style.display = 'none';
-            this.app.scene.remove(this.speedPowerUpGroup);
-            this.app.scene.remove(this.ghostPowerUpGroup);
+            this.superSpeedPicker.style.display = 'none';
         }
         
     }
 
-
-    /*
-    *
-    * Build a colums full of boxes
-    *
-    */
-    buildBoxColumn(name, color, layer, posz) {
-        for (let i = 0; i < 3; i++) {
-            this.buildBox(name + i, color, layer, i * 2, 2, posz)
-        }
-    }
-
-    /**
-     * builds the box mesh with material assigned
-     */
-    buildBox(name, color, layer, xpos, ypos, zpos) {
-
-        this.boxMeshSize = 1.0;
-        let boxMaterial = new THREE.MeshPhongMaterial({
-            color: color,
-            specular: "#000000",
-            emissive: "#000000",
-            shininess: 90,
-        });
-
-        // Create a Cube Mesh with basic material
-        let box = new THREE.BoxGeometry(
-            this.boxMeshSize,
-            this.boxMeshSize,
-            this.boxMeshSize
-        );
-        this.boxMesh = new THREE.Mesh(box, boxMaterial);
-        this.boxMesh.name = name
-        this.boxMesh.layers.enable(layer)
-        this.boxMesh.position.x = xpos;
-        this.boxMesh.position.y = ypos;
-        this.boxMesh.position.z = zpos;
-
-        this.app.scene.add(this.boxMesh)
-        
-    }
-
-    /*
-    *
-    * Only object from selected layer will be eligible for selection
-    * when 'none' is selected no layer is active, so all objects can be selected
-    */
-    updateSelectedLayer() {
-        this.raycaster.layers.enableAll()
-        if (this.selectedLayer !== 'none') {
-            const selectedIndex = this.availableLayers[parseInt(this.selectedLayer)]
-            this.raycaster.layers.set(selectedIndex)
-        }
-    }
-
-    /*
-    * Update the color of selected object
-    *
-    */
-    updatePickingColor(value) {
-        this.pickingColor = value.replace('#', '0x');
-    }
-
-    /*
-    * Change the color of the first intersected object
-    *
-    */
-    changeColorOfFirstPickedObj(obj) {
-        if (this.lastPickedObj != obj) {
-            if (this.lastPickedObj)
-                this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
-            this.lastPickedObj = obj;
-            this.lastPickedObj.currentHex = this.lastPickedObj.material.color.getHex();
-            this.lastPickedObj.material.color.setHex(this.pickingColor);
-        }
-    }
-
-    /*
-     * Restore the original color of the intersected object
-     *
-     */
-    restoreColorOfFirstPickedObj() {
-        if (this.lastPickedObj)
-            this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
-        this.lastPickedObj = null;
-    }
-
-    /*
-    * Helper to visualize the intersected object
-    *
-    */
-    pickingHelper(intersects) {
-        if (intersects.length > 0) {
-            const obj = intersects[0].object
-            if (this.pickableObjIds.includes(obj.name)) {
-                this.changeColorOfFirstPickedObj(obj)
-                if (this.activePowerUp.type == "ghost"){
-                    this.powerUpTime = 5; // pre defined 5 seconds for now
-                }
-            }
-            else {
-                this.restoreColorOfFirstPickedObj()
-                console.log("Object cannot be picked !")
-            }
-                
-        } else {
-            this.restoreColorOfFirstPickedObj()
-        }
-    }
-
-
-    /**
-     * Print to console information about the intersected objects
-     */
-    transverseRaycastProperties(intersects) {
-        for (var i = 0; i < intersects.length; i++) {
-
-            //console.log(intersects[i]);
-
-            /*
-            An intersection has the following properties :
-                - object : intersected object (THREE.Mesh)
-                - distance : distance from camera to intersection (number)
-                - face : intersected face (THREE.Face3)
-                - faceIndex : intersected face index (number)
-                - point : intersection point (THREE.Vector3)
-                - uv : intersection point in the object's UV coordinates (THREE.Vector2)
-            */
-
-            if (intersects[i].object.name == "speedUp" || intersects[i].object.name == "ghostPower") {
-                const pickedObject = intersects[0].object;
-                this.handlePickableObjectClick(pickedObject);
-            }
-        }
-    }
-
-    handlePickableObjectClick(object) {
-        // Implement your logic here - continue the game
-        console.log(object.name)
-        console.log(this.activePowerUp)
-
-
-        // Optionally, you can add a delay and then resume the animation
-        setTimeout(() => {
-            if (this.validSpeedInput == true || this.activePowerUp.type == "ghost") {
-
-                this.userInputTextArea.value = "";
-
-                this.mixerPause = false;
-                this.animationPaused = false;
-        
-                // Reset camera focus to the car
-                this.resetCameraFocus();
-        
-                // Continue with other game logic
-                // ...
-                this.show = false;
-                this.restoreColorOfFirstPickedObj();
-                this.counter = 0;
-            }
-
-        }, 200);
-        
-        
-    }
-
+    /* // not in use for now
     resetCameraFocus(){
 
         const newCameraPosition = new THREE.Vector3(10, 10, 3);
@@ -489,31 +283,7 @@ class MyContents  {
         this.app.getActiveCamera().lookAt(object.position);
 
     }
-    
-    
-
-
-    onPointerMove(event) {
-
-        // calculate pointer position in normalized device coordinates
-        // (-1 to +1) for both components
-
-        //of the screen is the origin
-        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
-        //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
-
-        //2. set the picking ray from the camera position and mouse coordinates
-        this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
-
-        //3. compute intersections
-        var intersects = this.raycaster.intersectObjects(this.app.scene.children);
-
-        this.pickingHelper(intersects)
-
-        this.transverseRaycastProperties(intersects)
-    }
+    */
         
 
     animatePath() {
@@ -526,7 +296,7 @@ class MyContents  {
         this.mixerPause = false;
 
         this.enableAnimationPosition = true;
-        this.animationMaxDuration = 29; //seconds
+        this.animationMaxDuration = 24; //seconds -> vai depender da rota do carro autonomo escolhido
 
         const calculateAngle = (currentPoint, nextPoint) => {
             //console.log("currentPoint", currentPoint)
@@ -678,7 +448,6 @@ class MyContents  {
         console.log("" + new Array(indent * 4).join(' ') + " - " + obj.type + " " + (obj.id !== undefined ? "'" + obj.id + "'" : ""))
     }
 
-    
     buildPrimitive(child, material)
     {
         if (child.subtype == "rectangle")
@@ -825,8 +594,6 @@ class MyContents  {
         return material;
     }
     
-
-
     nodeExplorer(node, fatherMaterial = this.defaultMaterial)
     {
         
@@ -1106,6 +873,7 @@ class MyContents  {
 
     }
     
+
     getCurrentCarPosition() {
         return this.vehicle.mesh.position.clone();
     }
@@ -1167,7 +935,7 @@ class MyContents  {
 
         }
 
-        this.buildPlane();
+        this.buildPicker();
 
         // Continue with the animation logic only if it's not paused
            
@@ -1214,10 +982,6 @@ class MyContents  {
                     this.activePowerUp = powerUp;
                     // Collision detected, handle accordingly
                     //console.log("Collision with powerUp!");
-                    // Stop the animation
-                    this.mixerPause = true;
-                    this.animationPaused = true;
-                    this.focusCameraOnObject(this.speedPowerUpGroup);
                     
                     this.show = true;
                 }
