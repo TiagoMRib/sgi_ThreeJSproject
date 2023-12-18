@@ -23,28 +23,30 @@ class MyTrack  {
           showLine: true,
           closedCurve: true,
           path: [
-            new THREE.Vector3(0, 0, 4),
+            new THREE.Vector3(-8, 0, -6),
     
-            new THREE.Vector3(0, 0, 2),
-            new THREE.Vector3(2, 0, 0),
-            new THREE.Vector3(10, 0, 0),
-            new THREE.Vector3(12, 0, 2),
-            new THREE.Vector3(12, 0, 4),
-            new THREE.Vector3(10, 0, 6),
-            new THREE.Vector3(8, 0, 8),
-            new THREE.Vector3(8, 0, 10),
-            new THREE.Vector3(10, 0, 12),
-            new THREE.Vector3(12, 0, 12),
-            new THREE.Vector3(14, 0, 14),
-            new THREE.Vector3(14, 0, 18),
-            new THREE.Vector3(12, 0, 20),
-            new THREE.Vector3(10, 0, 22),
-            new THREE.Vector3(4, 0, 22),
-            new THREE.Vector3(0, 0, 20),
+            new THREE.Vector3(-8, 0, -8),
+            new THREE.Vector3(-6, 0, -10),
+            new THREE.Vector3(2, 0, -10),
+            new THREE.Vector3(4, 0, -8),
+            new THREE.Vector3(4, 0, -6),
+            new THREE.Vector3(2, 0, -4),
+            new THREE.Vector3(0, 0, -2),
+            new THREE.Vector3(0, 0, 0),
+            new THREE.Vector3(2, 0, 2),
+            new THREE.Vector3(4, 0, 2),
+            new THREE.Vector3(6, 0, 4),
+            new THREE.Vector3(6, 0, 8),
+            new THREE.Vector3(4, 0, 10),
+            new THREE.Vector3(2, 0, 12),
+            new THREE.Vector3(-4, 0, 12),
+            new THREE.Vector3(-8, 0, 10),
     
-            new THREE.Vector3(0, 0, 4)
+            new THREE.Vector3(-8, 0, -6)
         ]      
       };
+
+      
     }
 
     /**
@@ -90,7 +92,9 @@ class MyTrack  {
     }
 
     createCurveObjects(track, materials) {
+
       let catmull = new THREE.CatmullRomCurve3(track.path);
+      console.log(track.path)
 
       let geometry = new THREE.TubeGeometry(
         catmull,
