@@ -112,6 +112,8 @@ class MyVehicle  {
         
         this.mesh = carGroup;
 
+        this.mesh.position.set(8, 0.4, 5);
+
         this.app.scene.add(carGroup);
 
         

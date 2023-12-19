@@ -125,6 +125,9 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
+        console.log("--> this.routePoints");
+        console.log(this.routePoints);
+
         console.log("--> this.powerUps_elements");
         console.log(this.powerUps_elements);
 
@@ -133,37 +136,13 @@ class MyContents  {
 
         this.vehicle.buildCar();
 
-        this.animatePath();
-
+        //this.animatePath();
+        this.animatePlayer();
 
         //////////////////// DEBUG COLLISIONS /////////////////////
 
         this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
 
-        /*
-        console.log("this.obstacle_elements", this.obstacle_elements)
-
-        this.obstacle_objects = this.obstacle_elements.obstaclesPoints.map((element) => { 
-            let obstacle = new MyObstacleObject(this.app);
-            obstacle.buildObstacle(element);
-            return obstacle;
-        });
-
-        console.log("this.obstacle_objects", this.obstacle_objects)
-
-        this.bvhRoot = buildBVH(this.obstacle_objects, 100);
-
-        console.log("this.powerup_elements", this.powerUps_elements)
-
-        this.power_up_objects = this.powerUps_elements.powerUpsPoints.map((element) => { 
-            let powerUp = new MyPowerUpObject(this.app);
-            powerUp.buildPowerUp(element);
-            return powerUp;
-        });
-
-        console.log("this.power_up_objects", this.power_up_objects);
-
-        this.bvsRootPowerUps = buildBVH(this.power_up_objects, 100); */
 
         // Combine obstacle and power-up arrays
         const allObjectsArray = [
@@ -426,6 +405,103 @@ class MyContents  {
 
             update();
         }
+
+    }
+
+    animatePlayer(){
+
+        console.log("LETS ANIMATE THE PLAYER") // THIS IS PRINTED
+
+        this.clock = new THREE.Clock();
+
+        this.mixerTime = 0
+        this.mixerPause = false;
+
+        this.enableAnimationPosition = true;
+
+        const calculateAngle = (currentPoint, nextPoint) => {
+            //console.log("currentPoint", currentPoint)
+            //console.log("nextPoint", nextPoint)
+            const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
+            const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
+            return angle;
+        };
+
+
+        this.mixer = new THREE.AnimationMixer(this.vehicle.mesh);
+
+        // Add event listeners for keydown and keyup events
+        document.addEventListener('keydown', onDocumentKeyDown, false);
+        document.addEventListener('keyup', onDocumentKeyUp, false);
+
+        // Define variables to store the state of each key
+        const keys = { KeyW: false, KeyA: false, KeyS: false, KeyD: false };
+
+        // Function to handle keydown events
+        function onDocumentKeyDown(event) {
+            const keyCode = event.code;
+            console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+            if (keys.hasOwnProperty(keyCode)) {
+                console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+                keys[keyCode] = true;
+            }
+        }
+
+        // Function to handle keyup events
+        function onDocumentKeyUp(event) {
+            const keyCode = event.code;
+            if (keys.hasOwnProperty(keyCode)) {
+                keys[keyCode] = false;
+            }
+        }
+
+        // Update function for manual control
+        const updateManualControl = () => {
+
+            console.log("UPDATE MANUAL CONTROL") // THIS IS PRINTED
+            // Adjust the speed based on your requirements
+            const speed = 0.1;
+
+            // Check which keys are pressed and update the vehicle's position accordingly
+            if (keys.KeyW) {
+                this.vehicle.mesh.position.z -= speed;
+            }
+            if (keys.KeyA) {
+                this.vehicle.mesh.position.x -= speed;
+            }
+            if (keys.KeyS) {
+                this.vehicle.mesh.position.z += speed;
+            }
+            if (keys.KeyD) {
+                this.vehicle.mesh.position.x += speed;
+            }
+
+            // Update the collision box based on the updated position
+            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
+            this.vehicle.collisionBox.max.copy(carBoundingBox.max);
+            this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+        };
+
+        
+        const update = () => {
+            this.delta = this.clock.getDelta();
+
+            // Update manual control
+            updateManualControl();
+
+            // Update the mixer and check for collisions with obstacles
+            if (!this.animationPaused) {
+                this.mixer.update(this.delta);
+            }
+
+
+
+            // Request the next animation frame
+            requestAnimationFrame(update);
+        };
+
+        // Start the update loop
+        update();
 
     }
 
