@@ -78,9 +78,9 @@ class MyContents  {
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
         this.userInputTextArea = document.getElementById('timeInput');
-        this.superSpeedPicker = document.getElementById('superSpeedPicker');
         this.goBTN = document.getElementById('goBTN');
         this.goBTN.addEventListener('click', () => this.pressButton());
+        this.superSpeedPicker = document.getElementById('superSpeedPicker');
         this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
         this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
@@ -116,9 +116,9 @@ class MyContents  {
         this.light = new THREE.PointLight(0xffffff, 100, 100);
         this.light.position.set(0, 10, 0);
         this.app.scene.add(this.light);
-        this.light2 = this.light.clone();
-        this.light2.position.set(-10, 10, 20);
-        this.app.scene.add(this.light2);
+        //this.light2 = this.light.clone();
+        //this.light2.position.set(-10, 10, 20);
+        //this.app.scene.add(this.light2);
 
 
 
@@ -262,6 +262,7 @@ class MyContents  {
 
     }
 
+
     /*
     *
     * Setup plane
@@ -279,6 +280,8 @@ class MyContents  {
                 
             }
             else if (this.activePowerUp == "ghostPower"){
+                this.lowSpeedAlert.style.display = 'none';
+                this.darkDriveAlert.style.display = 'none';
                 this.ghostPowerAlert.style.display = 'block';
                 this.total_time = 10; // pre defined 10 seconds for now
 
@@ -289,9 +292,8 @@ class MyContents  {
                 this.show_picker = false;
             }
             else if (this.activeObstacle == "lowSpeed"){
-                console.log("HEREEEE")
                 this.lowSpeedAlert.style.display = 'block';
-                this.total_time = 10; // pre defined 10 seconds for now
+                this.total_time = 5; // pre defined 5 seconds for now
 
                 // Hide the element after 2 seconds
                 setTimeout(() => {
@@ -1003,16 +1005,16 @@ class MyContents  {
         }*/
 
         
-
         let collision = this.vehicle.checkCollision(this.bvhRoot)
-        console.log("COLLISION TYPE: ", collision)
-        if (collision && this.collisionCooldown <= 0) {
+        if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
+            console.log("COLLISION TYPE: ", collision)
+
 
             //this.timeDisplayElement.textContent = `There was collision ${collision}`;
 
             if ((collision == "lowSpeed" || collision == "darkDrive") && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) { // is an obstacle             
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
-                console.log("CRAAAAAAAAAAAAAASH");
+                //console.log("CRAAAAAAAAAAAAAASH");
                 
                 this.isAnyObstacleActive = true;
                 this.activeObstacle = collision;
@@ -1022,9 +1024,12 @@ class MyContents  {
                 //let new_car = this.vehicle.mesh.clone();
                 //this.app.scene.add(new_car);
             }
-            //console.log("Is any power up active? ", this.isAnyPowerUpActive)
-            else if ((collision == "superSpeed" || collision == "ghostPower") && !this.isAnyPowerUpActive && !this.isAnyObstacleActive){ // is a powerUp
-                        
+            // é um powerUp
+            else if ((collision == "superSpeed" && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) ||
+                     (collision == "ghostPower" && !this.isAnyPowerUpActive)){ //ghost power overcomes any obstacle penalty
+
+                this.isAnyObstacleActive = false;
+
                 //console.log("powerUp collision", collision)
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
     
