@@ -69,10 +69,12 @@ class MyContents  {
 
     
         // initialize vars
-        this.show = false;
+        this.show_picker = false;
         this.animationPaused = true; // start with animation paused
         //this.counter = 0;
-        this.activePowerUp = null
+        this.activePowerUp = null;
+        this.activeObstacle = null;
+
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
         this.userInputTextArea = document.getElementById('timeInput');
@@ -80,13 +82,18 @@ class MyContents  {
         this.goBTN = document.getElementById('goBTN');
         this.goBTN.addEventListener('click', () => this.pressButton());
         this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
+        this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
+        this.darkDriveAlert = document.getElementById('darkDriveAlert');
+
 
         this.collisionCooldown = 0;
 
 
         this.validSpeedInput = false;
-        this.powerUpTime = null;
+        this.total_time = null;
         this.isAnyPowerUpActive = false;
+        this.isAnyObstacleActive = false;
+
 
         // Call the function to create the car picker
         this.createCarPicker();
@@ -230,7 +237,7 @@ class MyContents  {
         if (this.validSpeedInput) {
             this.superSpeedPicker.style.display = 'none';
             this.animationPaused = false;
-            this.show = false;
+            this.show_picker = false;
             this.userInputTextArea.value = "";
         }
     }
@@ -245,12 +252,12 @@ class MyContents  {
         
         if (userInput > 0 && userInput <= 30){
             this.validSpeedInput = true;
-            this.powerUpTime = userInput;
+            this.total_time = userInput;
 
         }
         else {
             this.validSpeedInput = false;
-            this.powerUpTime = null;
+            this.total_time = null;
         }
 
     }
@@ -262,24 +269,47 @@ class MyContents  {
     */
     buildPicker() {
     
-        if (this.show) { 
+        if (this.show_picker) { 
             //console.log("SHOWING")        
-            if (this.activePowerUp == "speed"){
+            if (this.activePowerUp == "superSpeed"){
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
                 this.handleSpeedInput();
                 
             }
-            else if (this.activePowerUp == "ghost"){
+            else if (this.activePowerUp == "ghostPower"){
                 this.ghostPowerAlert.style.display = 'block';
-                this.powerUpTime = 10; // pre defined 10 seconds for now
+                this.total_time = 10; // pre defined 10 seconds for now
 
                 // Hide the element after 2 seconds
                 setTimeout(() => {
                     this.ghostPowerAlert.style.display = 'none';
-                }, 2000); // 2000 milliseconds = 2 seconds
-                this.show = false;
+                }, 3000); // 2000 milliseconds = 2 seconds
+                this.show_picker = false;
+            }
+            else if (this.activeObstacle == "lowSpeed"){
+                console.log("HEREEEE")
+                this.lowSpeedAlert.style.display = 'block';
+                this.total_time = 10; // pre defined 10 seconds for now
+
+                // Hide the element after 2 seconds
+                setTimeout(() => {
+                    this.lowSpeedAlert.style.display = 'none';
+                }, 3000); // 2000 milliseconds = 2 seconds
+                this.show_picker = false;
+
+            }
+            else if (this.activeObstacle == "darkDrive"){
+                this.darkDriveAlert.style.display = 'block';
+                this.total_time = 5; // pre defined 5 seconds for now
+
+                // Hide the element after 2 seconds
+                setTimeout(() => {
+                    this.darkDriveAlert.style.display = 'none';
+                }, 3000); // 2000 milliseconds = 2 seconds
+                this.show_picker = false;
+                
             }
         }
         else {
@@ -915,7 +945,7 @@ class MyContents  {
 
     update() {
         //this.counter += 1;
-        //console.log('this.show:', this.show);  // Add this line
+        //console.log('this.show_picker:', this.show_picker);  // Add this line
         //console.log("1 - Power UP", this.activePowerUp)
 
 
@@ -926,18 +956,25 @@ class MyContents  {
         this.lastFrameTime = now;
 
 
-        if (this.isAnyPowerUpActive && !this.show) {
+        if ((this.isAnyPowerUpActive || this.isAnyObstacleActive) && !this.show_picker) {
             //console.log("Power Up active")
-            if (this.powerUpTime > 0){
+            if (this.total_time > 0){
                 // Update the speed time
-                this.powerUpTime -= deltaTimeInSeconds;
+                this.total_time -= deltaTimeInSeconds;
                 // Display the remaining time
-                this.timeDisplayElement.textContent = `Time left: ${Math.max(0, Math.ceil(this.powerUpTime))} seconds`;
+                this.timeDisplayElement.textContent = `Time left: ${Math.max(0, Math.ceil(this.total_time))} seconds`;
             }
             else {
                 console.log("OVER")
-                this.isAnyPowerUpActive = false;
-                this.activePowerUp = null;
+                if (this.isAnyPowerUpActive){
+                    this.isAnyPowerUpActive = false;
+                    this.activePowerUp = null;
+                }
+                else {
+                    this.isAnyObstacleActive = false;
+                    this.activeObstacle = null;
+                }
+                
                 this.timeDisplayElement.textContent = "";
             }
         }
@@ -973,18 +1010,20 @@ class MyContents  {
 
             //this.timeDisplayElement.textContent = `There was collision ${collision}`;
 
-            if (collision == "lowSpeed" || collision == "darkDrive") { // is an obstacle
-                console.log("CRAAAAAAAAAAAAAASH")
-                //this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
-
+            if ((collision == "lowSpeed" || collision == "darkDrive") && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) { // is an obstacle             
+                this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
+                console.log("CRAAAAAAAAAAAAAASH");
+                
+                this.isAnyObstacleActive = true;
+                this.activeObstacle = collision;
+                this.show_picker = true; 
                 //this.timeDisplayElement.textContent = "Crash";
 
                 //let new_car = this.vehicle.mesh.clone();
                 //this.app.scene.add(new_car);
-             }
-
+            }
             //console.log("Is any power up active? ", this.isAnyPowerUpActive)
-            else if (!this.isAnyPowerUpActive){ // is a powerUp
+            else if ((collision == "superSpeed" || collision == "ghostPower") && !this.isAnyPowerUpActive && !this.isAnyObstacleActive){ // is a powerUp
                         
                 //console.log("powerUp collision", collision)
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
@@ -994,7 +1033,7 @@ class MyContents  {
     
                 this.isAnyPowerUpActive = true;
                 this.activePowerUp = collision;
-                this.show = true;                
+                this.show_picker = true;                
             }
         }
         
@@ -1002,6 +1041,7 @@ class MyContents  {
     
     }
     
+    /*
     // not in use anymore
     checkCollisions(carPosition) {
 
@@ -1021,7 +1061,7 @@ class MyContents  {
             if (distance < (carWidth/2 + obstacleWidth)) {
                 // Collision detected, handle accordingly
                 console.log("Collision with obstacle!");
-                //this.show = false;
+                //this.show_picker = false;
             }
      
         }
@@ -1044,12 +1084,12 @@ class MyContents  {
                     // Collision detected, handle accordingly
                     //console.log("Collision with powerUp!");
                     
-                    this.show = true;
+                    this.show_picker = true;
                 }
             }
         }
 
-    }
+    }*/
     
 }
 export { MyContents };

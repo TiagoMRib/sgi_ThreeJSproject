@@ -63,7 +63,7 @@ class MyPowerUp {
             const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
             const speedPowerUp = {
                 position: powerUpPoints[randomIndex].position,
-                type: "speed",
+                type: "superSpeed",
                 material: new THREE.MeshStandardMaterial({
                     color: new THREE.Color(0x0000ff),          // Set the base color to blue
                     metalness: 0.5,               // Set to 1 for a fully metallic appearance
@@ -80,7 +80,7 @@ class MyPowerUp {
             const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
             const ghostPowerUp = {
                 position: powerUpPoints[randomIndex].position,
-                type: "ghost",
+                type: "ghostPower",
                 material: new THREE.MeshStandardMaterial({
                     color: new THREE.Color(0xFFF224),          // Set the base color to blue
                     metalness: 1,               // Set to 1 for a fully metallic appearance
@@ -99,7 +99,7 @@ class MyPowerUp {
         const pos1 = new THREE.Vector3(8, 0.3, -7);
         const powerUp1 = {
             position: pos1,
-            type: "speed",
+            type: "superSpeed",
             material: new THREE.MeshStandardMaterial({
                 color: new THREE.Color(0x0000ff),          // Set the base color to blue
                 metalness: 0.5,               // Set to 1 for a fully metallic appearance
@@ -113,7 +113,7 @@ class MyPowerUp {
         const pos2 = new THREE.Vector3(5, 0.3, -10);
         const powerUp2 = {
             position: pos2,
-            type: "ghost",
+            type: "ghostPower",
             material: new THREE.MeshStandardMaterial({
                 color: new THREE.Color(0xFFF224),          // Set the base color to blue
                 metalness: 1,               // Set to 1 for a fully metallic appearance

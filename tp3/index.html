@@ -138,7 +138,67 @@
         z-index: -1;
       }
 
-      #ghostPowerTitle {
+      #lowSpeedAlert {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        width: 500px;
+        height: 300px; 
+        text-align: center;
+        color: antiquewhite;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background-color: rgba(138, 77, 113, 0.1);
+        overflow: hidden;
+      }
+      /* Set background image */
+      #lowSpeedAlert::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('./scenes/t01g03/textures/signal.jpg') center center/cover;
+        opacity: 0.2;
+        border-radius: 10px;
+        z-index: -1;
+      }
+
+      #darkDriveAlert {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        width: 500px;
+        height: 300px; 
+        text-align: center;
+        color: antiquewhite;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background-color: rgba(138, 77, 113, 0.1);
+        overflow: hidden;
+      }
+      /* Set background image */
+      #darkDriveAlert::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('./scenes/t01g03/textures/energy.jpg') center center/cover;
+        opacity: 0.2;
+        border-radius: 10px;
+        z-index: -1;
+      }
+
+      #title {
         font-family: sans-serif;
         font-size: 22px;
         width: 100%; /* Make the textarea fill the parent container */
@@ -206,7 +266,15 @@
 </script>
 
   <div id="ghostPowerAlert">
-    <h2 id="ghostPowerTitle">You now have the power of ghosts<br/> for 10 seconds!</h2>
+    <h2 id="title">You now have the power of ghosts <br/> for 10 seconds!</h2>
+  </div>
+
+  <div id="lowSpeedAlert">
+    <h2 id="title">Speeding Penalty: for 10 seconds <br/> you cannot exceed the speed limit </h2>
+  </div>
+
+  <div id="darkDriveAlert">
+    <h2 id="title">The lights are off <br/> for 5 seconds!</h2>
   </div>
 
 
