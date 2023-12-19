@@ -70,12 +70,11 @@ class MyContents  {
         // initialize vars
         this.show = false;
         this.animationPaused = true; // start with animation paused
-        this.counter = 0;
+        //this.counter = 0;
         this.activePowerUp = null
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
         this.userInputTextArea = document.getElementById('timeInput');
-
         this.superSpeedPicker = document.getElementById('superSpeedPicker');
         this.goBTN = document.getElementById('goBTN');
         this.goBTN.addEventListener('click', () => this.pressButton());
@@ -207,6 +206,7 @@ class MyContents  {
 
     pressButton() {
 
+        console.log("validSpeed? ", this.validSpeedInput)
         if (this.validSpeedInput) {
             this.superSpeedPicker.style.display = 'none';
             this.animationPaused = false;
@@ -220,12 +220,9 @@ class MyContents  {
         this.superSpeedPicker.style.display = 'block';
 
         // Get user input from the text area
-        const userInput = this.userInputTextArea.value;
+        let userInput = this.userInputTextArea.value;
+        console.log("userInput: ", userInput)
         
-        // You can use the user input to control the car or perform other actions in your game
-        //console.log('User Input:', userInput);
-        
-
         if (userInput > 0 && userInput <= 30){
             this.validSpeedInput = true;
             this.powerUpTime = userInput;
@@ -251,7 +248,7 @@ class MyContents  {
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
-                this.handleSpeedInput()
+                this.handleSpeedInput();
             }
             else if (this.activePowerUp == "ghost"){
                 this.ghostPowerAlert.style.display = 'block';
@@ -894,13 +891,15 @@ class MyContents  {
     
 
     update() {
+        //this.counter += 1;
 
         // Get the time passed since the last frame
         const now = Date.now();
         const deltaTimeInSeconds = (now - this.lastFrameTime) / 1000; // Convert to seconds
         this.lastFrameTime = now;
 
-        if (this.isAnyPowerUpActive) {
+
+        if (this.isAnyPowerUpActive && !this.show) {
             if (this.powerUpTime > 0){
                 // Update the speed time
                 this.powerUpTime -= deltaTimeInSeconds;
@@ -915,15 +914,13 @@ class MyContents  {
             }
         }
 
-        this.counter += 1;
-
         this.delta = this.clock.getDelta();
-        if (this.collisionCooldown > 0) {
+        if (this.collisionCooldown > 0 && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
             this.collisionCooldown -= this.delta;
-    
             // If cooldown is still active, skip collision checking
             return;
         }
+
 
         if (!this.animationPaused) {
             // Update the mixer and check for collisions with obstacles
@@ -931,49 +928,46 @@ class MyContents  {
         }
     
         // Get the current position of the car
-        const carPosition = this.getCurrentCarPosition();
+        //const carPosition = this.getCurrentCarPosition();
     
         // Check for collisions with obstacles
-       /* if (this.counter > 75) {
+        /* if (this.counter > 75) {
             this.checkCollisions(carPosition);
         }*/
 
-        if (this.vehicle.checkCollision(this.bvhRoot)) {
 
-            console.log("CRAAAAAAAAAAAAAASH")
-            
-            this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
+        if (!this.isAnyPowerUpActive){
+            if (this.vehicle.checkCollision(this.bvhRoot)) {
 
-            //let new_car = this.vehicle.mesh.clone();
-            //this.app.scene.add(new_car);
-
-        }
-
-        let powerUp = this.vehicle.checkCollision(this.bvsRootPowerUps);
-        console.log("powerUp collision", powerUp)
-        if (powerUp) {
-                
-                console.log("POWER UP")
-                
+                console.log("CRAAAAAAAAAAAAAASH")
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
     
                 //let new_car = this.vehicle.mesh.clone();
                 //this.app.scene.add(new_car);
-
+            }
+    
+            let powerUp = this.vehicle.checkCollision(this.bvsRootPowerUps);
+            if (powerUp) {
+                    
+                console.log("powerUp collision", powerUp)
+                this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
+    
+                //let new_car = this.vehicle.mesh.clone();
+                //this.app.scene.add(new_car);
+    
                 this.isAnyPowerUpActive = true;
                 this.activePowerUp = powerUp;
                 this.show = true;
-
     
             }
+        }
+        
 
-        this.buildPicker();
-
-        // Continue with the animation logic only if it's not paused
-           
+        this.buildPicker();           
     
     }
     
+    // not in use anymore
     checkCollisions(carPosition) {
 
         const carWidth = this.gameReader.car_elements.width;
