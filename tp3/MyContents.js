@@ -183,10 +183,6 @@ class MyContents  {
 
         this.bvhRoot = buildBVH(allObjectsArray, 60);
 
-        
-
-
-
     }
 
 
@@ -231,7 +227,6 @@ class MyContents  {
 
     pressButton() {
 
-        console.log("validSpeed? ", this.validSpeedInput)
         if (this.validSpeedInput) {
             this.superSpeedPicker.style.display = 'none';
             this.animationPaused = false;
@@ -266,12 +261,9 @@ class MyContents  {
     *
     */
     buildPicker() {
-
-        console.log('this.show:', this.show);  // Add this line
-
     
         if (this.show) { 
-            console.log("SHOWING")        
+            //console.log("SHOWING")        
             if (this.activePowerUp == "speed"){
                 // Stop the animation
                 this.mixerPause = true;
@@ -287,12 +279,12 @@ class MyContents  {
                 setTimeout(() => {
                     this.ghostPowerAlert.style.display = 'none';
                 }, 2000); // 2000 milliseconds = 2 seconds
-                this.show = false
+                this.show = false;
             }
         }
         else {
 
-            console.log("NOT SHOWING")
+            //console.log("NOT SHOWING")
             this.superSpeedPicker.style.display = 'none';
         }
         
@@ -923,6 +915,10 @@ class MyContents  {
 
     update() {
         //this.counter += 1;
+        //console.log('this.show:', this.show);  // Add this line
+        console.log("1 - Power UP", this.activePowerUp)
+
+
 
         // Get the time passed since the last frame
         const now = Date.now();
@@ -952,7 +948,7 @@ class MyContents  {
         if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
             this.collisionCooldown -= this.delta;
             
-            console.log("collisionCooldown: ", this.collisionCooldown)
+            //console.log("collisionCooldown: ", this.collisionCooldown)
             // If cooldown is still active, skip collision checking
             //return;
         }
@@ -977,23 +973,22 @@ class MyContents  {
         console.log("COLLISION TYPE: ", collision)
         if (collision && this.collisionCooldown <= 0) {
 
-            this.timeDisplayElement.textContent = `There was collision ${collision}`;
+            //this.timeDisplayElement.textContent = `There was collision ${collision}`;
 
             if (collision == true) {
                 console.log("CRAAAAAAAAAAAAAASH")
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
 
-                this.timeDisplayElement.textContent = "Crash";
+                //this.timeDisplayElement.textContent = "Crash";
 
                 //let new_car = this.vehicle.mesh.clone();
                 //this.app.scene.add(new_car);
              }
 
-             console.log("Is any power up active? ", this.isAnyPowerUpActive)
-             console.log("Power UP", this.activePowerUp)
-            if (!this.isAnyPowerUpActive){
+            //console.log("Is any power up active? ", this.isAnyPowerUpActive)
+            else if (!this.isAnyPowerUpActive){
                         
-                console.log("powerUp collision", collision)
+                //console.log("powerUp collision", collision)
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
     
                 //let new_car = this.vehicle.mesh.clone();
@@ -1001,9 +996,7 @@ class MyContents  {
     
                 this.isAnyPowerUpActive = true;
                 this.activePowerUp = collision;
-                this.show = true;
-        
-                
+                this.show = true;                
             }
         }
         
