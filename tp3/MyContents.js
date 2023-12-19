@@ -28,6 +28,7 @@ class MyContents  {
         this.track = new MyTrack(this.app);
         this.gameReader = new MyReader(this.app);
         this.bhvRoot = null;
+        this.bvsRootPowerUps = null;
 
 
         this.cameras = [];
@@ -79,6 +80,8 @@ class MyContents  {
         this.goBTN = document.getElementById('goBTN');
         this.goBTN.addEventListener('click', () => this.pressButton());
         this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
+
+        this.collisionCooldown = 0;
 
 
         this.validSpeedInput = false;
@@ -135,7 +138,9 @@ class MyContents  {
 
         //////////////////// DEBUG COLLISIONS /////////////////////
 
-        
+        this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
+
+        /*
         console.log("this.obstacle_elements", this.obstacle_elements)
 
         this.obstacle_objects = this.obstacle_elements.obstaclesPoints.map((element) => { 
@@ -146,7 +151,7 @@ class MyContents  {
 
         console.log("this.obstacle_objects", this.obstacle_objects)
 
-        this.bvhRoot = buildBVH(this.obstacle_objects, 60);
+        this.bvhRoot = buildBVH(this.obstacle_objects, 100);
 
         console.log("this.powerup_elements", this.powerUps_elements)
 
@@ -158,7 +163,27 @@ class MyContents  {
 
         console.log("this.power_up_objects", this.power_up_objects);
 
-        this.bvsRootPowerUps = buildBVH(this.power_up_objects, 60);
+        this.bvsRootPowerUps = buildBVH(this.power_up_objects, 100); */
+
+        // Combine obstacle and power-up arrays
+        const allObjectsArray = [
+            ...this.obstacle_elements.obstaclesPoints.map(element => {
+                let obstacle = new MyObstacleObject(this.app);
+                obstacle.buildObstacle(element);
+                return obstacle;
+            }),
+            ...this.powerUps_elements.powerUpsPoints.map(element => {
+                let powerUp = new MyPowerUpObject(this.app);
+                powerUp.buildPowerUp(element);
+                return powerUp;
+            })
+        ];
+
+        console.log("Combined Objects Array:", allObjectsArray);
+
+        this.bvhRoot = buildBVH(allObjectsArray, 60);
+
+        
 
 
 
@@ -226,6 +251,7 @@ class MyContents  {
         if (userInput > 0 && userInput <= 30){
             this.validSpeedInput = true;
             this.powerUpTime = userInput;
+
         }
         else {
             this.validSpeedInput = false;
@@ -241,14 +267,17 @@ class MyContents  {
     */
     buildPicker() {
 
-        //console.log('this.show:', this.show);  // Add this line
+        console.log('this.show:', this.show);  // Add this line
+
     
-        if (this.show) {         
+        if (this.show) { 
+            console.log("SHOWING")        
             if (this.activePowerUp == "speed"){
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
                 this.handleSpeedInput();
+                
             }
             else if (this.activePowerUp == "ghost"){
                 this.ghostPowerAlert.style.display = 'block';
@@ -262,6 +291,8 @@ class MyContents  {
             }
         }
         else {
+
+            console.log("NOT SHOWING")
             this.superSpeedPicker.style.display = 'none';
         }
         
@@ -900,6 +931,7 @@ class MyContents  {
 
 
         if (this.isAnyPowerUpActive && !this.show) {
+            console.log("Power Up active")
             if (this.powerUpTime > 0){
                 // Update the speed time
                 this.powerUpTime -= deltaTimeInSeconds;
@@ -907,6 +939,8 @@ class MyContents  {
                 this.timeDisplayElement.textContent = `Time left: ${Math.max(0, Math.ceil(this.powerUpTime))} seconds`;
             }
             else {
+
+                console.log("OVER")
                 this.isAnyPowerUpActive = false;
                 this.activePowerUp = null;
                 this.timeDisplayElement.textContent = "";
@@ -915,10 +949,12 @@ class MyContents  {
         }
 
         this.delta = this.clock.getDelta();
-        if (this.collisionCooldown > 0 && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
+        if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
             this.collisionCooldown -= this.delta;
+            
+            console.log("collisionCooldown: ", this.collisionCooldown)
             // If cooldown is still active, skip collision checking
-            return;
+            //return;
         }
 
 
@@ -935,34 +971,42 @@ class MyContents  {
             this.checkCollisions(carPosition);
         }*/
 
+        
 
-        if (!this.isAnyPowerUpActive){
-            if (this.vehicle.checkCollision(this.bvhRoot)) {
+        let collision = this.vehicle.checkCollision(this.bvhRoot)
+        console.log("COLLISION TYPE: ", collision)
+        if (collision && this.collisionCooldown <= 0) {
 
+            this.timeDisplayElement.textContent = `There was collision ${collision}`;
+
+            if (collision == true) {
                 console.log("CRAAAAAAAAAAAAAASH")
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
-    
+
+                this.timeDisplayElement.textContent = "Crash";
+
                 //let new_car = this.vehicle.mesh.clone();
                 //this.app.scene.add(new_car);
-            }
-    
-            let powerUp = this.vehicle.checkCollision(this.bvsRootPowerUps);
-            if (powerUp) {
-                    
-                console.log("powerUp collision", powerUp)
+             }
+
+             console.log("Is any power up active? ", this.isAnyPowerUpActive)
+             console.log("Power UP", this.activePowerUp)
+            if (!this.isAnyPowerUpActive){
+                        
+                console.log("powerUp collision", collision)
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
     
                 //let new_car = this.vehicle.mesh.clone();
                 //this.app.scene.add(new_car);
     
                 this.isAnyPowerUpActive = true;
-                this.activePowerUp = powerUp;
+                this.activePowerUp = collision;
                 this.show = true;
-    
+        
+                
             }
         }
         
-
         this.buildPicker();           
     
     }

@@ -68,13 +68,17 @@ class BVHNode {
       for (const powerUp of node.powerUps) {
         
         if (carBox.intersectsBox(powerUp.collisionBox)) {
-          //console.log("Power up: ", powerUp.collisionBox)
-          //console.log("carBox position: ", carBox.min, carBox.max)
+          console.log("Power up: ", powerUp.collisionBox)
+          console.log("carBox: ", carBox)
           // Collision detected
           //console.log('COLLISION DETECTED')
 
-          if (powerUp.type)
+          if (powerUp.type){
+            console.log("Power up type: ", powerUp.type)
             return powerUp.type;
+          }
+
+          return true;
           
         }
       }
