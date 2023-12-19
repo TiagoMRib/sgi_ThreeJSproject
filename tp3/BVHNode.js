@@ -75,7 +75,7 @@ class BVHNode {
 
           //console.log("Power up--: ", powerUp)
           if (powerUp.type){
-            console.log("Power up type: ", powerUp.type)
+            //console.log("Power up type: ", powerUp.type)
             return powerUp.type;
           }
 
@@ -83,6 +83,8 @@ class BVHNode {
           
         }
       }
+
+      
   
       // Recursively traverse child nodes.
       if (node.left) {

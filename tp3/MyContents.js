@@ -916,7 +916,7 @@ class MyContents  {
     update() {
         //this.counter += 1;
         //console.log('this.show:', this.show);  // Add this line
-        console.log("1 - Power UP", this.activePowerUp)
+        //console.log("1 - Power UP", this.activePowerUp)
 
 
 
@@ -927,7 +927,7 @@ class MyContents  {
 
 
         if (this.isAnyPowerUpActive && !this.show) {
-            console.log("Power Up active")
+            //console.log("Power Up active")
             if (this.powerUpTime > 0){
                 // Update the speed time
                 this.powerUpTime -= deltaTimeInSeconds;
@@ -935,19 +935,17 @@ class MyContents  {
                 this.timeDisplayElement.textContent = `Time left: ${Math.max(0, Math.ceil(this.powerUpTime))} seconds`;
             }
             else {
-
                 console.log("OVER")
                 this.isAnyPowerUpActive = false;
                 this.activePowerUp = null;
                 this.timeDisplayElement.textContent = "";
-
             }
         }
 
         this.delta = this.clock.getDelta();
         if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
             this.collisionCooldown -= this.delta;
-            
+        
             //console.log("collisionCooldown: ", this.collisionCooldown)
             // If cooldown is still active, skip collision checking
             //return;
@@ -975,9 +973,9 @@ class MyContents  {
 
             //this.timeDisplayElement.textContent = `There was collision ${collision}`;
 
-            if (collision == true) {
+            if (collision == "lowSpeed" || collision == "darkDrive") { // is an obstacle
                 console.log("CRAAAAAAAAAAAAAASH")
-                this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
+                //this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
 
                 //this.timeDisplayElement.textContent = "Crash";
 
@@ -986,7 +984,7 @@ class MyContents  {
              }
 
             //console.log("Is any power up active? ", this.isAnyPowerUpActive)
-            else if (!this.isAnyPowerUpActive){
+            else if (!this.isAnyPowerUpActive){ // is a powerUp
                         
                 //console.log("powerUp collision", collision)
                 this.collisionCooldown = 0.05; // change this value to adjust the cooldown time

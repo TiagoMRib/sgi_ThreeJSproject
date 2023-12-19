@@ -185,10 +185,11 @@ buildPowerUp(element){
 
     this.collisionBox = sphere;
 
-    console.log("PowerUp position: ", position)
-    console.log("PowerUp collision box: ", this.collisionBox)
+    //console.log("PowerUp position: ", position)
+    //console.log("PowerUp collision box: ", this.collisionBox)
     
     this.mesh = powerupMesh;
+    
     return powerupMesh;
 }
 }
