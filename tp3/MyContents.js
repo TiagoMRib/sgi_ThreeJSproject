@@ -118,6 +118,7 @@ class MyContents  {
         this.light = new THREE.PointLight(0xffffff, 100, 100);
         this.light.position.set(0, 10, 0);
         //this.app.scene.add(this.light);
+        
         //this.light2 = this.light.clone();
         //this.light2.position.set(-10, 10, 20);
         //this.app.scene.add(this.light2);
@@ -126,10 +127,16 @@ class MyContents  {
         // Ambient light for base visibility
         const ambientLight = new THREE.AmbientLight(0x404040);
         this.app.scene.add(ambientLight);
+
         // Directional light for additional lighting
         this.directionalLight = new THREE.DirectionalLight(0xffffff, this.lightIntensity);
         this.directionalLight.position.set(1, 1, 1).normalize();
         this.app.scene.add(this.directionalLight);
+
+        // Create a directional light with an initial position
+        this.pointingCarLight = new THREE.PointLight(0x00ff00, 0, 1.5);
+        this.pointingCarLight.position.set(1, 1, 1)
+        this.app.scene.add(this.pointingCarLight);
 
 
 
@@ -314,16 +321,18 @@ class MyContents  {
 
             }
             else if (this.activeObstacle == "darkDrive"){
-                this.darkDriveAlert.style.display = 'block';
+                //this.darkDriveAlert.style.display = 'block';
                 this.total_time = 5; // pre defined 5 seconds for now
 
                 // Update the directional light intensity
-                this.directionalLight.intensity = 0.01;                
+                this.directionalLight.intensity = 0.01;   
+                this.pointingCarLight.intensity = 5;             
 
                 // Hide the element after 2 seconds
                 setTimeout(() => {
                     this.darkDriveAlert.style.display = 'none';
                     this.directionalLight.intensity = 5;
+                    this.pointingCarLight.intensity = 0;  
                 }, 3000); // 2000 milliseconds = 2 seconds
                 this.show_picker = false;
                 
@@ -964,6 +973,9 @@ class MyContents  {
         //this.counter += 1;
         //console.log('this.show_picker:', this.show_picker);  // Add this line
         //console.log("1 - Power UP", this.activePowerUp)
+
+        // Update the directional light position to follow the car
+        this.pointingCarLight.position.copy(this.vehicle.mesh.position);
 
         // Get the time passed since the last frame
         const now = Date.now();

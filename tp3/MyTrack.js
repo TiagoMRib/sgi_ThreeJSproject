@@ -59,28 +59,28 @@ class MyTrack  {
     buildTrack() {
         
       let track = this.track1;
-      // Define a base visibility level (you can adjust this value)
-      const baseVisibility = 0.5;
 
       // Textured material
       const trackTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/track.jpg");
-      let texturedMaterial = new THREE.MeshStandardMaterial({
+      let trackMaterial = new THREE.MeshStandardMaterial({
           map: trackTex,
           roughness: 0.5,
           metalness: 0.5,
       });
-      texturedMaterial.map.repeat.set(6, 3);
-      texturedMaterial.map.wrapS = THREE.RepeatWrapping;
-      texturedMaterial.map.wrapT = THREE.RepeatWrapping;
+      trackMaterial.map.repeat.set(6, 3);
+      trackMaterial.map.wrapS = THREE.RepeatWrapping;
+      trackMaterial.map.wrapT = THREE.RepeatWrapping;
 
       // Adjust the emissive color for additional visibility
-      texturedMaterial.emissive.setHex(0x111111);
+      trackMaterial.emissive.setHex(0x111111);
           
-      this.curve = this.buildCurve(track, texturedMaterial);
+      this.curve = this.buildCurve(track, trackMaterial);
       this.app.scene.add(this.curve); // show track in the scene
 
       const startTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/start.jpg");
-      let startMaterial = new THREE.MeshBasicMaterial({ map: startTex });
+      let startMaterial = new THREE.MeshStandardMaterial({ map: startTex });
+      // Adjust the emissive color for additional visibility
+      startMaterial.emissive.setHex(0x111111);
 
       let plane = new THREE.PlaneGeometry(1, 3);
       let startMesh = new THREE.Mesh(plane, startMaterial)
