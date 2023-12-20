@@ -118,7 +118,7 @@ class MyContents  {
         this.light = new THREE.PointLight(0xffffff, 100, 100);
         this.light.position.set(0, 10, 0);
         //this.app.scene.add(this.light);
-        
+
         //this.light2 = this.light.clone();
         //this.light2.position.set(-10, 10, 20);
         //this.app.scene.add(this.light2);
@@ -321,7 +321,7 @@ class MyContents  {
 
             }
             else if (this.activeObstacle == "darkDrive"){
-                //this.darkDriveAlert.style.display = 'block';
+                this.darkDriveAlert.style.display = 'block';
                 this.total_time = 5; // pre defined 5 seconds for now
 
                 // Update the directional light intensity
@@ -333,7 +333,7 @@ class MyContents  {
                     this.darkDriveAlert.style.display = 'none';
                     this.directionalLight.intensity = 5;
                     this.pointingCarLight.intensity = 0;  
-                }, 3000); // 2000 milliseconds = 2 seconds
+                }, 2000); // 2000 milliseconds = 2 seconds
                 this.show_picker = false;
                 
             }
