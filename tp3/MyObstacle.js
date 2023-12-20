@@ -115,7 +115,7 @@ class MyObstacle  {
             width: 0.25,
             geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
         };
-        const pos2 = new THREE.Vector3(2, 0.3, -10);
+        const pos2 = new THREE.Vector3(8.5, 0.3, -1);
         const obstacle2 = {
             position: pos2,
             type: "darkDrive",

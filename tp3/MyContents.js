@@ -88,6 +88,8 @@ class MyContents  {
 
         this.collisionCooldown = 0;
 
+        this.lightIntensity = 5;
+
 
         this.validSpeedInput = false;
         this.total_time = null;
@@ -115,10 +117,19 @@ class MyContents  {
         // DEBUG LIGHT
         this.light = new THREE.PointLight(0xffffff, 100, 100);
         this.light.position.set(0, 10, 0);
-        this.app.scene.add(this.light);
+        //this.app.scene.add(this.light);
         //this.light2 = this.light.clone();
         //this.light2.position.set(-10, 10, 20);
         //this.app.scene.add(this.light2);
+
+
+        // Ambient light for base visibility
+        const ambientLight = new THREE.AmbientLight(0x404040);
+        this.app.scene.add(ambientLight);
+        // Directional light for additional lighting
+        this.directionalLight = new THREE.DirectionalLight(0xffffff, this.lightIntensity);
+        this.directionalLight.position.set(1, 1, 1).normalize();
+        this.app.scene.add(this.directionalLight);
 
 
 
@@ -306,9 +317,13 @@ class MyContents  {
                 this.darkDriveAlert.style.display = 'block';
                 this.total_time = 5; // pre defined 5 seconds for now
 
+                // Update the directional light intensity
+                this.directionalLight.intensity = 0.01;                
+
                 // Hide the element after 2 seconds
                 setTimeout(() => {
                     this.darkDriveAlert.style.display = 'none';
+                    this.directionalLight.intensity = 5;
                 }, 3000); // 2000 milliseconds = 2 seconds
                 this.show_picker = false;
                 
@@ -949,8 +964,6 @@ class MyContents  {
         //this.counter += 1;
         //console.log('this.show_picker:', this.show_picker);  // Add this line
         //console.log("1 - Power UP", this.activePowerUp)
-
-
 
         // Get the time passed since the last frame
         const now = Date.now();
