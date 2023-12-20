@@ -97,6 +97,8 @@ class MyContents  {
      * initializes the contents
      */
     init() {
+
+        this.lastFrameTime = Date.now();
         // create once 
         if (this.axis === null) {
             // create and attach the axis to the scene
@@ -411,6 +413,7 @@ class MyContents  {
     animatePlayer(){
 
         console.log("LETS ANIMATE THE PLAYER") // THIS IS PRINTED
+        console.log("this.vehicle.mesh", this.vehicle.mesh.position)
 
         this.clock = new THREE.Clock();
 
@@ -459,21 +462,21 @@ class MyContents  {
         const updateManualControl = () => {
 
             console.log("UPDATE MANUAL CONTROL") // THIS IS PRINTED
-            // Adjust the speed based on your requirements
-            const speed = 0.1;
+            console.log("keys", keys) // THIS IS PRINTED
 
             // Check which keys are pressed and update the vehicle's position accordingly
             if (keys.KeyW) {
-                this.vehicle.mesh.position.z -= speed;
+                console.log("Accelarating") 
+                this.vehicle.accelarate(5)
             }
             if (keys.KeyA) {
-                this.vehicle.mesh.position.x -= speed;
+                this.vehicle.turn(1/12)
             }
             if (keys.KeyS) {
-                this.vehicle.mesh.position.z += speed;
+                this.vehicle.accelarate(-5)
             }
             if (keys.KeyD) {
-                this.vehicle.mesh.position.x += speed;
+                this.vehicle.turn(-1/12)
             }
 
             // Update the collision box based on the updated position
@@ -999,6 +1002,8 @@ class MyContents  {
         // Get the time passed since the last frame
         const now = Date.now();
         const deltaTimeInSeconds = (now - this.lastFrameTime) / 1000; // Convert to seconds
+
+        console.log("DeltaTimeInSeconds: ", deltaTimeInSeconds)
         this.lastFrameTime = now;
 
 
@@ -1076,7 +1081,9 @@ class MyContents  {
             }
         }
         
-        this.buildPicker();           
+        this.buildPicker(); 
+        
+        this.vehicle.update(deltaTimeInSeconds);
     
     }
     

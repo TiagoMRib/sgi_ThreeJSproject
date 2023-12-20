@@ -16,6 +16,11 @@ class MyVehicle  {
         this.mesh = null;
         this.collisionBox = null;
 
+        this.angle = 0;
+        this.vel = 0;
+        this.speedFactor = 0.1;
+
+
         this.init();
     }
 
@@ -126,6 +131,59 @@ class MyVehicle  {
 
         return traverseBVH(bvh, this.collisionBox)
     }
+
+    handleMovement(direction){
+
+        if (direction == "w") {
+            // Move the car in the direction it is pointing
+            const forwardDirection = new THREE.Vector3(0, 0, -1);
+            forwardDirection.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.vehicle.mesh.rotation.y);
+            this.mesh.position.addScaledVector(forwardDirection, translationSpeed);
+        }
+        if (direction == "a") {
+            // Rotate the car to the left
+            this.mesh.rotation.y += this.rotationSpeed;
+        }
+        if (direction == "s") {
+            // Move the car backward in the direction it is pointing
+            const backwardDirection = new THREE.Vector3(0, 0, 1);
+            backwardDirection.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.vehicle.mesh.rotation.y);
+            this.mesh.position.addScaledVector(backwardDirection, translationSpeed);
+        }
+        if (direction == "d") {
+            // Rotate the car to the right
+            this.mesh.rotation.y -= this.rotationSpeed;
+        }
+    }
+
+    update(deltaTime) {
+        let xMove = this.vel * deltaTime * 0.01 * Math.sin(this.angle) * (this.speedFactor + 0.1);
+        let zMove = this.vel * deltaTime * 0.01 * Math.cos(this.angle) * (this.speedFactor + 0.1);
+
+        if (isNaN(xMove) || isNaN(zMove)) {
+            console.error("NaN detected in calculations. Check values:", this.vel, deltaTime, this.angle, this.speedFactor);
+        } else {
+            // Update the position based on the car's orientation
+            this.mesh.position.x += xMove;
+            this.mesh.position.z += zMove;
+
+            console.log("Position updated: ", xMove, zMove);
+        }
+
+        if (this.vel > 0) this.vel -= 0.05;
+
+    }
+
+    turn(v){
+        this.angle += v*Math.PI*(this.speedFactor+0.1);
+
+        this.mesh.rotation.y = this.angle;
+      }
+        
+      accelarate(v){
+        this.vel += v;
+      }
+    
 
 
 
