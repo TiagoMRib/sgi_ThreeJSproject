@@ -97,8 +97,6 @@ class MyContents  {
         this.isAnyObstacleActive = false;
 
 
-        // Call the function to create the car picker
-        this.createCarPicker();
 
     }
 
@@ -156,9 +154,12 @@ class MyContents  {
         console.log("--> this.obstacle_elements");
         console.log(this.obstacle_elements);
 
-        this.vehicle.buildCar();
+        //this.vehicle.buildCar2();
+        
+        // Call the function to create the car picker
+        this.createCarPicker();
 
-        this.animatePath();
+        //this.animatePath();
 
 
         //////////////////// DEBUG COLLISIONS /////////////////////
@@ -215,9 +216,9 @@ class MyContents  {
 
         // just an example 4 now
         this.cars = [
-            { name: 'Car 1', image: './scenes/t01g03/textures/ghost.jpg' },
-            { name: 'Car 2', image: './scenes/t01g03/textures/powerUp.jpg' },
-            { name: 'Car 3', image: './scenes/t01g03/textures/speed.png' },
+            { name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
+            { name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
+            { name: 'Car 3', image: './scenes/t01g03/textures/powerUp.jpg' },
             // Add more cars as needed
         ];
 
@@ -241,12 +242,25 @@ class MyContents  {
         const selectedCar = this.cars[index];
         console.log(`You selected ${selectedCar.name}!`);
 
+        switch (selectedCar.name) {
+            case "Ocean Car":
+                this.vehicle.buildCar1();
+                break;
+            case "Military Jeep":
+                this.vehicle.buildCar2();
+                break;
+        
+            default:
+                this.vehicle.buildCar1();
+                break;
+        }
 
         // Hide the car picker after a car is selected
         const carPicker = document.getElementById('carPicker');
         carPicker.style.display = 'none';
 
         this.animationPaused = false;
+        this.animatePath();
 
     }
 
@@ -434,7 +448,7 @@ class MyContents  {
             const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
             const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
             // Create an AnimationMixer
-            console.log("O Car", this.car)
+            //console.log("O Car", this.car)
             console.log("O vehic", this.vehicle.mesh)
             this.mixer = new THREE.AnimationMixer(this.vehicle.mesh);
         
@@ -501,7 +515,7 @@ class MyContents  {
             sphere.scale.set(0.1, 0.1, 0.1)
             sphere.position.set(... this.routePoints[i])
 
-            this.app.scene.add(sphere)
+            //this.app.scene.add(sphere)
         }
 
         const tubeGeometry = new THREE.TubeGeometry(spline, 100, 0.05, 10, false)
@@ -972,17 +986,37 @@ class MyContents  {
     update() {
         //this.counter += 1;
         //console.log('this.show_picker:', this.show_picker);  // Add this line
-        //console.log("1 - Power UP", this.activePowerUp)
+        //console.log(this.vehicle.mesh)
 
-        // Update the directional light position to follow the car
-        this.pointingCarLight.position.copy(this.vehicle.mesh.position);
+        
+
+        if (this.vehicle.mesh != null){
+            // Update the directional light position to follow the car
+            this.pointingCarLight.position.copy(this.vehicle.mesh.position);
+
+            this.delta = this.clock.getDelta();
+            if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
+                this.collisionCooldown -= this.delta;
+
+                //console.log("collisionCooldown: ", this.collisionCooldown)
+                // If cooldown is still active, skip collision checking
+                //return;
+            }
+        }
+        
+
+        if (!this.animationPaused) {
+            // Update the mixer and check for collisions with obstacles
+            this.mixer.update(this.delta);
+        }
+
 
         // Get the time passed since the last frame
         const now = Date.now();
         const deltaTimeInSeconds = (now - this.lastFrameTime) / 1000; // Convert to seconds
         this.lastFrameTime = now;
 
-
+        
         if ((this.isAnyPowerUpActive || this.isAnyObstacleActive) && !this.show_picker) {
             //console.log("Power Up active")
             if (this.total_time > 0){
@@ -1005,21 +1039,6 @@ class MyContents  {
                 this.timeDisplayElement.textContent = "";
             }
         }
-
-        this.delta = this.clock.getDelta();
-        if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
-            this.collisionCooldown -= this.delta;
-        
-            //console.log("collisionCooldown: ", this.collisionCooldown)
-            // If cooldown is still active, skip collision checking
-            //return;
-        }
-
-
-        if (!this.animationPaused) {
-            // Update the mixer and check for collisions with obstacles
-            this.mixer.update(this.delta);
-        }
     
         // Get the current position of the car
         //const carPosition = this.getCurrentCarPosition();
@@ -1029,41 +1048,42 @@ class MyContents  {
             this.checkCollisions(carPosition);
         }*/
 
+        if (this.vehicle.mesh != null){
+            let collision = this.vehicle.checkCollision(this.bvhRoot)
+            if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
+                console.log("COLLISION TYPE: ", collision)
+
+
+                //this.timeDisplayElement.textContent = `There was collision ${collision}`;
+
+                if ((collision == "lowSpeed" || collision == "darkDrive") && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) { // is an obstacle             
+                    this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
+                    //console.log("CRAAAAAAAAAAAAAASH");
+                    
+                    this.isAnyObstacleActive = true;
+                    this.activeObstacle = collision;
+                    this.show_picker = true; 
+                    //this.timeDisplayElement.textContent = "Crash";
+
+                    //let new_car = this.vehicle.mesh.clone();
+                    //this.app.scene.add(new_car);
+                }
+                // é um powerUp
+                else if ((collision == "superSpeed" && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) ||
+                        (collision == "ghostPower" && !this.isAnyPowerUpActive)){ //ghost power overcomes any obstacle penalty
+
+                    this.isAnyObstacleActive = false;
+
+                    //console.log("powerUp collision", collision)
+                    this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
         
-        let collision = this.vehicle.checkCollision(this.bvhRoot)
-        if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
-            console.log("COLLISION TYPE: ", collision)
-
-
-            //this.timeDisplayElement.textContent = `There was collision ${collision}`;
-
-            if ((collision == "lowSpeed" || collision == "darkDrive") && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) { // is an obstacle             
-                this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
-                //console.log("CRAAAAAAAAAAAAAASH");
-                
-                this.isAnyObstacleActive = true;
-                this.activeObstacle = collision;
-                this.show_picker = true; 
-                //this.timeDisplayElement.textContent = "Crash";
-
-                //let new_car = this.vehicle.mesh.clone();
-                //this.app.scene.add(new_car);
-            }
-            // é um powerUp
-            else if ((collision == "superSpeed" && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) ||
-                     (collision == "ghostPower" && !this.isAnyPowerUpActive)){ //ghost power overcomes any obstacle penalty
-
-                this.isAnyObstacleActive = false;
-
-                //console.log("powerUp collision", collision)
-                this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
-    
-                //let new_car = this.vehicle.mesh.clone();
-                //this.app.scene.add(new_car);
-    
-                this.isAnyPowerUpActive = true;
-                this.activePowerUp = collision;
-                this.show_picker = true;                
+                    //let new_car = this.vehicle.mesh.clone();
+                    //this.app.scene.add(new_car);
+        
+                    this.isAnyPowerUpActive = true;
+                    this.activePowerUp = collision;
+                    this.show_picker = true;                
+                }
             }
         }
         
