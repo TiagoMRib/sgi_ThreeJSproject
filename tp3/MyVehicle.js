@@ -23,7 +23,7 @@ class MyVehicle  {
         this.vel = 0;
         this.speedFactor = 0.1;
 
-        this.pivotPoint = null;
+        this.pivotPoint = new THREE.Vector3(0.5, -0.5, 0.5);
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
 
 

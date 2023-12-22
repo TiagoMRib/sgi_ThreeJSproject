@@ -152,8 +152,7 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
-        console.log("--> this.routePoints");
-        console.log(this.routePoints);
+        console.log("--> this.routePoints", this.routePoints);
 
         console.log("--> this.powerUps_elements");
         console.log(this.powerUps_elements);
@@ -490,6 +489,30 @@ class MyContents  {
 
     }
 
+    checkDistance() {
+        const vehiclePosition = this.vehicle.pivotPoint.clone();
+    
+        console.log("Checking Distance for routepoints: ", this.routePoints)
+      
+        // Initialize the smallestDistance to a large value
+        let smallestDistance = Number.POSITIVE_INFINITY;
+      
+        this.routePoints.forEach((routepoint) => {
+            const distance = vehiclePosition.distanceTo(routepoint);
+        
+            // Update smallestDistance if the current distance is smaller
+            smallestDistance = Math.min(smallestDistance, distance);
+        });
+    
+        // Adjust this threshold as needed
+        const threshold = 5;
+    
+        // Check if the smallest distance is greater than the threshold
+        if (smallestDistance > threshold) {
+            console.log('Vehicle is out of road');
+        }
+    }
+
     animatePlayer(){
 
 
@@ -543,8 +566,7 @@ class MyContents  {
         // Update function for manual control
         const updateManualControl = () => {
 
-            console.log("UPDATE MANUAL CONTROL") // THIS IS PRINTED
-            console.log("keys", keys) // THIS IS PRINTED
+
 
             // Check which keys are pressed and update the vehicle's position accordingly
             if (keys.KeyW) {
@@ -691,7 +713,7 @@ class MyContents  {
         const now = Date.now();
         const deltaTimeInSeconds = (now - this.lastFrameTime) / 1000; // Convert to seconds
 
-        console.log("DeltaTimeInSeconds: ", deltaTimeInSeconds)
+
         this.lastFrameTime = now;
 
         
@@ -768,7 +790,12 @@ class MyContents  {
         this.buildPicker(); 
         
         if (!this.animationPaused)
+        {
+
             this.vehicle.update(deltaTimeInSeconds);
+            this.checkDistance();
+        }
+            
     
     }
     
