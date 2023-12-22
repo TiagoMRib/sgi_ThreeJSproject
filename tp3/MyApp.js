@@ -133,29 +133,61 @@ class MyApp  {
      * it updates the active camera and the controls
      */
     updateCameraIfRequired() {
-
         // camera changed?
         if (this.lastCameraName !== this.activeCameraName) {
             this.lastCameraName = this.activeCameraName;
-            this.activeCamera = this.cameras[this.activeCameraName]
-            document.getElementById("camera").innerHTML = this.activeCameraName
-           
-            // call on resize to update the camera aspect ratio
-            // among other things
-            this.onResize()
-
+            this.activeCamera = this.cameras[this.activeCameraName];
+            document.getElementById("camera").innerHTML = this.activeCameraName;
+    
+            // call on resize to update the camera aspect ratio among other things
+            this.onResize();
+    
             // are the controls yet?
             if (this.controls === null) {
                 // Orbit controls allow the camera to orbit around a target.
-                this.controls = new OrbitControls( this.activeCamera, this.renderer.domElement );
+                this.controls = new OrbitControls(this.activeCamera, this.renderer.domElement);
                 this.controls.enableZoom = true;
                 this.controls.update();
-            }
-            else {
-                this.controls.object = this.activeCamera
+            } else {
+                this.controls.object = this.activeCamera;
             }
         }
+    
+        // Update the camera position based on the car's position
+        /*
+        if (this.contents && this.contents.vehicle) {
+            let carPosition = this.contents.vehicle.mesh.position; //pivotPoint
+
+            // Adjust the offset 
+            const offset = new THREE.Vector3(0, 4, -9); 
+            let offsetRotated = offset.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), this.contents.vehicle.angle);
+
+            // Smoothly interpolate the camera position towards the target
+            this.activeCamera.position.lerp(carPosition.clone().add(offsetRotated), 0.1);
+
+            // Update camera look at the car
+            this.activeCamera.lookAt(carPosition);
+
+            console.log("Camera look at", carPosition)
+
+            // TRY TO CLAMP THE CAMERA
+
+            const minX = -10;
+            const maxX = 10;
+            const minZ = -10;
+            const maxZ = 10;
+
+            // Clamp camera position
+            this.activeCamera.position.x = THREE.MathUtils.clamp(this.activeCamera.position.x, minX, maxX);
+            this.activeCamera.position.z = THREE.MathUtils.clamp(this.activeCamera.position.z, minZ, maxZ);
+
+            // Update the controls if available
+            if (this.controls) {
+                this.controls.update();
+            }
+        }*/
     }
+    
 
     /**
      * the window resize handler

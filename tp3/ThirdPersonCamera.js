@@ -1,5 +1,4 @@
 
-
 class FirstPersonCamera {
     constructor(camera, objects) {
       this.camera_ = camera;

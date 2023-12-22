@@ -163,6 +163,7 @@ class MyContents  {
         console.log("Combined Objects Array:", allObjectsArray);
 
         this.bvhRoot = buildBVH(allObjectsArray, 60);
+        
 
     }
 
@@ -412,6 +413,8 @@ class MyContents  {
 
     animatePlayer(){
 
+
+
         console.log("LETS ANIMATE THE PLAYER") // THIS IS PRINTED
         console.log("this.vehicle.mesh", this.vehicle.mesh.position)
 
@@ -483,17 +486,20 @@ class MyContents  {
             const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
             this.vehicle.collisionBox.max.copy(carBoundingBox.max);
             this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+
+
         };
 
         
         const update = () => {
             this.delta = this.clock.getDelta();
 
-            // Update manual control
-            updateManualControl();
+            
 
             // Update the mixer and check for collisions with obstacles
             if (!this.animationPaused) {
+                // Update manual control
+                updateManualControl();
                 this.mixer.update(this.delta);
             }
 
@@ -1083,7 +1089,8 @@ class MyContents  {
         
         this.buildPicker(); 
         
-        this.vehicle.update(deltaTimeInSeconds);
+        if (!this.animationPaused)
+            this.vehicle.update(deltaTimeInSeconds);
     
     }
     
