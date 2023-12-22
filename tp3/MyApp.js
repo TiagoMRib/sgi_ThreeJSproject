@@ -29,6 +29,8 @@ class MyApp  {
         this.gui = null
         this.axis = null
         this.contents = null
+
+        this.follow = null
     }
     /**
      * initializes the application
@@ -154,38 +156,41 @@ class MyApp  {
         }
     
         // Update the camera position based on the car's position
-        /*
-        if (this.contents && this.contents.vehicle) {
-            let carPosition = this.contents.vehicle.mesh.position; //pivotPoint
+        
+        if (this.follow) {
+            if (this.contents && this.contents.vehicle) {
+                let carPosition = this.contents.vehicle.mesh.position; //pivotPoint
 
-            // Adjust the offset 
-            const offset = new THREE.Vector3(0, 4, -9); 
-            let offsetRotated = offset.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), this.contents.vehicle.angle);
+                // Adjust the offset 
+                const offset = new THREE.Vector3(0, 4, -9); 
+                let offsetRotated = offset.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), this.contents.vehicle.angle);
 
-            // Smoothly interpolate the camera position towards the target
-            this.activeCamera.position.lerp(carPosition.clone().add(offsetRotated), 0.1);
+                // Smoothly interpolate the camera position towards the target
+                this.activeCamera.position.lerp(carPosition.clone().add(offsetRotated), 0.1);
 
-            // Update camera look at the car
-            this.activeCamera.lookAt(carPosition);
+                // Update camera look at the car
+                this.activeCamera.lookAt(carPosition);
 
-            console.log("Camera look at", carPosition)
+                console.log("Camera look at", carPosition)
 
-            // TRY TO CLAMP THE CAMERA
+                // TRY TO CLAMP THE CAMERA
 
-            const minX = -10;
-            const maxX = 10;
-            const minZ = -10;
-            const maxZ = 10;
+                const minX = -10;
+                const maxX = 10;
+                const minZ = -10;
+                const maxZ = 10;
 
-            // Clamp camera position
-            this.activeCamera.position.x = THREE.MathUtils.clamp(this.activeCamera.position.x, minX, maxX);
-            this.activeCamera.position.z = THREE.MathUtils.clamp(this.activeCamera.position.z, minZ, maxZ);
+                // Clamp camera position
+                this.activeCamera.position.x = THREE.MathUtils.clamp(this.activeCamera.position.x, minX, maxX);
+                this.activeCamera.position.z = THREE.MathUtils.clamp(this.activeCamera.position.z, minZ, maxZ);
 
-            // Update the controls if available
-            if (this.controls) {
-                this.controls.update();
+                // Update the controls if available
+                if (this.controls) {
+                    this.controls.update();
+                }
             }
-        }*/
+
+        }
     }
     
 
@@ -237,6 +242,10 @@ class MyApp  {
     {
         this.contents.wireframemode = on;
         this.contents.changeMaterial();
+    }
+
+    toggleFollow(value) {
+        this.follow = value;
     }
 
     getActiveCamera() {
