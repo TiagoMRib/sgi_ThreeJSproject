@@ -15,6 +15,11 @@ class MyVehicle  {
         this.app = app
         this.mesh = null;
         this.collisionBox = null;
+        this.angle = 0;
+        this.vel = 0;
+        this.speedFactor = 0.1;
+
+        this.pivotPoint = new THREE.Vector3(0.5, -0.5, 0.5);
         this.xml_reader = new MyReaderXML(this.app);
     }
 
@@ -84,6 +89,8 @@ class MyVehicle  {
         leftWheel.position.set(1, -0.5, 0.5);
         leftWheel.rotation.z = Math.PI / 2;
 
+        this.pivotPoint = new THREE.Vector3(0.5, -0.5, 0.5);
+
         let frontGroup = new THREE.Group();
         frontGroup.add(rightWheel);
         frontGroup.add(leftWheel);
@@ -100,6 +107,8 @@ class MyVehicle  {
 
         
         this.mesh = carGroup;
+
+        this.mesh.position.set(8, 0.4, 5);
 
         this.app.scene.add(carGroup);
 
@@ -174,6 +183,43 @@ class MyVehicle  {
 
         return traverseBVH(bvh, this.collisionBox)
     }
+
+
+
+    update(deltaTime) {
+        let xMove = this.vel * deltaTime * 0.01 * Math.sin(this.angle) * (this.speedFactor + 0.1);
+        let zMove = this.vel * deltaTime * 0.01 * Math.cos(this.angle) * (this.speedFactor + 0.1);
+
+        if (isNaN(xMove) || isNaN(zMove)) {
+            console.error("NaN detected in calculations. Check values:", this.vel, deltaTime, this.angle, this.speedFactor);
+        } else {
+            // Update the position based on the car's orientation
+            this.mesh.position.x += xMove;
+            this.pivotPoint.x += xMove;
+            this.mesh.position.z += zMove;
+            this.pivotPoint.z += zMove;
+
+            console.log("Position updated: ", xMove, zMove);
+        }
+
+        if (this.vel > 0) this.vel -= 0.4;
+
+    }
+
+    turn(v){
+        this.angle += v*Math.PI*(this.speedFactor+0.1);
+
+        this.mesh.rotation.y = this.angle;
+      }
+        
+    accelarate(v){
+        this.vel += v;
+    }
+
+        brake(){
+            this.vel = 0;
+        }
+    
 
 
 

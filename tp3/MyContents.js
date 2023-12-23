@@ -86,6 +86,8 @@ class MyContents  {
      * initializes the contents
      */
     init() {
+
+        this.lastFrameTime = Date.now();
         // create once 
         if (this.axis === null) {
             // create and attach the axis to the scene
@@ -130,14 +132,23 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
+        console.log("--> this.routePoints", this.routePoints);
+
         console.log("--> this.powerUps_elements");
         console.log(this.powerUps_elements);
 
         console.log("--> this.obstacle_elements");
         console.log(this.obstacle_elements);
+
+
+        
+        
         
         // Call the function to create the car picker
         this.createCarPicker();
+
+        //this.animatePath();
+        //this.animatePlayer();
 
 
 
@@ -145,30 +156,6 @@ class MyContents  {
 
         this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
 
-        /*
-        console.log("this.obstacle_elements", this.obstacle_elements)
-
-        this.obstacle_objects = this.obstacle_elements.obstaclesPoints.map((element) => { 
-            let obstacle = new MyObstacleObject(this.app);
-            obstacle.buildObstacle(element);
-            return obstacle;
-        });
-
-        console.log("this.obstacle_objects", this.obstacle_objects)
-
-        this.bvhRoot = buildBVH(this.obstacle_objects, 100);
-
-        console.log("this.powerup_elements", this.powerUps_elements)
-
-        this.power_up_objects = this.powerUps_elements.powerUpsPoints.map((element) => { 
-            let powerUp = new MyPowerUpObject(this.app);
-            powerUp.buildPowerUp(element);
-            return powerUp;
-        });
-
-        console.log("this.power_up_objects", this.power_up_objects);
-
-        this.bvsRootPowerUps = buildBVH(this.power_up_objects, 100); */
 
         // Combine obstacle and power-up arrays
         const allObjectsArray = [
@@ -187,6 +174,7 @@ class MyContents  {
         console.log("Combined Objects Array:", allObjectsArray);
 
         this.bvhRoot = buildBVH(allObjectsArray, 60);
+        
 
     }
 
@@ -242,7 +230,8 @@ class MyContents  {
         carPicker.style.display = 'none';
 
         this.animationPaused = false;
-        this.animatePath();
+        //this.animatePath();
+        this.animatePlayer();
 
     }
 
@@ -481,6 +470,135 @@ class MyContents  {
 
     }
 
+    checkDistance() {
+        const vehiclePosition = this.vehicle.pivotPoint.clone();
+    
+        console.log("Checking Distance for routepoints: ", this.routePoints)
+      
+        // Initialize the smallestDistance to a large value
+        let smallestDistance = Number.POSITIVE_INFINITY;
+      
+        this.routePoints.forEach((routepoint) => {
+            const distance = vehiclePosition.distanceTo(routepoint);
+        
+            // Update smallestDistance if the current distance is smaller
+            smallestDistance = Math.min(smallestDistance, distance);
+        });
+    
+        // Adjust this threshold as needed
+        const threshold = 5;
+    
+        // Check if the smallest distance is greater than the threshold
+        if (smallestDistance > threshold) {
+            console.log('Vehicle is out of road');
+        }
+    }
+
+    animatePlayer(){
+
+
+
+        console.log("LETS ANIMATE THE PLAYER") // THIS IS PRINTED
+        console.log("this.vehicle.mesh", this.vehicle.mesh.position)
+
+        this.clock = new THREE.Clock();
+
+        this.mixerTime = 0
+        this.mixerPause = false;
+
+        this.enableAnimationPosition = true;
+
+        const calculateAngle = (currentPoint, nextPoint) => {
+            //console.log("currentPoint", currentPoint)
+            //console.log("nextPoint", nextPoint)
+            const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
+            const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
+            return angle;
+        };
+
+
+        this.mixer = new THREE.AnimationMixer(this.vehicle.mesh);
+
+        // Add event listeners for keydown and keyup events
+        document.addEventListener('keydown', onDocumentKeyDown, false);
+        document.addEventListener('keyup', onDocumentKeyUp, false);
+
+        // Define variables to store the state of each key
+        const keys = { KeyW: false, KeyA: false, KeyS: false, KeyD: false, KeySpace: false };
+
+        // Function to handle keydown events
+        function onDocumentKeyDown(event) {
+            const keyCode = event.code;
+            console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+            if (keys.hasOwnProperty(keyCode)) {
+                console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+                keys[keyCode] = true;
+            }
+        }
+
+        // Function to handle keyup events
+        function onDocumentKeyUp(event) {
+            const keyCode = event.code;
+            if (keys.hasOwnProperty(keyCode)) {
+                keys[keyCode] = false;
+            }
+        }
+
+        // Update function for manual control
+        const updateManualControl = () => {
+
+
+
+            // Check which keys are pressed and update the vehicle's position accordingly
+            if (keys.KeyW) {
+                console.log("Accelarating") 
+                this.vehicle.accelarate(5)
+            }
+            if (keys.KeyA) {
+                this.vehicle.turn(1/12)
+            }
+            if (keys.KeyS) {
+                this.vehicle.accelarate(-5)
+            }
+            if (keys.KeyD) {
+                this.vehicle.turn(-1/12)
+            }
+            if (keys.KeySpace) {
+                this.vehicle.brake()
+            }
+
+            // Update the collision box based on the updated position
+            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
+            this.vehicle.collisionBox.max.copy(carBoundingBox.max);
+            this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+
+
+        };
+
+        
+        const update = () => {
+            this.delta = this.clock.getDelta();
+
+            
+
+            // Update the mixer and check for collisions with obstacles
+            if (!this.animationPaused) {
+                // Update manual control
+                updateManualControl();
+                this.mixer.update(this.delta);
+            }
+
+
+
+            // Request the next animation frame
+            requestAnimationFrame(update);
+        };
+
+        // Start the update loop
+        update();
+
+    }
+
     /**
      * Build control points and a visual path for debug
      */
@@ -532,16 +650,6 @@ class MyContents  {
 
     
 
-    
-
-
-
-
-
-
-
-
-
     getCurrentCarPosition() {
         return this.vehicle.mesh.position.clone();
     }
@@ -578,6 +686,8 @@ class MyContents  {
         // Get the time passed since the last frame
         const now = Date.now();
         const deltaTimeInSeconds = (now - this.lastFrameTime) / 1000; // Convert to seconds
+
+
         this.lastFrameTime = now;
 
         
@@ -651,7 +761,15 @@ class MyContents  {
             }
         }
         
-        this.buildPicker();           
+        this.buildPicker(); 
+        
+        if (!this.animationPaused)
+        {
+
+            this.vehicle.update(deltaTimeInSeconds);
+            this.checkDistance();
+        }
+            
     
     }
     
