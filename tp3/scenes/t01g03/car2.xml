@@ -28,7 +28,7 @@
 
     <textures>        
 		<texture id="start_trackTex" filepath="scenes/t01g03/textures/start.jpg" />
-		<texture id="weelTex" filepath="scenes/t01g03/textures/military_weels.jpg" />
+		<texture id="weelTex" filepath="scenes/t01g03/textures/weel2.jpg" />
 		<texture id="glassTex" filepath="scenes/t01g03/textures/glass2.png" />
 		<texture id="carTex" filepath="scenes/t01g03/textures/military_texture.jpeg" />
 

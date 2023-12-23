@@ -28,7 +28,7 @@
 
     <textures>        
 		<texture id="start_trackTex" filepath="scenes/t01g03/textures/start.jpg" />
-		<texture id="weelTex" filepath="scenes/t01g03/textures/weel.jpg" />
+		<texture id="weelTex" filepath="scenes/t01g03/textures/weel1.jpg" />
 		<texture id="glassTex" filepath="scenes/t01g03/textures/glass1.png" />
     </textures> 
 
@@ -36,7 +36,7 @@
 
         <material id="weelApp" 
             emissive="0.0 0.0 0.0 1" 
-            color="0.2 0.2 0.2 1"  
+            color="0.7 0.7 0.7 1"  
             specular="0.2 0.2 0.2 0" 
             shininess="100" 
             textureref="weelTex" 

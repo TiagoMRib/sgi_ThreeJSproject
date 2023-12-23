@@ -94,7 +94,7 @@ class MyPowerUp {
             selectedPowerUps.push(ghostPowerUp);
         }
         
-        
+        /*
         // hard coded to test collisions
         const pos1 = new THREE.Vector3(8, 0.3, -7);
         const powerUp1 = {
@@ -126,6 +126,7 @@ class MyPowerUp {
         };
         selectedPowerUps.push(powerUp1);
         selectedPowerUps.push(powerUp2);
+        */
 
 
         this.powerUps.powerUpsPoints = selectedPowerUps;
