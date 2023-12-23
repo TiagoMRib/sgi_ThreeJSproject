@@ -4,6 +4,7 @@ import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 import { MyPowerUpObject } from './MyPowerUp.js';
 import { MyObstacleObject } from './MyObstacle.js';
+import { MyReaderXML } from './MyReaderXML.js';
 import { Particle } from './Particle.js';
 
 
@@ -20,6 +21,7 @@ class MyContents  {
         this.app = app
         this.axis = null
         this.gameReader = new MyReader(this.app);
+        this.xml_reader = new MyReaderXML(this.app);
         this.bhvRoot = null;
         this.bvsRootPowerUps = null;
 
@@ -135,13 +137,19 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
-        console.log("--> this.routePoints", this.routePoints);
+        //console.log("--> this.routePoints", this.routePoints);
 
-        console.log("--> this.powerUps_elements");
-        console.log(this.powerUps_elements);
+        //console.log("--> this.powerUps_elements");
+        //console.log(this.powerUps_elements);
 
-        console.log("--> this.obstacle_elements");
-        console.log(this.obstacle_elements);
+        //console.log("--> this.obstacle_elements");
+        //console.log(this.obstacle_elements);
+
+        this.xml_reader.create_scene("scenes/t01g03/haunted_scene.xml");
+        
+        let cenario = this.xml_reader.cenario;
+
+        this.app.scene.add(cenario)
 
 
         
@@ -233,7 +241,7 @@ class MyContents  {
         carPicker.style.display = 'none';
 
         this.animationPaused = false;
-        //this.animatePath();
+        this.animatePath();
         this.animatePlayer();
 
     }

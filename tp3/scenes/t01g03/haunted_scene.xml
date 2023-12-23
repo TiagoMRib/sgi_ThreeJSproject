@@ -25,95 +25,26 @@
 
     <materials> 
 
-        <material id="tableApp" 
-            color="0.8 0.8 0.8 1.0" 
-            emissive="0.0 0.0 0.0 0.0" 
-			specular="0 0 0 0" 
-            shininess="10" 
-            textureref="tableTex" 
-            texlength_s="1" 
-            texlength_t="1" />
-			
-		<material id="leftWallApp" 
-            emissive="0.0 0.0 0.0 1" 
-			color="0.8 0.8 0.8 1.0" 
-            specular="0 0 0 0" 
-            shininess="0" 
-            textureref="leftWallTex" 
-            texlength_s="15" 
-            texlength_t="8" 
-            twosided = "true"
-            bumpref = "demo"
-            bumpscale = "0.5"
-            specularref = "demo" />
-		
-		<material id="rightWallApp" 
+        <material id="beige" 
             emissive="0.0 0.0 0.0 1" 
             color="0.8 0.8 0.8 1.0" 
             specular="0 0 0 0" 
-            shininess="0" 
-            textureref="rightWallTex" 
-            texlength_s="15" 
-            texlength_t="8"
-            twosided = "true" />
-		
-		<material id="floorApp" 
+            shininess="0"
+            twosided="true"/>
+
+        <material id="purple" 
             emissive="0.0 0.0 0.0 1" 
-            color="0.8 0.8 0.8 1.0"  
+            color="0.5 0.0 0.5 1.0"  
             specular="0 0 0 0" 
-            shininess="0" 
-            textureref="floorTex" 
-            texlength_s="15" 
-            texlength_t="15" 
-            twosided = "true" />
-		
-		<material id="crimeWeaponApp" 
+            shininess="0"/>
+
+        <material id="darkGreen" 
             emissive="0.0 0.0 0.0 1" 
-           color="0.8 0.8 0.8 1.0"  
+            color="0.0 0.5 0.0 1.0" 
             specular="0 0 0 0" 
-            shininess="0" 
-            textureref="crimeWeaponTex" 
-            texlength_s="1" 
-            texlength_t="1" />
-			
-		<material id="tapeApp" 
-            emissive="0.0 0.0 0.0 1" 
-            color="0.8 0.8 0.8 1.0"  
-            specular="0 0 0 0" 
-            shininess="0" 
-            textureref="tapeTex" 
-            texlength_s="1" 
-            texlength_t="0.4" 
-            twosided = "true" />
-			
-		<material id="tapeSupportApp" 
-            emissive="0.0 0.0 0.0 1" 
-            color="0.8 0.8 0.8 1.0"  
-            specular="0 0 0 0" 
-            shininess="0" 
-            textureref="tapeSupportTex" 
-            texlength_s="1" 
-            texlength_t="1" />
-		
-		<material id="pineApp" 
-            emissive="0.0 0.0 0.0 1" 
-            color="0.8 0.8 0.8 1.0"  
-            specular="0 0 0 0" 
-            shininess="0" 
-            textureref="pineTex" 
-            texlength_s="1" 
-            texlength_t="1"
-            wireframe = "true" />
-			
-		<material id="vaseApp" 
-            emissive="0.0 0.0 0.0 1" 
-            color="0.8 0.8 0.8 1.0"  
-            specular="0 0 0 0" 
-            shininess="0" 
-            textureref="vaseTex" 
-            texlength_s="1" 
-            texlength_t="1"
-            shading = "flat" />
+            shininess="0"
+            twosided="true" />
+
 			
     </materials> 
 
@@ -276,30 +207,164 @@
             </children> 
         </node>
 		
-		<node id="house">
-			<transforms>
-				<scale value3="4 4 4" />
-            </transforms> 
-
-            <children>             
-                <noderef id="unitCube" />
-            </children> 
-        </node>
 		
 
 		
 		<node id="floor">
 			<transforms>
-				<translate value3="0 0 15" />
+				<translate value3="0 0 40" />
 				<rotate value3="-90 0.0 0.0" />
-            </transforms> 
+            </transforms>
+
+            <materialref id="darkGreen" /> 
 			
             <children>             
                 <primitive>
-                    <rectangle xy1="0 0" xy2="15 15" />
+                    <rectangle xy1="0 0" xy2="40 40" />
                 </primitive>
             </children> 
         </node>
+
+        <node id="house">
+			<transforms>
+				<scale value3="4 4 4" />
+                <translate value3="4 2 10" />
+            </transforms> 
+
+            <materialref id="beige" />
+
+            <children>
+                <noderef id="roof" />           
+                <noderef id="unitCube" />
+            </children> 
+        </node>
+
+        <node id="roof">
+			<transforms>
+				<translate value3="0 1.5 0" />
+                <rotate value3="0 45 0" />
+            </transforms> 
+			
+			<materialref id="purple" />
+			
+            <children>             
+                <primitive>
+                    <cylinder base="0.9" top="0" height="2" slices="4" stacks="32" capsclose="true"/>
+                </primitive>
+
+            </children> 
+        </node>
+
+    <node id="stand">
+        <transforms>
+            <scale value3="10 3 20" />
+            <translate value3="20 1.5 30" />
+            <rotate value3="0 90 0" />
+        </transforms>
+
+        <materialref id="beige" />
+
+        <children>
+            <!-- Create the main structure of the stand -->
+            <noderef id="unitCube" />
+            <noderef id="steps" />
+
+            
+        </children>
+    </node>
+
+
+    <!-- Create steps -->
+    <node id="steps">
+        <transforms>
+            <translate value3="0 0.5 0" />
+            <scale value3="0.5 2 1" />
+        </transforms>
+        <children>
+            <noderef id="step1" />
+            <noderef id="step2" />
+            <noderef id="step3" />
+            <noderef id="step4" />
+            <noderef id="step5" />
+            <noderef id="step6" />
+        </children>
+    </node>
+
+    <!-- Step 1 -->
+    <node id="step1">
+        <transforms>
+            <translate value3="0 0 0" />
+        </transforms>
+        <children>
+            <primitive>
+                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+            </primitive>
+        </children>
+    </node>
+
+    <!-- Step 2 -->
+    <node id="step2">
+        <transforms>
+            <translate value3="-0.1 0.1 0" />
+        </transforms>
+        <children>
+            <primitive>
+                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+            </primitive>
+        </children>
+    </node>
+
+    <!-- Step 3 -->
+    <node id="step3">
+        <transforms>
+            <translate value3="-0.2 0.2 0" />
+        </transforms>
+        <children>
+            <primitive>
+                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+            </primitive>
+        </children>
+    </node>
+
+    <!-- Step 4 -->
+    <node id="step4">
+        <transforms>
+            <translate value3="-0.3 0.3 0" />
+        </transforms>
+        <children>
+            <primitive>
+                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+            </primitive>
+        </children>
+    </node>
+
+    <!-- Step 5 -->
+    <node id="step5">
+        <transforms>
+            <translate value3="-0.4 0.4 0" />
+        </transforms>
+        <children>
+            <primitive>
+                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+            </primitive>
+        </children>
+    </node>
+
+    <!-- Step 6 -->
+    <node id="step6">
+        <transforms>
+            <translate value3="-0.5 0.5 0" />
+        </transforms>
+        <children>
+            <primitive>
+                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+            </primitive>
+        </children>
+    </node>
+
+
+
+
 		
 
 		
