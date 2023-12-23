@@ -29,7 +29,7 @@
     <textures>        
 		<texture id="start_trackTex" filepath="scenes/t01g03/textures/start.jpg" />
 		<texture id="weelTex" filepath="scenes/t01g03/textures/weel.jpg" />
-		<texture id="glassTex" filepath="scenes/t01g03/textures/glass.png" />
+		<texture id="glassTex" filepath="scenes/t01g03/textures/glass3.png" />
     </textures> 
 
     <materials> 
@@ -364,7 +364,7 @@
         <node id="car">
 
             <transforms>
-				<translate value3="0 0 0" />
+				<translate value3="0 0.0 0" />
 				<scale value3="0.7 0.7 0.7" />
 
             </transforms> 

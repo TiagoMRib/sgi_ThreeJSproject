@@ -160,6 +160,7 @@ class MyContents  {
         this.createCarPicker();
 
 
+
         //////////////////// DEBUG COLLISIONS /////////////////////
 
         this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
@@ -242,7 +243,7 @@ class MyContents  {
 
         switch (selectedCar.name) {
             case "Ocean Car":
-                this.vehicle.buildCar1();
+                this.vehicle.loadCar("scenes/t01g03/car1.xml");
                 break;
             case "Military Jeep":
                 this.vehicle.loadCar("scenes/t01g03/car2.xml");
