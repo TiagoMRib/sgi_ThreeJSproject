@@ -26,13 +26,10 @@
 
     <skybox size="100 80 50" center="10 20 10" emissive="1.0 1.0 1.0 1.0" intensity="1.0" up="./textures/gym_logo.jpg" down="./textures/floor.jpg" left="./textures/marble.jpg" right="./textures/marble.jpg" front="./textures/marble.jpg" back="./textures/marble.jpg"/>
 
-    <!-- bloco de texturas. Este bloco tem de existir mas pode estar vazio, se nao forem usadas texturas --> 
     <textures>        
 		<texture id="start_trackTex" filepath="scenes/t01g03/textures/start.jpg" />
-		<texture id="weelTex" filepath="scenes/t01g03/textures/weel.jpg" />
-		<texture id="glassTex" filepath="scenes/t01g03/textures/glass.png" />
-
-
+		<texture id="weelTex" filepath="scenes/t01g03/textures/weel3.jpg" />
+		<texture id="glassTex" filepath="scenes/t01g03/textures/glass3.png" />
     </textures> 
 
     <materials> 
@@ -84,36 +81,9 @@
     </materials> 
 
     <graph rootid="scene"> 
-
-        <!--<lod id="lod_weights_bar" near="0" far="1000" > 
-            <noderef id="weights_bar" mindist="0"/>
-            <noderef id="weights_bar_2" mindist="30"/>
-        </lod>-->
-
-		
 		<node id="scene" castshadows = "true" receiveshadows="true"> 
             <children> 
-
                 <noderef id="car" />
-
-                <!--<pointlight id="light1" enabled="true" 
-                    color="1 1 1 1" 
-                    intensity="500"
-                    distance="0"
-                    decay="1.0"
-                    castshadow="false"
-                    position="0 20 0" 
-                /> 
-
-                <pointlight id="light2" enabled="true" 
-                    color="1 1 1 1" 
-                    intensity="500"
-                    distance="0"
-                    decay="1.0"
-                    castshadow="false"
-                    position="20 5 0" 
-                /> -->
-
             </children> 
         </node>
 
@@ -394,7 +364,7 @@
         <node id="car">
 
             <transforms>
-				<translate value3="0 0 0" />
+				<translate value3="0 0.0 0" />
 				<scale value3="0.7 0.7 0.7" />
 
             </transforms> 

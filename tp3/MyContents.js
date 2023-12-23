@@ -1,15 +1,10 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
-import { MyFileReader } from './parser/MyFileReader.js';
 import { MyContentBuilder } from './MyContentBuilder.js';
-import { MyTrack } from './MyTrack.js';
 import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
-import { MyPowerUp, MyPowerUpObject } from './MyPowerUp.js';
-import { MyObstacle, MyObstacleObject } from './MyObstacle.js';
-import { MyVehicle } from './MyVehicle.js';
-
-
+import { MyPowerUpObject } from './MyPowerUp.js';
+import { MyObstacleObject } from './MyObstacle.js';
 
 
 /**
@@ -25,22 +20,12 @@ class MyContents  {
         this.app = app
         this.axis = null
         this.builder = new MyContentBuilder(this.app);
-        this.track = new MyTrack(this.app);
         this.gameReader = new MyReader(this.app);
         this.bhvRoot = null;
         this.bvsRootPowerUps = null;
 
-
         this.cameras = [];
         this.group = null;
-
-        this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-        //this.scene_path = "scenes/t01g03/SGI_TP3_XML_T01_G03.xml";
-        this.scene_path = "scenes/t01g03/scene.xml";
-        //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
-		
-        
-        this.reader.open(this.scene_path); 
 
 
         this.defaultMaterial = new THREE.MeshLambertMaterial({
@@ -54,8 +39,6 @@ class MyContents  {
         this.logs = null;        
         this.wireframemode = false;
 
-        // HERE FOR TESTING ONLY DPS VER COM O Q A BARABARA TÁ A FAZER
-        this.vehicle = new MyVehicle(app);
 
 
 
@@ -145,7 +128,7 @@ class MyContents  {
 
         this.gameReader.init();
 
-        //this.car = this.gameReader.car_elements.mesh;        
+        this.vehicle = this.gameReader.vehicle;
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
         this.obstacle_elements = this.gameReader.obstacle_elements;
@@ -168,6 +151,7 @@ class MyContents  {
 
         //this.animatePath();
         //this.animatePlayer();
+
 
 
         //////////////////// DEBUG COLLISIONS /////////////////////
@@ -229,10 +213,10 @@ class MyContents  {
 
         switch (selectedCar.name) {
             case "Ocean Car":
-                this.vehicle.buildCar1();
+                this.vehicle.loadCar("scenes/t01g03/car1.xml");
                 break;
             case "Military Jeep":
-                this.vehicle.buildCar2();
+                this.vehicle.loadCar("scenes/t01g03/car2.xml");
                 break;
             case "Black Rose":
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");

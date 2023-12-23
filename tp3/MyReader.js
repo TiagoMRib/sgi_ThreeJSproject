@@ -22,7 +22,6 @@ class MyReader  {
         this.trackBuilder = new MyTrack(this.app);
         this.routePointsBuilder = new MyRoute(this.app);
         this.obstaclesBuilder = new MyObstacle(this.app);
-        this.vehicleBuilder = new MyVehicle(this.app)
         this.powerUpsBuilder = new MyPowerUp(this.app)
 
     }
@@ -31,6 +30,8 @@ class MyReader  {
      * initializes the contents
      */
     init() {
+
+        this.vehicle = new MyVehicle(this.app)
 
         this.track = this.trackBuilder.buildTrack();
 

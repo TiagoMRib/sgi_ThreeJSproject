@@ -247,7 +247,7 @@ class MyVehicle  {
 
 
         // Exploration of node;
-        console.log("exploration of node -> " + node.id)
+        //console.log("exploration of node -> " + node.id)
 
         //console.log("node: ", node.id)
         //console.log("node", node)
@@ -265,7 +265,7 @@ class MyVehicle  {
             
             let child = node.children[i]
 
-            console.log("TYPE: ", child.type )
+            //console.log("TYPE: ", child.type )
 
             
             if (child.type === "primitive") {

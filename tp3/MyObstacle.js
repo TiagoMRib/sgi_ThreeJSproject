@@ -99,7 +99,7 @@ class MyObstacle  {
             selectedObstacles.push(darkDriveObstacle);
         }
         
-        
+        /*
         // hard coded to test collisions
         const pos1 = new THREE.Vector3(8, 0.3, -5);
         const obstacle1 = {
@@ -133,7 +133,7 @@ class MyObstacle  {
         };
         selectedObstacles.push(obstacle1);
         selectedObstacles.push(obstacle2);
-
+        */
 
         this.obstacles.obstaclesPoints = selectedObstacles;
     
