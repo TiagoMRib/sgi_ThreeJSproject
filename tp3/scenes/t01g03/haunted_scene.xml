@@ -20,6 +20,8 @@
     
     <!-- bloco de texturas. Este bloco tem de existir mas pode estar vazio, se nao forem usadas texturas --> 
     <textures>        
+		<texture id="floorTex" filepath="scenes/t01g03/textures/floor.jpg" />
+		<texture id="barrierTex" filepath="scenes/t01g03/textures/barrier.jpg" />
 
     </textures> 
 
@@ -27,16 +29,38 @@
 
         <material id="beige" 
             emissive="0.0 0.0 0.0 1" 
-            color="0.8 0.8 0.8 1.0" 
+            color="0.7 0.8 0.4 1.0" 
             specular="0 0 0 0" 
             shininess="0"
             twosided="true"/>
 
         <material id="purple" 
             emissive="0.0 0.0 0.0 1" 
+            color="0.5 0.0 1 1.0"  
+            specular="0 0 0 0" 
+            shininess="0"
+            twosided = "true"/>
+
+        <material id="yellow" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1 0.6 0 1.0"  
+            specular="0 0 0 0" 
+            shininess="0"
+            twosided = "true"/>
+
+        <material id="orange" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1 0.3 0 1.0"  
+            specular="0 0 0 0" 
+            shininess="0"
+            twosided = "true"/>
+
+        <material id="pink" 
+            emissive="0.0 0.0 0.0 1" 
             color="0.5 0.0 0.5 1.0"  
             specular="0 0 0 0" 
-            shininess="0"/>
+            shininess="0"
+            twosided = "true"/>
 
         <material id="darkGreen" 
             emissive="0.0 0.0 0.0 1" 
@@ -44,6 +68,26 @@
             specular="0 0 0 0" 
             shininess="0"
             twosided="true" />
+
+        <material id="floorApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="0.5 0.5 0.5 1"  
+            specular="0.2 0.2 0.2 0" 
+            shininess="100" 
+            textureref="floorTex" 
+            texlength_s="1" 
+            texlength_t="1" 
+            twosided = "true" />
+
+        <material id="barrierApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="1 1 1 1"  
+            specular="0.2 0.2 0.2 0" 
+            shininess="100" 
+            textureref="barrierTex" 
+            texlength_s="1" 
+            texlength_t="1" 
+            twosided = "true" />
 
 			
     </materials> 
@@ -55,11 +99,12 @@
                 <noderef id="floor" /> 
 				 
 				<noderef id="stand" /> 
-				<noderef id="forest" /> 
+				<noderef id="barriers" /> 
+				<noderef id="arcs" /> 
 				<noderef id="lake" />
                 <noderef id="house" />
 
-                <pointlight id="light1" enabled="true" 
+                <!--<pointlight id="light1" enabled="true" 
                     color="0.5 0.6 0.8 1" 
                     intensity="1.0"
                     distance="1000"
@@ -103,7 +148,7 @@
                     intensity="1.0"
                     castshadow="true"
                     position="2 2 4" 
-                /> 
+                /> -->
             </children> 
         </node>
 		
@@ -212,11 +257,11 @@
 		
 		<node id="floor">
 			<transforms>
-				<translate value3="-20 0 20" />
+				<translate value3="-20 -0.1 20" />
 				<rotate value3="-90 0.0 0.0" />
             </transforms>
 
-            <materialref id="darkGreen" /> 
+            <materialref id="floorApp" /> 
 			
             <children>             
                 <primitive>
@@ -245,7 +290,7 @@
                 <rotate value3="0 45 0" />
             </transforms> 
 			
-			<materialref id="purple" />
+			<materialref id="pink" />
 			
             <children>             
                 <primitive>
@@ -255,118 +300,360 @@
             </children> 
         </node>
 
-    <node id="stand">
-        <transforms>
-            <scale value3="10 3 20" />
-            <translate value3="10 1.5 25" />
-            <rotate value3="0 90 0" />
-        </transforms>
+        <node id="stand">
+            <transforms>
+                <scale value3="10 3 20" />
+                <translate value3="10 1.5 25" />
+                <rotate value3="0 90 0" />
+            </transforms>
 
-        <materialref id="beige" />
+            <materialref id="beige" />
 
-        <children>
-            <!-- Create the main structure of the stand -->
-            <noderef id="unitCube" />
-            <noderef id="steps" />
+            <children>
+                <!-- Create the main structure of the stand -->
+                <noderef id="unitCube" />
+                <noderef id="steps" />
 
-            
-        </children>
-    </node>
-
-
-    <!-- Create steps -->
-    <node id="steps">
-        <transforms>
-            <translate value3="0 0.5 0" />
-            <scale value3="0.5 2 1" />
-        </transforms>
-        <children>
-            <noderef id="step1" />
-            <noderef id="step2" />
-            <noderef id="step3" />
-            <noderef id="step4" />
-            <noderef id="step5" />
-            <noderef id="step6" />
-        </children>
-    </node>
-
-    <!-- Step 1 -->
-    <node id="step1">
-        <transforms>
-            <translate value3="0 0 0" />
-        </transforms>
-        <children>
-            <primitive>
-                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
-            </primitive>
-        </children>
-    </node>
-
-    <!-- Step 2 -->
-    <node id="step2">
-        <transforms>
-            <translate value3="-0.1 0.1 0" />
-        </transforms>
-        <children>
-            <primitive>
-                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
-            </primitive>
-        </children>
-    </node>
-
-    <!-- Step 3 -->
-    <node id="step3">
-        <transforms>
-            <translate value3="-0.2 0.2 0" />
-        </transforms>
-        <children>
-            <primitive>
-                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
-            </primitive>
-        </children>
-    </node>
-
-    <!-- Step 4 -->
-    <node id="step4">
-        <transforms>
-            <translate value3="-0.3 0.3 0" />
-        </transforms>
-        <children>
-            <primitive>
-                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
-            </primitive>
-        </children>
-    </node>
-
-    <!-- Step 5 -->
-    <node id="step5">
-        <transforms>
-            <translate value3="-0.4 0.4 0" />
-        </transforms>
-        <children>
-            <primitive>
-                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
-            </primitive>
-        </children>
-    </node>
-
-    <!-- Step 6 -->
-    <node id="step6">
-        <transforms>
-            <translate value3="-0.5 0.5 0" />
-        </transforms>
-        <children>
-            <primitive>
-                <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
-            </primitive>
-        </children>
-    </node>
+                
+            </children>
+        </node>
 
 
+        <!-- Create steps -->
+        <node id="steps">
+            <transforms>
+                <translate value3="0 0.5 0" />
+                <scale value3="0.5 2 1" />
+            </transforms>
+            <children>
+                <noderef id="step1" />
+                <noderef id="step2" />
+                <noderef id="step3" />
+                <noderef id="step4" />
+                <noderef id="step5" />
+                <noderef id="step6" />
+            </children>
+        </node>
+
+        <!-- Step 1 -->
+        <node id="step1">
+            <transforms>
+                <translate value3="0 0 0" />
+            </transforms>
+            <children>
+                <primitive>
+                    <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <!-- Step 2 -->
+        <node id="step2">
+            <transforms>
+                <translate value3="-0.1 0.1 0" />
+            </transforms>
+            <children>
+                <primitive>
+                    <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <!-- Step 3 -->
+        <node id="step3">
+            <transforms>
+                <translate value3="-0.2 0.2 0" />
+            </transforms>
+            <children>
+                <primitive>
+                    <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <!-- Step 4 -->
+        <node id="step4">
+            <transforms>
+                <translate value3="-0.3 0.3 0" />
+            </transforms>
+            <children>
+                <primitive>
+                    <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <!-- Step 5 -->
+        <node id="step5">
+            <transforms>
+                <translate value3="-0.4 0.4 0" />
+            </transforms>
+            <children>
+                <primitive>
+                    <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <!-- Step 6 -->
+        <node id="step6">
+            <transforms>
+                <translate value3="-0.5 0.5 0" />
+            </transforms>
+            <children>
+                <primitive>
+                    <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
+                </primitive>
+            </children>
+        </node>
+
+        <node id="barrier">
+			<transforms>
+				<translate value3="0 0 0" />
+                <rotate value3="180 0 0" />
+            </transforms> 
+			
+			<materialref id="barrierApp" />
+			
+            <children>             
+                <primitive>
+                    <nurbs degree_u="4" degree_v="3" parts_u="20" parts_v="20" distance="0.0">
+                        <controlpoint xx="0.5" yy="0" zz="0" />
+                        <controlpoint xx="1" yy="0" zz="1" />
+                        <controlpoint xx="1" yy="0" zz="2" />
+                        <controlpoint xx="0.5" yy="0" zz="3" />
+
+                        <controlpoint xx="1" yy="-0.5" zz="0" />
+                        <controlpoint xx="1.5" yy="-0.5" zz="1" />
+                        <controlpoint xx="1.5" yy="-0.5" zz="2" />
+                        <controlpoint xx="1" yy="-0.5" zz="3" />
+
+                        <controlpoint xx="1.5" yy="0" zz="0" />
+                        <controlpoint xx="2" yy="0" zz="1" />
+                        <controlpoint xx="2" yy="0" zz="2" />
+                        <controlpoint xx="1.5" yy="0" zz="3" />
+
+                        <controlpoint xx="1" yy="0.5" zz="0" />
+                        <controlpoint xx="1.5" yy="0.5" zz="1" />
+                        <controlpoint xx="1.5" yy="0.5" zz="2" />
+                        <controlpoint xx="1" yy="0.5" zz="3" />
+
+                        <controlpoint xx="0.5" yy="0" zz="0" />
+                        <controlpoint xx="1" yy="0" zz="1" />
+                        <controlpoint xx="1" yy="0" zz="2" />
+                        <controlpoint xx="0.5" yy="0" zz="3" />
+
+                    </nurbs>
+                </primitive>
+
+            </children> 
+        </node>
+
+        <node id="barrier1">
+
+            <transforms>
+				<translate value3="1.3 0 -0.2" />
+                <rotate value3="0 15 0" />
+                <scale value3="0.8 1 1.2" />
+
+            </transforms> 			
+        
+            <children>
+                <noderef id='barrier'/>
+            </children>
+        </node>
+
+        <node id="barrier2">
+
+            <transforms>
+				<translate value3="-7.5 0 6.5" />
+                <rotate value3="0 200 0" />
+                <scale value3="0.8 1 1" />
+            </transforms> 			
+        
+            <children>
+                <noderef id='barrier'/>
+            </children>
+        </node>
+
+        <node id="barrier3">
+
+            <transforms>
+				<translate value3="-5.5 0 -6.4" />
+                <rotate value3="0 215 0" />
+                <scale value3="0.8 1 0.8" />
+            </transforms> 			
+        
+            <children>
+                <noderef id='barrier'/>
+            </children>
+        </node>
+
+        <node id="barrier4">
+
+            <transforms>
+				<translate value3="8.5 0 -9.6" />
+                <rotate value3="0 60 0" />
+                <scale value3="0.8 1 1.5" />
+            </transforms> 			
+        
+            <children>
+                <noderef id='barrier'/>
+            </children>
+        </node>
+
+        <node id="barrier5">
+
+            <transforms>
+				<translate value3="5.5 0 13.1" />
+                <rotate value3="0 -55 0" />
+                <scale value3="0.8 1 1.7" />
+            </transforms> 			
+        
+            <children>
+                <noderef id='barrier'/>
+            </children>
+        </node>
+
+        <node id="barriers">
+
+            <children>
+                <noderef id='barrier1'/>
+                <noderef id='barrier2'/>
+                <noderef id='barrier3'/>
+                <noderef id='barrier4'/>
+                <noderef id='barrier5'/>
+
+            </children>
+        </node>
 
 
-		
+        <node id="arc">
+			<transforms>
+				<translate value3="0 0 0" />
+                <rotate value3="180 0 0" />
+            </transforms> 
+						
+            <children>             
+                <primitive>
+                    <nurbs degree_u="4" degree_v="6" parts_u="20" parts_v="20" distance="0.0">
+                        <controlpoint xx="0" yy="0" zz="0" />
+                        <controlpoint xx="3" yy="0" zz="1" />
+                        <controlpoint xx="3" yy="0" zz="1" />
+                        <controlpoint xx="3" yy="0" zz="1.5" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="0" yy="0" zz="3" />
 
-		
+                        <controlpoint xx="1" yy="-0.5" zz="0" />
+                        <controlpoint xx="4" yy="-0.5" zz="1" />
+                        <controlpoint xx="4" yy="-0.5" zz="1" />
+                        <controlpoint xx="4" yy="-0.5" zz="1.5" />
+                        <controlpoint xx="4" yy="-0.5" zz="2" />
+                        <controlpoint xx="4" yy="-0.5" zz="2" />
+                        <controlpoint xx="1" yy="-0.5" zz="3" />
+
+                        <controlpoint xx="2" yy="0" zz="0" />
+                        <controlpoint xx="3" yy="0" zz="1" />
+                        <controlpoint xx="3" yy="0" zz="1" />
+                        <controlpoint xx="3" yy="0" zz="1.5" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="2" yy="0" zz="3" />
+
+                        <controlpoint xx="1" yy="0.5" zz="0" />
+                        <controlpoint xx="4" yy="0.5" zz="1" />
+                        <controlpoint xx="4" yy="0.5" zz="1" />
+                        <controlpoint xx="4" yy="0.5" zz="1.5" />
+                        <controlpoint xx="4" yy="0.5" zz="2" />
+                        <controlpoint xx="4" yy="0.5" zz="2" />
+                        <controlpoint xx="1" yy="0.5" zz="3" />
+
+                        <controlpoint xx="0" yy="0" zz="0" />
+                        <controlpoint xx="3" yy="0" zz="1" />
+                        <controlpoint xx="3" yy="0" zz="1" />
+                        <controlpoint xx="3" yy="0" zz="1.5" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="0" yy="0" zz="3" />
+
+                    </nurbs>
+                </primitive>
+
+            </children> 
+        </node>
+
+        <node id="arc1">
+
+            <transforms>
+				<translate value3="10.2 -1.2 -3" />
+                <rotate value3="0 90 90" />
+                <scale value3="1.2 0.8 1.5" />
+            </transforms> 		
+
+			<materialref id="pink" />
+        
+            <children>
+                <noderef id='arc'/>
+            </children>
+        </node>
+
+        <node id="arc2">
+
+            <transforms>
+				<translate value3="10.2 -1.2 -3.5" />
+                <rotate value3="0 90 90" />
+                <scale value3="1.2 0.8 1.5" />
+            </transforms> 		
+
+			<materialref id="yellow" />
+        
+            <children>
+                <noderef id='arc'/>
+            </children>
+        </node>
+        
+        <node id="arc3">
+
+            <transforms>
+				<translate value3="-3.7 -1.2 13.5" />
+                <rotate value3="0 -40 90" />
+                <scale value3="1.2 0.8 1.5" />
+            </transforms> 		
+
+			<materialref id="orange" />
+        
+            <children>
+                <noderef id='arc'/>
+            </children>
+        </node>
+
+        <node id="arc4">
+
+            <transforms>
+				<translate value3="-2.5 -1.2 14.1" />
+                <rotate value3="0 -30 90" />
+                <scale value3="1.2 0.8 1.5" />
+            </transforms> 		
+
+			<materialref id="purple" />
+        
+            <children>
+                <noderef id='arc'/>
+            </children>
+        </node>
+
+        <node id="arcs">
+
+            <children>
+                <noderef id='arc1'/>
+                <noderef id='arc2'/>
+                <noderef id='arc3'/>
+                <noderef id='arc4'/>
+
+            </children>
+        </node>
+
+
     </graph> 
 </yaf> 

@@ -156,7 +156,7 @@ class MyContents  {
         
         
         // Call the function to create the car picker
-        this.createCarPicker();
+        //this.createCarPicker();
 
         //this.animatePath();
         //this.animatePlayer();
