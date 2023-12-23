@@ -4,11 +4,8 @@ import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 import { MyPowerUpObject } from './MyPowerUp.js';
 import { MyObstacleObject } from './MyObstacle.js';
-<<<<<<< HEAD
 import { MyReaderXML } from './MyReaderXML.js';
-=======
 import { Particle } from './Particle.js';
->>>>>>> 9d8aae348be1a84ef3e760e89d140f7b0a13aadd
 
 
 /**
