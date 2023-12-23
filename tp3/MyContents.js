@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
-import { MyContentBuilder } from './MyContentBuilder.js';
 import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 import { MyPowerUpObject } from './MyPowerUp.js';
@@ -19,7 +18,6 @@ class MyContents  {
     constructor(app) {
         this.app = app
         this.axis = null
-        this.builder = new MyContentBuilder(this.app);
         this.gameReader = new MyReader(this.app);
         this.bhvRoot = null;
         this.bvsRootPowerUps = null;

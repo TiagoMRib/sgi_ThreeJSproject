@@ -70,8 +70,8 @@
 
     </materials> 
 
-    <graph rootid="scene"> 
-		<node id="scene" castshadows = "true" receiveshadows="true"> 
+    <graph rootid="vehicle"> 
+		<node id="vehicle" castshadows = "true" receiveshadows="true"> 
             <children> 
                 <noderef id="car" />
             </children> 
