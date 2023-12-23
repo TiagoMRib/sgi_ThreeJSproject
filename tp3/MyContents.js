@@ -245,7 +245,7 @@ class MyContents  {
                 this.vehicle.buildCar1();
                 break;
             case "Military Jeep":
-                this.vehicle.buildCar2();
+                this.vehicle.loadCar("scenes/t01g03/car2.xml");
                 break;
             case "Black Rose":
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
