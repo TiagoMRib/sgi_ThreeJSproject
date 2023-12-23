@@ -64,8 +64,7 @@ class MyTrack  {
       const trackTex = new THREE.TextureLoader().load("./scenes/t01g03/textures/track.jpg");
       let trackMaterial = new THREE.MeshStandardMaterial({
           map: trackTex,
-          roughness: 0.5,
-          metalness: 0.5,
+          shinness: 0,
       });
       trackMaterial.map.repeat.set(6, 3);
       trackMaterial.map.wrapS = THREE.RepeatWrapping;
