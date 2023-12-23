@@ -34,14 +34,13 @@ class MyContents  {
         this.cameras = [];
         this.group = null;
 
-        //this.reader = new MyFileReader(app, this, this.onSceneLoaded);
-        //this.scene_path = "scenes/demo/demo.xml";
+        this.reader = new MyFileReader(app, this, this.onSceneLoaded);
         //this.scene_path = "scenes/t01g03/SGI_TP3_XML_T01_G03.xml";
-        //this.scene_path = "scenes/t01g03/scene.xml";
+        this.scene_path = "scenes/t01g03/scene.xml";
         //this.scene_path = "scenes/SGI_TP2_XML_T07_G07_V02/SGI_TP2_XML_T07_G07_V02.xml";
 		
-        //this.scene_path = "scenes/t01g03/SGI_TP3_XML_T01_G03.xml";
-        //this.reader.open(this.scene_path); 
+        
+        this.reader.open(this.scene_path); 
 
 
         this.defaultMaterial = new THREE.MeshLambertMaterial({
@@ -543,7 +542,7 @@ class MyContents  {
         document.addEventListener('keyup', onDocumentKeyUp, false);
 
         // Define variables to store the state of each key
-        const keys = { KeyW: false, KeyA: false, KeyS: false, KeyD: false };
+        const keys = { KeyW: false, KeyA: false, KeyS: false, KeyD: false, KeySpace: false };
 
         // Function to handle keydown events
         function onDocumentKeyDown(event) {
@@ -581,6 +580,9 @@ class MyContents  {
             }
             if (keys.KeyD) {
                 this.vehicle.turn(-1/12)
+            }
+            if (keys.KeySpace) {
+                this.vehicle.brake()
             }
 
             // Update the collision box based on the updated position
@@ -665,16 +667,6 @@ class MyContents  {
     }
 
     
-
-    
-
-
-
-
-
-
-
-
 
     getCurrentCarPosition() {
         return this.vehicle.mesh.position.clone();

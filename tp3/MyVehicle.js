@@ -697,9 +697,13 @@ class MyVehicle  {
         this.mesh.rotation.y = this.angle;
       }
         
-      accelarate(v){
+    accelarate(v){
         this.vel += v;
-      }
+    }
+
+        brake(){
+            this.vel = 0;
+        }
     
 
 
