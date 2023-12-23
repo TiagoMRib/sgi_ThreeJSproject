@@ -30,8 +30,8 @@
         <material id="beige" 
             emissive="0.0 0.0 0.0 1" 
             color="0.7 0.8 0.4 1.0" 
-            specular="0 0 0 0" 
-            shininess="0"
+            specular="1 1 1 0" 
+            shininess="50"
             twosided="true"/>
 
         <material id="purple" 
@@ -98,10 +98,9 @@
             <children> 
                 <noderef id="floor" /> 
 				 
-				<noderef id="stand" /> 
+				<noderef id="stands" /> 
 				<noderef id="barriers" /> 
 				<noderef id="arcs" /> 
-				<noderef id="lake" />
                 <noderef id="house" />
 
                 <!--<pointlight id="light1" enabled="true" 
@@ -286,7 +285,7 @@
 
         <node id="roof">
 			<transforms>
-				<translate value3="0 1.5 0" />
+				<translate value3="0 0.8 0" />
                 <rotate value3="0 45 0" />
             </transforms> 
 			
@@ -294,16 +293,127 @@
 			
             <children>             
                 <primitive>
-                    <cylinder base="0.9" top="0" height="2" slices="4" stacks="32" capsclose="true"/>
+                    <cylinder base="0.9" top="0" height="1" slices="4" stacks="32" capsclose="true"/>
                 </primitive>
 
             </children> 
         </node>
 
-        <node id="stand">
+        <node id="lateral_1">
+            <transforms>
+                <scale value3="0.35 7 5" />
+                <translate value3="10 1.8 2.5" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+        <node id="lateral_4">
+            <transforms>
+                <scale value3="0.35 3.5 5" />
+                <translate value3="10 0 -2.5" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+        <node id="lateral_5">
+            <transforms>
+                <scale value3="0.35 3.5 5" />
+                <translate value3="10 2.3 -0.5" />
+                <rotate value3="-45 0 0" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+
+        <node id="lateral_2">
+            <transforms>
+                <scale value3="0.35 7 5" />
+                <translate value3="-10 1.8 2.5" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+        <node id="lateral_6">
+            <transforms>
+                <scale value3="0.35 3.5 5" />
+                <translate value3="-10 0 -2.5" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+        <node id="lateral_7">
+            <transforms>
+                <scale value3="0.35 3.5 5" />
+                <translate value3="-10 2.3 -0.5" />
+                <rotate value3="-45 0 0" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+        
+        <node id="lateral_3">
+            <transforms>
+                <scale value3="20.35 7 0.35" />
+                <translate value3="0 1.8 5" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+        <node id="lateral_8">
+            <transforms>
+                <scale value3="20.35 3.5 0.35" />
+                <translate value3="0 0 -5" />
+            </transforms>
+
+            <children>
+                <noderef id="unitCube" />
+            </children>
+        </node>
+
+        <node id="outside_stand">
+
+            <materialref id="orange" />
+
+            <children>
+                <noderef id="lateral_1" />
+                <noderef id="lateral_4" />
+                <noderef id="lateral_5" />
+
+                <noderef id="lateral_2" />
+                <noderef id="lateral_6" />
+                <noderef id="lateral_7" />
+                
+                <noderef id="lateral_3" />
+                <noderef id="lateral_8" />
+
+            </children>
+        </node>
+
+        <node id="inside_stand">
             <transforms>
                 <scale value3="10 3 20" />
-                <translate value3="10 1.5 25" />
+                <!--<translate value3="10 1.5 25" />-->
                 <rotate value3="0 90 0" />
             </transforms>
 
@@ -313,11 +423,8 @@
                 <!-- Create the main structure of the stand -->
                 <noderef id="unitCube" />
                 <noderef id="steps" />
-
-                
             </children>
         </node>
-
 
         <!-- Create steps -->
         <node id="steps">
@@ -404,6 +511,44 @@
                 <primitive>
                     <box xyz1="-0.5 0 -0.5" xyz2="0.5 0.1 0.5" />
                 </primitive>
+            </children>
+        </node>
+
+        <node id="stand_1">
+
+            <transforms>
+                <scale value3="0.5 0.5 0.35" />
+                <translate value3="7.5 0.75 21.75" />
+            </transforms>
+
+            <children>
+                <!-- Create the main structure of the stand -->
+                <noderef id="inside_stand" />
+                <noderef id="outside_stand" />
+            </children>
+        </node>
+
+        <node id="stand_2">
+
+            <transforms>
+                <scale value3="1 0.5 0.35" />
+                <translate value3="-21.75 0.75 -5" />
+                <rotate value3="0 -90 0"/>
+            </transforms>
+
+            <children>
+                <!-- Create the main structure of the stand -->
+                <noderef id="inside_stand" />
+                <noderef id="outside_stand" />
+            </children>
+        </node>
+
+        <node id="stands">
+
+            <children>
+                <!-- Create the main structure of the stand -->
+                <noderef id="stand_1" />
+                <noderef id="stand_2" />
             </children>
         </node>
 

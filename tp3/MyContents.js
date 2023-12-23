@@ -149,17 +149,11 @@ class MyContents  {
         
         let cenario = this.xml_reader.cenario;
 
-        this.app.scene.add(cenario)
+        this.app.scene.add(cenario);
 
-
-        
-        
         
         // Call the function to create the car picker
         this.createCarPicker();
-
-        //this.animatePath();
-        //this.animatePlayer();
 
 
 
