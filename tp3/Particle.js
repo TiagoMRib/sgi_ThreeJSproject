@@ -2,7 +2,7 @@ import * as THREE from 'three'
 
 class Particle {
 
-    constructor(app, scene) {
+    constructor(app, scene, x, y, z, color) {
         this.app = app
         this.scene = scene
 
@@ -16,7 +16,7 @@ class Particle {
         
         this.material = new THREE.PointsMaterial({
             size: 0.1,
-            color: 0xffffff,
+            color: color,
             opacity: 1,
             vertexColors: true,
             transparent: true,
@@ -26,9 +26,15 @@ class Particle {
         this.height = 20
         this.speed = 60
 
+        this.Xpoint = x;
+        this.Zpoint = z;
+
         this.launch() 
 
     }
+
+
+
 
     /**
      * compute particle launch
@@ -39,11 +45,11 @@ class Particle {
         color.setHSL( THREE.MathUtils.randFloat( 0.1, 0.9 ), 1, 0.9 )
         let colors = [ color.r, color.g, color.b ]
 
-        let x = THREE.MathUtils.randFloat( -5, 5 ) 
+        let x = THREE.MathUtils.randFloat( this.Xpoint -5, this.Xpoint + 5 ) 
         let y = THREE.MathUtils.randFloat( this.height * 0.9, this.height * 1.1)
-        let z = THREE.MathUtils.randFloat( -5, 5 ) 
+        let z = THREE.MathUtils.randFloat( this.Zpoint -5, this.Zpoint + 5 ) 
         this.dest.push( x, y, z ) 
-        let vertices = [0,0,0]
+        let vertices = [this.Xpoint,0,this.Zpoint]
         
         this.geometry = new THREE.BufferGeometry()
         this.geometry.setAttribute( 'position', new THREE.BufferAttribute( new Float32Array(vertices), 3 ) );
