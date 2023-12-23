@@ -121,7 +121,7 @@ class MyContents  {
         this.app.scene.add(this.directionalLight);
 
         // Create a directional light with an initial position
-        this.pointingCarLight = new THREE.PointLight(0x00ff00, 0, 1.5);
+        this.pointingCarLight = new THREE.PointLight(0xff00f6, 0, 1.5);
         this.pointingCarLight.position.set(1, 1, 1)
         this.app.scene.add(this.pointingCarLight);
 
@@ -327,8 +327,6 @@ class MyContents  {
                 // Hide the element after 2 seconds
                 setTimeout(() => {
                     this.darkDriveAlert.style.display = 'none';
-                    this.directionalLight.intensity = 5;
-                    this.pointingCarLight.intensity = 0;  
                 }, 2000); // 2000 milliseconds = 2 seconds
                 this.show_picker = false;
                 
@@ -737,6 +735,8 @@ class MyContents  {
                 else {
                     this.isAnyObstacleActive = false;
                     this.activeObstacle = null;
+                    this.directionalLight.intensity = 5;
+                    this.pointingCarLight.intensity = 0;  
                 }
                 
                 this.timeDisplayElement.textContent = "";
