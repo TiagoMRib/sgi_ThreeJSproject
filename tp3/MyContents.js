@@ -573,13 +573,13 @@ class MyContents  {
                 this.vehicle.accelarate(5)
             }
             if (keys.KeyA) {
-                this.vehicle.turn(1/12)
+                this.vehicle.turn(-1/12)
             }
             if (keys.KeyS) {
                 this.vehicle.accelarate(-5)
             }
             if (keys.KeyD) {
-                this.vehicle.turn(-1/12)
+                this.vehicle.turn(1/12)
             }
             if (keys.KeySpace) {
                 this.vehicle.brake()
