@@ -192,7 +192,9 @@ class MyVehicle  {
             this.vel = 0; // Set to exactly zero if very close to zero
         } else {
 
-            if (speedDecay * Math.sign(this.vel) < this.vel)
+            if (Math.sign(this.vel) == 1 && (speedDecay * Math.sign(this.vel) < this.vel ))
+                    this.vel -= speedDecay * Math.sign(this.vel);
+            else if (Math.sign(this.vel) == -1 && (speedDecay * Math.sign(this.vel) > this.vel ))
                     this.vel -= speedDecay * Math.sign(this.vel);
             else
                 this.vel = 0;
