@@ -185,6 +185,19 @@ class MyVehicle  {
     }
 
 
+    modulateSpeed() {
+        const speedDecay = 0.8;
+
+        if (Math.abs(this.vel) < 0.1) {
+            this.vel = 0; // Set to exactly zero if very close to zero
+        } else {
+
+            if (speedDecay * Math.sign(this.vel) < this.vel)
+                    this.vel -= speedDecay * Math.sign(this.vel);
+            else
+                this.vel = 0;
+        }
+    }
 
     update(deltaTime) {
         let xMove = this.vel * deltaTime * 0.01 * Math.sin(-this.angle) * (this.speedFactor + 0.1);
@@ -202,7 +215,9 @@ class MyVehicle  {
             console.log("Position updated: ", xMove, zMove);
         }
 
-        if (this.vel > 0) this.vel -= 0.4;
+        //if (this.vel > 0) this.vel -= 0.4;
+
+        this.modulateSpeed();
 
     }
 
