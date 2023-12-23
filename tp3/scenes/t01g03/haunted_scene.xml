@@ -212,7 +212,7 @@
 		
 		<node id="floor">
 			<transforms>
-				<translate value3="0 0 40" />
+				<translate value3="-20 0 20" />
 				<rotate value3="-90 0.0 0.0" />
             </transforms>
 
@@ -228,7 +228,7 @@
         <node id="house">
 			<transforms>
 				<scale value3="4 4 4" />
-                <translate value3="4 2 10" />
+                <translate value3="-12 2 10" />
             </transforms> 
 
             <materialref id="beige" />
@@ -258,7 +258,7 @@
     <node id="stand">
         <transforms>
             <scale value3="10 3 20" />
-            <translate value3="20 1.5 30" />
+            <translate value3="10 1.5 25" />
             <rotate value3="0 90 0" />
         </transforms>
 

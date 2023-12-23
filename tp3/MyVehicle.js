@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 import { MyReaderXML } from './MyReaderXML.js';
 
+
 /**
  *  This class contains the contents of out application
  */

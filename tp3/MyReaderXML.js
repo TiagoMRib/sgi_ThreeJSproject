@@ -3,6 +3,7 @@ import {MyContentBuilder} from './MyContentBuilder.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 import { MyFileReader } from './parser/MyFileReader.js';
 
+
 class MyReaderXML {
     constructor(app){
         this.app = app;
@@ -17,6 +18,7 @@ class MyReaderXML {
 
         this.car_mesh = null;
         this.is_car = false;
+        this.is_scene = false;
 
     }
 
@@ -454,11 +456,13 @@ class MyReaderXML {
             if (node.id == "vehicle"){
                 this.is_car = true;
             }
+            else if (node.id == "scene"){
+                this.is_scene = true;
+            }
 
             if (node.id == data.rootId) {
                 this.group = this.nodeExplorer(node);
                 rootGroup.add(this.group);
-                //this.vehicle.mesh = this.nodeExplorer(node);
             }
             
         }
@@ -467,6 +471,9 @@ class MyReaderXML {
 
         if (this.is_car){
             this.car_mesh = rootGroup;
+        }
+        else if (this.is_scene){
+            this.cenario = rootGroup;
         }
 
         //return rootGroup;
