@@ -4,7 +4,11 @@ import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 import { MyPowerUpObject } from './MyPowerUp.js';
 import { MyObstacleObject } from './MyObstacle.js';
+<<<<<<< HEAD
 import { MyReaderXML } from './MyReaderXML.js';
+=======
+import { Particle } from './Particle.js';
+>>>>>>> 9d8aae348be1a84ef3e760e89d140f7b0a13aadd
 
 
 /**
@@ -23,6 +27,8 @@ class MyContents  {
         this.xml_reader = new MyReaderXML(this.app);
         this.bhvRoot = null;
         this.bvsRootPowerUps = null;
+
+        this.explosions = []
 
         this.cameras = [];
         this.group = null;
@@ -499,6 +505,7 @@ class MyContents  {
         // Check if the smallest distance is greater than the threshold
         if (smallestDistance > threshold) {
             console.log('Vehicle is out of road');
+            this.vehicle.vel -= 4;
         }
     }
 
@@ -661,6 +668,17 @@ class MyContents  {
     getCurrentCarPosition() {
         return this.vehicle.mesh.position.clone();
     }
+
+
+    lapCompleted(vehiclePosition, minX, maxX, minZ, maxZ) {
+
+        return (
+            vehiclePosition.x >= minX &&
+            vehiclePosition.x <= maxX &&
+            vehiclePosition.z >= minZ &&
+            vehiclePosition.z <= maxZ
+        );
+    }
     
 
     update() {
@@ -776,7 +794,26 @@ class MyContents  {
 
             this.vehicle.update(deltaTimeInSeconds);
             this.checkDistance();
+            if (this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
+                let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0xff0000)
+                this.explosions.push(firework1)
+                let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0xff0000)
+                this.explosions.push(firework2)
+                console.log("LAP COMPLETED")
+            }
         }
+
+        for( let i = 0; i < this.explosions.length; i++ ) {
+            if (this.explosions[i].done) {
+                // remove 
+                this.explosions.splice(i,1) 
+                console.log("firework removed")
+                continue 
+            }
+            // otherwise upsdate  firework
+            this.explosions[i].update()
+        }
+
             
     
     }
