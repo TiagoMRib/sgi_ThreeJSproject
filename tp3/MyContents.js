@@ -488,11 +488,13 @@ class MyContents  {
       
         // Initialize the smallestDistance to a large value
         let smallestDistance = Number.POSITIVE_INFINITY;
+        let routepointPos = null;
       
         this.routePoints.forEach((routepoint) => {
             const distance = vehiclePosition.distanceTo(routepoint);
         
             // Update smallestDistance if the current distance is smaller
+            routepointPos = routepoint;
             smallestDistance = Math.min(smallestDistance, distance);
         });
     
@@ -503,6 +505,10 @@ class MyContents  {
         if (smallestDistance > threshold) {
             console.log('Vehicle is out of road');
             this.vehicle.vel -= 4;
+        }
+
+        if (smallestDistance > 20) {
+            this.vehicle.mesh.position.set(routepointPos.x, routepointPos.y, routepointPos.z);
         }
     }
 
@@ -567,13 +573,13 @@ class MyContents  {
                 this.vehicle.accelarate(5)
             }
             if (keys.KeyA) {
-                this.vehicle.turn(1/12)
+                this.vehicle.turn(-1/12)
             }
             if (keys.KeyS) {
                 this.vehicle.accelarate(-5)
             }
             if (keys.KeyD) {
-                this.vehicle.turn(-1/12)
+                this.vehicle.turn(1/12)
             }
             if (keys.KeySpace) {
                 this.vehicle.brake()

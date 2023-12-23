@@ -188,17 +188,17 @@ class MyVehicle  {
 
 
     update(deltaTime) {
-        let xMove = this.vel * deltaTime * 0.01 * Math.sin(this.angle) * (this.speedFactor + 0.1);
-        let zMove = this.vel * deltaTime * 0.01 * Math.cos(this.angle) * (this.speedFactor + 0.1);
+        let xMove = this.vel * deltaTime * 0.01 * Math.sin(-this.angle) * (this.speedFactor + 0.1);
+        let zMove = this.vel * deltaTime * 0.01 * Math.cos(-this.angle) * (this.speedFactor + 0.1);
 
         if (isNaN(xMove) || isNaN(zMove)) {
             console.error("NaN detected in calculations. Check values:", this.vel, deltaTime, this.angle, this.speedFactor);
         } else {
             // Update the position based on the car's orientation
-            this.mesh.position.x += xMove;
-            this.pivotPoint.x += xMove;
-            this.mesh.position.z += zMove;
-            this.pivotPoint.z += zMove;
+            this.mesh.position.x -= xMove;
+            this.pivotPoint.x -= xMove;
+            this.mesh.position.z -= zMove;
+            this.pivotPoint.z -= zMove;
 
             console.log("Position updated: ", xMove, zMove);
         }
@@ -217,9 +217,9 @@ class MyVehicle  {
         this.vel += v;
     }
 
-        brake(){
-            this.vel = 0;
-        }
+    brake(){
+        this.vel = 0;
+    }
     
 
 
