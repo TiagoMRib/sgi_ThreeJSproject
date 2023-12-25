@@ -6,6 +6,8 @@ import { MyPowerUpObject } from './MyPowerUp.js';
 import { MyObstacleObject } from './MyObstacle.js';
 import { MyReaderXML } from './MyReaderXML.js';
 import { Particle } from './Particle.js';
+import { MyShader } from './MyShader.js';
+import { MyPlane } from './MyPlane.js';
 
 
 /**
@@ -153,7 +155,7 @@ class MyContents  {
 
         
         // Call the function to create the car picker
-        this.createCarPicker();
+        //this.createCarPicker();
 
 
 
@@ -179,6 +181,38 @@ class MyContents  {
         console.log("Combined Objects Array:", allObjectsArray);
 
         this.bvhRoot = buildBVH(allObjectsArray, 60);
+
+
+
+        this.shader_object = new MyPlane(this.app, 10,10, 50);
+
+        // Materials and textures initialization
+        const texture1 = new THREE.TextureLoader().load('./scenes/t01g03/textures/ghost_skybox.jpg' )
+        texture1.wrapS = THREE.RepeatWrapping;
+        texture1.wrapT = THREE.RepeatWrapping;
+        
+        // load second texture
+        const texture2 = new THREE.TextureLoader().load('./scenes/t01g03/textures/waterMap.jpg' )
+
+        // shaders initialization
+        this.shader = new MyShader(this.app, 'Blend textures animated', "load two texture and blend them. Displace them by time   ", "shaders/texture1.vert", "shaders/texture3anim.frag", {
+                uSampler1: {type: 'sampler2D', value: texture1 },
+                uSampler2: {type: 'sampler2D', value: texture2 },
+                normScale: {type: 'f', value: 0.1 },
+                displacement: {type: 'f', value: 0.0 },
+                normalizationFactor: {type: 'f', value: 1 },
+                blendScale: {type: 'f', value: 0.5 },
+                timeFactor: {type: 'f', value: 0.0 },
+            });
+        
+
+        // shader code panels references
+		this.shadersDiv = document.getElementById("shaders");
+        this.shaderDescription = document.getElementById("shader-description");
+		this.vShaderDiv = document.getElementById("vshader");
+		this.fShaderDiv = document.getElementById("fshader");
+
+        this.waitForShaders();
         
 
     }
@@ -675,6 +709,36 @@ class MyContents  {
             vehiclePosition.z <= maxZ
         );
     }
+
+
+    // For shaders:
+
+    waitForShaders() {
+        if (this.shader.ready === false) {
+            setTimeout(this.waitForShaders.bind(this), 100)
+            return;
+        }
+
+        this.setCurrentShader(this.shader)
+    }
+
+    setCurrentShader(shader) {
+        if (shader === null || shader === undefined) {
+            return
+        }
+        console.log("Selected shader '" + shader.name + "'")
+
+        if (this.shader_object !== null) {
+            this.shader_object.mesh.material = shader.material
+            this.shader_object.mesh.material.needsUpdate = true
+        }
+        // update shader code
+        //this.shaderDescription.innerHTML = "<xmp>" + shader.name + ": "+ shader.description + "</xmp>";
+        //this.vShaderDiv.innerHTML = "<xmp>" + shader.vertexShader + "</xmp>";
+        //this.fShaderDiv.innerHTML = "<xmp>" + shader.fragmentShader + "</xmp>";
+
+        this.app.scene.add(this.shader_object.mesh)
+     }
     
 
     update() {
@@ -682,6 +746,12 @@ class MyContents  {
         //console.log('this.show_picker:', this.show_picker);  // Add this line
         //console.log(this.vehicle.mesh)
 
+        let t = this.app.clock.getElapsedTime()
+        if (this.shader !== undefined && this.shader_object !== null) {
+            if (this.shader.hasUniform("timeFactor")) {
+                this.shader.updateUniformsValue("timeFactor", t/2  );
+            }
+        }
         
 
         if (this.vehicle.mesh != null){

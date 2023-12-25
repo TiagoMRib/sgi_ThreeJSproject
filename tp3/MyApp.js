@@ -31,6 +31,10 @@ class MyApp  {
         this.contents = null
 
         this.follow = null
+
+        // for shaders:
+        this.clock = new THREE.Clock()
+        this.clock.start()
     }
     /**
      * initializes the application
