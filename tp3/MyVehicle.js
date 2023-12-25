@@ -185,6 +185,15 @@ class MyVehicle  {
         return traverseBVH(bvh, this.collisionBox)
     }
 
+    sendToPosition(position){
+
+        this.mesh.position.set(position.x, position.y, position.z);
+        this.pivotPoint.set(position.x, position.y, position.z);
+
+        this.vel = 0;
+        //this.angle = 90;
+    }
+
 
     modulateSpeed() {
         const speedDecay = 0.8;

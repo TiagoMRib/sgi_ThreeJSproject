@@ -500,7 +500,8 @@ class MyContents  {
         }
 
         if (smallestDistance > 20) {
-            this.vehicle.mesh.position.set(routepointPos.x, routepointPos.y, routepointPos.z);
+
+            this.vehicle.sendToPosition(routepointPos); //mesh.position.set(routepointPos.x, routepointPos.y, routepointPos.z);
         }
     }
 
