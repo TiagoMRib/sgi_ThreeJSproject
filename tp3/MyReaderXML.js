@@ -10,6 +10,17 @@ class MyReaderXML {
         this.reader = new MyFileReader(app, this, this.onSceneLoaded);
         this.builder = new MyContentBuilder(this.app);
 
+        this.defaultMaterial = new THREE.MeshLambertMaterial({
+            color: 0xdddbcc,
+            emissive: "#000000" })
+
+		this.lightIds = ["spotlight", "pointlight", "directionallight"]
+        this.materials = null;
+        this.textures = null;
+        this.cameras = null;
+        this.logs = null;        
+        this.wireframemode = false;
+        
         this.init();
 
     }

@@ -32,37 +32,12 @@ class MyContents  {
         this.explosions = []
 
         this.cameras = [];
-        this.group = null;
-
-
-        this.defaultMaterial = new THREE.MeshLambertMaterial({
-            color: 0xdddbcc,
-            emissive: "#000000" })
-
-		this.lightIds = ["spotlight", "pointlight", "directionallight"]
-        this.materials = null;
-        this.textures = null;
-        this.cameras = null;
-        this.logs = null;        
-        this.wireframemode = false;
-
-
-
-
-        // box related attributes
-        this.boxMesh = null;
-
-        // plane related attributes
-        this.diffusePlaneColor = "#00ffff";
-        this.specularPlaneColor = "#777777";
-        this.planeShininess = 30;
-        
+        this.group = null;        
 
     
         // initialize vars
         this.show_picker = false;
         this.animationPaused = true; // start with animation paused
-        //this.counter = 0;
         this.activePowerUp = null;
         this.activeObstacle = null;
 
@@ -105,24 +80,20 @@ class MyContents  {
         }
 
 
-        // DEBUG LIGHT
-        this.light = new THREE.PointLight(0xffffff, 100, 100);
-        this.light.position.set(0, 10, 0);
-        //this.app.scene.add(this.light);
-
-        //this.light2 = this.light.clone();
-        //this.light2.position.set(-10, 10, 20);
-        //this.app.scene.add(this.light2);
-
+        // LIGHT
 
         // Ambient light for base visibility
         const ambientLight = new THREE.AmbientLight(0x404040);
-        this.app.scene.add(ambientLight);
+        //this.app.scene.add(ambientLight);
 
         // Directional light for additional lighting
-        this.directionalLight = new THREE.DirectionalLight(0xffffff, this.lightIntensity);
-        this.directionalLight.position.set(1, 1, 1).normalize();
-        this.app.scene.add(this.directionalLight);
+        this.directionalLight1 = new THREE.DirectionalLight(0xffffff, this.lightIntensity);
+        this.directionalLight1.position.set(1, 1, 1).normalize();
+        this.app.scene.add(this.directionalLight1);
+
+        this.directionalLight2 = new THREE.DirectionalLight(0xffffff, this.lightIntensity);
+        this.directionalLight2.position.set(-1, 1, -1).normalize();
+        this.app.scene.add(this.directionalLight2);
 
         // Create a directional light with an initial position
         this.pointingCarLight = new THREE.PointLight(0xff00f6, 0, 1.5);
@@ -365,7 +336,8 @@ class MyContents  {
                 this.total_time = 5; // pre defined 5 seconds for now
 
                 // Update the directional light intensity
-                this.directionalLight.intensity = 0.01;   
+                this.directionalLight1.intensity = 0.01; 
+                this.directionalLight2.intensity = 0.01;   
                 this.pointingCarLight.intensity = 5;             
 
                 // Hide the element after 2 seconds
@@ -832,7 +804,8 @@ class MyContents  {
                 else {
                     this.isAnyObstacleActive = false;
                     this.activeObstacle = null;
-                    this.directionalLight.intensity = 5;
+                    this.directionalLight1.intensity = 5;
+                    this.directionalLight2.intensity = 5;
                     this.pointingCarLight.intensity = 0;  
                 }
                 

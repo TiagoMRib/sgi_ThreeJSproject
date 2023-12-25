@@ -297,7 +297,7 @@
 		
 		<node id="carpet">
 			<transforms>
-				<translate value3="-20 0.1 20" />
+				<translate value3="-20 1.1 20" />
 				<rotate value3="-90 0.0 0.0" />
             </transforms>
 
@@ -312,7 +312,7 @@
 		
 		<node id="floor">
 			<transforms>
-				<translate value3="0 -0.1 0" />
+				<translate value3="0 -1.25 0" />
             </transforms>
 
             <materialref id="purple2" />  
@@ -320,7 +320,7 @@
             <children>    
                 <noderef id="carpet" />           
                 <primitive>
-                    <cylinder base="32" top="32" height="0.01" slices="50" stacks="1" capsclose="true"/>
+                    <cylinder base="32" top="32" height="2" slices="50" stacks="1" capsclose="true"/>
                 </primitive>
             </children> 
         </node>
