@@ -548,7 +548,7 @@ class MyContents  {
         // Check if the smallest distance is greater than the threshold
         if (smallestDistance > threshold) {
             console.log('Vehicle is out of road');
-            this.vehicle.vel -= 4;
+            //this.vehicle.vel -= 4;
         }
 
         if (smallestDistance > 20) {
