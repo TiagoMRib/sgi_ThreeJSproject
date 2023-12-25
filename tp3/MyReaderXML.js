@@ -39,6 +39,8 @@ class MyReaderXML {
     onSceneLoaded(data) {
         console.info("scene data loaded " + data + ". visit MySceneData javascript class to check contents for each data item.")
         this.onAfterSceneLoadedAndBeforeRender(data);
+
+        this.app.scene.fog = new THREE.Fog(data.fog.color, data.fog.near, data.fog.far);
     }
 
     buildPrimitive(child, material)
@@ -434,11 +436,6 @@ class MyReaderXML {
         }
 
 
-        // comment skybox for now:
-        //let skybox_group = this.builder.buildSkyBox(data.skyboxes.default, this.scene_path);
-        //rootGroup.add(skybox_group);
-
-
         //this.output(data.logs)
         //console.log("lods:")
         for (var key in data.lods) {
@@ -473,6 +470,9 @@ class MyReaderXML {
             this.car_mesh = rootGroup;
         }
         else if (this.is_scene){
+            // comment skybox for now:
+            let skybox_group = this.builder.buildSkyBox(data.skyboxes.default, this.scene_path);
+            rootGroup.add(skybox_group);
             this.cenario = rootGroup;
         }
 

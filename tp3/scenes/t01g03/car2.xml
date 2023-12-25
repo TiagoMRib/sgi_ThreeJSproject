@@ -24,7 +24,7 @@
             top="5" /> 
     </cameras> 
 
-    <skybox size="100 80 50" center="10 20 10" emissive="1.0 1.0 1.0 1.0" intensity="1.0" up="./textures/gym_logo.jpg" down="./textures/floor.jpg" left="./textures/marble.jpg" right="./textures/marble.jpg" front="./textures/marble.jpg" back="./textures/marble.jpg"/>
+    <skybox size="250 250 250" center="0 0 0" emissive="1.0 1.0 1.0 1.0" intensity="0.250" up="scenes/t01g03/textures/ghost_skybox.jpg" down="scenes/t01g03/textures/ghost_skybox.jpg" left="scenes/t01g03/textures/ghost_skybox.jpg" right="scenes/t01g03/textures/ghost_skybox.jpg" front="scenes/t01g03/textures/ghost_skybox.jpg" back="scenes/t01g03/textures/ghost_skybox.jpg"/>
 
     <textures>        
 		<texture id="start_trackTex" filepath="scenes/t01g03/textures/start.jpg" />

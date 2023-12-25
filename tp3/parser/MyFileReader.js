@@ -522,7 +522,7 @@ class MyFileReader  {
 
 		this.checkForUnknownAttributes(options.elem, this.toArrayOfNames(options.descriptor))
 
-		// for each descriptor, get the value
+		// for each descriptor, get the value 
 		for (let i=0; i < options.descriptor.length; i++) {
 			let value = null;
 			let descriptor = options.descriptor[i]
