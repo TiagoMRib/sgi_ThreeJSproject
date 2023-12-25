@@ -155,7 +155,7 @@ class MyContents  {
 
         
         // Call the function to create the car picker
-        //this.createCarPicker();
+        this.createCarPicker();
 
 
 
@@ -216,7 +216,22 @@ class MyContents  {
         // Create clouds
         //const cloudMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
 
-        this.shader_object = new MyCloud(5, 32, 32); //new MyPlane(this.app, 10,10, 50);
+        //this.shader_object = new MyCloud(5, 32, 32);
+        this.shader_objects = [ 
+            new MyCloud(this.app, 5, [0.5, 0.25, 1], [-10, 10, 5]),
+            new MyCloud(this.app, 5, [0.3, 0.2, 0.75], [-8, 9, 9]),
+            new MyCloud(this.app, 5, [0.4, 0.2, 0.75], [-15, 12, 18]),
+            new MyCloud(this.app, 5, [0.4, 0.2, 0.75], [15, 11, -12]),
+            new MyCloud(this.app, 5, [0.3, 0.15, 0.65], [12, 9, -9]),
+        ]
+
+        this.clouds_velocities = [
+            -0.01,
+            -0.015,
+            0.01,
+            0.015,
+            0.005
+        ]
 
 
     }
@@ -731,16 +746,16 @@ class MyContents  {
         }
         console.log("Selected shader '" + shader.name + "'")
 
-        if (this.shader_object !== null) {
-            this.shader_object.mesh.material = shader.material
-            this.shader_object.mesh.material.needsUpdate = true
+        if (this.shader_objects.length == 0) console.log("ohhhh")
+        for (let i = 0; i < this.shader_objects.length; i++){
+            this.shader_objects[i].mesh.material = shader.material
+            this.shader_objects[i].mesh.material.needsUpdate = true
         }
-        // update shader code
-        //this.shaderDescription.innerHTML = "<xmp>" + shader.name + ": "+ shader.description + "</xmp>";
-        //this.vShaderDiv.innerHTML = "<xmp>" + shader.vertexShader + "</xmp>";
-        //this.fShaderDiv.innerHTML = "<xmp>" + shader.fragmentShader + "</xmp>";
 
-        this.app.scene.add(this.shader_object.mesh)
+        for (let i = 0; i < this.shader_objects.length; i++){
+            this.app.scene.add(this.shader_objects[i].mesh)
+        }
+        
      }
     
 
@@ -749,17 +764,24 @@ class MyContents  {
         //console.log('this.show_picker:', this.show_picker);  // Add this line
         //console.log(this.vehicle.mesh)
 
-        // Rotate the clouds
-        this.shader_object.mesh.position.z -= 0.01;
-        //this.cloud.rotation.y += 0.01;
-
+        /* CLOUDS */
+        // update cloud movement if needed
+        for (let i = 0; i < this.shader_objects.length; i++){
+            if (this.shader_objects[i].mesh.position.z > 22 || this.shader_objects[i].mesh.position.z < -22) {
+                this.clouds_velocities[i] = -this.clouds_velocities[i];
+            }
+        }
+        // move clouds in scene
+        for (let i = 0; i < this.shader_objects.length; i++){
+            this.shader_objects[i].mesh.position.z += this.clouds_velocities[i];
+        }
         let t = this.app.clock.getElapsedTime()
-        if (this.shader !== undefined && this.shader_object !== null) {
+        if (this.shader !== undefined && this.shader_objects !== null) {
             if (this.shader.hasUniform("timeFactor")) {
                 this.shader.updateUniformsValue("timeFactor", t/7 );
             }
         }
-        
+
 
         if (this.vehicle.mesh != null){
             // Update the directional light position to follow the car

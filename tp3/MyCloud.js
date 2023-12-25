@@ -4,15 +4,17 @@ import * as THREE from 'three';
 
 class MyCloud {
 
-	constructor(app, radius = 5, widthSegments = 32, heightSegments = 32) {
+	constructor(app, radius, scale, pos) {
 		this.app = app
-		this.geometry = new THREE.SphereGeometry(radius, widthSegments, heightSegments);
+		console.log(scale)
+		console.log(pos)
+
+
+		this.geometry = new THREE.SphereGeometry(radius, 32, 32);
 		this.material = new THREE.MeshPhongMaterial( { side: THREE.DoubleSide } ); 
 		this.mesh = new THREE.Mesh( this.geometry, this.material )
-		this.mesh.scale.set(0.1,0.05,0.15);
-        this.mesh.position.x = -10;
-        this.mesh.position.y = 10;
-        this.mesh.position.z = 5;
+		this.mesh.scale.set(scale[0], scale[1], scale[2]);
+        this.mesh.position.set(pos[0], pos[1], pos[2]);
 		this.setFillMode()
 	}
 
