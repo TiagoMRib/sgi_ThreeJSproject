@@ -40,7 +40,7 @@ class MyVehicle  {
 
         // add a collision car box 
         let boxGeometry = new THREE.BoxGeometry(0.735, 0.65, 1.4);
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0 });
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0.5 });
         let boxMesh = new THREE.Mesh(boxGeometry, boxMaterial);
 
         boxMesh.geometry.computeBoundingBox();
@@ -198,7 +198,7 @@ class MyVehicle  {
     modulateSpeed() {
         const speedDecay = 0.8;
 
-        if (Math.abs(this.vel) < 0.1) {
+        /*if (Math.abs(this.vel) < 0.1) {
             this.vel = 0; // Set to exactly zero if very close to zero
         } else {
 
@@ -208,7 +208,19 @@ class MyVehicle  {
                     this.vel -= speedDecay * Math.sign(this.vel);
             else
                 this.vel = 0;
-        }
+        }*/
+
+        if (Math.sign(this.vel) == 1)
+                {if (speedDecay * Math.sign(this.vel) < this.vel )
+                    this.vel -= speedDecay * Math.sign(this.vel);
+                else
+                    this.vel = 0;}
+        else if (Math.sign(this.vel) == -1)
+            {if (speedDecay * Math.sign(this.vel) > this.vel )
+                    this.vel -= speedDecay * Math.sign(this.vel);
+            else
+                this.vel = 0;}
+
     }
 
     update(deltaTime) {
