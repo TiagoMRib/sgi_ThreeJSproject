@@ -8,6 +8,8 @@ import { MyReaderXML } from './MyReaderXML.js';
 import { Particle } from './Particle.js';
 import { MyShader } from './MyShader.js';
 import { MyCloud } from './MyCloud.js';
+import { MyBox } from './MyBox.js';
+
 
 
 /**
@@ -194,7 +196,8 @@ class MyContents  {
         const texture2 = new THREE.TextureLoader().load('./scenes/t01g03/textures/waterMap.jpg' )
 
         // shaders initialization
-        this.shader = new MyShader(this.app, 'Blend textures animated', "load two texture and blend them. Displace them by time   ", "shaders/texture1.vert", "shaders/texture3anim.frag", {
+        this.shader = [ 
+            new MyShader(this.app, 'Blend textures animated', "load two texture and blend them. Displace them by time   ", "shaders/texture1.vert", "shaders/texture3anim.frag", {
                 uSampler1: {type: 'sampler2D', value: texture1 },
                 uSampler2: {type: 'sampler2D', value: texture2 },
                 normScale: {type: 'f', value: 0.1 },
@@ -202,29 +205,22 @@ class MyContents  {
                 normalizationFactor: {type: 'f', value: 1 },
                 blendScale: {type: 'f', value: 0.5 },
                 timeFactor: {type: 'f', value: 0.0 },
-            });
+            }),
+            new MyShader(this.app, "Normal color shading", "uses vertex normal vector as fragment color", 
+                "shaders/rainbow.vert", "shaders/rainbow.frag", {            
+            }),
+        ];
         
-
-        // shader code panels references
-		this.shadersDiv = document.getElementById("shaders");
-        this.shaderDescription = document.getElementById("shader-description");
-		this.vShaderDiv = document.getElementById("vshader");
-		this.fShaderDiv = document.getElementById("fshader");
-
         this.waitForShaders();
 
         // Create clouds
-        //const cloudMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
-
-        //this.shader_object = new MyCloud(5, 32, 32);
-        this.shader_objects = [ 
+        this.animated_shader_objects = [ 
             new MyCloud(this.app, 5, [0.5, 0.25, 1], [-10, 10, 5]),
             new MyCloud(this.app, 5, [0.3, 0.2, 0.75], [-8, 9, 9]),
             new MyCloud(this.app, 5, [0.4, 0.2, 0.75], [-15, 12, 18]),
             new MyCloud(this.app, 5, [0.4, 0.2, 0.75], [15, 11, -12]),
             new MyCloud(this.app, 5, [0.3, 0.15, 0.65], [12, 9, -9]),
         ]
-
         this.clouds_velocities = [
             -0.01,
             -0.015,
@@ -232,6 +228,8 @@ class MyContents  {
             0.015,
             0.005
         ]
+
+        this.shader_box = new MyBox(this.app, [-12, 2, 10]);
 
 
     }
@@ -732,7 +730,7 @@ class MyContents  {
     // For shaders:
 
     waitForShaders() {
-        if (this.shader.ready === false) {
+        if (this.shader[0].ready === false || this.shader[1].ready === false) {
             setTimeout(this.waitForShaders.bind(this), 100)
             return;
         }
@@ -744,17 +742,22 @@ class MyContents  {
         if (shader === null || shader === undefined) {
             return
         }
-        console.log("Selected shader '" + shader.name + "'")
 
-        if (this.shader_objects.length == 0) console.log("ohhhh")
-        for (let i = 0; i < this.shader_objects.length; i++){
-            this.shader_objects[i].mesh.material = shader.material
-            this.shader_objects[i].mesh.material.needsUpdate = true
+        // clouds
+        for (let i = 0; i < this.animated_shader_objects.length; i++){
+            this.animated_shader_objects[i].mesh.material = shader[0].material
+            this.animated_shader_objects[i].mesh.material.needsUpdate = true
         }
 
-        for (let i = 0; i < this.shader_objects.length; i++){
-            this.app.scene.add(this.shader_objects[i].mesh)
+        for (let i = 0; i < this.animated_shader_objects.length; i++){
+            this.app.scene.add(this.animated_shader_objects[i].mesh)
         }
+
+        // house box
+        this.shader_box.mesh.material = shader[1].material;
+        this.shader_box.mesh.material.needsUpdate = true;
+        this.app.scene.add(this.shader_box.mesh);
+
         
      }
     
@@ -766,19 +769,19 @@ class MyContents  {
 
         /* CLOUDS */
         // update cloud movement if needed
-        for (let i = 0; i < this.shader_objects.length; i++){
-            if (this.shader_objects[i].mesh.position.z > 22 || this.shader_objects[i].mesh.position.z < -22) {
+        for (let i = 0; i < this.animated_shader_objects.length; i++){
+            if (this.animated_shader_objects[i].mesh.position.z > 22 || this.animated_shader_objects[i].mesh.position.z < -22) {
                 this.clouds_velocities[i] = -this.clouds_velocities[i];
             }
         }
         // move clouds in scene
-        for (let i = 0; i < this.shader_objects.length; i++){
-            this.shader_objects[i].mesh.position.z += this.clouds_velocities[i];
+        for (let i = 0; i < this.animated_shader_objects.length; i++){
+            this.animated_shader_objects[i].mesh.position.z += this.clouds_velocities[i];
         }
         let t = this.app.clock.getElapsedTime()
-        if (this.shader !== undefined && this.shader_objects !== null) {
-            if (this.shader.hasUniform("timeFactor")) {
-                this.shader.updateUniformsValue("timeFactor", t/7 );
+        if (this.shader[0] !== undefined && this.animated_shader_objects !== null) {
+            if (this.shader[0].hasUniform("timeFactor")) {
+                this.shader[0].updateUniformsValue("timeFactor", t/7 );
             }
         }
 

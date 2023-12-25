@@ -6,9 +6,6 @@ class MyCloud {
 
 	constructor(app, radius, scale, pos) {
 		this.app = app
-		console.log(scale)
-		console.log(pos)
-
 
 		this.geometry = new THREE.SphereGeometry(radius, 32, 32);
 		this.material = new THREE.MeshPhongMaterial( { side: THREE.DoubleSide } ); 
