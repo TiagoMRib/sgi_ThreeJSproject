@@ -2,14 +2,17 @@ import * as THREE from 'three';
 
 /** Represents a plane with nrDivs divisions along both axis, with center at (0,0) */
 
-class MyPlane {
+class MyCloud {
 
-	constructor(app, width = 1, height = 1, nrDivs = 10) {
+	constructor(app, radius = 5, widthSegments = 32, heightSegments = 32) {
 		this.app = app
-		this.geometry = new THREE.PlaneGeometry(width, height, nrDivs, nrDivs );
+		this.geometry = new THREE.SphereGeometry(radius, widthSegments, heightSegments);
 		this.material = new THREE.MeshPhongMaterial( { side: THREE.DoubleSide } ); 
 		this.mesh = new THREE.Mesh( this.geometry, this.material )
-		this.mesh.rotateX(-Math.PI/2)
+		this.mesh.scale.set(0.1,0.05,0.15);
+        this.mesh.position.x = -10;
+        this.mesh.position.y = 10;
+        this.mesh.position.z = 5;
 		this.setFillMode()
 	}
 
@@ -33,5 +36,5 @@ class MyPlane {
 
 }
 
-export {MyPlane}
+export {MyCloud}
 

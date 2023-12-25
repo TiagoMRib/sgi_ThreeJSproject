@@ -7,7 +7,7 @@ import { MyObstacleObject } from './MyObstacle.js';
 import { MyReaderXML } from './MyReaderXML.js';
 import { Particle } from './Particle.js';
 import { MyShader } from './MyShader.js';
-import { MyPlane } from './MyPlane.js';
+import { MyCloud } from './MyCloud.js';
 
 
 /**
@@ -184,10 +184,9 @@ class MyContents  {
 
 
 
-        this.shader_object = new MyPlane(this.app, 10,10, 50);
 
         // Materials and textures initialization
-        const texture1 = new THREE.TextureLoader().load('./scenes/t01g03/textures/ghost_skybox.jpg' )
+        const texture1 = new THREE.TextureLoader().load('./scenes/t01g03/textures/white_cloud.jpg' )
         texture1.wrapS = THREE.RepeatWrapping;
         texture1.wrapT = THREE.RepeatWrapping;
         
@@ -213,10 +212,14 @@ class MyContents  {
 		this.fShaderDiv = document.getElementById("fshader");
 
         this.waitForShaders();
-        
+
+        // Create clouds
+        //const cloudMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
+
+        this.shader_object = new MyCloud(5, 32, 32); //new MyPlane(this.app, 10,10, 50);
+
 
     }
-
 
     createCarPicker() {
 
@@ -746,10 +749,14 @@ class MyContents  {
         //console.log('this.show_picker:', this.show_picker);  // Add this line
         //console.log(this.vehicle.mesh)
 
+        // Rotate the clouds
+        this.shader_object.mesh.position.z -= 0.01;
+        //this.cloud.rotation.y += 0.01;
+
         let t = this.app.clock.getElapsedTime()
         if (this.shader !== undefined && this.shader_object !== null) {
             if (this.shader.hasUniform("timeFactor")) {
-                this.shader.updateUniformsValue("timeFactor", t/2  );
+                this.shader.updateUniformsValue("timeFactor", t/7 );
             }
         }
         
