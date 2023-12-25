@@ -335,7 +335,7 @@
 
             <children>
                 <noderef id="roof" />           
-                <noderef id="unitCube" />
+                <!--<noderef id="unitCube" /> substituted by a shader-->
             </children> 
         </node>
 
