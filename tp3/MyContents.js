@@ -54,7 +54,7 @@ class MyContents  {
 
         this.collisionCooldown = 0;
 
-        this.lightIntensity = 5;
+        this.lightIntensity = 3;
 
 
         this.validSpeedInput = false;
@@ -804,8 +804,8 @@ class MyContents  {
                 else {
                     this.isAnyObstacleActive = false;
                     this.activeObstacle = null;
-                    this.directionalLight1.intensity = 5;
-                    this.directionalLight2.intensity = 5;
+                    this.directionalLight1.intensity = this.lightIntensity;
+                    this.directionalLight2.intensity = this.lightIntensity;
                     this.pointingCarLight.intensity = 0;  
                 }
                 

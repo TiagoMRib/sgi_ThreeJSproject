@@ -40,7 +40,7 @@ class MyVehicle  {
 
         // add a collision car box 
         let boxGeometry = new THREE.BoxGeometry(0.735, 0.65, 1.4);
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0.5 });
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0 });
         let boxMesh = new THREE.Mesh(boxGeometry, boxMaterial);
 
         boxMesh.geometry.computeBoundingBox();
