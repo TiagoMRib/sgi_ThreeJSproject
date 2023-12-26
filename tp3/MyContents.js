@@ -128,6 +128,10 @@ class MyContents  {
         
         let cenario = this.xml_reader.cenario;
 
+        //make collisions for the cenario:
+
+
+
         this.app.scene.add(cenario);
 
         
@@ -256,6 +260,7 @@ class MyContents  {
             { name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
             { name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
             { name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
+            { name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
             // Add more cars as needed
         ];
 
@@ -288,6 +293,9 @@ class MyContents  {
                 break;
             case "Black Rose":
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
+                break;
+            case "Test":
+                this.vehicle.loadCar("scenes/t01g03/car4.xml");
                 break;
         
             default:

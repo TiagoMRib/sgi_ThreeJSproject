@@ -59,7 +59,8 @@ class MyVehicle  {
 
         console.log("This mesh children: ", this.mesh.children)
 
-        console.log("Children of vehicle:", this.mesh.children[0].children[0].children[2].children[0].children)
+
+        console.log("Children of vehicle:", this.mesh.children[0].children[0].children[1])
 
         this.wheelGroup = this.mesh.children[0].children[0].children[2];
         this.frontGroup = this.mesh.children[0].children[0].children[2].children[0];
