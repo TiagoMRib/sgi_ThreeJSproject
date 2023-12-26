@@ -170,24 +170,22 @@ buildPowerUp(element){
     this.type = element.type;
 
 
-    const powerupGeometry = new THREE.SphereGeometry(element.width, 20);
+    const powerupGeometry = new THREE.SphereGeometry(element.width/2, 20);
     const powerupMaterial = new THREE.MeshPhongMaterial({ color: 0xFF0000 });
     const powerupMesh = new THREE.Mesh(powerupGeometry, powerupMaterial);
     powerupMesh.position.set(position.x, position.y, position.z);
 
-    /*
-    obstacleMesh.geometry.computeBoundingBox();
-    this.collisionBox = new THREE.Box3();
-    this.collisionBox.copy( obstacleMesh.geometry.boundingBox ).applyMatrix4( obstacleMesh.matrix );
 
-    */
-
+    
     const sphere = new THREE.Box3().setFromObject(powerupMesh);
 
     this.collisionBox = sphere;
+    
 
-    //console.log("PowerUp position: ", position)
-    //console.log("PowerUp collision box: ", this.collisionBox)
+
+    console.log("PowerUp position: ", position)
+    console.log("PowerUp width:", element.width)
+    console.log("PowerUp collision box: ", this.collisionBox)
     
     this.mesh = powerupMesh;
     
