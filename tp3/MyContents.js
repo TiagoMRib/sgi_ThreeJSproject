@@ -130,7 +130,7 @@ class MyContents  {
 
         
         // Call the function to create the car picker
-        //this.createCarPicker();
+        this.createCarPicker();
 
 
 
@@ -381,7 +381,8 @@ class MyContents  {
                 // Update the directional light intensity
                 this.directionalLight1.intensity = 0.01; 
                 this.directionalLight2.intensity = 0.01;   
-                this.pointingCarLight.intensity = 5;             
+                this.pointingCarLight.intensity = 5;
+                this.app.scene.remove(this.shader_lake.mesh);             
 
                 // Hide the element after 2 seconds
                 setTimeout(() => {
@@ -806,7 +807,7 @@ class MyContents  {
         }
         if (this.shader[2] !== undefined && this.shader_lake !== null) {
             if (this.shader[2].hasUniform("timeFactor")) {
-                this.shader[2].updateUniformsValue("timeFactor", t/2 );
+                this.shader[2].updateUniformsValue("timeFactor", t/12 );
             }
         }
 
@@ -860,6 +861,7 @@ class MyContents  {
                     this.directionalLight1.intensity = this.lightIntensity;
                     this.directionalLight2.intensity = this.lightIntensity;
                     this.pointingCarLight.intensity = 0;  
+                    this.app.scene.add(this.shader_lake.mesh);
                 }
                 
                 this.timeDisplayElement.textContent = "";
@@ -908,7 +910,15 @@ class MyContents  {
         
                     this.isAnyPowerUpActive = true;
                     this.activePowerUp = collision;
-                    this.show_picker = true;                
+                    this.show_picker = true;      
+                    
+                    if (collision == "ghostPower") {
+                        this.activeObstacle = null;
+                        this.directionalLight1.intensity = this.lightIntensity;
+                        this.directionalLight2.intensity = this.lightIntensity;
+                        this.pointingCarLight.intensity = 0;  
+                        this.app.scene.add(this.shader_lake.mesh);
+                    }
                 }
             }
         }

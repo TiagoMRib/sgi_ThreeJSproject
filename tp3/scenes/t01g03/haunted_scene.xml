@@ -23,6 +23,8 @@
 		<texture id="floorTex" filepath="scenes/t01g03/textures/floor.jpg" />
 		<texture id="barrierTex" filepath="scenes/t01g03/textures/barrier.jpg" />
 		<texture id="woodTex" filepath="scenes/t01g03/textures/wood.jpg" />
+		<texture id="grassTex" filepath="scenes/t01g03/textures/grass.jpg" />
+
     </textures> 
 
     <materials> 
@@ -127,6 +129,15 @@
             texlength_t="1" 
             twosided = "true" />
 
+        <material id="grassApp" 
+            emissive="0.0 0.0 0.0 1" 
+            color="0.3 0.3 0.3 1"  
+            specular="0 0 0 0" 
+            shininess="0" 
+            textureref="grassTex" 
+            texlength_s="1" 
+            texlength_t="1" 
+            twosided = "true" />
 			
     </materials> 
 
@@ -145,6 +156,7 @@
 				<noderef id="arcs" /> 
                 <noderef id="house" />
                 <lodref id="lod_trees" />
+                <noderef id="grass" />
             </children> 
         </node>
 		
@@ -1213,6 +1225,48 @@
                 <noderef id='simple_tree_group_6'/>
 
             </children>
+        </node>
+
+        <node id="grass">
+			<transforms>
+				<translate value3="-2.3 -0.145 11" />
+                <rotate value3="180 0 0" />
+				<scale value3="3 1 5" />
+            </transforms> 
+			
+			<materialref id="grassApp" />
+			
+            <children>             
+                <primitive>
+                    <nurbs degree_u="3" degree_v="4" parts_u="20" parts_v="20" distance="0.0">
+                        <controlpoint xx="0" yy="0" zz="0" />
+                        <controlpoint xx="-3.5" yy="0" zz="1.5" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="0" yy="0" zz="3" />
+                        <controlpoint xx="-0.5" yy="0" zz="4" />
+
+                        <controlpoint xx="1" yy="0" zz="0" />
+                        <controlpoint xx="1" yy="0" zz="1" />
+                        <controlpoint xx="1" yy="0" zz="2" />
+                        <controlpoint xx="1" yy="0" zz="3" />
+                        <controlpoint xx="1" yy="0" zz="4" />
+
+                        <controlpoint xx="2" yy="0" zz="0" />
+                        <controlpoint xx="2" yy="0" zz="1" />
+                        <controlpoint xx="2" yy="0" zz="2" />
+                        <controlpoint xx="2" yy="0" zz="3" />
+                        <controlpoint xx="2" yy="0" zz="4" />
+
+                        <controlpoint xx="3" yy="0" zz="0" />
+                        <controlpoint xx="3" yy="0" zz="1" />
+                        <controlpoint xx="3" yy="0" zz="2" />
+                        <controlpoint xx="3" yy="0" zz="3" />
+                        <controlpoint xx="3" yy="0" zz="4" />
+
+                    </nurbs>
+                </primitive>
+
+            </children> 
         </node>
 
 
