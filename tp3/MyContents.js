@@ -43,6 +43,7 @@ class MyContents  {
         this.animationPaused = true; // start with animation paused
         this.activePowerUp = null;
         this.activeObstacle = null;
+        this.can_start = false;
 
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
@@ -55,6 +56,8 @@ class MyContents  {
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
         this.carPicker2 = document.getElementById('carPicker2');
         this.carPicker2.style.display = 'none';
+        this.countdownContainer = document.getElementById('countdown_container');
+        this.countdownContainer.style.display = 'none';
 
 
         this.collisionCooldown = 0;
@@ -363,11 +366,45 @@ class MyContents  {
         // Hide the car picker after a car is selected
         this.carPicker2.style.display = 'none';
 
-        this.animationPaused = false;
-        this.animatePath();
-        this.animatePlayer();
-        this.animateAutoPath();
+        this.startCountdown();
 
+    }
+
+    updateCountdown(count) {
+        const countdownElement = document.getElementById('countdown');
+
+        if (count == 0) {
+            countdownElement.textContent = 'GO!';
+        }
+        else{
+            // Display the countdown
+            countdownElement.textContent = count;
+        }
+
+    }
+
+    startCountdown() {
+        this.countdownContainer.style.display = 'block';
+
+        let count = 3; // Set the initial countdown value
+        this.updateCountdown(count);
+    
+        const countdownInterval = setInterval(() => {
+            count--;
+    
+            if (count >= 0) {
+                this.updateCountdown(count);
+            } else {
+                clearInterval(countdownInterval);
+                // initiate the run when the countdown reaches 0
+                this.countdownContainer.style.display = 'none';
+                this.can_start = true;
+                this.animationPaused = false;
+                this.animatePath();
+                this.animatePlayer();
+                this.animateAutoPath();
+            }
+        }, 1000); // Update every 1000 milliseconds (1 second)
     }
     
 
@@ -622,10 +659,8 @@ class MyContents  {
         };
 
         //visual debuging the path and the controls points
-        this.debugKeyFrames();
+        //this.debugKeyFrames();
 
-
-        
         const numPoints = this.routePoints.length;
 
         //console.log("this track path", this.routePoints);
@@ -639,6 +674,8 @@ class MyContents  {
                 this.routePoints.flatMap(point => [point.x, point.y, point.z]),
                 THREE.InterpolateSmooth
             );
+            console.log("positionKF")
+            console.log(positionKF)
         
             // Create quaternion keyframe track
             const yAxis = new THREE.Vector3(0, 1, 0);
@@ -992,7 +1029,7 @@ class MyContents  {
         }
 
 
-        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null){
+        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             // Update the directional light position to follow the car
             this.pointingCarLight.position.copy(this.vehicle.mesh.position);
 
@@ -1057,7 +1094,7 @@ class MyContents  {
             this.checkCollisions(carPosition);
         }*/
 
-        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null){
+        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             let collision = this.vehicle.checkCollision(this.bvhRoot)
             if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 
