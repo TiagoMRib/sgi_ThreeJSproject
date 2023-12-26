@@ -10,6 +10,7 @@ import { MyShader } from './MyShader.js';
 import { MyCloud } from './MyCloud.js';
 import { MyBox } from './MyBox.js';
 import { MyLake } from './MyLake.js';
+import { MyVehicle } from './MyVehicle.js';
 
 
 
@@ -42,6 +43,7 @@ class MyContents  {
         this.animationPaused = true; // start with animation paused
         this.activePowerUp = null;
         this.activeObstacle = null;
+        this.can_start = false;
 
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
@@ -52,6 +54,10 @@ class MyContents  {
         this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
         this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
+        this.carPicker2 = document.getElementById('carPicker2');
+        this.carPicker2.style.display = 'none';
+        this.countdownContainer = document.getElementById('countdown_container');
+        this.countdownContainer.style.display = 'none';
 
 
         this.collisionCooldown = 0;
@@ -63,8 +69,17 @@ class MyContents  {
         this.total_time = null;
         this.isAnyPowerUpActive = false;
         this.isAnyObstacleActive = false;
+        this.vehicle_id = 0;
 
 
+        // just an example 4 now
+        this.cars = [
+            { name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
+            { name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
+            { name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
+            { name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
+            // Add more cars as needed
+        ];
 
     }
 
@@ -109,6 +124,7 @@ class MyContents  {
         this.gameReader.init();
 
         this.vehicle = this.gameReader.vehicle;
+        this.auto_vehicle = this.gameReader.auto_vehicle;
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
         this.obstacle_elements = this.gameReader.obstacle_elements;
@@ -255,14 +271,7 @@ class MyContents  {
 
     createCarPicker() {
 
-        // just an example 4 now
-        this.cars = [
-            { name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
-            { name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
-            { name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
-            { name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
-            // Add more cars as needed
-        ];
+
 
         const carPicker = document.getElementById('carOptionsContainer');
 
@@ -282,17 +291,20 @@ class MyContents  {
 
     selectCar(index) {
         const selectedCar = this.cars[index];
-        console.log(`You selected ${selectedCar.name}!`);
+        console.log(`You selected ${selectedCar.id}!`);
 
         switch (selectedCar.name) {
             case "Ocean Car":
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
+                this.vehicle_id = selectedCar.id;
                 break;
             case "Military Jeep":
                 this.vehicle.loadCar("scenes/t01g03/car2.xml");
+                this.vehicle_id = selectedCar.id;
                 break;
             case "Black Rose":
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
+                this.vehicle_id = selectedCar.id;
                 break;
             case "Test":
                 this.vehicle.loadCar("scenes/t01g03/car4.xml");
@@ -307,11 +319,104 @@ class MyContents  {
         const carPicker = document.getElementById('carPicker');
         carPicker.style.display = 'none';
 
-        this.animationPaused = false;
-        this.animatePath();
-        this.animatePlayer();
+        this.createAutoCarPicker();
 
     }
+
+    createAutoCarPicker() {
+
+        this.carPicker2.style.display = 'block';
+
+        const carPicker = document.getElementById('carOptionsContainer2');
+
+        this.cars.forEach((car, index) => {
+            // Create a car option element
+            const carOption = document.createElement('div');
+            carOption.className = 'carOption';
+
+            // Check if the car can be selected
+            if (this.vehicle_id == car.id) {
+                // Add a class to indicate that this car cannot be selected
+                carOption.classList.add('unselectableCar');
+            } else {
+                // Add a click event listener to handle car selection
+                carOption.addEventListener('click', () => this.selectAutoCar(index));
+            }
+
+            // Set the HTML content of the car option
+            carOption.innerHTML = `
+                <img src="${car.image}" alt="${car.name}" width="100">
+                <p>${car.name}</p>`;
+
+            // Append the car option to the car picker
+            carPicker.appendChild(carOption);
+        });
+    }
+
+    selectAutoCar(index) {
+        const selectedCar = this.cars[index];
+        console.log(`You selected ${selectedCar.name}!`);
+
+        switch (selectedCar.name) {
+            case "Ocean Car":
+                this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
+                break;
+            case "Military Jeep":
+                this.auto_vehicle.loadCar("scenes/t01g03/car2.xml");
+                break;
+            case "Black Rose":
+                this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
+                break;
+        
+            default:
+                this.auto_vehicle.buildCar1();
+                break;
+        }
+
+        // Hide the car picker after a car is selected
+        this.carPicker2.style.display = 'none';
+
+        this.startCountdown();
+
+    }
+
+    updateCountdown(count) {
+        const countdownElement = document.getElementById('countdown');
+
+        if (count == 0) {
+            countdownElement.textContent = 'GO!';
+        }
+        else{
+            // Display the countdown
+            countdownElement.textContent = count;
+        }
+
+    }
+
+    startCountdown() {
+        this.countdownContainer.style.display = 'block';
+
+        let count = 3; // Set the initial countdown value
+        this.updateCountdown(count);
+    
+        const countdownInterval = setInterval(() => {
+            count--;
+    
+            if (count >= 0) {
+                this.updateCountdown(count);
+            } else {
+                clearInterval(countdownInterval);
+                // initiate the run when the countdown reaches 0
+                this.countdownContainer.style.display = 'none';
+                this.can_start = true;
+                this.animationPaused = false;
+                this.animatePath();
+                this.animatePlayer();
+                this.animateAutoPath();
+            }
+        }, 1000); // Update every 1000 milliseconds (1 second)
+    }
+    
 
     pressButton() {
 
@@ -515,10 +620,7 @@ class MyContents  {
                 this.delta  = this.clock.getDelta();this.vehicle
             
                 // Update the mixer with the time delta
-                //this.mixer.update(this.delta);
                 if (!this.animationPaused) {
-
-
 
                     // Compute the bounding box based on the car's geometry
                     const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
@@ -532,6 +634,112 @@ class MyContents  {
             
                 // Check if the animation has completed a full loop
                 if (this.mixer.time >= this.animationMaxDuration) {
+                    // Reset the clock to continue the animation
+                    this.clock.start();
+                }
+            
+                // Request the next animation frame
+                requestAnimationFrame(update);
+            };
+
+
+            update();
+        }
+
+    }
+
+    animateAutoPath() {
+
+        /////////////////////////// ANIMATION DRAFT ////////////////////////////
+
+        this.clock = new THREE.Clock();
+
+        this.mixerTime = 0
+        this.mixerPause = false;
+
+        this.enableAnimationPosition = true;
+        this.animationMaxDuration = 24; //seconds -> vai depender da rota do carro autonomo escolhido
+
+        const calculateAngle = (currentPoint, nextPoint) => {
+            //console.log("currentPoint", currentPoint)
+            //console.log("nextPoint", nextPoint)
+            const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
+            const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
+            return angle;
+        };
+
+        //visual debuging the path and the controls points
+        //this.debugKeyFrames();
+
+        const numPoints = this.routePoints.length;
+
+        //console.log("this track path", this.routePoints);
+        
+        // Check if there are enough points for calculation
+        if (numPoints < 2) {
+            console.error("Not enough points for calculation");
+        } else {
+            // Create position keyframe track
+            const positionKF = new THREE.VectorKeyframeTrack('.position', Array.from({ length: numPoints }, (_, index) => index),
+                this.routePoints.flatMap(point => [point.x, point.y, point.z]),
+                THREE.InterpolateSmooth
+            );
+            console.log("positionKF")
+            console.log(positionKF)
+        
+            // Create quaternion keyframe track
+            const yAxis = new THREE.Vector3(0, 1, 0);
+            const quaternionKeyframes = this.routePoints.slice(0).map((currentPoint, index, array) => {
+
+                let nextPoint = array[index + 1];
+                if (index === numPoints - 1) 
+                    nextPoint = array[1];
+                const angle = calculateAngle(currentPoint, nextPoint);
+                return new THREE.Quaternion().setFromAxisAngle(yAxis, angle).toArray();
+            }).flat();
+
+            //console.log("GOT QUATERNION KEYFRAMES", quaternionKeyframes)
+        
+        
+            // Assign quaternion keyframes to values property
+            const quaternionKF = new THREE.QuaternionKeyframeTrack('.quaternion', Array.from({ length: numPoints }, (_, index) => index), quaternionKeyframes);
+            const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
+            const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
+            // Create an AnimationMixer
+            //console.log("O Car", this.car)
+            console.log("O vehic", this.auto_vehicle.mesh)
+            this.auto_mixer = new THREE.AnimationMixer(this.auto_vehicle.mesh);
+        
+            // Create AnimationActions for each clip
+            const positionAction = this.auto_mixer.clipAction(positionClip);
+            const rotationAction = this.auto_mixer.clipAction(rotationClip);
+
+            positionAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth motion
+            rotationAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth rotation
+
+        
+            // Play both animations
+            positionAction.play();
+            rotationAction.play();
+
+            const update = () => {
+                this.delta  = this.clock.getDelta();
+            
+                // Update the mixer with the time delta
+                if (!this.animationPaused) {
+
+                    // Compute the bounding box based on the car's geometry
+                    const carBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh);
+
+                    // Update collision box based on the computed bounding box
+                    this.auto_vehicle.collisionBox.max.copy(carBoundingBox.max);
+                    this.auto_vehicle.collisionBox.min.copy(carBoundingBox.min);
+                    // Update the mixer and check for collisions with obstacles
+                    this.auto_mixer.update(this.delta);
+                }
+            
+                // Check if the animation has completed a full loop
+                if (this.auto_mixer.time >= this.animationMaxDuration) {
                     // Reset the clock to continue the animation
                     this.clock.start();
                 }
@@ -831,7 +1039,7 @@ class MyContents  {
         }
 
 
-        if (this.vehicle.mesh != null){
+        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             // Update the directional light position to follow the car
             this.pointingCarLight.position.copy(this.vehicle.mesh.position);
 
@@ -849,6 +1057,7 @@ class MyContents  {
         if (!this.animationPaused) {
             // Update the mixer and check for collisions with obstacles
             this.mixer.update(this.delta);
+            this.auto_mixer.update(this.delta);
         }
 
 
@@ -895,7 +1104,7 @@ class MyContents  {
             this.checkCollisions(carPosition);
         }*/
 
-        if (this.vehicle.mesh != null){
+        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             let collision = this.vehicle.checkCollision(this.bvhRoot)
             if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 

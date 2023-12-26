@@ -18,7 +18,23 @@
           font-family: "Helvetica";
       }
 
-      #carPicker {
+      #countdown_container {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        display: block;
+        width: 25em;
+        height: 25em;
+        flex-direction: column; /* Stack items vertically */
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(98, 19, 114, 0.6); /* Black with 80% opacity */
+        color: antiquewhite;
+      }
+
+      #carPicker, #carPicker2 {
         position: fixed;
         top: 50%;
         left: 50%;
@@ -31,11 +47,11 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle {
+      #carPickerTitle, #carPickerTitle2 {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
-      #carOptionsContainer {
+      #carOptionsContainer, #carOptionsContainer2 {
         display: flex;
         justify-content: space-around;
         align-items: center;
@@ -49,6 +65,14 @@
       .carOption:hover {
         transform: scale(1.1);
       }
+      .unselectableCar {
+        opacity: 0.5;  /* Adjust opacity to visually indicate the car cannot be selected */
+        /* Add any other styles you want for unselectable cars */
+      }
+      .unselectableCar:hover {
+        transform: scale(1);
+      }
+
 
       #superSpeedPicker {
         display: none;
@@ -212,6 +236,16 @@
         transform: translate(-50%, -50%);
       }
 
+      #countdown {
+        font-size: 15em;
+        color: rgb(243, 219, 244);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      }
+
     </style>
 
     <link rel="shortcut icon" href="image/favicon/3d.png" />
@@ -280,8 +314,18 @@
 
   <div id="timeDisplay"></div>
 
+  <div id="countdown_container">
+    <div id="countdown"></div>
+  </div>
+
+  <div id="carPicker2">
+    <h2 id="carPickerTitle2">Choose your rival</h2>
+    <div id="carOptionsContainer2">
+    </div>
+  </div>
+
   <div id="carPicker">
-    <h2 id="carPickerTitle">Choose a Car to play against</h2>
+    <h2 id="carPickerTitle">Choose your Car</h2>
     <div id="carOptionsContainer">
     </div>
   </div>

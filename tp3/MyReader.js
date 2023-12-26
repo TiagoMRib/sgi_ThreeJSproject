@@ -31,7 +31,8 @@ class MyReader  {
      */
     init() {
 
-        this.vehicle = new MyVehicle(this.app)
+        this.vehicle = new MyVehicle(this.app);
+        this.auto_vehicle = new MyVehicle(this.app);
 
         this.track = this.trackBuilder.buildTrack();
 
