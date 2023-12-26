@@ -9,6 +9,8 @@ import { Particle } from './Particle.js';
 import { MyShader } from './MyShader.js';
 import { MyCloud } from './MyCloud.js';
 import { MyBox } from './MyBox.js';
+import { MyLake } from './MyLake.js';
+
 
 
 
@@ -128,7 +130,7 @@ class MyContents  {
 
         
         // Call the function to create the car picker
-        this.createCarPicker();
+        //this.createCarPicker();
 
 
 
@@ -166,6 +168,11 @@ class MyContents  {
         // load second texture
         const texture2 = new THREE.TextureLoader().load('./scenes/t01g03/textures/waterMap.jpg' )
 
+        // load third texture
+        const texture3 = new THREE.TextureLoader().load('./scenes/t01g03/textures/waterTex.jpg' )
+        texture3.wrapS = THREE.RepeatWrapping;
+        texture3.wrapT = THREE.RepeatWrapping;
+
         // shaders initialization
         this.shader = [ 
             new MyShader(this.app, 'Blend textures animated', "load two texture and blend them. Displace them by time   ", "shaders/texture1.vert", "shaders/texture3anim.frag", {
@@ -179,6 +186,15 @@ class MyContents  {
             }),
             new MyShader(this.app, "Normal color shading", "uses vertex normal vector as fragment color", 
                 "shaders/rainbow.vert", "shaders/rainbow.frag", {            
+            }),
+            new MyShader(this.app, 'Blend textures animated', "load two texture and blend them. Displace them by time   ", "shaders/texture1.vert", "shaders/texture3anim.frag", {
+                uSampler1: {type: 'sampler2D', value: texture3 },
+                uSampler2: {type: 'sampler2D', value: texture2 },
+                normScale: {type: 'f', value: 0.1 },
+                displacement: {type: 'f', value: 0.0 },
+                normalizationFactor: {type: 'f', value: 1 },
+                blendScale: {type: 'f', value: 0.5 },
+                timeFactor: {type: 'f', value: 0.0 },
             }),
         ];
         
@@ -203,7 +219,34 @@ class MyContents  {
         this.shader_box = new MyBox(this.app, [-12, 2, 10]);
 
 
+        let lakePoints = [
+            [ // u = 0
+                [0, 0, 0],
+                [0, 0, 1],
+                [0, 0, 2],
+                [-1, 0, 3],
+                [0, 0, 4],
+            ],
+            [ // u = 1
+                [1, 0, -1],
+                [1, 0, 1],
+                [1, 0, 2],
+                [1, 0, 3],
+                [1, 0, 5],
+            ],	
+            [ // u = 2
+                [1.5, 0, 0.5],
+                [1.5, 0, 1],
+                [0.5, 0, 2],
+                [2, 0, 3],
+                [1.5, 0, 4],
+            ],			
+        ]
+
+        this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
+
     }
+
 
     createCarPicker() {
 
@@ -730,6 +773,11 @@ class MyContents  {
         this.shader_box.mesh.material.needsUpdate = true;
         this.app.scene.add(this.shader_box.mesh);
 
+
+        // lake nurb curve
+        this.shader_lake.mesh.material = shader[2].material;
+        this.shader_lake.mesh.material.needsUpdate = true;
+        this.app.scene.add(this.shader_lake.mesh);
         
      }
     
@@ -754,6 +802,11 @@ class MyContents  {
         if (this.shader[0] !== undefined && this.animated_shader_objects !== null) {
             if (this.shader[0].hasUniform("timeFactor")) {
                 this.shader[0].updateUniformsValue("timeFactor", t/7 );
+            }
+        }
+        if (this.shader[2] !== undefined && this.shader_lake !== null) {
+            if (this.shader[2].hasUniform("timeFactor")) {
+                this.shader[2].updateUniformsValue("timeFactor", t/2 );
             }
         }
 
