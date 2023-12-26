@@ -20,6 +20,9 @@ class MyVehicle  {
         this.vel = 0;
         this.speedFactor = 0.1;
 
+        this.frontGroup = null;
+        this.wheelGroup = null;
+
         this.pivotPoint = new THREE.Vector3(0.5, -0.5, 0.5);
         this.xml_reader = new MyReaderXML(this.app);
     }
@@ -34,9 +37,12 @@ class MyVehicle  {
 
     loadCar(scene_path){
 
+
         this.xml_reader.create_scene(scene_path);
         this.mesh = this.xml_reader.car_mesh;
+        
 
+        console.log("Car group: ", this.mesh);
 
         // add a collision car box 
         let boxGeometry = new THREE.BoxGeometry(0.735, 0.65, 1.4);
@@ -50,6 +56,17 @@ class MyVehicle  {
         this.mesh.add(boxMesh);
 
         this.app.scene.add(this.mesh)
+
+        console.log("This mesh children: ", this.mesh.children)
+
+        console.log("Children of vehicle:", this.mesh.children[0].children[0].children[2].children[0].children)
+
+        this.wheelGroup = this.mesh.children[0].children[0].children[2];
+        this.frontGroup = this.mesh.children[0].children[0].children[2].children[0];
+
+        console.log("Wheel group: ", this.wheelGroup);
+        console.log("Front group: ", this.frontGroup);
+
 
     }
 
@@ -92,10 +109,10 @@ class MyVehicle  {
 
         this.pivotPoint = new THREE.Vector3(0.5, -0.5, 0.5);
 
-        let frontGroup = new THREE.Group();
-        frontGroup.add(rightWheel);
-        frontGroup.add(leftWheel);
-        frontGroup.position.set(0, 0, 0.75);
+        this.frontGroup = new THREE.Group();
+        this.frontGroup.add(rightWheel);
+        this.frontGroup.add(leftWheel);
+        this.frontGroup.position.set(0, 0, 0.75);
 
 
         let backGroup = frontGroup.clone();
@@ -105,6 +122,10 @@ class MyVehicle  {
         carGroup.add(backGroup);
 
         carGroup.scale.set(0.35, 0.35, 0.35);
+
+        this.wheelGroup = new THREE.Group();
+        this.wheelGroup.add(this.frontGroup);
+        this.wheelGroup.add(backGroup);
 
         
         this.mesh = carGroup;
@@ -154,10 +175,12 @@ class MyVehicle  {
     leftWheel.position.set(1, -0.5, 0.5);
     leftWheel.rotation.z = Math.PI / 2;
 
-    let frontGroup = new THREE.Group();
-    frontGroup.add(rightWheel);
-    frontGroup.add(leftWheel);
-    frontGroup.position.set(0, 0, 0.75);
+    
+
+    this.frontGroup = new THREE.Group();
+    this.frontGroup.add(rightWheel);
+    this.frontGroup.add(leftWheel);
+    this.frontGroup.position.set(0, 0, 0.75);
 
 
     let backGroup = frontGroup.clone();
@@ -167,6 +190,10 @@ class MyVehicle  {
     carGroup.add(backGroup);
 
     carGroup.scale.set(0.35, 0.35, 0.35);
+
+    this.wheelGroup = new THREE.Group();
+    this.wheelGroup.add(this.frontGroup);
+    this.wheelGroup.add(backGroup);
 
     
     this.mesh = carGroup;
@@ -192,6 +219,30 @@ class MyVehicle  {
 
         this.vel = 0;
         //this.angle = 90;
+    }
+
+    rotateWheels(deltaTime){
+
+        // rotate front
+        let front = this.wheelGroup.children[0];
+
+        let wheel1 = front.children[0];
+        let wheel2 = front.children[1];
+
+
+        //rotate back
+        let back = this.wheelGroup.children[1];
+
+        let wheel3 = back.children[0];
+        let wheel4 = back.children[1];
+
+        // Rotate wheels 
+        let wheelRotationSpeed = Math.abs(this.vel) * 0.5;
+
+        wheel1.rotation.x += wheelRotationSpeed * deltaTime;
+        wheel2.rotation.x += wheelRotationSpeed * deltaTime;
+        wheel3.rotation.x += wheelRotationSpeed * deltaTime;
+        wheel4.rotation.x += wheelRotationSpeed * deltaTime;
     }
 
 
@@ -236,10 +287,15 @@ class MyVehicle  {
             this.mesh.position.z -= zMove;
             this.pivotPoint.z -= zMove;
 
+            
+
+
             console.log("Position updated: ", xMove, zMove);
         }
 
         //if (this.vel > 0) this.vel -= 0.4;
+
+        this.rotateWheels(deltaTime);
 
         this.modulateSpeed();
 
@@ -247,6 +303,9 @@ class MyVehicle  {
 
     turn(v){
         this.angle += v*Math.PI*(this.speedFactor+0.1);
+
+        //this.frontGroup.rotation.y += v*Math.PI*(this.speedFactor+0.1);
+
 
         this.mesh.rotation.y = this.angle;
       }

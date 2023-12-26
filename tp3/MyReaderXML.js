@@ -20,6 +20,9 @@ class MyReaderXML {
         this.cameras = null;
         this.logs = null;        
         this.wireframemode = false;
+
+        this.frontwheels = new THREE.Group();
+        this.wheelGroup = new THREE.Group();
         
         this.init();
 
@@ -338,6 +341,20 @@ class MyReaderXML {
             //console.log("receiveShadow ", nodeGroup.receiveShadow);
         }
 
+        if (node.id == "front_weels")
+        {
+            console.log("front weels:", nodeGroup)
+            this.frontwheels.add(nodeGroup);
+            this.wheelGroup.add(nodeGroup);
+        }
+        if (node.id == "back_weels")
+        {
+            console.log("back weels:", nodeGroup)
+            this.wheelGroup.add(nodeGroup);
+        }
+
+        nodeGroup.name = node.id;
+
         return nodeGroup;
 
     }
@@ -479,6 +496,10 @@ class MyReaderXML {
 
         if (this.is_car){
             this.car_mesh = rootGroup;
+
+            console.log("Reader: Car mesh: ", this.car_mesh.children);
+            console.log("Reader: Front mesh: ", this.frontwheels);
+            console.log("Reader: Wheel mesh: ", this.wheelGroup);
         }
         else if (this.is_scene){
             // comment skybox for now:
@@ -488,6 +509,9 @@ class MyReaderXML {
         }
 
         //return rootGroup;
+
+
+        
 
     }
 
