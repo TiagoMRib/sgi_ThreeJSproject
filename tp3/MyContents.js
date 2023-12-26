@@ -116,6 +116,8 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
+        //this.debugKeyFrames();
+
         //console.log("--> this.routePoints", this.routePoints);
 
         //console.log("--> this.powerUps_elements");
@@ -155,7 +157,6 @@ class MyContents  {
             })
         ];
 
-        console.log("Combined Objects Array:", allObjectsArray);
 
         this.bvhRoot = buildBVH(allObjectsArray, 60);
 
@@ -457,7 +458,7 @@ class MyContents  {
         };
 
         //visual debuging the path and the controls points
-        this.debugKeyFrames();
+        //this.debugKeyFrames();
 
 
         
@@ -494,8 +495,6 @@ class MyContents  {
             const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
             const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
             // Create an AnimationMixer
-            //console.log("O Car", this.car)
-            console.log("O vehic", this.vehicle.mesh)
             this.mixer = new THREE.AnimationMixer(this.vehicle.mesh);
         
             // Create AnimationActions for each clip
@@ -650,20 +649,31 @@ class MyContents  {
 
     checkDistance() {
         const vehiclePosition = this.vehicle.pivotPoint.clone();
-    
-        console.log("Checking Distance for routepoints: ", this.routePoints)
+
+        console.log("CheckDistance: vehiclePosition: ", vehiclePosition)
+        console.log("CheckDistance: this.routePoints: ", this.routePoints)
       
         // Initialize the smallestDistance to a large value
         let smallestDistance = Number.POSITIVE_INFINITY;
         let routepointPos = null;
       
         this.routePoints.forEach((routepoint) => {
+
+            
             const distance = vehiclePosition.distanceTo(routepoint);
-        
+            
             // Update smallestDistance if the current distance is smaller
-            routepointPos = routepoint;
+            if (distance < smallestDistance)
+            {
+                routepointPos = routepoint;
+            }
+            
             smallestDistance = Math.min(smallestDistance, distance);
         });
+
+
+
+        console.log("CheckDistance: Car at: ", vehiclePosition, " and closest routepoint at: ", routepointPos, " with distance: ", smallestDistance, " to it")
     
         // Adjust this threshold as needed
         const threshold = 5;
@@ -671,7 +681,8 @@ class MyContents  {
         // Check if the smallest distance is greater than the threshold
         if (smallestDistance > threshold) {
             console.log('Vehicle is out of road');
-            //this.vehicle.vel -= 4;
+            
+            this.vehicle.modulateSpeed(2)
         }
 
         if (smallestDistance > 20) {
@@ -801,7 +812,7 @@ class MyContents  {
             sphere.scale.set(0.1, 0.1, 0.1)
             sphere.position.set(... this.routePoints[i])
 
-            //this.app.scene.add(sphere)
+            this.app.scene.add(sphere)
         }
 
         const tubeGeometry = new THREE.TubeGeometry(spline, 100, 0.05, 10, false)
@@ -989,7 +1000,6 @@ class MyContents  {
         if (this.vehicle.mesh != null){
             let collision = this.vehicle.checkCollision(this.bvhRoot)
             if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
-                console.log("COLLISION TYPE: ", collision)
 
 
                 //this.timeDisplayElement.textContent = `There was collision ${collision}`;
@@ -1053,7 +1063,6 @@ class MyContents  {
             if (this.explosions[i].done) {
                 // remove 
                 this.explosions.splice(i,1) 
-                console.log("firework removed")
                 continue 
             }
             // otherwise upsdate  firework

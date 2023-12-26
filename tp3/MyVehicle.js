@@ -23,7 +23,7 @@ class MyVehicle  {
         this.frontGroup = null;
         this.wheelGroup = null;
 
-        this.pivotPoint = new THREE.Vector3(0.5, -0.5, 0.5);
+        this.pivotPoint = null;
         this.xml_reader = new MyReaderXML(this.app);
     }
 
@@ -63,6 +63,8 @@ class MyVehicle  {
 
         this.wheelGroup = this.mesh.children[0].children[0].children[2];
         this.frontGroup = this.mesh.children[0].children[0].children[2].children[0];
+
+        this.pivotPoint = this.mesh.position;
 
         console.log("Wheel group: ", this.wheelGroup);
         console.log("Front group: ", this.frontGroup);
@@ -237,7 +239,7 @@ class MyVehicle  {
         let wheel4 = back.children[1];
 
         // Rotate wheels 
-        let wheelRotationSpeed = Math.abs(this.vel) * 0.5;
+        let wheelRotationSpeed = Math.abs(this.vel) * 0.1;
 
         wheel1.rotation.x += wheelRotationSpeed * deltaTime;
         wheel2.rotation.x += wheelRotationSpeed * deltaTime;
@@ -246,8 +248,8 @@ class MyVehicle  {
     }
 
 
-    modulateSpeed() {
-        const speedDecay = 0.8;
+    modulateSpeed(speedDecay=0.8) {
+        //const speedDecay = 0.8;
 
         /*if (Math.abs(this.vel) < 0.1) {
             this.vel = 0; // Set to exactly zero if very close to zero
@@ -273,6 +275,7 @@ class MyVehicle  {
                 this.vel = 0;}
 
     }
+
 
     update(deltaTime) {
         let xMove = this.vel * deltaTime * 0.01 * Math.sin(-this.angle) * (this.speedFactor + 0.1);
@@ -302,10 +305,14 @@ class MyVehicle  {
     }
 
     turn(v){
-        this.angle += v*Math.PI*(this.speedFactor+0.1);
+        const maxFrontWheelRotation = Math.PI / 6; 
 
-        this.frontGroup.rotation.y -= v*Math.PI*(this.speedFactor+0.1);
+        this.angle += v * Math.PI * (this.speedFactor + 0.1);
 
+        // Limit the rotation of the front wheels
+        if (Math.abs(this.frontGroup.rotation.y - v * Math.PI * (this.speedFactor + 0.1)) <= maxFrontWheelRotation) {
+            this.frontGroup.rotation.y -= v * Math.PI * (this.speedFactor + 0.1);
+        }
 
         this.mesh.rotation.y = this.angle;
       }
