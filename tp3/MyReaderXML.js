@@ -21,8 +21,7 @@ class MyReaderXML {
         this.logs = null;        
         this.wireframemode = false;
 
-        this.frontwheels = new THREE.Group();
-        this.wheelGroup = new THREE.Group();
+
         
         this.init();
 
@@ -341,17 +340,7 @@ class MyReaderXML {
             //console.log("receiveShadow ", nodeGroup.receiveShadow);
         }
 
-        if (node.id == "front_weels")
-        {
-            console.log("front weels:", nodeGroup)
-            this.frontwheels.add(nodeGroup);
-            this.wheelGroup.add(nodeGroup);
-        }
-        if (node.id == "back_weels")
-        {
-            console.log("back weels:", nodeGroup)
-            this.wheelGroup.add(nodeGroup);
-        }
+
 
         nodeGroup.name = node.id;
 
