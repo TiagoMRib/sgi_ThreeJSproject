@@ -18,7 +18,7 @@
           font-family: "Helvetica";
       }
 
-      #carPicker {
+      #carPicker, #carPicker2 {
         position: fixed;
         top: 50%;
         left: 50%;
@@ -31,11 +31,11 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle {
+      #carPickerTitle, #carPickerTitle2 {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
-      #carOptionsContainer {
+      #carOptionsContainer, #carOptionsContainer2 {
         display: flex;
         justify-content: space-around;
         align-items: center;
@@ -49,6 +49,14 @@
       .carOption:hover {
         transform: scale(1.1);
       }
+      .unselectableCar {
+        opacity: 0.5;  /* Adjust opacity to visually indicate the car cannot be selected */
+        /* Add any other styles you want for unselectable cars */
+      }
+      .unselectableCar:hover {
+        transform: scale(1);
+      }
+
 
       #superSpeedPicker {
         display: none;
@@ -279,6 +287,12 @@
   </div>
 
   <div id="timeDisplay"></div>
+
+  <div id="carPicker2">
+    <h2 id="carPickerTitle2">Choose your rival</h2>
+    <div id="carOptionsContainer2">
+    </div>
+  </div>
 
   <div id="carPicker">
     <h2 id="carPickerTitle">Choose your Car</h2>

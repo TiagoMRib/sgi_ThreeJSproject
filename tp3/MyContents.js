@@ -53,6 +53,8 @@ class MyContents  {
         this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
         this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
+        this.carPicker2 = document.getElementById('carPicker2');
+        this.carPicker2.style.display = 'none';
 
 
         this.collisionCooldown = 0;
@@ -64,8 +66,16 @@ class MyContents  {
         this.total_time = null;
         this.isAnyPowerUpActive = false;
         this.isAnyObstacleActive = false;
+        this.vehicle_id = 0;
 
 
+        // just an example 4 now
+        this.cars = [
+            { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
+            { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
+            { id: 3, name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
+            // Add more cars as needed
+        ];
 
     }
 
@@ -253,14 +263,6 @@ class MyContents  {
 
     createCarPicker() {
 
-        // just an example 4 now
-        this.cars = [
-            { name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
-            { name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
-            { name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
-            // Add more cars as needed
-        ];
-
         const carPicker = document.getElementById('carOptionsContainer');
 
         this.cars.forEach((car, index) => {
@@ -279,17 +281,20 @@ class MyContents  {
 
     selectCar(index) {
         const selectedCar = this.cars[index];
-        console.log(`You selected ${selectedCar.name}!`);
+        console.log(`You selected ${selectedCar.id}!`);
 
         switch (selectedCar.name) {
             case "Ocean Car":
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
+                this.vehicle_id = selectedCar.id;
                 break;
             case "Military Jeep":
                 this.vehicle.loadCar("scenes/t01g03/car2.xml");
+                this.vehicle_id = selectedCar.id;
                 break;
             case "Black Rose":
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
+                this.vehicle_id = selectedCar.id;
                 break;
         
             default:
@@ -301,11 +306,66 @@ class MyContents  {
         const carPicker = document.getElementById('carPicker');
         carPicker.style.display = 'none';
 
+        this.createAutoCarPicker();
+
+    }
+
+    createAutoCarPicker() {
+
+        this.carPicker2.style.display = 'block';
+
+        const carPicker = document.getElementById('carOptionsContainer2');
+
+        this.cars.forEach((car, index) => {
+            // Create a car option element
+            const carOption = document.createElement('div');
+            carOption.className = 'carOption';
+
+            // Check if the car can be selected
+            if (this.vehicle_id == car.id) {
+                // Add a class to indicate that this car cannot be selected
+                carOption.classList.add('unselectableCar');
+            } else {
+                // Add a click event listener to handle car selection
+                carOption.addEventListener('click', () => this.selectAutoCar(index));
+            }
+
+            // Set the HTML content of the car option
+            carOption.innerHTML = `
+                <img src="${car.image}" alt="${car.name}" width="100">
+                <p>${car.name}</p>`;
+
+            // Append the car option to the car picker
+            carPicker.appendChild(carOption);
+        });
+    }
+
+    selectAutoCar(index) {
+        const selectedCar = this.cars[index];
+        console.log(`You selected ${selectedCar.name}!`);
+
+        switch (selectedCar.name) {
+            case "Ocean Car":
+                this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
+                break;
+            case "Military Jeep":
+                this.auto_vehicle.loadCar("scenes/t01g03/car2.xml");
+                break;
+            case "Black Rose":
+                this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
+                break;
+        
+            default:
+                this.auto_vehicle.buildCar1();
+                break;
+        }
+
+        // Hide the car picker after a car is selected
+        this.carPicker2.style.display = 'none';
+
         this.animationPaused = false;
         this.animatePath();
         this.animatePlayer();
-
-        this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
         this.animateAutoPath();
 
     }
@@ -932,7 +992,7 @@ class MyContents  {
         }
 
 
-        if (this.vehicle.mesh != null){
+        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null){
             // Update the directional light position to follow the car
             this.pointingCarLight.position.copy(this.vehicle.mesh.position);
 
@@ -997,7 +1057,7 @@ class MyContents  {
             this.checkCollisions(carPosition);
         }*/
 
-        if (this.vehicle.mesh != null){
+        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null){
             let collision = this.vehicle.checkCollision(this.bvhRoot)
             if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 
