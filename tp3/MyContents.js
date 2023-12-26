@@ -10,6 +10,7 @@ import { MyShader } from './MyShader.js';
 import { MyCloud } from './MyCloud.js';
 import { MyBox } from './MyBox.js';
 import { MyLake } from './MyLake.js';
+import { MyVehicle } from './MyVehicle.js';
 
 
 
@@ -109,6 +110,7 @@ class MyContents  {
         this.gameReader.init();
 
         this.vehicle = this.gameReader.vehicle;
+        this.auto_vehicle = this.gameReader.auto_vehicle;
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
         this.obstacle_elements = this.gameReader.obstacle_elements;
@@ -302,7 +304,11 @@ class MyContents  {
         this.animatePath();
         this.animatePlayer();
 
+        this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
+        this.animateAutoPath();
+
     }
+    
 
     pressButton() {
 
@@ -508,10 +514,7 @@ class MyContents  {
                 this.delta  = this.clock.getDelta();this.vehicle
             
                 // Update the mixer with the time delta
-                //this.mixer.update(this.delta);
                 if (!this.animationPaused) {
-
-
 
                     // Compute the bounding box based on the car's geometry
                     const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
@@ -525,6 +528,112 @@ class MyContents  {
             
                 // Check if the animation has completed a full loop
                 if (this.mixer.time >= this.animationMaxDuration) {
+                    // Reset the clock to continue the animation
+                    this.clock.start();
+                }
+            
+                // Request the next animation frame
+                requestAnimationFrame(update);
+            };
+
+
+            update();
+        }
+
+    }
+
+    animateAutoPath() {
+
+        /////////////////////////// ANIMATION DRAFT ////////////////////////////
+
+        this.clock = new THREE.Clock();
+
+        this.mixerTime = 0
+        this.mixerPause = false;
+
+        this.enableAnimationPosition = true;
+        this.animationMaxDuration = 24; //seconds -> vai depender da rota do carro autonomo escolhido
+
+        const calculateAngle = (currentPoint, nextPoint) => {
+            //console.log("currentPoint", currentPoint)
+            //console.log("nextPoint", nextPoint)
+            const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
+            const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
+            return angle;
+        };
+
+        //visual debuging the path and the controls points
+        this.debugKeyFrames();
+
+
+        
+        const numPoints = this.routePoints.length;
+
+        //console.log("this track path", this.routePoints);
+        
+        // Check if there are enough points for calculation
+        if (numPoints < 2) {
+            console.error("Not enough points for calculation");
+        } else {
+            // Create position keyframe track
+            const positionKF = new THREE.VectorKeyframeTrack('.position', Array.from({ length: numPoints }, (_, index) => index),
+                this.routePoints.flatMap(point => [point.x, point.y, point.z]),
+                THREE.InterpolateSmooth
+            );
+        
+            // Create quaternion keyframe track
+            const yAxis = new THREE.Vector3(0, 1, 0);
+            const quaternionKeyframes = this.routePoints.slice(0).map((currentPoint, index, array) => {
+
+                let nextPoint = array[index + 1];
+                if (index === numPoints - 1) 
+                    nextPoint = array[1];
+                const angle = calculateAngle(currentPoint, nextPoint);
+                return new THREE.Quaternion().setFromAxisAngle(yAxis, angle).toArray();
+            }).flat();
+
+            //console.log("GOT QUATERNION KEYFRAMES", quaternionKeyframes)
+        
+        
+            // Assign quaternion keyframes to values property
+            const quaternionKF = new THREE.QuaternionKeyframeTrack('.quaternion', Array.from({ length: numPoints }, (_, index) => index), quaternionKeyframes);
+            const positionClip = new THREE.AnimationClip('positionAnimation', this.animationMaxDuration, [positionKF]);
+            const rotationClip = new THREE.AnimationClip('rotationAnimation', this.animationMaxDuration, [quaternionKF]);
+            // Create an AnimationMixer
+            //console.log("O Car", this.car)
+            console.log("O vehic", this.auto_vehicle.mesh)
+            this.auto_mixer = new THREE.AnimationMixer(this.auto_vehicle.mesh);
+        
+            // Create AnimationActions for each clip
+            const positionAction = this.auto_mixer.clipAction(positionClip);
+            const rotationAction = this.auto_mixer.clipAction(rotationClip);
+
+            positionAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth motion
+            rotationAction.loop = THREE.LoopRepeat; // or THREE.LoopPingPong for a back-and-forth rotation
+
+        
+            // Play both animations
+            positionAction.play();
+            rotationAction.play();
+
+            const update = () => {
+                this.delta  = this.clock.getDelta();
+            
+                // Update the mixer with the time delta
+                if (!this.animationPaused) {
+
+                    // Compute the bounding box based on the car's geometry
+                    const carBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh);
+
+                    // Update collision box based on the computed bounding box
+                    this.auto_vehicle.collisionBox.max.copy(carBoundingBox.max);
+                    this.auto_vehicle.collisionBox.min.copy(carBoundingBox.min);
+                    // Update the mixer and check for collisions with obstacles
+                    this.auto_mixer.update(this.delta);
+                }
+            
+                // Check if the animation has completed a full loop
+                if (this.auto_mixer.time >= this.animationMaxDuration) {
                     // Reset the clock to continue the animation
                     this.clock.start();
                 }
@@ -830,6 +939,7 @@ class MyContents  {
         if (!this.animationPaused) {
             // Update the mixer and check for collisions with obstacles
             this.mixer.update(this.delta);
+            this.auto_mixer.update(this.delta);
         }
 
 
