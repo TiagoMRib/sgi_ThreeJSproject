@@ -304,7 +304,7 @@ class MyVehicle  {
     turn(v){
         this.angle += v*Math.PI*(this.speedFactor+0.1);
 
-        //this.frontGroup.rotation.y += v*Math.PI*(this.speedFactor+0.1);
+        this.frontGroup.rotation.y -= v*Math.PI*(this.speedFactor+0.1);
 
 
         this.mesh.rotation.y = this.angle;
