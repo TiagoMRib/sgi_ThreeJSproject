@@ -20,6 +20,8 @@ class MyReaderXML {
         this.cameras = null;
         this.logs = null;        
         this.wireframemode = false;
+
+
         
         this.init();
 
@@ -338,6 +340,10 @@ class MyReaderXML {
             //console.log("receiveShadow ", nodeGroup.receiveShadow);
         }
 
+
+
+        nodeGroup.name = node.id;
+
         return nodeGroup;
 
     }
@@ -479,6 +485,10 @@ class MyReaderXML {
 
         if (this.is_car){
             this.car_mesh = rootGroup;
+
+            console.log("Reader: Car mesh: ", this.car_mesh.children);
+            console.log("Reader: Front mesh: ", this.frontwheels);
+            console.log("Reader: Wheel mesh: ", this.wheelGroup);
         }
         else if (this.is_scene){
             // comment skybox for now:
@@ -488,6 +498,9 @@ class MyReaderXML {
         }
 
         //return rootGroup;
+
+
+        
 
     }
 
