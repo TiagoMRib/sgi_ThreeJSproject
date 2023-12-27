@@ -28,22 +28,37 @@ class MyContents  {
         this.app = app
         this.axis = null
         this.gameReader = new MyReader(this.app);
-        this.xml_reader = new MyReaderXML(this.app);
+        this.xml_reader = new MyReaderXML(this.app);     
+
+
+        // initialize vars
         this.bhvRoot = null;
         this.bvsRootPowerUps = null;
-
         this.explosions = []
-
         this.cameras = [];
-        this.group = null;        
-
-    
-        // initialize vars
+        this.group = null;   
         this.show_picker = false;
         this.animationPaused = true; // start with animation paused
         this.activePowerUp = null;
         this.activeObstacle = null;
         this.can_start = false;
+        this.collisionCooldown = 0;
+        this.lightIntensity = 3;
+        this.validSpeedInput = false;
+        this.total_time = null;
+        this.isAnyPowerUpActive = false;
+        this.isAnyObstacleActive = false;
+        this.vehicle_id = 0;
+        this.choose_obst_point = false;
+
+        // just an example 4 now
+        this.cars = [
+            { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
+            { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
+            { id: 3, name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
+            { id: 4, name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
+            // Add more cars as needed
+        ];
 
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
@@ -58,28 +73,6 @@ class MyContents  {
         this.carPicker2.style.display = 'none';
         this.countdownContainer = document.getElementById('countdown_container');
         this.countdownContainer.style.display = 'none';
-
-
-        this.collisionCooldown = 0;
-
-        this.lightIntensity = 3;
-
-
-        this.validSpeedInput = false;
-        this.total_time = null;
-        this.isAnyPowerUpActive = false;
-        this.isAnyObstacleActive = false;
-        this.vehicle_id = 0;
-
-
-        // just an example 4 now
-        this.cars = [
-            { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
-            { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
-            { id: 3, name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
-            { id: 4, name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
-            // Add more cars as needed
-        ];
 
 
         //picking: read documentation of THREE.Raycaster
@@ -425,7 +418,10 @@ class MyContents  {
     
             this.bvhRoot = buildBVH(this.allObjectsArray, 60);
     
-            this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints)
+            this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
+
+            this.choose_obst_point = false;
+
         }
         else{
             console.log("Object cannot be picked !")
@@ -445,24 +441,28 @@ class MyContents  {
 
     onPointerMove(event) {
 
-        // calculate pointer position in normalized device coordinates
-        // (-1 to +1) for both components
+        if (this.choose_obst_point){
 
-        //of the screen is the origin
-        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            // calculate pointer position in normalized device coordinates
+            // (-1 to +1) for both components
 
-        //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
+            //of the screen is the origin
+            this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+            this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
-        //2. set the picking ray from the camera position and mouse coordinates
-        this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
+            //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
 
-        //3. compute intersections
-        var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //2. set the picking ray from the camera position and mouse coordinates
+            this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
 
-        //this.pickingHelper(intersects)
+            //3. compute intersections
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
 
-        this.transverseRaycastProperties(intersects)
+            //this.pickingHelper(intersects)
+
+            this.transverseRaycastProperties(intersects)
+        }
+       
     }
 
 
@@ -631,20 +631,22 @@ class MyContents  {
 
     handleSpeedInput() {
 
-        this.superSpeedPicker.style.display = 'block';
+        if (!this.choose_obst_point){
+            this.superSpeedPicker.style.display = 'block';
 
-        // Get user input from the text area
-        let userInput = this.userInputTextArea.value;
-        console.log("userInput: ", userInput)
-        
-        if (userInput > 0 && userInput <= 30){
-            this.validSpeedInput = true;
-            this.total_time = userInput;
-
-        }
-        else {
-            this.validSpeedInput = false;
-            this.total_time = null;
+            // Get user input from the text area
+            let userInput = this.userInputTextArea.value;
+            console.log("userInput: ", userInput)
+            
+            if (userInput > 0 && userInput <= 30){
+                this.validSpeedInput = true;
+                this.total_time = userInput;
+    
+            }
+            else {
+                this.validSpeedInput = false;
+                this.total_time = null;
+            }
         }
 
     }
@@ -663,11 +665,12 @@ class MyContents  {
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
-                //this.handleSpeedInput();
-                this.focusCameraOnTrack();
+                /*this.focusCameraOnTrack();
                 setTimeout(() => {
                     this.resetCameraFocus();
-                }, 6000); // 2000 milliseconds = 2 seconds
+                }, 6000); // 2000 milliseconds = 2 seconds*/
+                this.handleSpeedInput();
+
                 
             }
             else if (this.activePowerUp == "ghostPower"){
@@ -1342,7 +1345,7 @@ class MyContents  {
                         this.app.scene.add(this.shader_lake.mesh);
                     }
                     else { // collision == "superSpeed"
-                        
+                        this.choose_obst_point = true;
                     }
                 }
             }
