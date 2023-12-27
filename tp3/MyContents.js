@@ -179,7 +179,7 @@ class MyContents  {
 
         console.log("Scene collider: list:", this.scene_collider.boxList)
 
-        this.debugSceneColliders();
+        //this.debugSceneColliders();
 
         //make collisions for the cenario:
 
