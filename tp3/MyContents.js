@@ -74,10 +74,10 @@ class MyContents  {
 
         // just an example 4 now
         this.cars = [
-            { name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
-            { name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
-            { name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
-            { name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
+            { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
+            { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
+            { id: 3, name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
+            { id: 4, name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
             // Add more cars as needed
         ];
 
@@ -367,7 +367,10 @@ class MyContents  {
             case "Black Rose":
                 this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
                 break;
-        
+            case "Test":
+                this.vehicle.loadCar("scenes/t01g03/car4.xml");
+                break;
+    
             default:
                 this.auto_vehicle.buildCar1();
                 break;
