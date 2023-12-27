@@ -82,42 +82,11 @@ class MyContents  {
         ];
 
 
-         //picking: read documentation of THREE.Raycaster
-
-        this.raycaster = new THREE.Raycaster()
-        this.raycaster.near = 1
-        this.raycaster.far = 20
-
-        this.pointer = new THREE.Vector2()
-        this.intersectedObj = null
-        this.pickingColor = "0x00ff00"
-
-
-        // structure of layers: each layer will contain its objects
-        // this can be used to select objects that are pickeable     
-        this.availableLayers = ['none', 1, 2, 3]
-        this.selectedLayer = this.availableLayers[0]    // change this in interface
-
-        // define the objects ids that are not to be pickeable
-        // NOTICE: not a ThreeJS facility
-        this.notPickableObjIds = []
-        // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
-        //this.notPickableObjIds = ["myplane", "col_0_0", "col_2_0", "col_1_1"]
-      
-        //register events
-
-        document.addEventListener(
-            //"pointermove",
-            // "mousemove",
-            "pointerdown",
-            this.onPointerMove.bind(this)
-        );
-
         //picking: read documentation of THREE.Raycaster
 
         this.raycaster = new THREE.Raycaster()
         this.raycaster.near = 1
-        this.raycaster.far = 20
+        this.raycaster.far = 30
 
         this.pointer = new THREE.Vector2()
         this.intersectedObj = null
@@ -131,18 +100,18 @@ class MyContents  {
 
         // define the objects ids that are not to be pickeable
         // NOTICE: not a ThreeJS facility
+        this.pickableObjIds = ["track"]
         this.notPickableObjIds = []
-        // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
-        //this.notPickableObjIds = ["myplane", "col_0_0", "col_2_0", "col_1_1"]
-    
-        //register events
 
+      
+        //register events
         document.addEventListener(
             //"pointermove",
             // "mousemove",
             "pointerdown",
             this.onPointerMove.bind(this)
         );
+
     }
 
     /**
@@ -224,7 +193,7 @@ class MyContents  {
 
 
         // Combine obstacle and power-up arrays
-        const allObjectsArray = [
+        this.allObjectsArray = [
             ...this.obstacle_elements.obstaclesPoints.map(element => {
                 let obstacle = new MyObstacleObject(this.app);
                 obstacle.buildObstacle(element);
@@ -238,7 +207,7 @@ class MyContents  {
         ];
 
 
-        this.bvhRoot = buildBVH(allObjectsArray, 60);
+        this.bvhRoot = buildBVH(this.allObjectsArray, 60);
 
 
 
@@ -382,12 +351,18 @@ class MyContents  {
     pickingHelper(intersects) {
         if (intersects.length > 0) {
             const obj = intersects[0].object
-            if (this.notPickableObjIds.includes(obj.name)) {
+
+            console.log("-- obj --")
+            console.log(obj)
+            console.log(obj.name)
+
+            if (this.pickableObjIds.includes(obj.name)) {
+                this.changeColorOfFirstPickedObj(obj)
+            }
+            else{
                 this.restoreColorOfFirstPickedObj()
                 console.log("Object cannot be picked !")
             }
-            else
-                this.changeColorOfFirstPickedObj(obj)
         } else {
             this.restoreColorOfFirstPickedObj()
         }
@@ -398,20 +373,73 @@ class MyContents  {
      * Print to console information about the intersected objects
      */
     transverseRaycastProperties(intersects) {
-        for (var i = 0; i < intersects.length; i++) {
 
-            console.log(intersects[i]);
+        const obj = intersects[0].object
 
-            /*
-            An intersection has the following properties :
-                - object : intersected object (THREE.Mesh)
-                - distance : distance from camera to intersection (number)
-                - face : intersected face (THREE.Face3)
-                - faceIndex : intersected face index (number)
-                - point : intersection point (THREE.Vector3)
-                - uv : intersection point in the object's UV coordinates (THREE.Vector2)
-            */
+        console.log("-- obj --")
+        console.log(obj)
+        console.log(obj.name)
+
+        if (this.pickableObjIds.includes(obj.name)) {
+            console.log(intersects[0]);
+            this.obs_x = intersects[0].point.x;
+            this.obs_y = intersects[0].point.y;
+            this.obs_z = intersects[0].point.z;
+    
+            console.log("obstacle_elements++")
+            console.log(this.obstacle_elements)
+    
+            let obstaclePosition = new THREE.Vector3(this.obs_x, this.obs_y + 0.3, this.obs_z);
+    
+            const lowSpeedObstacle = {
+                position: obstaclePosition,
+                type: "lowSpeed",
+                material: new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(0xff0000),          // Set the base color to blue
+                    metalness: 0.5,               // Set to 1 for a fully metallic appearance
+                    roughness: 0.2,             // Adjust the roughness for shininess
+                    emissive: new THREE.Color(0x330000),         // No emissive color (black)
+                    side: THREE.DoubleSide,     // Render both sides of the geometry
+                }),
+                width: 0.25,
+                geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
+            }
+    
+            this.obstacle_elements.obstaclesPoints.push(lowSpeedObstacle)
+            this.obstacle_elements.numberOfLowSpeedObstacles += 1
+            
+    
+            this.allObjectsArray = [
+                ...this.obstacle_elements.obstaclesPoints.map(element => {
+                    let obstacle = new MyObstacleObject(this.app);
+                    obstacle.buildObstacle(element);
+                    return obstacle;
+                }),
+                ...this.powerUps_elements.powerUpsPoints.map(element => {
+                    let powerUp = new MyPowerUpObject(this.app);
+                    powerUp.buildPowerUp(element);
+                    return powerUp;
+                })
+            ];
+    
+    
+            this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+    
+            this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints)
         }
+        else{
+            console.log("Object cannot be picked !")
+        }
+
+        /*
+        An intersection has the following properties :
+            - object : intersected object (THREE.Mesh)
+            - distance : distance from camera to intersection (number)
+            - face : intersected face (THREE.Face3)
+            - faceIndex : intersected face index (number)
+            - point : intersection point (THREE.Vector3)
+            - uv : intersection point in the object's UV coordinates (THREE.Vector2)
+        */
     }
 
 
@@ -432,7 +460,7 @@ class MyContents  {
         //3. compute intersections
         var intersects = this.raycaster.intersectObjects(this.app.scene.children);
 
-        this.pickingHelper(intersects)
+        //this.pickingHelper(intersects)
 
         this.transverseRaycastProperties(intersects)
     }
@@ -635,7 +663,11 @@ class MyContents  {
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
-                this.handleSpeedInput();
+                //this.handleSpeedInput();
+                this.focusCameraOnTrack();
+                setTimeout(() => {
+                    this.resetCameraFocus();
+                }, 6000); // 2000 milliseconds = 2 seconds
                 
             }
             else if (this.activePowerUp == "ghostPower"){
@@ -1310,10 +1342,7 @@ class MyContents  {
                         this.app.scene.add(this.shader_lake.mesh);
                     }
                     else { // collision == "superSpeed"
-                        this.focusCameraOnTrack();
-                        setTimeout(() => {
-                            this.resetCameraFocus();
-                        }, 2000); // 2000 milliseconds = 2 seconds
+                        
                     }
                 }
             }
