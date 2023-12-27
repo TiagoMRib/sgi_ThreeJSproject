@@ -11,6 +11,7 @@ import { MyCloud } from './MyCloud.js';
 import { MyBox } from './MyBox.js';
 import { MyLake } from './MyLake.js';
 import { MyVehicle } from './MyVehicle.js';
+import { SceneCollider } from './SceneCollider.js';
 
 
 
@@ -29,7 +30,9 @@ class MyContents  {
         this.axis = null
         this.gameReader = new MyReader(this.app);
         this.xml_reader = new MyReaderXML(this.app);
-        this.bhvRoot = null;
+        this.scene_collider = new SceneCollider();
+        this.bvhRoot = null;
+        this.sceneBVH = null;
         this.bvsRootPowerUps = null;
 
         this.explosions = []
@@ -144,6 +147,13 @@ class MyContents  {
         
         let cenario = this.xml_reader.cenario;
 
+        console.log("Scene collider: scne:", cenario)
+        this.scene_collider.traverseScene(cenario);
+
+        console.log("Scene collider: list:", this.scene_collider.boxList)
+
+        this.debugSceneColliders();
+
         //make collisions for the cenario:
 
 
@@ -177,6 +187,8 @@ class MyContents  {
 
 
         this.bvhRoot = buildBVH(allObjectsArray, 60);
+
+        this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
 
 
 
@@ -1013,6 +1025,19 @@ class MyContents  {
      }
     
 
+    debugSceneColliders(){
+
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0.5 });
+
+        for (let i = 0; i < this.scene_collider.boxList.length; i++){
+
+            const boxHelper = new THREE.Box3Helper(this.scene_collider.boxList[i].collisionBox, boxMaterial);
+            boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+
+            this.app.scene.add(boxHelper)
+        }
+    }
+
     update() {
         //this.counter += 1;
         //console.log('this.show_picker:', this.show_picker);  // Add this line
@@ -1151,6 +1176,14 @@ class MyContents  {
                     }
                 }
             }
+
+            let cenario_crash = this.vehicle.checkCollision(this.sceneBVH)
+            if (cenario_crash) {
+
+                console.log("Touching the scenario")
+            }
+
+
         }
         
         this.buildPicker(); 
@@ -1167,6 +1200,21 @@ class MyContents  {
                 this.explosions.push(firework2)
                 console.log("LAP COMPLETED")
             }
+
+            let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
+
+
+            if (carCrash){
+                console.log("CAR CRASH");
+                this.vehicle.vel = 0;
+            }
+
+            let autoCrash = this.auto_vehicle.checkCarCollision(this.vehicle.collisionBox)
+
+            if (autoCrash){
+                console.log("AUTO CRASH");
+                this.auto_vehicle.vel = 0;
+            }
         }
 
         for( let i = 0; i < this.explosions.length; i++ ) {
@@ -1182,56 +1230,7 @@ class MyContents  {
             
     
     }
-    
-    /*
-    // not in use anymore
-    checkCollisions(carPosition) {
 
-        const carWidth = this.gameReader.car_elements.width;
-        const obstacleWidth = this.obstacle_elements.width;
-
-
-        // Iterate through your obstacles and check for collisions
-        for (let i = 0; i < this.obstacle_elements.obstaclesPoints.length; i++) {
-            const obstacle = this.obstacle_elements.obstaclesPoints[i];
-            const obstaclePosition = obstacle.position;
-
-            // Assuming a simple collision check using distance
-            const distance = carPosition.distanceTo(obstaclePosition);
-
-            // Adjust the threshold based on the car's width
-            if (distance < (carWidth/2 + obstacleWidth)) {
-                // Collision detected, handle accordingly
-                console.log("Collision with obstacle!");
-                //this.show_picker = false;
-            }
-     
-        }
-
-        if (!this.isAnyPowerUpActive) {
-             // Iterate through your powerUps and check for collisions
-            for (let i = 0; i < this.powerUps_elements.powerUpsPoints.length; i++) {
-                const powerUp = this.powerUps_elements.powerUpsPoints[i];
-
-                const powerUpWidth = powerUp.width;
-                const powerUpPosition = powerUp.position;
-
-                // Assuming a simple collision check using distance
-                const distance = carPosition.distanceTo(powerUpPosition);
-
-        
-                if (distance < (carWidth/2 + powerUpWidth)) {
-                    this.isAnyPowerUpActive = true;
-                    this.activePowerUp = powerUp;
-                    // Collision detected, handle accordingly
-                    //console.log("Collision with powerUp!");
-                    
-                    this.show_picker = true;
-                }
-            }
-        }
-
-    }*/
     
 }
 export { MyContents };
