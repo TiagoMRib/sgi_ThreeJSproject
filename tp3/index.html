@@ -19,12 +19,12 @@
       }
 
       #countdown_container {
+        display: none;
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         padding: 30px;
-        display: block;
         width: 25em;
         height: 25em;
         flex-direction: column; /* Stack items vertically */
@@ -34,7 +34,21 @@
         color: antiquewhite;
       }
 
-      #carPicker, #carPicker2 {
+      #carPicker2 {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        flex-direction: column; /* Stack items vertically */
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
+        color: antiquewhite;
+      }
+
+      #carPicker {
         position: fixed;
         top: 50%;
         left: 50%;
@@ -47,11 +61,21 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle, #carPickerTitle2 {
+      #carPickerTitle2 {
+        display: none;
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
-      #carOptionsContainer, #carOptionsContainer2 {
+      #carPickerTitle {
+        font-family: sans-serif;
+        margin-bottom: 20px; /* Add some spacing between title and options */
+      }
+      #carOptionsContainer2 {
+        display: none;
+        justify-content: space-around;
+        align-items: center;
+      }
+      #carOptionsContainer {
         display: flex;
         justify-content: space-around;
         align-items: center;
@@ -246,6 +270,25 @@
         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
       }
 
+      #chooseObstTitle {
+        display: none;
+        position: fixed;
+        top: 10%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        width: 90%;
+        text-align: center;
+        color: rgb(231, 220, 241);
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background-color: rgba(109, 61, 151, 0.651);
+        overflow: hidden;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size: 2.5em;
+
+      }
+
     </style>
 
     <link rel="shortcut icon" href="image/favicon/3d.png" />
@@ -313,6 +356,8 @@
   </div>
 
   <div id="timeDisplay"></div>
+
+  <div id="chooseObstTitle" >Choose a point to place the obstacle</div>
 
   <div id="countdown_container">
     <div id="countdown"></div>

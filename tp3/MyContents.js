@@ -70,9 +70,11 @@ class MyContents  {
         this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
         this.carPicker2 = document.getElementById('carPicker2');
-        this.carPicker2.style.display = 'none';
+        this.carPickerTitle2 = document.getElementById('carPickerTitle2');
+        this.carOptionsContainer2 = document.getElementById('carOptionsContainer2');
         this.countdownContainer = document.getElementById('countdown_container');
-        this.countdownContainer.style.display = 'none';
+        this.countdown = document.getElementById('countdown');
+        this.chooseObstTitle = document.getElementById('chooseObstTitle');
 
 
         //picking: read documentation of THREE.Raycaster
@@ -421,6 +423,7 @@ class MyContents  {
             this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
 
             this.choose_obst_point = false;
+            this.chooseObstTitle.style.display = 'none';
 
         }
         else{
@@ -524,6 +527,9 @@ class MyContents  {
     createAutoCarPicker() {
 
         this.carPicker2.style.display = 'block';
+        this.carPickerTitle2.style.display = 'block';
+        this.carOptionsContainer2.style.display = 'flex';
+
 
         const carPicker = document.getElementById('carOptionsContainer2');
 
@@ -576,6 +582,9 @@ class MyContents  {
 
         // Hide the car picker after a car is selected
         this.carPicker2.style.display = 'none';
+        this.carPickerTitle2.style.display = 'none';
+        this.carOptionsContainer2.style.display = 'none';
+
 
         this.startCountdown();
 
@@ -596,6 +605,8 @@ class MyContents  {
 
     startCountdown() {
         this.countdownContainer.style.display = 'block';
+        this.countdown.style.display = 'block';
+
 
         let count = 3; // Set the initial countdown value
         this.updateCountdown(count);
@@ -609,6 +620,8 @@ class MyContents  {
                 clearInterval(countdownInterval);
                 // initiate the run when the countdown reaches 0
                 this.countdownContainer.style.display = 'none';
+                this.countdown.style.display = 'block';
+
                 this.can_start = true;
                 this.animationPaused = false;
                 this.animatePath();
@@ -632,6 +645,8 @@ class MyContents  {
     handleSpeedInput() {
 
         if (!this.choose_obst_point){
+            this.resetCameraFocus();
+
             this.superSpeedPicker.style.display = 'block';
 
             // Get user input from the text area
@@ -641,7 +656,6 @@ class MyContents  {
             if (userInput > 0 && userInput <= 30){
                 this.validSpeedInput = true;
                 this.total_time = userInput;
-    
             }
             else {
                 this.validSpeedInput = false;
@@ -665,13 +679,7 @@ class MyContents  {
                 // Stop the animation
                 this.mixerPause = true;
                 this.animationPaused = true;
-                /*this.focusCameraOnTrack();
-                setTimeout(() => {
-                    this.resetCameraFocus();
-                }, 6000); // 2000 milliseconds = 2 seconds*/
                 this.handleSpeedInput();
-
-                
             }
             else if (this.activePowerUp == "ghostPower"){
                 this.lowSpeedAlert.style.display = 'none';
@@ -1190,21 +1198,30 @@ class MyContents  {
 
     focusCameraOnTrack() {
 
+        this.lastCameraPosition = this.app.getActiveCamera().position;
+        //console.log("VAR: this.lastCameraPosition:");
+        //console.log(this.lastCameraPosition);
+
         // Set the new camera position and target based on the clicked object
         const newCameraPosition = new THREE.Vector3(0.5, 20, 0);
     
         // Set the camera position
         this.app.getActiveCamera().position.copy(newCameraPosition);
+
+        //console.log("this.newCameraPosition:");
+        //console.log(this.app.getActiveCamera().position);
+
     
     }
 
     resetCameraFocus(){
 
-        const newCameraPosition = new THREE.Vector3(10, 10, 3);
-        
         // Set the camera position
-        this.app.getActiveCamera().position.copy(newCameraPosition);
-        this.app.getActiveCamera().lookAt( new THREE.Vector3(0, 0, 0));
+        this.app.getActiveCamera().position.copy(this.lastCameraPosition);
+    
+        //console.log("resetCameraFocus:");
+        //console.log(this.app.getActiveCamera().position);
+    
     }
     
 
@@ -1346,6 +1363,8 @@ class MyContents  {
                     }
                     else { // collision == "superSpeed"
                         this.choose_obst_point = true;
+                        this.chooseObstTitle.style.display = 'block';
+                        this.focusCameraOnTrack();
                     }
                 }
             }
