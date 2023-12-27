@@ -1156,14 +1156,11 @@ class MyContents  {
     focusCameraOnTrack() {
 
         // Set the new camera position and target based on the clicked object
-        const newCameraPosition = new THREE.Vector3(0, 15, 0);
+        const newCameraPosition = new THREE.Vector3(0.5, 20, 0);
     
         // Set the camera position
         this.app.getActiveCamera().position.copy(newCameraPosition);
     
-        // Set the camera orientation to look at the object        
-        this.app.getActiveCamera().lookAt(new THREE.Vector3(0, 0, 0));
-
     }
 
     resetCameraFocus(){
