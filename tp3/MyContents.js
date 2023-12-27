@@ -81,6 +81,68 @@ class MyContents  {
             // Add more cars as needed
         ];
 
+
+         //picking: read documentation of THREE.Raycaster
+
+        this.raycaster = new THREE.Raycaster()
+        this.raycaster.near = 1
+        this.raycaster.far = 20
+
+        this.pointer = new THREE.Vector2()
+        this.intersectedObj = null
+        this.pickingColor = "0x00ff00"
+
+
+        // structure of layers: each layer will contain its objects
+        // this can be used to select objects that are pickeable     
+        this.availableLayers = ['none', 1, 2, 3]
+        this.selectedLayer = this.availableLayers[0]    // change this in interface
+
+        // define the objects ids that are not to be pickeable
+        // NOTICE: not a ThreeJS facility
+        this.notPickableObjIds = []
+        // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
+        //this.notPickableObjIds = ["myplane", "col_0_0", "col_2_0", "col_1_1"]
+      
+        //register events
+
+        document.addEventListener(
+            //"pointermove",
+            // "mousemove",
+            "pointerdown",
+            this.onPointerMove.bind(this)
+        );
+
+        //picking: read documentation of THREE.Raycaster
+
+        this.raycaster = new THREE.Raycaster()
+        this.raycaster.near = 1
+        this.raycaster.far = 20
+
+        this.pointer = new THREE.Vector2()
+        this.intersectedObj = null
+        this.pickingColor = "0x00ff00"
+
+
+        // structure of layers: each layer will contain its objects
+        // this can be used to select objects that are pickeable     
+        this.availableLayers = ['none', 1, 2, 3]
+        this.selectedLayer = this.availableLayers[0]    // change this in interface
+
+        // define the objects ids that are not to be pickeable
+        // NOTICE: not a ThreeJS facility
+        this.notPickableObjIds = []
+        // this.notPickableObjIds = ["col_0_0", "col_2_0", "col_1_1"]
+        //this.notPickableObjIds = ["myplane", "col_0_0", "col_2_0", "col_1_1"]
+    
+        //register events
+
+        document.addEventListener(
+            //"pointermove",
+            // "mousemove",
+            "pointerdown",
+            this.onPointerMove.bind(this)
+        );
     }
 
     /**
@@ -267,6 +329,114 @@ class MyContents  {
         this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
 
     }
+
+    /*
+    *
+    * Only object from selected layer will be eligible for selection
+    * when 'none' is selected no layer is active, so all objects can be selected
+    */
+    updateSelectedLayer() {
+        this.raycaster.layers.enableAll()
+        if (this.selectedLayer !== 'none') {
+            const selectedIndex = this.availableLayers[parseInt(this.selectedLayer)]
+            this.raycaster.layers.set(selectedIndex)
+        }
+    }
+
+    /*
+    * Update the color of selected object
+    *
+    */
+    updatePickingColor(value) {
+        this.pickingColor = value.replace('#', '0x');
+    }
+
+    /*
+    * Change the color of the first intersected object
+    *
+    */
+    changeColorOfFirstPickedObj(obj) {
+        if (this.lastPickedObj != obj) {
+            if (this.lastPickedObj)
+                this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
+            this.lastPickedObj = obj;
+            this.lastPickedObj.currentHex = this.lastPickedObj.material.color.getHex();
+            this.lastPickedObj.material.color.setHex(this.pickingColor);
+        }
+    }
+
+    /*
+     * Restore the original color of the intersected object
+     *
+     */
+    restoreColorOfFirstPickedObj() {
+        if (this.lastPickedObj)
+            this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
+        this.lastPickedObj = null;
+    }
+
+    /*
+    * Helper to visualize the intersected object
+    *
+    */
+    pickingHelper(intersects) {
+        if (intersects.length > 0) {
+            const obj = intersects[0].object
+            if (this.notPickableObjIds.includes(obj.name)) {
+                this.restoreColorOfFirstPickedObj()
+                console.log("Object cannot be picked !")
+            }
+            else
+                this.changeColorOfFirstPickedObj(obj)
+        } else {
+            this.restoreColorOfFirstPickedObj()
+        }
+    }
+
+
+    /**
+     * Print to console information about the intersected objects
+     */
+    transverseRaycastProperties(intersects) {
+        for (var i = 0; i < intersects.length; i++) {
+
+            console.log(intersects[i]);
+
+            /*
+            An intersection has the following properties :
+                - object : intersected object (THREE.Mesh)
+                - distance : distance from camera to intersection (number)
+                - face : intersected face (THREE.Face3)
+                - faceIndex : intersected face index (number)
+                - point : intersection point (THREE.Vector3)
+                - uv : intersection point in the object's UV coordinates (THREE.Vector2)
+            */
+        }
+    }
+
+
+    onPointerMove(event) {
+
+        // calculate pointer position in normalized device coordinates
+        // (-1 to +1) for both components
+
+        //of the screen is the origin
+        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+        //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
+
+        //2. set the picking ray from the camera position and mouse coordinates
+        this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
+
+        //3. compute intersections
+        var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+
+        this.pickingHelper(intersects)
+
+        this.transverseRaycastProperties(intersects)
+    }
+
 
 
     createCarPicker() {
@@ -516,35 +686,6 @@ class MyContents  {
         }
         
     }
-
-    /* // not in use for now
-    resetCameraFocus(){
-
-        const newCameraPosition = new THREE.Vector3(10, 10, 3);
-        
-        // Set the camera position
-        this.app.getActiveCamera().position.copy(newCameraPosition);
-        this.app.getActiveCamera().lookAt( new THREE.Vector3(0, 0, 0));
-    }
-
-    focusCameraOnObject(object) {
-
-        // Set the new camera position and target based on the clicked object
-        const newCameraPosition = new THREE.Vector3(0, 0, 50);
-    
-    
-        
-        // Set the camera position
-        this.app.getActiveCamera().position.copy(newCameraPosition);
-        //console.log("> newCameraPosition:");
-        //console.log(this.app.getActiveCamera().position);
-    
-        // Set the camera orientation to look at the object        
-        // Set the camera orientation to look at the object        
-        this.app.getActiveCamera().lookAt(object.position);
-
-    }
-    */
         
 
     animatePath() {
@@ -1011,6 +1152,28 @@ class MyContents  {
         this.app.scene.add(this.shader_lake.mesh);
         
      }
+
+    focusCameraOnTrack() {
+
+        // Set the new camera position and target based on the clicked object
+        const newCameraPosition = new THREE.Vector3(0, 15, 0);
+    
+        // Set the camera position
+        this.app.getActiveCamera().position.copy(newCameraPosition);
+    
+        // Set the camera orientation to look at the object        
+        this.app.getActiveCamera().lookAt(new THREE.Vector3(0, 0, 0));
+
+    }
+
+    resetCameraFocus(){
+
+        const newCameraPosition = new THREE.Vector3(10, 10, 3);
+        
+        // Set the camera position
+        this.app.getActiveCamera().position.copy(newCameraPosition);
+        this.app.getActiveCamera().lookAt( new THREE.Vector3(0, 0, 0));
+    }
     
 
     update() {
@@ -1148,6 +1311,12 @@ class MyContents  {
                         this.directionalLight2.intensity = this.lightIntensity;
                         this.pointingCarLight.intensity = 0;  
                         this.app.scene.add(this.shader_lake.mesh);
+                    }
+                    else { // collision == "superSpeed"
+                        this.focusCameraOnTrack();
+                        setTimeout(() => {
+                            this.resetCameraFocus();
+                        }, 2000); // 2000 milliseconds = 2 seconds
                     }
                 }
             }
