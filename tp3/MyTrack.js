@@ -84,6 +84,7 @@ class MyTrack  {
       let startMesh = new THREE.Mesh(plane, startMaterial)
       startMesh.rotation.set(-Math.PI/2,0,Math.PI/2);
       startMesh.position.set(8,0.1,3.5);
+      startMesh.name = "track";
 
       this.app.scene.add(startMesh); // show start in the scene track
   
@@ -134,8 +135,11 @@ class MyTrack  {
       let curve = new THREE.Group();
   
       mesh.visible = track.showMesh;
+      mesh.name = "track";
+
       wireframe.visible = track.showWireframe;
       curve_line_obj.visible = track.showLine;
+
   
       curve.add(mesh);
       curve.add(wireframe);
@@ -144,7 +148,7 @@ class MyTrack  {
       curve.scale.set(track.scale[0], track.scale[1], track.scale[2]);
       curve.rotateZ(Math.PI)
 
-      return curve 
+      return curve;
     }
 
 }

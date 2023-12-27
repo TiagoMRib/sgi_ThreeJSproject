@@ -35,6 +35,7 @@ class MyReader  {
         this.auto_vehicle = new MyVehicle(this.app);
 
         this.track = this.trackBuilder.buildTrack();
+        
 
         this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);
         

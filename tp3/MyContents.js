@@ -33,20 +33,36 @@ class MyContents  {
         this.scene_collider = new SceneCollider();
         this.bvhRoot = null;
         this.sceneBVH = null;
-        this.bvsRootPowerUps = null;
+        this.xml_reader = new MyReaderXML(this.app);     
 
-        this.explosions = []
 
-        this.cameras = [];
-        this.group = null;        
-
-    
         // initialize vars
+        this.bvsRootPowerUps = null;
+        this.explosions = []
+        this.cameras = [];
+        this.group = null;   
         this.show_picker = false;
         this.animationPaused = true; // start with animation paused
         this.activePowerUp = null;
         this.activeObstacle = null;
         this.can_start = false;
+        this.collisionCooldown = 0;
+        this.lightIntensity = 3;
+        this.validSpeedInput = false;
+        this.total_time = null;
+        this.isAnyPowerUpActive = false;
+        this.isAnyObstacleActive = false;
+        this.vehicle_id = 0;
+        this.choose_obst_point = false;
+
+        // just an example 4 now
+        this.cars = [
+            { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
+            { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
+            { id: 3, name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
+            { id: 4, name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
+            // Add more cars as needed
+        ];
 
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
@@ -58,31 +74,42 @@ class MyContents  {
         this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
         this.carPicker2 = document.getElementById('carPicker2');
-        this.carPicker2.style.display = 'none';
+        this.carPickerTitle2 = document.getElementById('carPickerTitle2');
+        this.carOptionsContainer2 = document.getElementById('carOptionsContainer2');
         this.countdownContainer = document.getElementById('countdown_container');
-        this.countdownContainer.style.display = 'none';
+        this.countdown = document.getElementById('countdown');
+        this.chooseObstTitle = document.getElementById('chooseObstTitle');
 
 
-        this.collisionCooldown = 0;
+        //picking: read documentation of THREE.Raycaster
 
-        this.lightIntensity = 3;
+        this.raycaster = new THREE.Raycaster()
+        this.raycaster.near = 1
+        this.raycaster.far = 30
+
+        this.pointer = new THREE.Vector2()
+        this.intersectedObj = null
+        this.pickingColor = "0x00ff00"
 
 
-        this.validSpeedInput = false;
-        this.total_time = null;
-        this.isAnyPowerUpActive = false;
-        this.isAnyObstacleActive = false;
-        this.vehicle_id = 0;
+        // structure of layers: each layer will contain its objects
+        // this can be used to select objects that are pickeable     
+        this.availableLayers = ['none', 1, 2, 3]
+        this.selectedLayer = this.availableLayers[0]    // change this in interface
 
+        // define the objects ids that are not to be pickeable
+        // NOTICE: not a ThreeJS facility
+        this.pickableObjIds = ["track"]
+        this.notPickableObjIds = []
 
-        // just an example 4 now
-        this.cars = [
-            { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
-            { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
-            { id: 3, name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
-            { id: 4, name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
-            // Add more cars as needed
-        ];
+      
+        //register events
+        document.addEventListener(
+            //"pointermove",
+            // "mousemove",
+            "pointerdown",
+            this.onPointerMove.bind(this)
+        );
 
     }
 
@@ -172,7 +199,7 @@ class MyContents  {
 
 
         // Combine obstacle and power-up arrays
-        const allObjectsArray = [
+        this.allObjectsArray = [
             ...this.obstacle_elements.obstaclesPoints.map(element => {
                 let obstacle = new MyObstacleObject(this.app);
                 obstacle.buildObstacle(element);
@@ -186,7 +213,7 @@ class MyContents  {
         ];
 
 
-        this.bvhRoot = buildBVH(allObjectsArray, 60);
+        this.bvhRoot = buildBVH(this.allObjectsArray, 60);
 
         this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
 
@@ -280,6 +307,181 @@ class MyContents  {
 
     }
 
+    /*
+    *
+    * Only object from selected layer will be eligible for selection
+    * when 'none' is selected no layer is active, so all objects can be selected
+    */
+    updateSelectedLayer() {
+        this.raycaster.layers.enableAll()
+        if (this.selectedLayer !== 'none') {
+            const selectedIndex = this.availableLayers[parseInt(this.selectedLayer)]
+            this.raycaster.layers.set(selectedIndex)
+        }
+    }
+
+    /*
+    * Update the color of selected object
+    *
+    */
+    updatePickingColor(value) {
+        this.pickingColor = value.replace('#', '0x');
+    }
+
+    /*
+    * Change the color of the first intersected object
+    *
+    */
+    changeColorOfFirstPickedObj(obj) {
+        if (this.lastPickedObj != obj) {
+            if (this.lastPickedObj)
+                this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
+            this.lastPickedObj = obj;
+            this.lastPickedObj.currentHex = this.lastPickedObj.material.color.getHex();
+            this.lastPickedObj.material.color.setHex(this.pickingColor);
+        }
+    }
+
+    /*
+     * Restore the original color of the intersected object
+     *
+     */
+    restoreColorOfFirstPickedObj() {
+        if (this.lastPickedObj)
+            this.lastPickedObj.material.color.setHex(this.lastPickedObj.currentHex);
+        this.lastPickedObj = null;
+    }
+
+    /*
+    * Helper to visualize the intersected object
+    *
+    */
+    pickingHelper(intersects) {
+        if (intersects.length > 0) {
+            const obj = intersects[0].object
+
+            console.log("-- obj --")
+            console.log(obj)
+            console.log(obj.name)
+
+            if (this.pickableObjIds.includes(obj.name)) {
+                this.changeColorOfFirstPickedObj(obj)
+            }
+            else{
+                this.restoreColorOfFirstPickedObj()
+                console.log("Object cannot be picked !")
+            }
+        } else {
+            this.restoreColorOfFirstPickedObj()
+        }
+    }
+
+
+    /**
+     * Print to console information about the intersected objects
+     */
+    transverseRaycastProperties(intersects) {
+
+        const obj = intersects[0].object
+
+        console.log("-- obj --")
+        console.log(obj)
+        console.log(obj.name)
+
+        if (this.pickableObjIds.includes(obj.name)) {
+            console.log(intersects[0]);
+            this.obs_x = intersects[0].point.x;
+            this.obs_y = intersects[0].point.y;
+            this.obs_z = intersects[0].point.z;
+    
+            console.log("obstacle_elements++")
+            console.log(this.obstacle_elements)
+    
+            let obstaclePosition = new THREE.Vector3(this.obs_x, this.obs_y + 0.3, this.obs_z);
+    
+            const lowSpeedObstacle = {
+                position: obstaclePosition,
+                type: "lowSpeed",
+                material: new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(0xff0000),          // Set the base color to blue
+                    metalness: 0.5,               // Set to 1 for a fully metallic appearance
+                    roughness: 0.2,             // Adjust the roughness for shininess
+                    emissive: new THREE.Color(0x330000),         // No emissive color (black)
+                    side: THREE.DoubleSide,     // Render both sides of the geometry
+                }),
+                width: 0.25,
+                geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
+            }
+    
+            this.obstacle_elements.obstaclesPoints.push(lowSpeedObstacle)
+            this.obstacle_elements.numberOfLowSpeedObstacles += 1
+            
+    
+            this.allObjectsArray = [
+                ...this.obstacle_elements.obstaclesPoints.map(element => {
+                    let obstacle = new MyObstacleObject(this.app);
+                    obstacle.buildObstacle(element);
+                    return obstacle;
+                }),
+                ...this.powerUps_elements.powerUpsPoints.map(element => {
+                    let powerUp = new MyPowerUpObject(this.app);
+                    powerUp.buildPowerUp(element);
+                    return powerUp;
+                })
+            ];
+    
+    
+            this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+    
+            this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
+
+            this.choose_obst_point = false;
+            this.chooseObstTitle.style.display = 'none';
+
+        }
+        else{
+            console.log("Object cannot be picked !")
+        }
+
+        /*
+        An intersection has the following properties :
+            - object : intersected object (THREE.Mesh)
+            - distance : distance from camera to intersection (number)
+            - face : intersected face (THREE.Face3)
+            - faceIndex : intersected face index (number)
+            - point : intersection point (THREE.Vector3)
+            - uv : intersection point in the object's UV coordinates (THREE.Vector2)
+        */
+    }
+
+
+    onPointerMove(event) {
+
+        if (this.choose_obst_point){
+
+            // calculate pointer position in normalized device coordinates
+            // (-1 to +1) for both components
+
+            //of the screen is the origin
+            this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+            this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
+
+            //2. set the picking ray from the camera position and mouse coordinates
+            this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
+
+            //3. compute intersections
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+
+            //this.pickingHelper(intersects)
+
+            this.transverseRaycastProperties(intersects)
+        }
+       
+    }
+
+
 
     createCarPicker() {
 
@@ -338,6 +540,9 @@ class MyContents  {
     createAutoCarPicker() {
 
         this.carPicker2.style.display = 'block';
+        this.carPickerTitle2.style.display = 'block';
+        this.carOptionsContainer2.style.display = 'flex';
+
 
         const carPicker = document.getElementById('carOptionsContainer2');
 
@@ -390,6 +595,9 @@ class MyContents  {
 
         // Hide the car picker after a car is selected
         this.carPicker2.style.display = 'none';
+        this.carPickerTitle2.style.display = 'none';
+        this.carOptionsContainer2.style.display = 'none';
+
 
         this.startCountdown();
 
@@ -410,6 +618,8 @@ class MyContents  {
 
     startCountdown() {
         this.countdownContainer.style.display = 'block';
+        this.countdown.style.display = 'block';
+
 
         let count = 3; // Set the initial countdown value
         this.updateCountdown(count);
@@ -423,6 +633,8 @@ class MyContents  {
                 clearInterval(countdownInterval);
                 // initiate the run when the countdown reaches 0
                 this.countdownContainer.style.display = 'none';
+                this.countdown.style.display = 'block';
+
                 this.can_start = true;
                 this.animationPaused = false;
                 this.animatePath();
@@ -445,20 +657,23 @@ class MyContents  {
 
     handleSpeedInput() {
 
-        this.superSpeedPicker.style.display = 'block';
+        if (!this.choose_obst_point){
+            this.resetCameraFocus();
 
-        // Get user input from the text area
-        let userInput = this.userInputTextArea.value;
-        console.log("userInput: ", userInput)
-        
-        if (userInput > 0 && userInput <= 30){
-            this.validSpeedInput = true;
-            this.total_time = userInput;
+            this.superSpeedPicker.style.display = 'block';
 
-        }
-        else {
-            this.validSpeedInput = false;
-            this.total_time = null;
+            // Get user input from the text area
+            let userInput = this.userInputTextArea.value;
+            console.log("userInput: ", userInput)
+            
+            if (userInput > 0 && userInput <= 30){
+                this.validSpeedInput = true;
+                this.total_time = userInput;
+            }
+            else {
+                this.validSpeedInput = false;
+                this.total_time = null;
+            }
         }
 
     }
@@ -478,7 +693,6 @@ class MyContents  {
                 this.mixerPause = true;
                 this.animationPaused = true;
                 this.handleSpeedInput();
-                
             }
             else if (this.activePowerUp == "ghostPower"){
                 this.lowSpeedAlert.style.display = 'none';
@@ -528,35 +742,6 @@ class MyContents  {
         }
         
     }
-
-    /* // not in use for now
-    resetCameraFocus(){
-
-        const newCameraPosition = new THREE.Vector3(10, 10, 3);
-        
-        // Set the camera position
-        this.app.getActiveCamera().position.copy(newCameraPosition);
-        this.app.getActiveCamera().lookAt( new THREE.Vector3(0, 0, 0));
-    }
-
-    focusCameraOnObject(object) {
-
-        // Set the new camera position and target based on the clicked object
-        const newCameraPosition = new THREE.Vector3(0, 0, 50);
-    
-    
-        
-        // Set the camera position
-        this.app.getActiveCamera().position.copy(newCameraPosition);
-        //console.log("> newCameraPosition:");
-        //console.log(this.app.getActiveCamera().position);
-    
-        // Set the camera orientation to look at the object        
-        // Set the camera orientation to look at the object        
-        this.app.getActiveCamera().lookAt(object.position);
-
-    }
-    */
         
 
     animatePath() {
@@ -1023,6 +1208,34 @@ class MyContents  {
         this.app.scene.add(this.shader_lake.mesh);
         
      }
+
+    focusCameraOnTrack() {
+
+        this.lastCameraPosition = this.app.getActiveCamera().position;
+        //console.log("VAR: this.lastCameraPosition:");
+        //console.log(this.lastCameraPosition);
+
+        // Set the new camera position and target based on the clicked object
+        const newCameraPosition = new THREE.Vector3(0.5, 20, 0);
+    
+        // Set the camera position
+        this.app.getActiveCamera().position.copy(newCameraPosition);
+
+        //console.log("this.newCameraPosition:");
+        //console.log(this.app.getActiveCamera().position);
+
+    
+    }
+
+    resetCameraFocus(){
+
+        // Set the camera position
+        this.app.getActiveCamera().position.copy(this.lastCameraPosition);
+    
+        //console.log("resetCameraFocus:");
+        //console.log(this.app.getActiveCamera().position);
+    
+    }
     
 
     debugSceneColliders(){
@@ -1173,6 +1386,11 @@ class MyContents  {
                         this.directionalLight2.intensity = this.lightIntensity;
                         this.pointingCarLight.intensity = 0;  
                         this.app.scene.add(this.shader_lake.mesh);
+                    }
+                    else { // collision == "superSpeed"
+                        this.choose_obst_point = true;
+                        this.chooseObstTitle.style.display = 'block';
+                        this.focusCameraOnTrack();
                     }
                 }
             }
