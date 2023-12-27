@@ -57,29 +57,61 @@ class MyPowerUp {
             powerUpPoints.push(powerUp);
         }
     
-        // Randomly select 'numberOfPowerUps' obstacle points
+       // Randomly select 'numberOfPowerUps' obstacle points
         const selectedPowerUps = [];
+        const minDistance = 1;
+
         for (let i = 0; i < numberOfSpeedPowerUps; i++) {
-            const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
+            let isValidPosition = false;
+            let newPosition;
+
+            // Keep generating a new position until a valid one is found
+            while (!isValidPosition) {
+                const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
+                newPosition = powerUpPoints[randomIndex].position;
+
+                // Check the distance from the new position to existing power-ups
+                isValidPosition = selectedPowerUps.every(existingPowerUp => {
+                    const distance = newPosition.distanceTo(existingPowerUp.position);
+                    return distance >= minDistance;
+                });
+            }
+
             const speedPowerUp = {
-                position: powerUpPoints[randomIndex].position,
+                position: newPosition,
                 type: "superSpeed",
                 material: new THREE.MeshStandardMaterial({
-                    color: new THREE.Color(0x0000ff),          // Set the base color to blue
-                    metalness: 0.5,               // Set to 1 for a fully metallic appearance
-                    roughness: 0.2,             // Adjust the roughness for shininess
-                    emissive: 0x000000,         // No emissive color (black)
-                    side: THREE.DoubleSide,     // Render both sides of the geometry
+                    color: new THREE.Color(0x0000ff),
+                    metalness: 0.5,
+                    roughness: 0.2,
+                    emissive: 0x000000,
+                    side: THREE.DoubleSide,
                 }),
                 width: 0.25,
-                geometry: new THREE.SphereGeometry(0.25, 20)
-            }
+                geometry: new THREE.SphereGeometry(0.25, 20),
+            };
+
             selectedPowerUps.push(speedPowerUp);
         }
+
         for (let i = 0; i < numberOfGhostPowerUps; i++) {
-            const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
+            let isValidPosition = false;
+            let newPosition;
+
+            // Keep generating a new position until a valid one is found
+            while (!isValidPosition) {
+                const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
+                newPosition = powerUpPoints[randomIndex].position;
+
+                // Check the distance from the new position to existing power-ups
+                isValidPosition = selectedPowerUps.every(existingPowerUp => {
+                    const distance = newPosition.distanceTo(existingPowerUp.position);
+                    return distance >= minDistance;
+                });
+            }
+            
             const ghostPowerUp = {
-                position: powerUpPoints[randomIndex].position,
+                position: newPosition,
                 type: "ghostPower",
                 material: new THREE.MeshStandardMaterial({
                     color: new THREE.Color(0xFFF224),          // Set the base color to blue
@@ -90,46 +122,16 @@ class MyPowerUp {
                 }),
                 width: 0.25,
                 geometry: new THREE.SphereGeometry(0.25, 20)
-            }
+            };
+
             selectedPowerUps.push(ghostPowerUp);
         }
         
-        /*
-        // hard coded to test collisions
-        const pos1 = new THREE.Vector3(8, 0.3, -7);
-        const powerUp1 = {
-            position: pos1,
-            type: "superSpeed",
-            material: new THREE.MeshStandardMaterial({
-                color: new THREE.Color(0x0000ff),          // Set the base color to blue
-                metalness: 0.5,               // Set to 1 for a fully metallic appearance
-                roughness: 0.2,             // Adjust the roughness for shininess
-                emissive: 0x000000,         // No emissive color (black)
-                side: THREE.DoubleSide,     // Render both sides of the geometry
-            }),
-            width: 0.25,
-            geometry: new THREE.SphereGeometry(0.25, 20)
-        };
-        const pos2 = new THREE.Vector3(5, 0.3, -10);
-        const powerUp2 = {
-            position: pos2,
-            type: "ghostPower",
-            material: new THREE.MeshStandardMaterial({
-                color: new THREE.Color(0xFFF224),          // Set the base color to blue
-                metalness: 1,               // Set to 1 for a fully metallic appearance
-                roughness: 0.2,             // Adjust the roughness for shininess
-                emissive: 0x000000,         // No emissive color (black)
-                side: THREE.DoubleSide,     // Render both sides of the geometry
-            }),
-            width: 0.25,
-            geometry: new THREE.SphereGeometry(0.25, 20)
-        };
-        selectedPowerUps.push(powerUp1);
-        selectedPowerUps.push(powerUp2);
-        */
-
 
         this.powerUps.powerUpsPoints = selectedPowerUps;
+
+        console.log("* selectedPowerUps")
+        console.log(selectedPowerUps)
     
         return this.powerUps;
     }

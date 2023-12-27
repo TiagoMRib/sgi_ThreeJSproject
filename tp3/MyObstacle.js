@@ -32,7 +32,8 @@ class MyObstacle  {
 
     }
     
-    generateObstacles(trackPoints) {
+    generateObstacles(trackPoints, powerUpsPositions) {
+        let allElements = powerUpsPositions;
         let obstaclesPoints = [];
         const numberOfLowSpeedObstacles = this.obstacles.numberOfLowSpeedObstacles;
         const numberOfDarkDriveObstacles = this.obstacles.numberOfDarkDriveObstacles;
@@ -62,10 +63,27 @@ class MyObstacle  {
     
         // Randomly select 'numberOfObstacles' obstacle points
         const selectedObstacles = [];
+        const minDistance = 1;
+
         for (let i = 0; i < numberOfLowSpeedObstacles; i++) {
-            const randomIndex = Math.floor(Math.random() * obstaclesPoints.length);
+            
+            let isValidPosition = false;
+            let newPosition;
+
+            // Keep generating a new position until a valid one is found
+            while (!isValidPosition) {
+                const randomIndex = Math.floor(Math.random() * obstaclesPoints.length);
+                newPosition = obstaclesPoints[randomIndex].position;
+
+                // Check the distance from the new position to existing power-ups
+                isValidPosition = allElements.every(existingElement => {
+                    const distance = newPosition.distanceTo(existingElement.position);
+                    return distance >= minDistance;
+                });
+            }
+
             const lowSpeedObstacle = {
-                position: obstaclesPoints[randomIndex].position,
+                position: newPosition,
                 type: "lowSpeed",
                 material: new THREE.MeshStandardMaterial({
                     color: new THREE.Color(0xff0000),          // Set the base color to blue
@@ -78,11 +96,28 @@ class MyObstacle  {
                 geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
             }
             selectedObstacles.push(lowSpeedObstacle);
+            allElements.push(lowSpeedObstacle);
         }
+
         for (let i = 0; i < numberOfDarkDriveObstacles; i++) {
-            const randomIndex = Math.floor(Math.random() * obstaclesPoints.length);
+            
+            let isValidPosition = false;
+            let newPosition;
+
+            // Keep generating a new position until a valid one is found
+            while (!isValidPosition) {
+                const randomIndex = Math.floor(Math.random() * obstaclesPoints.length);
+                newPosition = obstaclesPoints[randomIndex].position;
+
+                // Check the distance from the new position to existing power-ups
+                isValidPosition = allElements.every(existingElement => {
+                    const distance = newPosition.distanceTo(existingElement.position);
+                    return distance >= minDistance;
+                });
+            }
+
             const darkDriveObstacle = {
-                position: obstaclesPoints[randomIndex].position,
+                position: newPosition,
                 type: "darkDrive",
                 material: new THREE.MeshStandardMaterial({
                     color: new THREE.Color(0x000000),          // Set the base color to blue
@@ -97,58 +132,19 @@ class MyObstacle  {
                 geometry: new THREE.BoxGeometry(0.35, 0.35, 0.35)
             }
             selectedObstacles.push(darkDriveObstacle);
+            allElements.push(darkDriveObstacle);
         }
-        
-        /*
-        // hard coded to test collisions
-        const pos1 = new THREE.Vector3(8, 0.3, -5);
-        const obstacle1 = {
-            position: pos1,
-            type: "lowSpeed",
-            material: new THREE.MeshStandardMaterial({
-                color: new THREE.Color(0xff0000),          // Set the base color to blue
-                metalness: 0.5,               // Set to 1 for a fully metallic appearance
-                roughness: 0.2,             // Adjust the roughness for shininess
-                emissive: new THREE.Color(0x330000),         // No emissive color (black)
-                side: THREE.DoubleSide,     // Render both sides of the geometry
-            }),
-            width: 0.25,
-            geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
-        };
-        const pos2 = new THREE.Vector3(8.5, 0.3, -1);
-        const obstacle2 = {
-            position: pos2,
-            type: "darkDrive",
-            material: new THREE.MeshStandardMaterial({
-                color: new THREE.Color(0x000000),          // Set the base color to blue
-                metalness: 1,               // Set to 1 for a fully metallic appearance
-                roughness: 0.2,             // Adjust the roughness for shininess
-                emissive: new THREE.Color(0x000000),          // No emissive color (black)
-                side: THREE.DoubleSide,     // Render both sides of the geometry
-                opacity: 0.4, // Adjust the opacity value (0.0 to 1.0)
-                transparent: true, // Enable transparency
-            }),
-            width: 0.25,
-            geometry: new THREE.BoxGeometry(0.35, 0.35, 0.35)
-        };
-        selectedObstacles.push(obstacle1);
-        selectedObstacles.push(obstacle2);
-        */
 
         this.obstacles.obstaclesPoints = selectedObstacles;
     
         return this.obstacles;
     }
 
-
-    
-    
-
 }
 
 class MyObstacleObject {
 
-        /**
+    /**
        constructs the object
        @param {MyApp} app The application object
     */ 

@@ -37,15 +37,13 @@ class MyReader  {
         this.track = this.trackBuilder.buildTrack();
 
         this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);
-
-        this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path);
-        this.showObstacles(this.obstacle_elements.obstaclesPoints);  
         
         this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path);
         this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
 
-        //this.car_elements = this.vehicleBuilder.buildCar();
-        //this.car_elements = this.vehicleBuilder.buildPlaneCar();    
+        this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path, this.powerUps_elements.powerUpsPoints);
+        this.showObstacles(this.obstacle_elements.obstaclesPoints);  
+
     }
 
     showObstacles(points){
