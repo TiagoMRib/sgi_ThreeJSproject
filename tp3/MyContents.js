@@ -368,7 +368,7 @@ class MyContents  {
                 this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
                 break;
             case "Test":
-                this.vehicle.loadCar("scenes/t01g03/car4.xml");
+                this.auto_vehicle.loadCar("scenes/t01g03/car4.xml");
                 break;
     
             default:
