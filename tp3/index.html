@@ -48,6 +48,20 @@
         color: antiquewhite;
       }
 
+      #obstaclePicker {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px 60px;
+        flex-direction: column; /* Stack items vertically */
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
+        color: antiquewhite;
+      }
+
       #carPicker {
         position: fixed;
         top: 50%;
@@ -61,7 +75,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle2 {
+      #carPickerTitle2, #obstaclePickerTitle {
         display: none;
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
@@ -70,7 +84,7 @@
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
-      #carOptionsContainer2 {
+      #carOptionsContainer2, #obstacleOptionsContainer {
         display: none;
         justify-content: space-around;
         align-items: center;
@@ -79,6 +93,15 @@
         display: flex;
         justify-content: space-around;
         align-items: center;
+      }
+      .obstacleOption {
+        cursor: pointer;
+        transition: transform 0.2s;
+        padding: 30px;
+        color: antiquewhite;
+      }
+      .obstacleOption:hover {
+        transform: scale(1.1);
       }
       .carOption {
         cursor: pointer;
@@ -286,7 +309,23 @@
         overflow: hidden;
         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
         font-size: 2.5em;
-
+      }
+      
+      #afterChooseObstTitle {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        text-align: center;
+        color: rgb(231, 220, 241);
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background-color: rgba(109, 61, 151, 0.489);
+        overflow: hidden;
+        font-family: 'Arial Narrow Bold', sans-serif;
+        font-size: 5em;
       }
 
     </style>
@@ -358,6 +397,22 @@
   <div id="timeDisplay"></div>
 
   <div id="chooseObstTitle" >Choose a point to place the obstacle</div>
+  <div id="afterChooseObstTitle" >Good Choice!</div>
+
+
+  <div id="obstaclePicker">
+    <h2 id="obstaclePickerTitle">Choose an obstacle to add</h2>
+    <div id="obstacleOptionsContainer">
+      <div>
+        <img src="./scenes/t01g03/textures/car1.jpg" alt="Low Speed" width="100">
+        <p>Low Speed</p>`
+      </div>
+      <div>
+        <img src="./scenes/t01g03/textures/car2.jpg" alt="Dark Drive" width="100">
+        <p>Dark Drive</p>`
+      </div>
+    </div>
+  </div>
 
   <div id="countdown_container">
     <div id="countdown"></div>
