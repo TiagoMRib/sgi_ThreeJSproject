@@ -53,7 +53,7 @@ class SceneCollider {
 
             cube.position.x = groupPosition.x;
             cube.position.y = groupPosition.y;
-            cube.position.z = groupPosition.z;
+            cube.position.z = groupPosition.z; 
 
             cube.rotation.x = groupRotation.x;
             cube.rotation.y = groupRotation.y;
@@ -61,7 +61,7 @@ class SceneCollider {
 
             cube.scale.x = groupScale.x;
             cube.scale.y = groupScale.y;
-            cube.scale.z = groupScale.z;
+            cube.scale.z = groupScale.z; 
 
             this.meshList.push(cube);
             return cube;
@@ -113,21 +113,49 @@ class SceneCollider {
             return arcGroup;
         }
 
+        /*
+        if (scene.name == "barrier")
+        {
+            console.log("Barrier: ", scene);
+
+            const geometry = new THREE.BoxGeometry( 1, 1, 1 ); 
+            const material = new THREE.MeshBasicMaterial( {color: 0x00ff00} ); 
+            const cube = new THREE.Mesh( geometry, material ); 
+
+
+            cube.position.x = 0;
+            cube.position.z = 0;
+
+            cube.scale.x = 1;
+            cube.scale.z = 1;
+
+            cube.position.x += groupPosition.x;
+            cube.position.y += groupPosition.y;
+            cube.position.z += groupPosition.z;
+
+            cube.rotation.x += groupRotation.x;
+            cube.rotation.y += groupRotation.y;
+            cube.rotation.z += groupRotation.z;
+
+            cube.scale.x *= groupScale.x;
+            cube.scale.y *= groupScale.y;
+            cube.scale.z *= groupScale.z;
+
+            this.meshList.push(cube);
+            return cube;
+        } */
+
 
         if (scene.type == "Mesh") {
             console.log("Scene Collider: Scene is mesh");
 
-            
+            /*
             if (scene.geometry.type == "ParametricGeometry") {
                 console.log("Scene Collider: Sparametric geometry", scene);
                 return scene;
-            } 
+            } */
 
             console.log("Scene Collider: Computing bounding box for mesh: ", scene);
-
-            groupRotation.x = (groupRotation.x % (2*Math.PI)) * (180/Math.PI);
-            groupRotation.y = (groupRotation.y % (2*Math.PI)) * (180/Math.PI);
-            groupRotation.z = (groupRotation.z % (2*Math.PI)) * (180/Math.PI);
 
 
             this.meshList.push(scene);
@@ -143,6 +171,9 @@ class SceneCollider {
             child.position.y += groupPosition.y;
             child.position.z += groupPosition.z;
 
+
+
+            
             child.rotation.x += groupRotation.x;
             child.rotation.y += groupRotation.y;
             child.rotation.z += groupRotation.z;
