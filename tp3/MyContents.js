@@ -174,12 +174,15 @@ class MyContents  {
         
         let cenario = this.xml_reader.cenario;
 
-        console.log("Scene collider: scne:", cenario)
-        this.scene_collider.traverseScene(cenario);
+        let cenarioCopy = cenario.clone();
+
+        console.log("Scene collider: scne:", cenarioCopy)
+        this.scene_collider.traverseScene(cenarioCopy);
+        this.scene_collider.computeCollisionBoxes();
 
         console.log("Scene collider: list:", this.scene_collider.boxList)
 
-        //this.debugSceneColliders();
+        this.debugSceneColliders();
 
         //make collisions for the cenario:
 
@@ -1245,6 +1248,9 @@ class MyContents  {
         for (let i = 0; i < this.scene_collider.boxList.length; i++){
 
             const boxHelper = new THREE.Box3Helper(this.scene_collider.boxList[i].collisionBox, boxMaterial);
+
+            console.log("Scene Collider contents:", this.scene_collider.boxList[i])
+            boxHelper.position.copy(this.scene_collider.boxList[i].mesh.position);
             boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
 
             this.app.scene.add(boxHelper)
