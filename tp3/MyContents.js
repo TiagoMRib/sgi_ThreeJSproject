@@ -56,13 +56,13 @@ class MyContents  {
             { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
             { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
             { id: 3, name: 'Black Rose', image: './scenes/t01g03/textures/car3.jpg' },
-            { id: 4, name: 'Test', image: './scenes/t01g03/textures/ghost.jpg'}
+            { id: 4, name: 'Test', image: './scenes/t01g03/textures/default.png'}
             // Add more cars as needed
         ];
 
         this.obstacles4choice = [
-            { id: 1, name: 'Low Speed', image: './scenes/t01g03/textures/car1.jpg' },
-            { id: 2, name: 'Dark Drive', image: './scenes/t01g03/textures/car2.jpg' },
+            { id: 1, name: 'Low Speed', image: './scenes/t01g03/textures/default.png' },
+            { id: 2, name: 'Dark Drive', image: './scenes/t01g03/textures/default.png' },
         ];
 
 
@@ -80,6 +80,7 @@ class MyContents  {
         this.countdownContainer = document.getElementById('countdown_container');
         this.countdown = document.getElementById('countdown');
         this.chooseObstTitle = document.getElementById('chooseObstTitle');
+        this.afterChooseObstTitle = document.getElementById('afterChooseObstTitle');
         this.obstaclePicker = document.getElementById('obstaclePicker');
         this.obstaclePickerTitle = document.getElementById('obstaclePickerTitle');
         this.obstacleOptionsContainer = document.getElementById('obstacleOptionsContainer');
@@ -385,13 +386,13 @@ class MyContents  {
 
         if (this.pickableObjIds.includes(obj.name)) {
             //console.log(intersects[0]);
-            this.obs_x = intersects[0].point.x;
-            this.obs_y = intersects[0].point.y;
-            this.obs_z = intersects[0].point.z;
+            let pos_x = intersects[0].point.x;
+            let pos_y = intersects[0].point.y;
+            let pos_z = intersects[0].point.z;
 
             console.log(this.obstacle_id)
     
-            let obstaclePosition = new THREE.Vector3(this.obs_x, this.obs_y + 0.3, this.obs_z);
+            let obstaclePosition = new THREE.Vector3(pos_x, pos_y + 0.3, pos_z);
     
             switch (this.obstacle_id) {
                 case 1:
@@ -457,8 +458,14 @@ class MyContents  {
     
             this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
 
-            this.choose_obst_point = false;
             this.chooseObstTitle.style.display = 'none';
+            this.afterChooseObstTitle.style.display = 'block';
+
+            setTimeout(() => {
+                this.choose_obst_point = false;
+                this.afterChooseObstTitle.style.display = 'none';
+
+            }, 2000); // 2000 milliseconds = 2 seconds  
 
         }
         else{
@@ -702,8 +709,9 @@ class MyContents  {
         this.obstaclePickerTitle.style.display = 'block';
         this.obstacleOptionsContainer.style.display = 'flex';
 
-        //const obstaclePicker = document.getElementById('obstacleOptionsContainer');
-
+        // Clear existing child elements
+        this.obstacleOptionsContainer.innerHTML = '';
+        
         this.obstacles4choice.forEach((obstacle, index) => {
             const obstacleOption = document.createElement('div');
             obstacleOption.className = 'obstacleOption';
@@ -728,6 +736,8 @@ class MyContents  {
         this.obstaclePicker.style.display = 'none';
         this.obstaclePickerTitle.style.display = 'none';
         this.obstacleOptionsContainer.style.display = 'none';
+
+        this.chooseObstTitle.style.display = 'block';
 
     }
 
@@ -1425,7 +1435,6 @@ class MyContents  {
                         this.choose_obst_point = true;
                         this.animationPaused = true;
                         this.build_obstacleChoice_picker();
-                        this.chooseObstTitle.style.display = 'block';
                         this.focusCameraOnTrack();
                     }
                 }
