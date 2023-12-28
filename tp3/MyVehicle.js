@@ -25,6 +25,8 @@ class MyVehicle  {
 
         this.pivotPoint = null;
         this.xml_reader = new MyReaderXML(this.app);
+
+        this.braking = false;
     }
 
     /**
@@ -46,7 +48,7 @@ class MyVehicle  {
 
         // add a collision car box 
         let boxGeometry = new THREE.BoxGeometry(0.735, 0.65, 1.4);
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0 });
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0.5 });
         let boxMesh = new THREE.Mesh(boxGeometry, boxMaterial);
 
         boxMesh.geometry.computeBoundingBox();
@@ -215,6 +217,11 @@ class MyVehicle  {
         return traverseBVH(bvh, this.collisionBox)
     }
 
+    checkCarCollision(carbox)
+    {
+        return this.collisionBox.intersectsBox(carbox);
+    }
+
     sendToPosition(position){
 
         this.mesh.position.set(position.x, position.y, position.z);
@@ -278,6 +285,8 @@ class MyVehicle  {
     }
 
 
+
+
     update(deltaTime) {
         let xMove = this.vel * deltaTime * 0.01 * Math.sin(-this.angle) * (this.speedFactor + 0.1);
         let zMove = this.vel * deltaTime * 0.01 * Math.cos(-this.angle) * (this.speedFactor + 0.1);
@@ -323,7 +332,7 @@ class MyVehicle  {
     }
 
     brake(){
-        this.vel = 0;
+        this.braking = true;
     }
     
 
