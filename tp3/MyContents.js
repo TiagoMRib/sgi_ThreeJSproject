@@ -60,6 +60,11 @@ class MyContents  {
             // Add more cars as needed
         ];
 
+        this.obstacles4choice = [
+            { id: 1, name: 'Low Speed', image: './scenes/t01g03/textures/car1.jpg' },
+            { id: 2, name: 'Dark Drive', image: './scenes/t01g03/textures/car2.jpg' },
+        ];
+
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
         this.userInputTextArea = document.getElementById('timeInput');
@@ -75,6 +80,9 @@ class MyContents  {
         this.countdownContainer = document.getElementById('countdown_container');
         this.countdown = document.getElementById('countdown');
         this.chooseObstTitle = document.getElementById('chooseObstTitle');
+        this.obstaclePicker = document.getElementById('obstaclePicker');
+        this.obstaclePickerTitle = document.getElementById('obstaclePickerTitle');
+        this.obstacleOptionsContainer = document.getElementById('obstacleOptionsContainer');
 
 
         //picking: read documentation of THREE.Raycaster
@@ -376,32 +384,59 @@ class MyContents  {
         console.log(obj.name)
 
         if (this.pickableObjIds.includes(obj.name)) {
-            console.log(intersects[0]);
+            //console.log(intersects[0]);
             this.obs_x = intersects[0].point.x;
             this.obs_y = intersects[0].point.y;
             this.obs_z = intersects[0].point.z;
-    
-            console.log("obstacle_elements++")
-            console.log(this.obstacle_elements)
+
+            console.log(this.obstacle_id)
     
             let obstaclePosition = new THREE.Vector3(this.obs_x, this.obs_y + 0.3, this.obs_z);
     
-            const lowSpeedObstacle = {
-                position: obstaclePosition,
-                type: "lowSpeed",
-                material: new THREE.MeshStandardMaterial({
-                    color: new THREE.Color(0xff0000),          // Set the base color to blue
-                    metalness: 0.5,               // Set to 1 for a fully metallic appearance
-                    roughness: 0.2,             // Adjust the roughness for shininess
-                    emissive: new THREE.Color(0x330000),         // No emissive color (black)
-                    side: THREE.DoubleSide,     // Render both sides of the geometry
-                }),
-                width: 0.25,
-                geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
+            switch (this.obstacle_id) {
+                case 1:
+                    const lowSpeedObstacle = {
+                        position: obstaclePosition,
+                        type: "lowSpeed",
+                        material: new THREE.MeshStandardMaterial({
+                            color: new THREE.Color(0xff0000),          // Set the base color to blue
+                            metalness: 0.5,               // Set to 1 for a fully metallic appearance
+                            roughness: 0.2,             // Adjust the roughness for shininess
+                            emissive: new THREE.Color(0x330000),         // No emissive color (black)
+                            side: THREE.DoubleSide,     // Render both sides of the geometry
+                        }),
+                        width: 0.25,
+                        geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
+                    }
+            
+                    this.obstacle_elements.obstaclesPoints.push(lowSpeedObstacle)
+                    this.obstacle_elements.numberOfLowSpeedObstacles += 1
+                    break;
+                case 2:
+                    const darkDriveObstacle = {
+                        position: obstaclePosition,
+                        type: "darkDrive",
+                        material: new THREE.MeshStandardMaterial({
+                            color: new THREE.Color(0x000000),          // Set the base color to blue
+                            metalness: 1,               // Set to 1 for a fully metallic appearance
+                            roughness: 0.2,             // Adjust the roughness for shininess
+                            emissive: new THREE.Color(0x000000),          // No emissive color (black)
+                            side: THREE.DoubleSide,     // Render both sides of the geometry
+                            opacity: 0.4, // Adjust the opacity value (0.0 to 1.0)
+                            transparent: true, // Enable transparency
+                        }),
+                        width: 0.25,
+                        geometry: new THREE.BoxGeometry(0.35, 0.35, 0.35)
+                    }
+
+                    this.obstacle_elements.obstaclesPoints.push(darkDriveObstacle)
+                    this.obstacle_elements.numberOfDarkDriveObstacles += 1
+                    break;
+            
+                default:
+                    break;
             }
-    
-            this.obstacle_elements.obstaclesPoints.push(lowSpeedObstacle)
-            this.obstacle_elements.numberOfLowSpeedObstacles += 1
+            
             
     
             this.allObjectsArray = [
@@ -472,8 +507,6 @@ class MyContents  {
 
     createCarPicker() {
 
-
-
         const carPicker = document.getElementById('carOptionsContainer');
 
         this.cars.forEach((car, index) => {
@@ -530,8 +563,7 @@ class MyContents  {
         this.carPickerTitle2.style.display = 'block';
         this.carOptionsContainer2.style.display = 'flex';
 
-
-        const carPicker = document.getElementById('carOptionsContainer2');
+        //const carPicker = document.getElementById('carOptionsContainer2');
 
         this.cars.forEach((car, index) => {
             // Create a car option element
@@ -553,7 +585,7 @@ class MyContents  {
                 <p>${car.name}</p>`;
 
             // Append the car option to the car picker
-            carPicker.appendChild(carOption);
+            this.carOptionsContainer2.appendChild(carOption);
         });
     }
 
@@ -606,7 +638,6 @@ class MyContents  {
     startCountdown() {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
-
 
         let count = 3; // Set the initial countdown value
         this.updateCountdown(count);
@@ -665,13 +696,42 @@ class MyContents  {
 
     }
 
+    build_obstacleChoice_picker() {
 
-    /*
-    *
-    * Setup plane
-    *
-    */
-    buildPicker() {
+        this.obstaclePicker.style.display = 'block';
+        this.obstaclePickerTitle.style.display = 'block';
+        this.obstacleOptionsContainer.style.display = 'flex';
+
+        //const obstaclePicker = document.getElementById('obstacleOptionsContainer');
+
+        this.obstacles4choice.forEach((obstacle, index) => {
+            const obstacleOption = document.createElement('div');
+            obstacleOption.className = 'obstacleOption';
+            obstacleOption.innerHTML = `
+                <img src="${obstacle.image}" alt="${obstacle.name}" width="100">
+                <p>${obstacle.name}</p>`;
+            
+            // Add a click event listener to handle obstacle selection
+            obstacleOption.addEventListener('click', () => this.selectObstacle(index));
+    
+            this.obstacleOptionsContainer.appendChild(obstacleOption);
+        });
+    }
+
+    selectObstacle(index) {
+        const selectedObstacle = this.obstacles4choice[index];
+        console.log(`You selected ${selectedObstacle.id}!`);
+
+        this.obstacle_id = selectedObstacle.id;
+
+        // Hide the car picker after a car is selected
+        this.obstaclePicker.style.display = 'none';
+        this.obstaclePickerTitle.style.display = 'none';
+        this.obstacleOptionsContainer.style.display = 'none';
+
+    }
+
+    build_powerUps_obstacles_pickers() {
     
         if (this.show_picker) { 
             //console.log("SHOWING")        
@@ -1363,6 +1423,8 @@ class MyContents  {
                     }
                     else { // collision == "superSpeed"
                         this.choose_obst_point = true;
+                        this.animationPaused = true;
+                        this.build_obstacleChoice_picker();
                         this.chooseObstTitle.style.display = 'block';
                         this.focusCameraOnTrack();
                     }
@@ -1370,7 +1432,7 @@ class MyContents  {
             }
         }
         
-        this.buildPicker(); 
+        this.build_powerUps_obstacles_pickers(); 
         
         if (!this.animationPaused)
         {

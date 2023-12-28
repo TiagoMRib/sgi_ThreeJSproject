@@ -34,7 +34,7 @@
         color: antiquewhite;
       }
 
-      #carPicker2 {
+      #carPicker2, #obstaclePicker {
         display: none;
         position: fixed;
         top: 50%;
@@ -61,7 +61,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle2 {
+      #carPickerTitle2, #obstaclePickerTitle {
         display: none;
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
@@ -70,7 +70,7 @@
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
-      #carOptionsContainer2 {
+      #carOptionsContainer2, #obstacleOptionsContainer {
         display: none;
         justify-content: space-around;
         align-items: center;
@@ -358,6 +358,12 @@
   <div id="timeDisplay"></div>
 
   <div id="chooseObstTitle" >Choose a point to place the obstacle</div>
+
+  <div id="obstaclePicker">
+    <h2 id="obstaclePickerTitle">Choose an obstacle to add</h2>
+    <div id="obstacleOptionsContainer">
+    </div>
+  </div>
 
   <div id="countdown_container">
     <div id="countdown"></div>
