@@ -30,7 +30,7 @@ class MyGuiInterface  {
      */
     init() {
 
-        const cameraFolder = this.datgui.addFolder('Camera')
+        /*const cameraFolder = this.datgui.addFolder('Camera')
 
         console.log("THIS APP CAMERAS BEFORE FOR", this.app.cameras) // has elements
         
@@ -43,9 +43,9 @@ class MyGuiInterface  {
 
         console.log("CAMERAS OPTIONS", cameraOptions) // has elements
 
-
         console.log(this.app) // HERE IT EXISTS
-        
+
+
         var cameraDropdown = cameraFolder.add({ activeCamera: cameraKeys[0] }, 'activeCamera', cameraKeys);
         
         cameraDropdown.onChange((value) => {
@@ -55,19 +55,37 @@ class MyGuiInterface  {
             this.app.setActiveCamera(value);
         });
 
-        cameraFolder.open()
+        cameraFolder.open()*/
 
-        const wireframeFolder = this.datgui.addFolder('Wireframe');
 
+
+
+        const levelsFolder = this.datgui.addFolder( 'Levels' );
+
+        let levelKeys = this.contents.levels;
+
+        var levelsDropdown = levelsFolder.add({"Current Level": levelKeys[0]}, 'Current Level', levelKeys);
+
+        levelsDropdown.onChange((value) => {
+            this.contents.changeLevel(value);
+        });
+
+        levelsFolder.open();
+
+
+
+
+        /*const wireframeFolder = this.datgui.addFolder('Wireframe');
 
         const wireframeToggle = { wireframe: false };
-
 
         wireframeFolder.add(wireframeToggle, 'wireframe').name('Toggle Wireframe').onChange((value) => {
             this.app.toggleWireframe(value);
         });
 
-        wireframeFolder.open();
+        wireframeFolder.open();*/
+
+
 
         const followFolder = this.datgui.addFolder('Follow');
 

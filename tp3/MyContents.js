@@ -55,7 +55,13 @@ class MyContents  {
         this.vehicle_id = 0;
         this.choose_obst_point = false;
 
-        // just an example 4 now
+
+        this.levels = [
+            "Beginner",
+            "Advanced",
+            "Expert",
+        ]
+
         this.cars = [
             { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
             { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
@@ -316,6 +322,12 @@ class MyContents  {
         ]
 
         this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
+
+    }
+
+    changeLevel(value){
+        console.log("    LEVEL CHANGED!!")
+        console.log(value)
 
     }
 
