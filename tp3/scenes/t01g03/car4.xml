@@ -340,8 +340,8 @@
 
         <node id="pole">
 			<transforms>
-                <translate value3="0 0 0"/>
-				<scale value3="0.1 0.1 0.5" />
+                <translate value3="0 0 -0.125"/>
+				<scale value3="0.1 0.1 0.25" />
             </transforms> 
 
             <materialref id="woodApp" />
@@ -353,7 +353,7 @@
 
         <node id="lamp">
 			<transforms>
-                <translate value3="0 -0.2 0.25"/>
+                <translate value3="0 -0.2 0"/>
 				<scale value3="0.2 0.3 0.1" />
             </transforms> 
 

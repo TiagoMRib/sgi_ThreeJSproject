@@ -159,7 +159,7 @@ class MyApp  {
             }
         }
     
-        // Update the camera position based on the car's position
+        // Update the camera position based on the car's position FOLLOW
         
         if (this.follow) {
             if (this.contents && this.contents.vehicle) {
