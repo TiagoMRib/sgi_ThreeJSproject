@@ -90,7 +90,6 @@ class MyContents  {
 
 
         this.carPicker2 = document.getElementById('carPicker2');
-        this.carPickerTitle2 = document.getElementById('carPickerTitle2');
         this.carOptionsContainer2 = document.getElementById('carOptionsContainer2');
         this.countdownContainer = document.getElementById('countdown_container');
         this.countdown = document.getElementById('countdown');
@@ -213,9 +212,6 @@ class MyContents  {
 
         //make collisions for the cenario:
         this.app.scene.add(this.current_cenario);
-
-
-        //this.chooseLapsNumber();
 
 
         //////////////////// DEBUG COLLISIONS /////////////////////
@@ -545,6 +541,8 @@ class MyContents  {
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
 
+            this.show_superSpeedInput = true;
+
             setTimeout(() => {
                 this.choose_obst_point = false;
                 this.afterChooseObstTitle.style.display = 'none';
@@ -624,15 +622,12 @@ class MyContents  {
         switch (selectedCar.name) {
             case "Ocean Car":
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
-                this.vehicle_id = selectedCar.id;
                 break;
             case "Military Jeep":
                 this.vehicle.loadCar("scenes/t01g03/car2.xml");
-                this.vehicle_id = selectedCar.id;
                 break;
             case "Black Rose":
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
-                this.vehicle_id = selectedCar.id;
                 break;
             case "Test":
                 this.vehicle.loadCar("scenes/t01g03/car4.xml");
@@ -646,13 +641,14 @@ class MyContents  {
         // Hide the car picker after a car is selected
         this.carPicker.style.display = 'none';
 
+        this.vehicle_id = selectedCar.id;
         this.createAutoCarPicker();
 
     }
 
     createAutoCarPicker() {
 
-        this.carPicker2.style.display = 'block';
+        this.carPicker2.style.display = 'flex';
         this.carOptionsContainer2.style.display = 'flex';
 
         //const carPicker = document.getElementById('carOptionsContainer2');
@@ -756,6 +752,7 @@ class MyContents  {
     pressNextButton() {
 
         if (this.validLapsInput) {
+            this.lapsNumberDefined = true;
             this.lapsPicker.style.display = 'none';
             this.createCarPicker();
         }
@@ -773,7 +770,7 @@ class MyContents  {
 
     handleSpeedInput() {
 
-        if (!this.choose_obst_point){
+        if (!this.choose_obst_point && this.show_superSpeedInput){
             this.resetCameraFocus();
 
             this.superSpeedPicker.style.display = 'block';
@@ -821,12 +818,16 @@ class MyContents  {
         console.log(`You selected ${selectedObstacle.id}!`);
 
         this.obstacle_id = selectedObstacle.id;
+        this.choose_obst_point = true;
 
-        // Hide the car picker after a car is selected
+
+        // Hide the obstacle picker after an obstacle is selected
         this.obstaclePicker.style.display = 'none';
         this.obstacleOptionsContainer.style.display = 'none';
 
         this.chooseObstTitle.style.display = 'block';
+
+
 
     }
 
@@ -1540,7 +1541,6 @@ class MyContents  {
                         this.app.scene.add(this.shader_lake.mesh);
                     }
                     else { // collision == "superSpeed"
-                        this.choose_obst_point = true;
                         this.animationPaused = true;
                         this.build_obstacleChoice_picker();
                         this.focusCameraOnTrack();
