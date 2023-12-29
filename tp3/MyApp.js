@@ -162,36 +162,11 @@ class MyApp  {
         
         if (this.follow) {
             if (this.contents && this.contents.vehicle) {
-                /*
-                let carPosition = this.contents.vehicle.mesh.position;
-                let offset = new THREE.Vector3(0, 4, -9);
-                offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.contents.vehicle.angle);
-
-                // Set camera position behind the car
-                this.activeCamera.position.copy(carPosition).add(offset);
-
-                // Set camera to look at the car
-                this.activeCamera.lookAt(carPosition);
-
-                // TRY TO CLAMP THE CAMERA
-
-                const minX = -10;
-                const maxX = 10;
-                const minZ = -10;
-                const maxZ = 10;
-
-                // Clamp camera position
-                this.activeCamera.position.x = THREE.MathUtils.clamp(this.activeCamera.position.x, minX, maxX);
-                this.activeCamera.position.z = THREE.MathUtils.clamp(this.activeCamera.position.z, minZ, maxZ);
-
-                // Update the controls if available
-                if (this.controls) {
-                    this.controls.update();
-                }*/
-
                 this.activeCamera = this.contents.vehicle.cam;
             }
-
+        }
+        else {
+            this.setActiveCamera('PerspectiveDefault')
         }
     }
     
@@ -247,6 +222,7 @@ class MyApp  {
     }
 
     toggleFollow(value) {
+        console.log("Valuee: ",value);
         this.follow = value;
     }
 

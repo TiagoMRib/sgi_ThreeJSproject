@@ -54,6 +54,7 @@ class MyContents  {
         this.vehicle_id = 0;
         this.choose_obst_point = false;
         this.lapsNumberDefined = false;
+        this.must_follow = false;
 
 
         this.cenarios = [

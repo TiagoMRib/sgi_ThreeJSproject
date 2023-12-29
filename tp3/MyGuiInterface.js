@@ -90,10 +90,13 @@ class MyGuiInterface  {
         const followFolder = this.datgui.addFolder('Follow');
 
         const followToggle = { follow: false };
+        let isFollowing = false; // Track the current state
 
-        followFolder.add(followToggle, 'follow').name('Toggle Follow').onChange((value) => {
-            this.app.toggleFollow(value);
+        const followController = followFolder.add(followToggle, 'follow').name('Toggle Follow').onChange(() => {
+            isFollowing = !isFollowing; // Toggle the boolean value
+            this.app.toggleFollow(isFollowing); // Pass the updated value to your app function
         });
+
 
     }
 
