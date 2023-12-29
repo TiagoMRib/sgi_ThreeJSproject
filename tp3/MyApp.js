@@ -72,7 +72,6 @@ class MyApp  {
 
         console.log("Active camera:", this.activeCamera)
         this.setActiveCamera('PerspectiveDefault')
-
         
     }
 
@@ -163,19 +162,16 @@ class MyApp  {
         
         if (this.follow) {
             if (this.contents && this.contents.vehicle) {
-                let carPosition = this.contents.vehicle.mesh.position; //pivotPoint
+                /*
+                let carPosition = this.contents.vehicle.mesh.position;
+                let offset = new THREE.Vector3(0, 4, -9);
+                offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.contents.vehicle.angle);
 
-                // Adjust the offset 
-                const offset = new THREE.Vector3(0, 4, -9); 
-                let offsetRotated = offset.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), this.contents.vehicle.angle);
+                // Set camera position behind the car
+                this.activeCamera.position.copy(carPosition).add(offset);
 
-                // Smoothly interpolate the camera position towards the target
-                this.activeCamera.position.lerp(carPosition.clone().add(offsetRotated), 0.1);
-
-                // Update camera look at the car
+                // Set camera to look at the car
                 this.activeCamera.lookAt(carPosition);
-
-                console.log("Camera look at", carPosition)
 
                 // TRY TO CLAMP THE CAMERA
 
@@ -191,7 +187,9 @@ class MyApp  {
                 // Update the controls if available
                 if (this.controls) {
                     this.controls.update();
-                }
+                }*/
+
+                this.activeCamera = this.contents.vehicle.cam;
             }
 
         }

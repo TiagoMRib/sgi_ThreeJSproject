@@ -27,12 +27,31 @@ class MyVehicle  {
         this.xml_reader = new MyReaderXML(this.app);
 
         this.braking = false;
+
+        this.cam = null;
+
+        this.cam_pos = null;
+        this.cam_look = null;
+
+        this.init();
     }
 
     /**
      * initializes the contents
      */
     init() {
+
+        this.cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+
+        // Set the initial position of the camera behind and above the car
+        this.cam_pos = new THREE.Vector3(0, 3, -5); // Adjust these values as needed
+        this.cam.position.copy(this.cam_pos);
+
+        // Set the initial lookAt position in front of the car
+        this.cam_look = new THREE.Vector3(0, 0, 1); // Adjust these values as needed
+        this.cam.lookAt(this.cam_look);
+
+
 
     }
     
@@ -231,6 +250,17 @@ class MyVehicle  {
         //this.angle = 90;
     }
 
+    setCarRotation(firstPoint, secondPoint) {
+        // angle in radians
+        const angleRad = Math.atan2(secondPoint.y - firstPoint.y, secondPoint.x - firstPoint.x);
+    
+        // Convert to degrees
+        const angleDeg = (angleRad * 180) / Math.PI;
+    
+        // Set the car rotation
+        this.angle = angleDeg;
+    }
+
     rotateWheels(deltaTime){
 
         // rotate front
@@ -311,6 +341,22 @@ class MyVehicle  {
         this.rotateWheels(deltaTime);
 
         this.modulateSpeed();
+
+        // Update camera position based on car's position and orientation
+        const offsetX = 0; // Adjust these values as needed
+        const offsetY = 3; // Adjust these values as needed
+        const offsetZ = -5; // Adjust these values as needed
+
+        const rotationMatrix = new THREE.Matrix4().makeRotationY(this.angle);
+        const offsetVector = new THREE.Vector3(offsetX, offsetY, offsetZ).applyMatrix4(rotationMatrix);
+
+        this.cam_pos.copy(this.mesh.position).add(offsetVector);
+        this.cam.position.copy(this.cam_pos);
+
+        // Update camera lookAt based on car's position and orientation
+        const lookAtOffset = new THREE.Vector3(0, 0, 1).applyMatrix4(rotationMatrix);
+        this.cam_look.copy(this.pivotPoint).add(lookAtOffset);
+        this.cam.lookAt(this.cam_look);
 
     }
 

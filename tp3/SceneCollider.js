@@ -32,6 +32,7 @@ class SceneCollider {
         let groupRotation = scene.rotation;
         let groupScale = scene.scale;
 
+
         console.log("Scene Collider: Group position: ", groupPosition);
         console.log("Scene Collider: Group rotation: ", groupRotation.x, groupRotation.y, groupRotation.z);
         console.log("Scene Collider: Group scale: ", groupScale);
@@ -113,7 +114,7 @@ class SceneCollider {
             return arcGroup;
         }
 
-        /*
+        
         if (scene.name == "barrier")
         {
             console.log("Barrier: ", scene);
@@ -141,9 +142,9 @@ class SceneCollider {
             cube.scale.y *= groupScale.y;
             cube.scale.z *= groupScale.z;
 
-            this.meshList.push(cube);
+            //this.meshList.push(cube);
             return cube;
-        } */
+        } 
 
 
         if (scene.type == "Mesh") {
@@ -172,11 +173,13 @@ class SceneCollider {
             child.position.z += groupPosition.z;
 
 
-
+            /*
             
             child.rotation.x += groupRotation.x;
             child.rotation.y += groupRotation.y;
-            child.rotation.z += groupRotation.z;
+            child.rotation.z += groupRotation.z; */
+
+            
 
             child.scale.x *= groupScale.x;
             child.scale.y *= groupScale.y;
