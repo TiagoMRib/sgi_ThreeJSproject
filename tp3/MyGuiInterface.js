@@ -60,17 +60,17 @@ class MyGuiInterface  {
 
 
 
-        const levelsFolder = this.datgui.addFolder( 'Levels' );
+        const cenariosFolder = this.datgui.addFolder( 'Levels' );
 
-        let levelKeys = this.contents.levels;
+        let cenarioKeys = this.contents.cenarios;
 
-        var levelsDropdown = levelsFolder.add({"Current Level": levelKeys[0]}, 'Current Level', levelKeys);
+        var cenariosDropdown = cenariosFolder.add({"Current Cenario": cenarioKeys[0]}, 'Current Cenario', cenarioKeys);
 
-        levelsDropdown.onChange((value) => {
-            this.contents.changeLevel(value);
+        cenariosDropdown.onChange((value) => {
+            this.contents.changeCenario(value);
         });
 
-        levelsFolder.open();
+        cenariosFolder.open();
 
 
 
@@ -87,13 +87,13 @@ class MyGuiInterface  {
 
 
 
-        const followFolder = this.datgui.addFolder('Follow');
+        /*const followFolder = this.datgui.addFolder('Follow');
 
         const followToggle = { follow: false };
 
         followFolder.add(followToggle, 'follow').name('Toggle Follow').onChange((value) => {
             this.app.toggleFollow(value);
-        });
+        });*/
 
     }
 
