@@ -30,7 +30,8 @@ class MyApp  {
         this.axis = null
         this.contents = null
 
-        this.follow = null
+        this.follow = false;
+        this.choosing_obstacles = false;
 
         // for shaders:
         this.clock = new THREE.Clock()
@@ -86,7 +87,10 @@ class MyApp  {
         // Create a basic perspective camera
         const perspective1 = new THREE.PerspectiveCamera( 75, aspect, 0.1, 1000 )
         perspective1.position.set(20,15,0)
-        this.cameras['PerspectiveDefault'] = perspective1
+        perspective1.name = "default";
+
+        this.cameras['PerspectiveDefault'] = perspective1;
+
 
         // defines the frustum size for the orthographic cameras
         /*const left = -this.frustumSize / 2 * aspect
@@ -127,6 +131,7 @@ class MyApp  {
         this.activeCameraName = cameraName
         this.activeCamera = this.cameras[this.activeCameraName]
         console.log("Active camera:", this.activeCamera)
+        console.log("Active camera name:", this.activeCameraName)
 
         //this.activeCamera = camera;
     }
@@ -156,18 +161,20 @@ class MyApp  {
             } else {
                 this.controls.object = this.activeCamera;
             }
+
         }
-    
+
         // Update the camera position based on the car's position FOLLOW
-        
-        if (this.follow) {
+        if (this.follow && !this.choosing_obstacles) {
             if (this.contents && this.contents.vehicle) {
                 this.activeCamera = this.contents.vehicle.cam;
             }
         }
         else {
-            this.setActiveCamera('PerspectiveDefault')
+            this.setActiveCamera('PerspectiveDefault');
         }
+    
+        
     }
     
 

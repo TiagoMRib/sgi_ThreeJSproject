@@ -54,7 +54,6 @@ class MyContents  {
         this.vehicle_id = 0;
         this.choose_obst_point = false;
         this.lapsNumberDefined = false;
-        this.must_follow = false;
 
 
         this.cenarios = [
@@ -785,6 +784,7 @@ class MyContents  {
     handleSpeedInput() {
 
         if (!this.choose_obst_point && this.show_superSpeedInput){
+            this.app.choosing_obstacles = false;
             this.resetCameraFocus();
 
             this.superSpeedPicker.style.display = 'block';
@@ -1404,19 +1404,18 @@ class MyContents  {
 
     focusCameraOnTrack() {
 
-        this.lastCameraPosition = this.app.getActiveCamera().position;
-        //console.log("VAR: this.lastCameraPosition:");
-        //console.log(this.lastCameraPosition);
+        console.log("CAMERAA:");
+        console.log(this.app.getActiveCamera());
 
+        this.lastCameraPosition = this.app.getActiveCamera().position;
+    
         // Set the new camera position and target based on the clicked object
         const newCameraPosition = new THREE.Vector3(0.5, 20, 0);
     
         // Set the camera position
         this.app.getActiveCamera().position.copy(newCameraPosition);
 
-        //console.log("this.newCameraPosition:");
-        //console.log(this.app.getActiveCamera().position);
-
+        this.app.setActiveCamera('PerspectiveDefault')
     
     }
 
@@ -1600,6 +1599,7 @@ class MyContents  {
                     else { // collision == "superSpeed"
                         this.animationPaused = true;
                         this.build_obstacleChoice_picker();
+                        this.app.choosing_obstacles = true;
                         this.focusCameraOnTrack();
                     }
                 }

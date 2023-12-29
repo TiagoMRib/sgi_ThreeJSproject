@@ -51,8 +51,6 @@ class MyVehicle  {
         this.cam_look = new THREE.Vector3(0, 0, 1); // Adjust these values as needed
         this.cam.lookAt(this.cam_look);
 
-
-
     }
     
 
@@ -330,9 +328,6 @@ class MyVehicle  {
             this.mesh.position.z -= zMove;
             this.pivotPoint.z -= zMove;
 
-            
-
-
             console.log("Position updated: ", xMove, zMove);
         }
 
@@ -357,7 +352,6 @@ class MyVehicle  {
         const lookAtOffset = new THREE.Vector3(0, 0, -1).applyMatrix4(rotationMatrix);
         this.cam_look.copy(this.pivotPoint).add(lookAtOffset);
         this.cam.lookAt(this.cam_look);
-
     }
 
     turn(v){
