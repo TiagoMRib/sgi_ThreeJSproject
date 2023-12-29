@@ -53,7 +53,7 @@ class MyReaderXML {
         console.info("scene data loaded " + data + ". visit MySceneData javascript class to check contents for each data item.")
         this.onAfterSceneLoadedAndBeforeRender(data);
 
-        this.app.scene.fog = new THREE.Fog(data.fog.color, data.fog.near, data.fog.far);
+        //this.app.scene.fog = new THREE.Fog(data.fog.color, data.fog.near, data.fog.far);
     }
 
     buildPrimitive(child, material)

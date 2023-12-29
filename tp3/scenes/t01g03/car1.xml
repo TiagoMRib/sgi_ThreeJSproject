@@ -242,7 +242,7 @@
 
         <node id="front_weels">
 			<transforms>
-				<translate value3="0 0 0.5" />
+				<translate value3="0 0 0.55" />
             </transforms> 
 
             <children>             

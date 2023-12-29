@@ -33,8 +33,6 @@ class MyContents  {
         this.scene_collider = new SceneCollider();
         this.bvhRoot = null;
         this.sceneBVH = null;
-        this.xml_reader = new MyReaderXML(this.app);   
-        
 
 
         // initialize vars
@@ -56,7 +54,13 @@ class MyContents  {
         this.vehicle_id = 0;
         this.choose_obst_point = false;
 
-        // just an example 4 now
+
+        this.cenarios = [
+            "Clouded Sky",
+            "Clear Sky",
+            "Fog"
+        ]
+
         this.cars = [
             { id: 1, name: 'Ocean Car', image: './scenes/t01g03/textures/car1.jpg' },
             { id: 2, name: 'Military Jeep', image: './scenes/t01g03/textures/car2.jpg' },
@@ -186,11 +190,12 @@ class MyContents  {
         //console.log("--> this.obstacle_elements");
         //console.log(this.obstacle_elements);
 
+        // SCENE MODE
         this.xml_reader.create_scene("scenes/t01g03/haunted_scene.xml");
         
-        let cenario = this.xml_reader.cenario;
+        this.current_cenario = this.xml_reader.cenario;
 
-        let cenarioCopy = cenario.clone();
+        let cenarioCopy = this.current_cenario.clone();
 
         console.log("Scene collider: scne:", cenarioCopy)
         this.scene_collider.traverseScene(cenarioCopy);
@@ -201,10 +206,8 @@ class MyContents  {
         //this.debugSceneColliders();
 
         //make collisions for the cenario:
+        this.app.scene.add(this.current_cenario);
 
-
-
-        this.app.scene.add(cenario);
 
         
         // Call the function to create the car picker
@@ -326,6 +329,45 @@ class MyContents  {
 
         this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
 
+    }
+
+    changeCenario(value){
+        console.log("current cenario: ", value)
+
+        if (value == "Clear Sky"){
+            // remove fog
+            this.app.scene.fog = null;
+
+            // remove clouds
+            for (let i = 0; i < this.animated_shader_objects.length; i++){
+                this.app.scene.remove(this.animated_shader_objects[i].mesh)
+            }
+        }
+        else if (value == "Clouded Sky") {
+            // remove fog
+            this.app.scene.fog = null;
+
+            // add clouds
+            for (let i = 0; i < this.animated_shader_objects.length; i++){
+                this.app.scene.add(this.animated_shader_objects[i].mesh)
+            }
+        }
+        else if (value == "Fog") {
+
+            // remove clouds
+            for (let i = 0; i < this.animated_shader_objects.length; i++){
+                this.app.scene.remove(this.animated_shader_objects[i].mesh)
+            }
+
+            // Add fog:
+            const fogColor = new THREE.Color(0xffffff);
+            const near = 1;
+            const far = 35;
+            const linearFog = new THREE.Fog(fogColor, near, far);
+            this.app.scene.fog = linearFog;
+        }
+
+        
     }
 
     /*
@@ -1309,7 +1351,6 @@ class MyContents  {
             this.animated_shader_objects[i].mesh.material = shader[0].material
             this.animated_shader_objects[i].mesh.material.needsUpdate = true
         }
-
         for (let i = 0; i < this.animated_shader_objects.length; i++){
             this.app.scene.add(this.animated_shader_objects[i].mesh)
         }
