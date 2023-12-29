@@ -617,6 +617,16 @@ class MyContents  {
         this.gameOverBoard.style.display = 'flex';
         this.gameOverBoardTitle.innerHTML = this.winner + " was the winner!"
 
+        const winnerImg = document.getElementById("winnerImg");
+        if (this.winner == "PLAYER"){
+            winnerImg.innerHTML = `
+            <img src="${this.selectedCar.image}" alt="${this.selectedCar.name}" width="100">`;
+        }
+        else {
+            winnerImg.innerHTML = `
+            <img src="${this.selectedAutoCar.image}" alt="${this.selectedAutoCar.name}" width="100">`;
+        }
+        
         this.gameOverOptions.forEach((option, index) => {
             const optionElem = document.createElement('div');
             optionElem.className = 'optionElem';
@@ -638,8 +648,8 @@ class MyContents  {
 
         this.option_id = selectedOption.id;
 
-        // Hide the game over picker after an option is selected
-        this.gameOverBoard.style.display = 'none';  
+        // Refresh the window
+        window.location.reload();
 
     }
 
@@ -667,10 +677,10 @@ class MyContents  {
     }
 
     selectCar(index) {
-        const selectedCar = this.cars[index];
-        console.log(`You selected ${selectedCar.id}!`);
+        this.selectedCar = this.cars[index];
+        console.log(`You selected ${this.selectedCar.id}!`);
 
-        switch (selectedCar.name) {
+        switch (this.selectedCar.name) {
             case "Ocean Car":
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
                 break;
@@ -692,7 +702,6 @@ class MyContents  {
         // Hide the car picker after a car is selected
         this.carPicker.style.display = 'none';
 
-        this.vehicle_id = selectedCar.id;
         this.createAutoCarPicker();
 
     }
@@ -710,7 +719,7 @@ class MyContents  {
             carOption.className = 'carOption';
 
             // Check if the car can be selected
-            if (this.vehicle_id == car.id) {
+            if (this.selectedCar.id == car.id) {
                 // Add a class to indicate that this car cannot be selected
                 carOption.classList.add('unselectableCar');
             } else {
@@ -729,10 +738,10 @@ class MyContents  {
     }
 
     selectAutoCar(index) {
-        const selectedCar = this.cars[index];
-        console.log(`You selected ${selectedCar.name}!`);
+        this.selectedAutoCar = this.cars[index];
+        console.log(`You selected ${this.selectedAutoCar.name}!`);
 
-        switch (selectedCar.name) {
+        switch (this.selectedAutoCar.name) {
             case "Ocean Car":
                 this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
                 break;

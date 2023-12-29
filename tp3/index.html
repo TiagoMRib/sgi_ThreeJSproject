@@ -120,7 +120,14 @@
         padding: 30px;
         color: antiquewhite;
       }
-      .carOption:hover {
+
+      .optionElem {
+        cursor: pointer;
+        transition: transform 0.2s;
+        padding: 10px 30px;
+        color: antiquewhite;
+      }
+      .carOption:hover, .optionElem:hover {
         transform: scale(1.1);
       }
       .unselectableCar {
@@ -432,6 +439,7 @@
 
   <div id="gameOverBoard">
     <h2 id="gameOverBoardTitle">Choose an Option</h2>
+    <div id="winnerImg"></div>
     <div id="gameOverOptionsContainer">
     </div>
   </div>
