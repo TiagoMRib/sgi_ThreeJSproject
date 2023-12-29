@@ -231,6 +231,17 @@ class MyVehicle  {
         //this.angle = 90;
     }
 
+    setCarRotation(firstPoint, secondPoint) {
+        // angle in radians
+        const angleRad = Math.atan2(secondPoint.y - firstPoint.y, secondPoint.x - firstPoint.x);
+    
+        // Convert to degrees
+        const angleDeg = (angleRad * 180) / Math.PI;
+    
+        // Set the car rotation
+        this.angle = angleDeg;
+    }
+
     rotateWheels(deltaTime){
 
         // rotate front

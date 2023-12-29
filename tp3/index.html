@@ -18,6 +18,18 @@
           font-family: "Helvetica";
       }
 
+      #lapDisplay {
+          position: absolute;
+          top: 50px;
+          left: 15px;
+          color: black;
+          font-size: 18px;
+          box-sizing: border-box; /* Include padding and border in the element's total width and height */
+          /* Add any additional styles you want */
+          padding: 10px;
+          font-family: "Helvetica";
+      }
+
       #countdown_container {
         display: none;
         position: fixed;
@@ -395,6 +407,7 @@
   </div>
 
   <div id="timeDisplay"></div>
+  <div id="lapDisplay"></div>
 
   <div id="chooseObstTitle" >Choose a point to place the obstacle</div>
   <div id="afterChooseObstTitle" >Good Choice!</div>

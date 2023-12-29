@@ -33,7 +33,8 @@ class MyContents  {
         this.scene_collider = new SceneCollider();
         this.bvhRoot = null;
         this.sceneBVH = null;
-        this.xml_reader = new MyReaderXML(this.app);     
+        this.xml_reader = new MyReaderXML(this.app);   
+        
 
 
         // initialize vars
@@ -71,6 +72,7 @@ class MyContents  {
 
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
+        this.lapDisplayElement = document.getElementById('lapDisplay');
         this.userInputTextArea = document.getElementById('timeInput');
         this.goBTN = document.getElementById('goBTN');
         this.goBTN.addEventListener('click', () => this.pressButton());
@@ -119,6 +121,11 @@ class MyContents  {
             "pointerdown",
             this.onPointerMove.bind(this)
         );
+
+        //LAPS
+        this.player_laps = 0;
+        this.auto_laps = 0;
+        this.total_laps = 3;
 
     }
 
@@ -208,6 +215,8 @@ class MyContents  {
         //////////////////// DEBUG COLLISIONS /////////////////////
 
         this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
+        this.lapCooldown = 0; // cant finish a lap right after finish the previous one
+        this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
 
 
         // Combine obstacle and power-up arrays
@@ -679,6 +688,7 @@ class MyContents  {
                 this.can_start = true;
                 this.animationPaused = false;
                 this.animatePath();
+                //this.setInitialPosition();
                 this.animatePlayer();
                 this.animateAutoPath();
             }
@@ -815,6 +825,32 @@ class MyContents  {
         }
         
     }
+
+    setInitialPosition() {
+        if (this.routePoints.length > 0) {
+            const initialPosition = this.routePoints[0];
+            this.vehicle.mesh.position.set(initialPosition.x, initialPosition.y, initialPosition.z);
+
+            const calculateAngle = (currentPoint, nextPoint) => {
+                const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
+                const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
+                return angle;
+            };
+    
+            // Explicitly set the initial rotation based on the first two points
+            const yAxis = new THREE.Vector3(0, 1, 0);
+            const initialAngle = calculateAngle(this.routePoints[0], this.routePoints[1]);
+            this.vehicle.mesh.rotation.set(0, initialAngle, 0);
+    
+            // Update the collision box based on the new orientation
+            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
+            this.vehicle.collisionBox.max.copy(carBoundingBox.max);
+            this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+        } else {
+            console.error("Not enough points for setting the initial position");
+        }
+    }
+    
         
 
     animatePath() {
@@ -890,7 +926,7 @@ class MyContents  {
             rotationAction.play();
 
             const update = () => {
-                this.delta  = this.clock.getDelta();this.vehicle
+                this.delta  = this.clock.getDelta();
             
                 // Update the mixer with the time delta
                 if (!this.animationPaused) {
@@ -1007,6 +1043,15 @@ class MyContents  {
                     // Update collision box based on the computed bounding box
                     this.auto_vehicle.collisionBox.max.copy(carBoundingBox.max);
                     this.auto_vehicle.collisionBox.min.copy(carBoundingBox.min);
+
+                    /*const elapsed = this.auto_mixer.time % this.animationMaxDuration;
+                    const accelerationCurve = (t) => 1 / (1 + Math.exp(-10 * (t - 0.5)));
+
+                    const adjustedSpeed = maxSpeed * accelerationCurve(elapsed / this.animationMaxDuration);
+
+                    this.auto_vehicle.vel = adjustedSpeed;*/
+                    
+                    //this.auto_vehicle.update(this.delta);
                     // Update the mixer and check for collisions with obstacles
                     this.auto_mixer.update(this.delta);
                 }
@@ -1368,6 +1413,16 @@ class MyContents  {
                 // If cooldown is still active, skip collision checking
                 //return;
             }
+            if ((this.lapCooldown > 0)){ 
+
+                this.lapCooldown -= this.delta;
+            
+            }
+            if ((this.auto_lapCooldown > 0)){ 
+
+                this.auto_lapCooldown -= this.delta;
+            
+            }
         }
         
 
@@ -1483,6 +1538,7 @@ class MyContents  {
         
         this.build_powerUps_obstacles_pickers(); 
         
+        this.timeDisplayElement.textContent = `Lap: ${this.player_laps}/ ${this.total_laps}`;
         if (!this.animationPaused)
         {
 
@@ -1493,8 +1549,30 @@ class MyContents  {
                 this.explosions.push(firework1)
                 let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0xff0000)
                 this.explosions.push(firework2)
+
+                if (this.lapCooldown <= 0){
+                    this.lapCooldown = 5;
+                    this.player_laps += 1;
+                    console.log("LAP COMPLETED")
+                }
                 console.log("LAP COMPLETED")
             }
+
+            if (this.lapCompleted(this.auto_vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
+                let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0x00ff00)
+                this.explosions.push(firework1)
+                let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0x00ff00)
+                this.explosions.push(firework2)
+
+                if (this.auto_lapCooldown <= 0){
+                    this.auto_lapCooldown = 5;
+                    this.auto_laps += 1;
+                    console.log("LAP COMPLETED")
+                }
+                console.log("LAP COMPLETED")
+            }
+
+
 
             let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
 
