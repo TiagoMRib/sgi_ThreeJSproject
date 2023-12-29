@@ -34,7 +34,7 @@
         color: antiquewhite;
       }
 
-      #carPicker2 {
+      #carPicker2, #carPicker {
         display: none;
         position: fixed;
         top: 50%;
@@ -62,7 +62,7 @@
         color: antiquewhite;
       }
 
-      #carPicker {
+      #lapsBoard {
         position: fixed;
         top: 50%;
         left: 50%;
@@ -75,12 +75,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle2, #obstaclePickerTitle {
-        display: none;
-        font-family: sans-serif;
-        margin-bottom: 20px; /* Add some spacing between title and options */
-      }
-      #carPickerTitle {
+      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #obstaclePickerTitle {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
@@ -380,7 +375,7 @@
             errorTextElement.style.display = 'block';
         }
     }
-</script>
+  </script>
 
   <div id="ghostPowerAlert">
     <h2 id="title">You now have the power of ghosts <br/> for 10 seconds!</h2>
@@ -429,6 +424,32 @@
     <div id="carOptionsContainer">
     </div>
   </div>
+
+  <div id="lapsBoard">
+    <h2 id="lapsBoardTitle">Enter the desired number of Laps:</h2>
+    <h4>(1 to 10)</h4>
+    <input type="number" id="lapsInput" min="1" max="10" />
+    <button id="nextBTN" onclick="validateLapsInput()">NEXT</button>
+    <p id="lapsErrorText" style="color: red; display: none;">Please enter a valid number between 1 and 10.</p>
+  </div>
+
+  <script>
+    function validateLapsInput() {
+        var inputElement = document.getElementById('lapsInput');
+        var errorTextElement = document.getElementById('lapsErrorText');
+
+        var enteredValue = parseInt(inputElement.value);
+
+        if (!isNaN(enteredValue) && enteredValue >= 1 && enteredValue <= 10) {
+            errorTextElement.style.display = 'none';
+        } else {
+            // Invalid input, show error message
+            errorTextElement.style.display = 'block';
+        }
+    }
+  </script>
+
+
 
 </body>
 
