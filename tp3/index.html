@@ -19,9 +19,13 @@
       }
 
       #lapDisplay {
-          position: absolute;
-          top: 50px;
-          left: 15px;
+          display: none;
+          position: fixed;
+          top: 10%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          padding: 30px;
+          align-items: center;
           color: black;
           font-size: 18px;
           box-sizing: border-box; /* Include padding and border in the element's total width and height */
@@ -46,7 +50,7 @@
         color: antiquewhite;
       }
 
-      #carPicker2 {
+      #carPicker2, #carPicker {
         display: none;
         position: fixed;
         top: 50%;
@@ -74,12 +78,12 @@
         color: antiquewhite;
       }
 
-      #carPicker {
+      #lapsBoard {
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        padding: 30px;
+        padding: 60px 75px;
         display: flex;
         flex-direction: column; /* Stack items vertically */
         justify-content: center;
@@ -87,12 +91,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle2, #obstaclePickerTitle {
-        display: none;
-        font-family: sans-serif;
-        margin-bottom: 20px; /* Add some spacing between title and options */
-      }
-      #carPickerTitle {
+      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #obstaclePickerTitle {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
@@ -167,7 +166,7 @@
         font-size: 24px;
         margin-bottom: 15px;
       }
-      #timeInput {
+      #timeInput, #lapsInput {
         font-size: 18px;
         width: calc(100% - 20px); /* Adjust width to allow for padding */
         box-sizing: border-box;
@@ -177,7 +176,7 @@
         border: 1px solid #ccc;
         border-radius: 5px;
       }
-      #goBTN {
+      #goBTN, #nextBTN {
           background-color: #4CAF50;
           color: white;
           font-size: 16px;
@@ -187,7 +186,7 @@
           cursor: pointer;
           transition: background-color 0.3s;
       }
-      #goBTN:hover {
+      #goBTN:hover, #nextBTN:hover {
           background-color: #45a049;
       }
 
@@ -392,7 +391,7 @@
             errorTextElement.style.display = 'block';
         }
     }
-</script>
+  </script>
 
   <div id="ghostPowerAlert">
     <h2 id="title">You now have the power of ghosts <br/> for 10 seconds!</h2>
@@ -442,6 +441,32 @@
     <div id="carOptionsContainer">
     </div>
   </div>
+
+  <div id="lapsBoard">
+    <h2 id="lapsBoardTitle">Enter the number of Laps:</h2>
+    <h4>(1 to 10)</h4>
+    <input type="number" id="lapsInput" min="1" max="10" />
+    <button id="nextBTN" onclick="validateLapsInput()">NEXT</button>
+    <p id="lapsErrorText" style="color: red; display: none;">Please enter a valid number between 1 and 10.</p>
+  </div>
+
+  <script>
+    function validateLapsInput() {
+        var inputElement = document.getElementById('lapsInput');
+        var errorTextElement = document.getElementById('lapsErrorText');
+
+        var enteredValue = parseInt(inputElement.value);
+
+        if (!isNaN(enteredValue) && enteredValue >= 1 && enteredValue <= 10) {
+            errorTextElement.style.display = 'none';
+        } else {
+            // Invalid input, show error message
+            errorTextElement.style.display = 'block';
+        }
+    }
+  </script>
+
+
 
 </body>
 

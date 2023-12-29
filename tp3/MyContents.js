@@ -53,6 +53,7 @@ class MyContents  {
         this.isAnyObstacleActive = false;
         this.vehicle_id = 0;
         this.choose_obst_point = false;
+        this.lapsNumberDefined = false;
 
 
         this.cenarios = [
@@ -84,8 +85,12 @@ class MyContents  {
         this.ghostPowerAlert = document.getElementById('ghostPowerAlert');
         this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
+        
+        this.carPicker = document.getElementById('carPicker');
+        this.carOptionsContainer = document.getElementById('carOptionsContainer');
+
+
         this.carPicker2 = document.getElementById('carPicker2');
-        this.carPickerTitle2 = document.getElementById('carPickerTitle2');
         this.carOptionsContainer2 = document.getElementById('carOptionsContainer2');
         this.countdownContainer = document.getElementById('countdown_container');
         this.countdown = document.getElementById('countdown');
@@ -94,6 +99,12 @@ class MyContents  {
         this.obstaclePicker = document.getElementById('obstaclePicker');
         this.obstaclePickerTitle = document.getElementById('obstaclePickerTitle');
         this.obstacleOptionsContainer = document.getElementById('obstacleOptionsContainer');
+
+        // Laps Board
+        this.lapsPicker = document.getElementById('lapsBoard');
+        this.lapsInputTextArea = document.getElementById('lapsInput');
+        this.nextBTN = document.getElementById('nextBTN');
+        this.nextBTN.addEventListener('click', () => this.pressNextButton());
 
 
         //picking: read documentation of THREE.Raycaster
@@ -129,7 +140,7 @@ class MyContents  {
         //LAPS
         this.player_laps = 0;
         this.auto_laps = 0;
-        this.total_laps = 3;
+        this.total_laps = null;
 
     }
 
@@ -208,12 +219,6 @@ class MyContents  {
 
         //make collisions for the cenario:
         this.app.scene.add(this.current_cenario);
-
-
-        
-        // Call the function to create the car picker
-        this.createCarPicker();
-
 
 
         //////////////////// DEBUG COLLISIONS /////////////////////
@@ -329,6 +334,22 @@ class MyContents  {
         ]
 
         this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
+
+    }
+
+    chooseLapsNumber() {
+
+        // Get user input from the text area
+        let userLapsInput = this.lapsInputTextArea.value;
+        console.log("userLapsInput: ", userLapsInput)
+        
+        if (userLapsInput > 0 && userLapsInput <= 10){
+            this.validLapsInput = true;
+            this.total_laps = userLapsInput;
+        }
+        else {
+            this.validLapsInput = false;
+        }
 
     }
 
@@ -530,6 +551,8 @@ class MyContents  {
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
 
+            this.show_superSpeedInput = true;
+
             setTimeout(() => {
                 this.choose_obst_point = false;
                 this.afterChooseObstTitle.style.display = 'none';
@@ -583,7 +606,10 @@ class MyContents  {
 
     createCarPicker() {
 
-        const carPicker = document.getElementById('carOptionsContainer');
+        this.carPicker.style.display = 'flex';
+
+        // Clear existing child elements
+        this.carOptionsContainer.innerHTML = '';
 
         this.cars.forEach((car, index) => {
             const carOption = document.createElement('div');
@@ -595,7 +621,7 @@ class MyContents  {
             // Add a click event listener to handle car selection
             carOption.addEventListener('click', () => this.selectCar(index));
     
-            carPicker.appendChild(carOption);
+            this.carOptionsContainer.appendChild(carOption);
         });
     }
 
@@ -606,15 +632,12 @@ class MyContents  {
         switch (selectedCar.name) {
             case "Ocean Car":
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
-                this.vehicle_id = selectedCar.id;
                 break;
             case "Military Jeep":
                 this.vehicle.loadCar("scenes/t01g03/car2.xml");
-                this.vehicle_id = selectedCar.id;
                 break;
             case "Black Rose":
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
-                this.vehicle_id = selectedCar.id;
                 break;
             case "Test":
                 this.vehicle.loadCar("scenes/t01g03/car4.xml");
@@ -626,17 +649,16 @@ class MyContents  {
         }
 
         // Hide the car picker after a car is selected
-        const carPicker = document.getElementById('carPicker');
-        carPicker.style.display = 'none';
+        this.carPicker.style.display = 'none';
 
+        this.vehicle_id = selectedCar.id;
         this.createAutoCarPicker();
 
     }
 
     createAutoCarPicker() {
 
-        this.carPicker2.style.display = 'block';
-        this.carPickerTitle2.style.display = 'block';
+        this.carPicker2.style.display = 'flex';
         this.carOptionsContainer2.style.display = 'flex';
 
         //const carPicker = document.getElementById('carOptionsContainer2');
@@ -690,7 +712,6 @@ class MyContents  {
 
         // Hide the car picker after a car is selected
         this.carPicker2.style.display = 'none';
-        this.carPickerTitle2.style.display = 'none';
         this.carOptionsContainer2.style.display = 'none';
 
 
@@ -729,6 +750,7 @@ class MyContents  {
                 this.countdownContainer.style.display = 'none';
                 this.countdown.style.display = 'block';
 
+                this.lapDisplayElement.style.display = 'block'
                 this.can_start = true;
                 this.animationPaused = false;
                 this.animatePath();
@@ -739,11 +761,20 @@ class MyContents  {
         }, 1000); // Update every 1000 milliseconds (1 second)
     }
     
+    pressNextButton() {
+
+        if (this.validLapsInput) {
+            this.lapsNumberDefined = true;
+            this.lapsPicker.style.display = 'none';
+            this.createCarPicker();
+        }
+    }
 
     pressButton() {
 
         if (this.validSpeedInput) {
             this.superSpeedPicker.style.display = 'none';
+            this.show_superSpeedInput = false;
             this.animationPaused = false;
             this.show_picker = false;
             this.userInputTextArea.value = "";
@@ -752,7 +783,7 @@ class MyContents  {
 
     handleSpeedInput() {
 
-        if (!this.choose_obst_point){
+        if (!this.choose_obst_point && this.show_superSpeedInput){
             this.resetCameraFocus();
 
             this.superSpeedPicker.style.display = 'block';
@@ -776,7 +807,6 @@ class MyContents  {
     build_obstacleChoice_picker() {
 
         this.obstaclePicker.style.display = 'block';
-        this.obstaclePickerTitle.style.display = 'block';
         this.obstacleOptionsContainer.style.display = 'flex';
 
         // Clear existing child elements
@@ -801,14 +831,15 @@ class MyContents  {
         console.log(`You selected ${selectedObstacle.id}!`);
 
         this.obstacle_id = selectedObstacle.id;
+        this.choose_obst_point = true;
 
-        // Hide the car picker after a car is selected
+
+        // Hide the obstacle picker after an obstacle is selected
         this.obstaclePicker.style.display = 'none';
-        this.obstaclePickerTitle.style.display = 'none';
         this.obstacleOptionsContainer.style.display = 'none';
 
         this.chooseObstTitle.style.display = 'block';
-
+        
     }
 
     build_powerUps_obstacles_pickers() {
@@ -1420,6 +1451,10 @@ class MyContents  {
         //console.log('this.show_picker:', this.show_picker);  // Add this line
         //console.log(this.vehicle.mesh)
 
+        if (!this.lapsNumberDefined){
+            this.chooseLapsNumber();
+        }
+
         /* CLOUDS */
         // update cloud movement if needed
         for (let i = 0; i < this.animated_shader_objects.length; i++){
@@ -1562,7 +1597,6 @@ class MyContents  {
                         this.app.scene.add(this.shader_lake.mesh);
                     }
                     else { // collision == "superSpeed"
-                        this.choose_obst_point = true;
                         this.animationPaused = true;
                         this.build_obstacleChoice_picker();
                         this.focusCameraOnTrack();
@@ -1581,7 +1615,7 @@ class MyContents  {
         
         this.build_powerUps_obstacles_pickers(); 
         
-        this.timeDisplayElement.textContent = `Lap: ${this.player_laps}/ ${this.total_laps}`;
+        this.lapDisplayElement.textContent = `Lap: ${this.player_laps}/ ${this.total_laps}`;
         if (!this.animationPaused)
         {
 
