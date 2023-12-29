@@ -63,16 +63,16 @@ class MyVehicle  {
 
         console.log("Car group: ", this.mesh);
 
-        // add a collision car box 
-        let boxGeometry = new THREE.BoxGeometry(0.735, 0.65, 1.4);
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0 });
-        let boxMesh = new THREE.Mesh(boxGeometry, boxMaterial);
+        console.log("Car group body: ", this.mesh.children[0].children[0].children[0])
 
-        boxMesh.geometry.computeBoundingBox();
-        this.collisionBox = new THREE.Box3();
-        this.collisionBox.copy( boxMesh.geometry.boundingBox ).applyMatrix4( boxMesh.matrixWorld );
+        let carBody = this.mesh.children[0].children[0].children[0].clone();
+
+        // add a collision car box 
+
+
+        this.collisionBox = new THREE.Box3().setFromObject(carBody); 
         
-        this.mesh.add(boxMesh);
+ 
 
         this.app.scene.add(this.mesh)
 
