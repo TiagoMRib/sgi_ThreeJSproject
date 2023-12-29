@@ -183,7 +183,10 @@
         border: 1px solid #ccc;
         border-radius: 5px;
       }
-      #goBTN, #nextBTN {
+      #winnerImg{
+        padding: 20px;
+      }
+      #goBTN, #nextBTN, #playAgainBTN {
           background-color: #4CAF50;
           color: white;
           font-size: 16px;
@@ -193,7 +196,7 @@
           cursor: pointer;
           transition: background-color 0.3s;
       }
-      #goBTN:hover, #nextBTN:hover {
+      #goBTN:hover, #nextBTN:hover, #playAgainBTN:hover {
           background-color: #45a049;
       }
 
@@ -440,8 +443,7 @@
   <div id="gameOverBoard">
     <h2 id="gameOverBoardTitle">Choose an Option</h2>
     <div id="winnerImg"></div>
-    <div id="gameOverOptionsContainer">
-    </div>
+    <button id="playAgainBTN" onclick="window.location.reload();">Play Again</button>
   </div>
 
   <div id="carPicker2">

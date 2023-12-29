@@ -627,32 +627,7 @@ class MyContents  {
             <img src="${this.selectedAutoCar.image}" alt="${this.selectedAutoCar.name}" width="100">`;
         }
         
-        this.gameOverOptions.forEach((option, index) => {
-            const optionElem = document.createElement('div');
-            optionElem.className = 'optionElem';
-            optionElem.innerHTML = `
-                <img src="${option.image}" alt="${option.name}" width="100">
-                <p>${option.name}</p>`;
-            
-            // Add a click event listener to handle car selection
-            optionElem.addEventListener('click', () => this.selectOption(index));
-    
-            this.gameOverOptionsContainer.appendChild(optionElem);
-        });
     }
-
-    selectOption(index) {
-
-        const selectedOption = this.gameOverOptions[index];
-        console.log(`You selected ${selectedOption.id}!`);
-
-        this.option_id = selectedOption.id;
-
-        // Refresh the window
-        window.location.reload();
-
-    }
-
 
 
     createCarPicker() {
