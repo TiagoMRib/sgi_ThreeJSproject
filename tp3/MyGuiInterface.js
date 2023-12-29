@@ -87,13 +87,13 @@ class MyGuiInterface  {
 
 
 
-        /*const followFolder = this.datgui.addFolder('Follow');
+        const followFolder = this.datgui.addFolder('Follow');
 
         const followToggle = { follow: false };
 
         followFolder.add(followToggle, 'follow').name('Toggle Follow').onChange((value) => {
             this.app.toggleFollow(value);
-        });*/
+        });
 
     }
 

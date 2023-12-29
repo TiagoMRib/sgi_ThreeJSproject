@@ -360,7 +360,8 @@ class MyContents  {
             }
 
             // Add fog:
-            const fogColor = new THREE.Color(0xffffff);
+            //const fogColor = new THREE.Color(0xffffff);
+            const fogColor = new THREE.Color(0xc6ff94);
             const near = 1;
             const far = 35;
             const linearFog = new THREE.Fog(fogColor, near, far);
