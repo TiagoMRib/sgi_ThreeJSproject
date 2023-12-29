@@ -75,6 +75,11 @@ class MyContents  {
             { id: 2, name: 'Dark Drive', image: './scenes/t01g03/textures/default.png' },
         ];
 
+        this.gameOverOptions = [
+            { id: 1, name: 'Play Again', image: './scenes/t01g03/textures/default.png' },
+            { id: 2, name: '[something]', image: './scenes/t01g03/textures/default.png' },
+        ];
+
 
         this.timeDisplayElement = document.getElementById('timeDisplay');
         this.lapDisplayElement = document.getElementById('lapDisplay');
@@ -100,6 +105,11 @@ class MyContents  {
         this.obstaclePickerTitle = document.getElementById('obstaclePickerTitle');
         this.obstacleOptionsContainer = document.getElementById('obstacleOptionsContainer');
 
+        // Game Over Board
+        this.gameOverBoard = document.getElementById('gameOverBoard');
+        this.gameOverBoardTitle = document.getElementById('gameOverBoardTitle');
+        this.gameOverOptionsContainer = document.getElementById('gameOverOptionsContainer');
+
         // Laps Board
         this.lapsPicker = document.getElementById('lapsBoard');
         this.lapsInputTextArea = document.getElementById('lapsInput');
@@ -107,7 +117,7 @@ class MyContents  {
         this.nextBTN.addEventListener('click', () => this.pressNextButton());
 
 
-        //picking: read documentation of THREE.Raycaster
+        //Picking
 
         this.raycaster = new THREE.Raycaster()
         this.raycaster.near = 1
@@ -600,6 +610,37 @@ class MyContents  {
             this.transverseRaycastProperties(intersects)
         }
        
+    }
+
+    showWinner() {
+
+        this.gameOverBoard.style.display = 'flex';
+        this.gameOverBoardTitle.innerHTML = this.winner + " was the winner!"
+
+        this.gameOverOptions.forEach((option, index) => {
+            const optionElem = document.createElement('div');
+            optionElem.className = 'optionElem';
+            optionElem.innerHTML = `
+                <img src="${option.image}" alt="${option.name}" width="100">
+                <p>${option.name}</p>`;
+            
+            // Add a click event listener to handle car selection
+            optionElem.addEventListener('click', () => this.selectOption(index));
+    
+            this.gameOverOptionsContainer.appendChild(optionElem);
+        });
+    }
+
+    selectOption(index) {
+
+        const selectedOption = this.gameOverOptions[index];
+        console.log(`You selected ${selectedOption.id}!`);
+
+        this.option_id = selectedOption.id;
+
+        // Hide the game over picker after an option is selected
+        this.gameOverBoard.style.display = 'none';  
+
     }
 
 
@@ -1633,7 +1674,6 @@ class MyContents  {
                     this.player_laps += 1;
                     console.log("LAP COMPLETED")
                 }
-                console.log("LAP COMPLETED")
             }
 
             if (this.lapCompleted(this.auto_vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
@@ -1650,6 +1690,23 @@ class MyContents  {
                 console.log("LAP COMPLETED")
             }
 
+            // THE GAME IS OVER
+            if (this.player_laps == this.total_laps || this.auto_laps == this.total_laps){
+                // stop the animation
+                this.animationPaused = true;
+                
+                if (this.player_laps == this.total_laps) {
+                    // Player is the winner
+                    this.winner = "PLAYER";
+                }
+                else if(this.auto_laps == this.total_laps){
+                    //computer is the winner
+                    this.winner = "COMPUTER";
+                }
+
+                this.showWinner()
+            }
+            
 
 
             let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)

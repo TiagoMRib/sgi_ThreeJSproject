@@ -64,7 +64,7 @@
         color: antiquewhite;
       }
 
-      #obstaclePicker {
+      #obstaclePicker, #gameOverBoard {
         display: none;
         position: fixed;
         top: 50%;
@@ -91,7 +91,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #obstaclePickerTitle {
+      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #obstaclePickerTitle, #gameOverBoardTitle {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
@@ -100,7 +100,7 @@
         justify-content: space-around;
         align-items: center;
       }
-      #carOptionsContainer {
+      #carOptionsContainer, #gameOverOptionsContainer {
         display: flex;
         justify-content: space-around;
         align-items: center;
@@ -114,7 +114,7 @@
       .obstacleOption:hover {
         transform: scale(1.1);
       }
-      .carOption {
+      .carOption, .optionElem {
         cursor: pointer;
         transition: transform 0.2s;
         padding: 30px;
@@ -428,6 +428,12 @@
 
   <div id="countdown_container">
     <div id="countdown"></div>
+  </div>
+
+  <div id="gameOverBoard">
+    <h2 id="gameOverBoardTitle">Choose an Option</h2>
+    <div id="gameOverOptionsContainer">
+    </div>
   </div>
 
   <div id="carPicker2">
