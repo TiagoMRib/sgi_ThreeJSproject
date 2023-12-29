@@ -19,9 +19,13 @@
       }
 
       #lapDisplay {
-          position: absolute;
-          top: 50px;
-          left: 15px;
+          display: none;
+          position: fixed;
+          top: 10%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          padding: 30px;
+          align-items: center;
           color: black;
           font-size: 18px;
           box-sizing: border-box; /* Include padding and border in the element's total width and height */
@@ -439,7 +443,7 @@
   </div>
 
   <div id="lapsBoard">
-    <h2 id="lapsBoardTitle">Enter the desired number of Laps:</h2>
+    <h2 id="lapsBoardTitle">Enter the number of Laps:</h2>
     <h4>(1 to 10)</h4>
     <input type="number" id="lapsInput" min="1" max="10" />
     <button id="nextBTN" onclick="validateLapsInput()">NEXT</button>

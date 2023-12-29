@@ -140,7 +140,7 @@ class MyContents  {
         //LAPS
         this.player_laps = 0;
         this.auto_laps = 0;
-        this.total_laps = 3;
+        this.total_laps = null;
 
     }
 
@@ -345,7 +345,7 @@ class MyContents  {
         
         if (userLapsInput > 0 && userLapsInput <= 10){
             this.validLapsInput = true;
-            this.numberOfLaps = userLapsInput;
+            this.total_laps = userLapsInput;
         }
         else {
             this.validLapsInput = false;
@@ -750,6 +750,7 @@ class MyContents  {
                 this.countdownContainer.style.display = 'none';
                 this.countdown.style.display = 'block';
 
+                this.lapDisplayElement.style.display = 'block'
                 this.can_start = true;
                 this.animationPaused = false;
                 this.animatePath();
@@ -838,9 +839,7 @@ class MyContents  {
         this.obstacleOptionsContainer.style.display = 'none';
 
         this.chooseObstTitle.style.display = 'block';
-
-
-
+        
     }
 
     build_powerUps_obstacles_pickers() {
@@ -1616,7 +1615,7 @@ class MyContents  {
         
         this.build_powerUps_obstacles_pickers(); 
         
-        this.timeDisplayElement.textContent = `Lap: ${this.player_laps}/ ${this.total_laps}`;
+        this.lapDisplayElement.textContent = `Lap: ${this.player_laps}/ ${this.total_laps}`;
         if (!this.animationPaused)
         {
 
