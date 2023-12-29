@@ -773,6 +773,7 @@ class MyContents  {
 
         if (this.validSpeedInput) {
             this.superSpeedPicker.style.display = 'none';
+            this.show_superSpeedInput = false;
             this.animationPaused = false;
             this.show_picker = false;
             this.userInputTextArea.value = "";
