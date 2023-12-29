@@ -345,16 +345,16 @@ class MyVehicle  {
         // Update camera position based on car's position and orientation
         const offsetX = 0; // Adjust these values as needed
         const offsetY = 3; // Adjust these values as needed
-        const offsetZ = -5; // Adjust these values as needed
+        const offsetZ = 3; // Adjust these values as needed
 
-        const rotationMatrix = new THREE.Matrix4().makeRotationY(this.angle);
+        const rotationMatrix = new THREE.Matrix4().makeRotationY(-this.angle);
         const offsetVector = new THREE.Vector3(offsetX, offsetY, offsetZ).applyMatrix4(rotationMatrix);
 
         this.cam_pos.copy(this.mesh.position).add(offsetVector);
         this.cam.position.copy(this.cam_pos);
 
         // Update camera lookAt based on car's position and orientation
-        const lookAtOffset = new THREE.Vector3(0, 0, 1).applyMatrix4(rotationMatrix);
+        const lookAtOffset = new THREE.Vector3(0, 0, -1).applyMatrix4(rotationMatrix);
         this.cam_look.copy(this.pivotPoint).add(lookAtOffset);
         this.cam.lookAt(this.cam_look);
 
