@@ -198,7 +198,8 @@ class MyContents  {
         let cenarioCopy = this.current_cenario.clone();
 
         console.log("Scene collider: scne:", cenarioCopy)
-        this.scene_collider.traverseScene(cenarioCopy);
+        const identityMatrix = new THREE.Matrix4();
+        this.scene_collider.traverseScene(cenarioCopy, identityMatrix);
         this.scene_collider.computeCollisionBoxes();
 
         console.log("Scene collider: list:", this.scene_collider.boxList)
