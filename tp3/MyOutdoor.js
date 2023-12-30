@@ -16,7 +16,7 @@ class MyOutdoor{
 
     build() {
 
-        console.log("infoList: ", this.infoList);
+        
         let infoLength = Object.keys(this.infoList).length;
 
         let group = new THREE.Group();
@@ -29,26 +29,46 @@ class MyOutdoor{
         //let text = this.writeText("Hello World!");
         //text.position.x = 1;
 
+        this.textGroup = new THREE.Group();
+
+
+        let counter = 0;
         for (const key in this.infoList) {
             if (this.infoList.hasOwnProperty(key)) {
-                let resultString = `${key}: ${this.infoList[key]}\n`;
+                let resultString = `${key}: ${this.infoList[key]}`;
+                let linePos = (mesh.position.y + (infoLength / 2)) - (counter * 0.5 + 0.5);
+                counter++;
+                this.loadSpriteText(resultString).then((textMesh) => {
+
+                    
+                    textMesh.position.z = 0.5;
+                    group.add(mesh);
+                    textMesh.scale.set(0.2, 0.2, 0.2);
+                    textMesh.position.y = linePos;
+                    this.textGroup.add(textMesh);
+                    group.add(this.textGroup);
+
+                    
+        
+                   
+                });
 
                 
             }
         }
 
-        this.loadSpriteText("Hello World!").then((textMesh) => {
-            textMesh.position.z = 0.5;
-            group.add(mesh);
-            textMesh.scale.set(0.2, 0.2, 0.2);
-            textMesh.position.y = 5;
-            group.add(textMesh);
 
-           
-        });
+
 
         return group;
 
+    }
+
+    setPosition(x, y, z){
+
+        this.mesh.position.x = x;
+        this.mesh.position.y = y;
+        this.mesh.position.z = z;
     }
 
     loadSpriteText(text) {
@@ -76,12 +96,13 @@ class MyOutdoor{
                     // Calculate the sprite's y-coordinate based on the first digit of the hex value
                     const spriteY = parseInt(firstHexDigit, 16) * spriteSize;
     
+                    /*
                     console.log("Character:", char);
                     console.log("ASCII Code:", char.charCodeAt(0));
                     console.log("Hexadecimal Code:", hexCharCode);
                     console.log("First Hex Digit:", firstHexDigit);
                     console.log("Sprite X:", spriteX);
-                    console.log("Sprite Y:", spriteY);
+                    console.log("Sprite Y:", spriteY);*/
     
                     // Use texture.image as the source
                     context.drawImage(texture.image, spriteX, spriteY, spriteSize, spriteSize, i * spriteSize, 0, spriteSize, spriteSize);
@@ -97,8 +118,9 @@ class MyOutdoor{
                 });
     
                 const mesh = new THREE.Mesh(new THREE.PlaneGeometry(canvasWidth / spriteSize, canvasHeight / spriteSize), material);
+                mesh.name = "text";
     
-                console.log("Sprite text loaded!");
+                
                 resolve(mesh);
             });
         });
@@ -110,33 +132,57 @@ class MyOutdoor{
     
     
 
-    writeText(text) {
-        const canvas = document.createElement('canvas')
-        const context = canvas.getContext('2d')
+    update(newInfo) {
+        // Compare the new infoList with the existing one
+        const isInfoListChanged = !isEqual(this.infoList, newInfo);
+    
+        if (isInfoListChanged) {
+            
+    
+            // Update infoList
+            this.infoList = newInfo;
 
-        context.fillStyle = 'green'
-        context.font = '60px sans-serif'
-        context.fillText('Hello World!', 0, 60)
-
-        //add canvas to texture
-        const texture = new THREE.Texture(canvas)
-        texture.needsUpdate = true
-
-        // create plane
-        var material = new THREE.MeshBasicMaterial({
-            map: texture,
-            side: THREE.DoubleSide,
-         })
-         material.transparent = true
-         var mesh = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), material)
-
-         return mesh;
+            this.textGroup.clear();
+            let infoLength = Object.keys(this.infoList).length;
+    
+            let counter = 0;
+            for (const key in this.infoList) {
+                if (this.infoList.hasOwnProperty(key)) {
+                    let resultString = `${key}: ${this.infoList[key]}`;
+                    let linePos = (this.mesh.position.y + (infoLength / 2)) - (counter * 0.5 + 0.5);
+                    counter++;
+                    this.loadSpriteText(resultString).then((textMesh) => {
+    
+                    
+                        textMesh.position.z = 0.5;
+                        textMesh.scale.set(0.2, 0.2, 0.2);
+                        textMesh.position.y = linePos;
+                        this.textGroup.add(textMesh);
+    
+                        
+            
+                       
+                    });
+    
+                    
+                }
+            }
+    
+            
+        }
     }
 
+    
 
 
 
 
+
+
+}
+
+function isEqual(obj1, obj2) {
+    return JSON.stringify(obj1) === JSON.stringify(obj2);
 }
 
 export {MyOutdoor}

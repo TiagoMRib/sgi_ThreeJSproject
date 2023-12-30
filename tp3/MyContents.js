@@ -141,7 +141,7 @@ class MyContents  {
         //LAPS
         this.player_laps = 0;
         this.auto_laps = 0;
-        this.total_laps = null;
+        this.total_laps = 3;
 
     }
 
@@ -401,7 +401,7 @@ class MyContents  {
     createOutdoors() {
 
         let info1 = {
-            'Time': 'value1',
+            'Time': '0',
             'Power up active': 'none',
             'Game State': 'Running',
         };
@@ -409,6 +409,20 @@ class MyContents  {
         this.outdoor1 = new MyOutdoor(info1);
 
         this.app.scene.add(this.outdoor1.mesh);
+
+        let info2 = {
+
+            'Lap': `0/${this.total_laps}`,
+        }
+
+        this.outdoor2 = new MyOutdoor(info2);
+
+        this.outdoor2.setPosition(5, 4, 8);
+
+        this.app.scene.add(this.outdoor2.mesh);
+
+
+        
 
     }
 
@@ -1695,6 +1709,25 @@ class MyContents  {
             // otherwise upsdate  firework
             this.explosions[i].update()
         }
+
+        ////////////// OUTDOORS
+
+        // For outdoor 1
+
+        let newInfo = { ...this.outdoor1.infoList };
+        newInfo['Time'] = this.app.clock.getElapsedTime();
+        newInfo['Power up active'] = this.activePowerUp;
+
+        this.outdoor1.update(newInfo);
+
+        // For outdoor 2
+
+        newInfo = { ...this.outdoor2.infoList };
+        newInfo["Lap"] = `${this.player_laps}/ ${this.total_laps}`;
+
+        this.outdoor2.update(newInfo);
+
+        
 
             
     
