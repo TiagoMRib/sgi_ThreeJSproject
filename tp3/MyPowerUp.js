@@ -115,7 +115,7 @@ class MyPowerUp {
                 type: "ghostPower",
                 material: shader.material,
                 width: 0.25,
-                geometry: new THREE.SphereGeometry(0.25, 20)
+                geometry: shader.geometry
             };
 
             selectedPowerUps.push(ghostPowerUp);

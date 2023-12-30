@@ -299,34 +299,12 @@ class MyContents  {
         this.auto_vehicle = this.gameReader.auto_vehicle;
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
-        this.powerUps_elements = this.gameReader.powerUps_elements;
-        this.obstacle_elements = this.gameReader.obstacle_elements;
 
         //////////////////// DEBUG COLLISIONS /////////////////////
 
         this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
         this.lapCooldown = 0; // cant finish a lap right after finish the previous one
         this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
-
-
-        // Combine obstacle and power-up arrays
-        this.allObjectsArray = [
-            ...this.powerUps_elements.powerUpsPoints.map(element => {
-                let powerUp = new MyPowerUpObject(this.app);
-                powerUp.buildPowerUp(element);
-                return powerUp;
-            }),
-            ...this.obstacle_elements.obstaclesPoints.map(element => {
-                let obstacle = new MyObstacleObject(this.app);
-                obstacle.buildObstacle(element);
-                return obstacle;
-            })
-        ];
-
-
-        this.bvhRoot = buildBVH(this.allObjectsArray, 60);
-
-        this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
 
 
     }
@@ -770,6 +748,31 @@ class MyContents  {
                 // initiate the run when the countdown reaches 0
                 this.countdownContainer.style.display = 'none';
                 this.countdown.style.display = 'block';
+
+
+                // INIT ELEMENTS & START GAME
+                this.gameReader.initElements(this.shader[1]);
+                this.powerUps_elements = this.gameReader.powerUps_elements;
+                this.obstacle_elements = this.gameReader.obstacle_elements;
+                
+                // Combine obstacle and power-up arrays
+                this.allObjectsArray = [
+                    ...this.powerUps_elements.powerUpsPoints.map(element => {
+                        let powerUp = new MyPowerUpObject(this.app);
+                        powerUp.buildPowerUp(element);
+                        return powerUp;
+                    }),
+                    ...this.obstacle_elements.obstaclesPoints.map(element => {
+                        let obstacle = new MyObstacleObject(this.app);
+                        obstacle.buildObstacle(element);
+                        return obstacle;
+                    })
+                ];
+
+
+                this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+
+                this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
 
                 this.lapDisplayElement.style.display = 'block'
                 this.can_start = true;

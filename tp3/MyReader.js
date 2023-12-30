@@ -42,18 +42,26 @@ class MyReader  {
 
         this.track = this.trackBuilder.buildTrack();
         
-        this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);
+        this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);       
+        
+
+
+
+    }
+
+    initElements(shader) {
+
+        console.log("shader..")
+        console.log(shader)
+
+        this.shader_sphere.mesh.material = shader.material;
+        this.shader_sphere.mesh.material.needsUpdate = true;
 
         this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path, this.shader_sphere.mesh);
         this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
 
         this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path, this.powerUps_elements.powerUpsPoints);
         this.showObstacles(this.obstacle_elements.obstaclesPoints);  
-        
-        
-
-
-
     }
 
     showObstacles(points){
@@ -82,7 +90,7 @@ class MyReader  {
     // For shaders:
 
     waitForShaders() {
-            if (this.shader[0].ready === false) {
+            if (this.shader.ready === false) {
                 setTimeout(this.waitForShaders.bind(this), 100)
                 return;
             }
@@ -96,7 +104,6 @@ class MyReader  {
     setCurrentShader(shader) {
         if (shader === null || shader === undefined) {
             console.log("SHITTT")
-
             return
         }
 

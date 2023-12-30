@@ -7,7 +7,7 @@ class MySphere {
 	constructor(app) {
 		this.app = app
 
-		this.geometry = new THREE.SphereGeometry(1, 20, 20);
+		this.geometry = new THREE.SphereGeometry(0.25, 20, 20);
 		this.material = new THREE.MeshPhongMaterial( { side: THREE.DoubleSide } ); 
 		this.mesh = new THREE.Mesh( this.geometry, this.material )
 		this.setFillMode()
