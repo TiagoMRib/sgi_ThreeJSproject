@@ -12,6 +12,8 @@ import { MyBox } from './MyBox.js';
 import { MyLake } from './MyLake.js';
 import { MyVehicle } from './MyVehicle.js';
 import { SceneCollider } from './SceneCollider.js';
+import {MySphere} from './MySphere.js';
+
 
 
 
@@ -240,12 +242,21 @@ class MyContents  {
                 blendScale: {type: 'f', value: 0.5 },
                 timeFactor: {type: 'f', value: 0.0 },
             }),
+            new MyShader(this.app, 'Blend textures animated', "load two texture and blend them. Displace them by time   ", "shaders/powerUp.vert", "shaders/powerUp.frag", {
+                uSampler1: {type: 'sampler2D', value: texture3 },
+                uSampler2: {type: 'sampler2D', value: texture2 },
+                normScale: {type: 'f', value: 0.1 },
+                displacement: {type: 'f', value: 0.0 },
+                normalizationFactor: {type: 'f', value: 1 },
+                blendScale: {type: 'f', value: 0.5 },
+                timeFactor: {type: 'f', value: 0.0 },
+            }),
         ];
         
         this.waitForShaders();
 
         // Create clouds
-        this.animated_shader_objects = [ 
+        this.shader_clouds = [ 
             new MyCloud(this.app, 5, [0.5, 0.25, 1], [-10, 10, 5]),
             new MyCloud(this.app, 5, [0.3, 0.2, 0.75], [-8, 9, 9]),
             new MyCloud(this.app, 5, [0.4, 0.2, 0.75], [-15, 12, 18]),
@@ -289,11 +300,13 @@ class MyContents  {
 
         this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
 
+        this.shader_sphere = new MySphere(this.app);
+
 
 
         //////////////////////////////// DEBUG OBJECTS ///////////////////////
 
-        this.gameReader.init(this.shader[1]);
+        this.gameReader.init();
 
         this.vehicle = this.gameReader.vehicle;
         this.auto_vehicle = this.gameReader.auto_vehicle;
@@ -333,8 +346,8 @@ class MyContents  {
             this.app.scene.fog = null;
 
             // remove clouds
-            for (let i = 0; i < this.animated_shader_objects.length; i++){
-                this.app.scene.remove(this.animated_shader_objects[i].mesh)
+            for (let i = 0; i < this.shader_clouds.length; i++){
+                this.app.scene.remove(this.shader_clouds[i].mesh)
             }
         }
         else if (value == "Clouded Sky") {
@@ -342,15 +355,15 @@ class MyContents  {
             this.app.scene.fog = null;
 
             // add clouds
-            for (let i = 0; i < this.animated_shader_objects.length; i++){
-                this.app.scene.add(this.animated_shader_objects[i].mesh)
+            for (let i = 0; i < this.shader_clouds.length; i++){
+                this.app.scene.add(this.shader_clouds[i].mesh)
             }
         }
         else if (value == "Fog") {
 
             // remove clouds
-            for (let i = 0; i < this.animated_shader_objects.length; i++){
-                this.app.scene.remove(this.animated_shader_objects[i].mesh)
+            for (let i = 0; i < this.shader_clouds.length; i++){
+                this.app.scene.remove(this.shader_clouds[i].mesh)
             }
 
             // Add fog:
@@ -751,7 +764,7 @@ class MyContents  {
 
 
                 // INIT ELEMENTS & START GAME
-                this.gameReader.initElements(this.shader[1]);
+                this.gameReader.initElements(this.shader[3]);
                 this.powerUps_elements = this.gameReader.powerUps_elements;
                 this.obstacle_elements = this.gameReader.obstacle_elements;
                 
@@ -1422,12 +1435,12 @@ class MyContents  {
         }
 
         // clouds
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            this.animated_shader_objects[i].mesh.material = shader[0].material
-            this.animated_shader_objects[i].mesh.material.needsUpdate = true
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            this.shader_clouds[i].mesh.material = shader[0].material
+            this.shader_clouds[i].mesh.material.needsUpdate = true
         }
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            this.app.scene.add(this.animated_shader_objects[i].mesh)
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            this.app.scene.add(this.shader_clouds[i].mesh)
         }
 
         // house box
@@ -1440,6 +1453,12 @@ class MyContents  {
         this.shader_lake.mesh.material = shader[2].material;
         this.shader_lake.mesh.material.needsUpdate = true;
         this.app.scene.add(this.shader_lake.mesh);
+
+        // sphere powerUp
+        this.shader_sphere.mesh.material = shader[3].material;
+        this.shader_sphere.mesh.material.needsUpdate = true;
+        this.gameReader.initElements(this.shader_sphere.mesh);
+
         
      }
 
@@ -1490,7 +1509,6 @@ class MyContents  {
     update() {
         //this.counter += 1;
         //console.log('this.show_picker:', this.show_picker);  // Add this line
-        //console.log(this.vehicle.mesh)
 
         if (!this.lapsNumberDefined){
             this.chooseLapsNumber();
@@ -1498,17 +1516,17 @@ class MyContents  {
 
         /* CLOUDS */
         // update cloud movement if needed
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            if (this.animated_shader_objects[i].mesh.position.z > 22 || this.animated_shader_objects[i].mesh.position.z < -22) {
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            if (this.shader_clouds[i].mesh.position.z > 22 || this.shader_clouds[i].mesh.position.z < -22) {
                 this.clouds_velocities[i] = -this.clouds_velocities[i];
             }
         }
         // move clouds in scene
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            this.animated_shader_objects[i].mesh.position.z += this.clouds_velocities[i];
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            this.shader_clouds[i].mesh.position.z += this.clouds_velocities[i];
         }
         let t = this.app.clock.getElapsedTime()
-        if (this.shader[0] !== undefined && this.animated_shader_objects !== null) {
+        if (this.shader[0] !== undefined && this.shader_clouds !== null) {
             if (this.shader[0].hasUniform("timeFactor")) {
                 this.shader[0].updateUniformsValue("timeFactor", t/7 );
             }
@@ -1516,6 +1534,11 @@ class MyContents  {
         if (this.shader[2] !== undefined && this.shader_lake !== null) {
             if (this.shader[2].hasUniform("timeFactor")) {
                 this.shader[2].updateUniformsValue("timeFactor", t/12 );
+            }
+        }
+        if (this.shader[3] !== undefined && this.shader_sphere !== null) {
+            if (this.shader[3].hasUniform("timeFactor")) {
+                this.shader[3].updateUniformsValue("timeFactor", t );
             }
         }
 

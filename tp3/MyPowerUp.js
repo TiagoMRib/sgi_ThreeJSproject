@@ -30,7 +30,8 @@ class MyPowerUp {
 
     }
     
-    generatePowerUps(trackPoints, shader) {
+    generatePowerUps(trackPoints, shader, obstaclesPositions) {
+        let allElements = obstaclesPositions;
         let powerUpPoints = [];
         const numberOfSpeedPowerUps = this.powerUps.numberOfSpeedPowerUps;
         const numberOfGhostPowerUps = this.powerUps.numberOfGhostPowerUps;
@@ -71,8 +72,8 @@ class MyPowerUp {
                 newPosition = powerUpPoints[randomIndex].position;
 
                 // Check the distance from the new position to existing power-ups
-                isValidPosition = selectedPowerUps.every(existingPowerUp => {
-                    const distance = newPosition.distanceTo(existingPowerUp.position);
+                isValidPosition = allElements.every(existingElement => {
+                    const distance = newPosition.distanceTo(existingElement.position);
                     return distance >= minDistance;
                 });
             }
@@ -92,6 +93,7 @@ class MyPowerUp {
             };
 
             selectedPowerUps.push(speedPowerUp);
+            allElements.push(speedPowerUp);
         }
 
         for (let i = 0; i < numberOfGhostPowerUps; i++) {
@@ -102,10 +104,11 @@ class MyPowerUp {
             while (!isValidPosition) {
                 const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
                 newPosition = powerUpPoints[randomIndex].position;
+                newPosition.y += 0.5;
 
                 // Check the distance from the new position to existing power-ups
-                isValidPosition = selectedPowerUps.every(existingPowerUp => {
-                    const distance = newPosition.distanceTo(existingPowerUp.position);
+                isValidPosition = allElements.every(existingElement => {
+                    const distance = newPosition.distanceTo(existingElement.position);
                     return distance >= minDistance;
                 });
             }
@@ -119,6 +122,8 @@ class MyPowerUp {
             };
 
             selectedPowerUps.push(ghostPowerUp);
+            allElements.push(ghostPowerUp);
+
         }
         
 

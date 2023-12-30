@@ -16,10 +16,7 @@ class MyLake {
         this.mesh.position.set(pos[0], pos[1], pos[2]);
         this.mesh.rotateZ(Math.PI);
         this.mesh.rotateY(Math.PI/15);
-
         this.mesh.scale.set(2, 2, 2.5);
-
-
 		this.setFillMode()
 	}
 
