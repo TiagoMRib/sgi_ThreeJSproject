@@ -1208,12 +1208,16 @@ class MyContents  {
         if (smallestDistance > threshold) {
             console.log('Vehicle is out of road');
             console.log(this.vehicle.vel);
+            this.out_of_road = true;
 
             //this.vehicle.modulateSpeed(2);
-            if(this.vehicle.vel > 400) {
-                this.vehicle.vel = 400;
+            if(this.vehicle.vel > 400 && this.activePowerUp != "ghostPower") {
+                this.vehicle.accelarate(-20);
+                //this.vehicle.vel = 400;
             }
-
+        }
+        else {
+            this.out_of_road = false;
         }
 
         if (smallestDistance > 20) {
@@ -1284,17 +1288,24 @@ class MyContents  {
 
                 if (this.activeObstacle == "lowSpeed" && this.isAnyObstacleActive){
                     if(this.vehicle.vel > 400) {
-                        this.vehicle.vel = 400;
+                        this.vehicle.accelarate(-25);
                     }
                 }
                 else if (this.activePowerUp == "superSpeed" && this.isAnyPowerUpActive){
                     if(this.vehicle.vel > 2000) {
-                        this.vehicle.vel = 2000;
+                        this.vehicle.accelarate(-25);
+                    }
+                    else if (this.vehicle.vel <= 2000 && !this.out_of_road) {
+                        this.vehicle.accelarate(25);
+                    }
+                    else if (this.out_of_road && this.vehicle.vel > 600){
+                        this.vehicle.accelarate(-50);
                     }
                 }
                 else{
                     if(this.vehicle.vel > 1000) {
-                        this.vehicle.vel = 1000;
+                        this.vehicle.accelarate(-25);
+                        //this.vehicle.vel = 1000;
                     }
                 }
             }
