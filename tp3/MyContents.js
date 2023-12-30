@@ -12,6 +12,7 @@ import { MyBox } from './MyBox.js';
 import { MyLake } from './MyLake.js';
 import { MyVehicle } from './MyVehicle.js';
 import { SceneCollider } from './SceneCollider.js';
+import { MyOutdoor } from './MyOutdoor.js';
 
 
 
@@ -191,6 +192,10 @@ class MyContents  {
         this.obstacle_elements = this.gameReader.obstacle_elements;
         this.powerUps_elements = this.gameReader.powerUps_elements;
 
+        this.createOutdoors();
+
+        
+
         //this.debugKeyFrames();
 
         //console.log("--> this.routePoints", this.routePoints);
@@ -215,7 +220,7 @@ class MyContents  {
 
         console.log("Scene collider: list:", this.scene_collider.boxList)
 
-        this.debugSceneColliders();
+        //this.debugSceneColliders();
 
         //make collisions for the cenario:
         this.app.scene.add(this.current_cenario);
@@ -391,6 +396,20 @@ class MyContents  {
         }
 
         
+    }
+
+    createOutdoors() {
+
+        let info1 = {
+            'Time': 'value1',
+            'Power up active': 'none',
+            'Game State': 'Running',
+        };
+
+        this.outdoor1 = new MyOutdoor(info1);
+
+        this.app.scene.add(this.outdoor1.mesh);
+
     }
 
     /*

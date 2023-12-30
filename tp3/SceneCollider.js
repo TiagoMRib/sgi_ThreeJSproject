@@ -219,7 +219,7 @@ class SceneCollider {
             return scene;
         }
 
-        this.rotateToPosition(scene, scene.rotation)
+        //this.rotateToPosition(scene, scene.rotation)
 
         for (let i=0; i< scene.children.length; i++)
         {
@@ -231,11 +231,11 @@ class SceneCollider {
             child.position.z += groupPosition.z;
 
 
-            /*
+            
             
             child.rotation.x += groupRotation.x;
             child.rotation.y += groupRotation.y;
-            child.rotation.z += groupRotation.z; */
+            child.rotation.z += groupRotation.z; 
 
  
 
