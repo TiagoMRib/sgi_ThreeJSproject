@@ -74,7 +74,6 @@ class MyVehicle  {
         
  
 
-        this.app.scene.add(this.mesh)
 
         console.log("This mesh children: ", this.mesh.children)
 
@@ -89,6 +88,10 @@ class MyVehicle  {
         console.log("Wheel group: ", this.wheelGroup);
         console.log("Front group: ", this.frontGroup);
 
+
+        this.mesh.position.set(0, -1, 0);
+
+        this.app.scene.add(this.mesh)
 
     }
 

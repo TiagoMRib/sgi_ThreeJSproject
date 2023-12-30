@@ -453,11 +453,7 @@ class MyContents  {
      */
     transverseRaycastProperties(intersects) {
 
-        const obj = intersects[0].object
-
-        console.log("-- obj --")
-        console.log(obj)
-        console.log(obj.name)
+        const obj = intersects[0].object;
 
         if (this.pickableObjIds.includes(obj.name)) {
             //console.log(intersects[0]);
@@ -536,10 +532,16 @@ class MyContents  {
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
 
-            this.show_superSpeedInput = true;
+            if (this.activePowerUp == "superSpeed"){
+                this.show_superSpeedInput = true;
+            }
+
 
             setTimeout(() => {
                 this.choose_obst_point = false;
+                this.app.choosing_obstacles = false;
+                this.resetCameraFocus();
+                
                 this.afterChooseObstTitle.style.display = 'none';
 
                 if (this.activePowerUp == "ghostPower"){
@@ -780,10 +782,6 @@ class MyContents  {
                         return obstacle;
                     })
                 ];
-
-                
-
-
 
                 this.bvhRoot = buildBVH(this.allObjectsArray, 60);
 
@@ -1220,7 +1218,6 @@ class MyContents  {
             //this.vehicle.modulateSpeed(2);
             if(this.vehicle.vel > 400 && this.activePowerUp != "ghostPower") {
                 this.vehicle.accelarate(-20);
-                //this.vehicle.vel = 400;
             }
         }
         else {
@@ -1235,10 +1232,8 @@ class MyContents  {
 
     animatePlayer(){
 
-
-
         console.log("LETS ANIMATE THE PLAYER") // THIS IS PRINTED
-        console.log("this.vehicle.mesh", this.vehicle.mesh.position)
+        console.log("1 - this.vehicle.mesh:", this.vehicle.mesh.position)
 
         this.clock = new THREE.Clock();
 
@@ -1461,7 +1456,7 @@ class MyContents  {
         this.shader_sphere.mesh.material.needsUpdate = true;
         this.gameReader.initElements(this.shader_sphere.mesh);
 
-        
+
      }
 
     focusCameraOnTrack() {
@@ -1486,9 +1481,6 @@ class MyContents  {
         // Set the camera position
         this.app.getActiveCamera().position.copy(this.lastCameraPosition);
     
-        //console.log("resetCameraFocus:");
-        //console.log(this.app.getActiveCamera().position);
-    
     }
     
 
@@ -1510,7 +1502,6 @@ class MyContents  {
 
     update() {
         //this.counter += 1;
-        //console.log('this.show_picker:', this.show_picker);  // Add this line
 
         if (!this.lapsNumberDefined){
             this.chooseLapsNumber();
@@ -1701,7 +1692,7 @@ class MyContents  {
                 if (this.lapCooldown <= 0){
                     this.lapCooldown = 5;
                     this.player_laps += 1;
-                    console.log("LAP COMPLETED")
+                    console.log("LAP COMPLETED");
                 }
             }
 
