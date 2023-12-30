@@ -355,17 +355,19 @@ class MyVehicle  {
     }
 
     turn(v){
-        const maxFrontWheelRotation = Math.PI / 6; 
+        if (this.vel != 0) {
+            const maxFrontWheelRotation = Math.PI / 6; 
 
-        this.angle += v * Math.PI * (this.speedFactor + 0.1);
-
-        // Limit the rotation of the front wheels
-        if (Math.abs(this.frontGroup.rotation.y - v * Math.PI * (this.speedFactor + 0.1)) <= maxFrontWheelRotation) {
-            this.frontGroup.rotation.y -= v * Math.PI * (this.speedFactor + 0.1);
+            this.angle += v * Math.PI * (this.speedFactor + 0.1);
+    
+            // Limit the rotation of the front wheels
+            if (Math.abs(this.frontGroup.rotation.y - v * Math.PI * (this.speedFactor + 0.1)) <= maxFrontWheelRotation) {
+                this.frontGroup.rotation.y -= v * Math.PI * (this.speedFactor + 0.1);
+            }
+    
+            this.mesh.rotation.y = this.angle;
         }
-
-        this.mesh.rotation.y = this.angle;
-      }
+    }
         
     accelarate(v){
         this.vel += v;
