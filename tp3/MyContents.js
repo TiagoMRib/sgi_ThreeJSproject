@@ -184,9 +184,9 @@ class MyContents  {
         this.app.scene.add(this.directionalLight2);
 
         // Create a directional light with an initial position
-        this.pointingCarLight = new THREE.PointLight(0xff00f6, 0, 1.5);
-        this.pointingCarLight.position.set(1, 1, 1)
-        this.app.scene.add(this.pointingCarLight);
+        //this.pointingCarLight = new THREE.PointLight(0xff00f6, 0, 1.5);
+        //this.pointingCarLight.position.set(1, 1, 1)
+        //this.app.scene.add(this.pointingCarLight);
 
 
 
@@ -908,7 +908,7 @@ class MyContents  {
                 // Update the directional light intensity
                 this.directionalLight1.intensity = 0.01; 
                 this.directionalLight2.intensity = 0.01;   
-                this.pointingCarLight.intensity = 5;
+                //this.pointingCarLight.intensity = 5;
                 this.app.scene.remove(this.shader_lake.mesh);             
 
                 // Hide the element after 2 seconds
@@ -1506,7 +1506,7 @@ class MyContents  {
 
         if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             // Update the directional light position to follow the car
-            this.pointingCarLight.position.copy(this.vehicle.mesh.position);
+            //this.pointingCarLight.position.copy(this.vehicle.mesh.position);
 
             this.delta = this.clock.getDelta();
             if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
@@ -1563,7 +1563,7 @@ class MyContents  {
                     this.activeObstacle = null;
                     this.directionalLight1.intensity = this.lightIntensity;
                     this.directionalLight2.intensity = this.lightIntensity;
-                    this.pointingCarLight.intensity = 0;  
+                    //this.pointingCarLight.intensity = 0;  
                     this.app.scene.add(this.shader_lake.mesh);
                 }
                 
@@ -1618,7 +1618,7 @@ class MyContents  {
                         this.activeObstacle = null;
                         this.directionalLight1.intensity = this.lightIntensity;
                         this.directionalLight2.intensity = this.lightIntensity;
-                        this.pointingCarLight.intensity = 0;  
+                        //this.pointingCarLight.intensity = 0;  
                         this.app.scene.add(this.shader_lake.mesh);
                     }
                     else { // collision == "superSpeed"
@@ -1678,6 +1678,7 @@ class MyContents  {
             if (this.player_laps == this.total_laps || this.auto_laps == this.total_laps){
                 // stop the animation
                 this.animationPaused = true;
+                this.lapDisplayElement.style.display = 'none';
                 
                 if (this.player_laps == this.total_laps) {
                     // Player is the winner
