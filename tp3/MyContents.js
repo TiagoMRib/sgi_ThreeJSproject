@@ -1721,7 +1721,7 @@ class MyContents  {
             let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
 
 
-            if (carCrash){
+            if (carCrash && this.activePowerUp != "ghostPower"){
                 //console.log("CAR CRASH");
                 this.vehicle.vel = 0;
             }
