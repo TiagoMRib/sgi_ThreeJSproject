@@ -96,8 +96,6 @@ class MyObstacle  {
             }
             selectedObstacles.push(lowSpeedObstacle);
 
-            console.log(i, " - wtf!?")
-            console.log(selectedObstacles)
         }
 
         

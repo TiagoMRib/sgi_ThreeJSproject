@@ -57,7 +57,6 @@ class MyContents  {
         this.choose_obst_point = false;
         this.lapsNumberDefined = false;
 
-
         this.cenarios = [
             "Clouded Sky",
             "Clear Sky",
@@ -117,6 +116,31 @@ class MyContents  {
         this.lapsInputTextArea = document.getElementById('lapsInput');
         this.nextBTN = document.getElementById('nextBTN');
         this.nextBTN.addEventListener('click', () => this.pressNextButton());
+
+
+        // CAMERAS
+
+        // Default Camera
+        this.default_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let default_cam_pos = new THREE.Vector3(20, 10, 0); 
+        this.default_cam.position.copy(default_cam_pos);
+        let default_cam_look = new THREE.Vector3(0, 0, 0);
+        this.default_cam.lookAt(default_cam_look);
+
+        // Obstacles Picker Camera
+        this.obstacles_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let obstacles_picker_cam_pos = new THREE.Vector3(-20, 10, -10); 
+        this.obstacles_picker_cam.position.copy(obstacles_picker_cam_pos);
+        let obstacles_picker_cam_look = new THREE.Vector3(-20, 10, -15);
+        this.obstacles_picker_cam.lookAt(obstacles_picker_cam_look);
+
+        // Track Camera
+        this.track_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let track_picker_cam_pos = new THREE.Vector3(0.5, 20, 0);
+        this.track_picker_cam.position.copy(track_picker_cam_pos);
+        let track_picker_cam_look = new THREE.Vector3(0, 0, 0);
+        this.track_picker_cam.lookAt(track_picker_cam_look);
+
 
 
         //Picking
@@ -532,9 +556,6 @@ class MyContents  {
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
 
-            if (this.activePowerUp == "superSpeed"){
-                this.show_superSpeedInput = true;
-            }
 
 
             setTimeout(() => {
@@ -543,6 +564,7 @@ class MyContents  {
                 this.resetCameraFocus();
                 
                 this.afterChooseObstTitle.style.display = 'none';
+                this.app.choosing_obstacles_position = false;
 
                 if (this.activePowerUp == "ghostPower"){
                     this.ghostPowerAlert.style.display = 'block';
@@ -554,6 +576,9 @@ class MyContents  {
                         this.ghostPowerAlert.style.display = 'none';
                     }, 3000); // 2000 milliseconds = 2 seconds
                     this.show_picker = false;
+                }
+                if (this.activePowerUp == "superSpeed"){
+                    this.show_superSpeedInput = true;
                 }
 
             }, 2000); // 2000 milliseconds = 2 seconds  
@@ -589,7 +614,7 @@ class MyContents  {
             //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
 
             //2. set the picking ray from the camera position and mouse coordinates
-            this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
+            this.raycaster.setFromCamera(this.pointer, this.track_picker_cam);
 
             //3. compute intersections
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
@@ -750,7 +775,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 3; // Set the initial countdown value
+        let count = 0; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
@@ -877,6 +902,10 @@ class MyContents  {
         this.obstacleOptionsContainer.style.display = 'none';
 
         this.chooseObstTitle.style.display = 'block';
+
+        this.app.is_obstacles_picker_active = false;
+        this.app.choosing_obstacles_position = true;
+        //this.focusCameraOnTrack();
 
     }
 
@@ -1461,26 +1490,24 @@ class MyContents  {
 
     focusCameraOnTrack() {
 
-        console.log("CAMERAA:");
-        console.log(this.app.getActiveCamera());
+       
+    
+    }
 
-        this.lastCameraPosition = this.app.getActiveCamera().position;
-    
-        // Set the new camera position and target based on the clicked object
-        const newCameraPosition = new THREE.Vector3(0.5, 20, 0);
-    
-        // Set the camera position
-        this.app.getActiveCamera().position.copy(newCameraPosition);
+    focusCameraOnObstaclesToPick() {
 
-        this.app.setActiveCamera('PerspectiveDefault')
-    
+        
+
     }
 
     resetCameraFocus(){
 
+        this.app.choosing_obstacles_position = false;
+        this.app.choosing_obstacles = false;
+
         // Set the camera position
-        this.app.getActiveCamera().position.copy(this.lastCameraPosition);
-    
+        //this.app.getActiveCamera().position.copy(this.lastCameraPosition);
+
     }
     
 
@@ -1629,6 +1656,7 @@ class MyContents  {
 
                     //let new_car = this.vehicle.mesh.clone();
                     //this.app.scene.add(new_car);
+
                 }
                 // é um powerUp
                 else if ((collision == "superSpeed" && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) ||
@@ -1652,17 +1680,12 @@ class MyContents  {
                         this.directionalLight2.intensity = this.lightIntensity;
                         //this.pointingCarLight.intensity = 0;  
                         this.app.scene.add(this.shader_lake.mesh);
-                        this.animationPaused = true;
-                        this.build_obstacleChoice_picker();
-                        this.app.choosing_obstacles = true;
-                        this.focusCameraOnTrack();
                     }
-                    else { // collision == "superSpeed"
-                        this.animationPaused = true;
-                        this.build_obstacleChoice_picker();
-                        this.app.choosing_obstacles = true;
-                        this.focusCameraOnTrack();
-                    }
+                    this.animationPaused = true;
+                    this.app.choosing_obstacles = true;
+                    this.app.is_obstacles_picker_active = true;
+                    this.build_obstacleChoice_picker();
+                    //this.focusCameraOnObstaclesToPick();
                 }
             }
 

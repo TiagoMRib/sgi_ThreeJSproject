@@ -32,6 +32,8 @@ class MyApp  {
 
         this.follow = false;
         this.choosing_obstacles = false;
+        this.is_obstacles_picker_active = false;
+        this.choosing_obstacles_position = false;
 
         // for shaders:
         this.clock = new THREE.Clock()
@@ -92,6 +94,15 @@ class MyApp  {
         this.cameras['PerspectiveDefault'] = perspective1;
 
 
+        // Create a basic perspective camera
+        const perspective2 = new THREE.PerspectiveCamera( 75, aspect, 0.1, 1000 )
+        perspective2.position.set(-10, 10, -20);
+        perspective2.lookAt(new THREE.Vector3(-10, 3, -25));
+        perspective2.name = "obstaclesCam";
+
+        this.cameras['obstaclesCam'] = perspective2;
+
+
         // defines the frustum size for the orthographic cameras
         /*const left = -this.frustumSize / 2 * aspect
         const right = this.frustumSize /2 * aspect 
@@ -129,8 +140,9 @@ class MyApp  {
     setActiveCamera(cameraName) {   
         //console.log("Setting active camera", cameraName)
         this.activeCameraName = cameraName
+        //console.log("1 - Active camera:", this.activeCamera)
         this.activeCamera = this.cameras[this.activeCameraName]
-        //console.log("Active camera:", this.activeCamera)
+        //console.log("2 - Active camera:", this.activeCamera)
         //console.log("Active camera name:", this.activeCameraName)
 
         //this.activeCamera = camera;
@@ -170,9 +182,23 @@ class MyApp  {
                 this.activeCamera = this.contents.vehicle.cam;
             }
         }
-        else {
-            this.setActiveCamera('PerspectiveDefault');
+        else if (!this.follow){
+            if (this.is_obstacles_picker_active) {
+                this.activeCamera = this.contents.obstacles_picker_cam;
+                console.log("...picking obstacle");
+            }
+            else if (this.choosing_obstacles_position) {
+                this.activeCamera = this.contents.track_picker_cam;
+                console.log("...picking position");
+            }
+            else {
+                //this.activeCamera = this.contents.default_cam;
+                console.log("...default view");
+                this.setActiveCamera('PerspectiveDefault');
+            }
         }
+
+       
     
         
     }
@@ -210,15 +236,12 @@ class MyApp  {
             }
         });
 
-        console.log("ADD CAMS", this.cameras);
-
-        console.log("KEYS", Object.keys(this.cameras))
+        
 
         this.setActiveCamera(Object.keys(this.cameras)[1])
 
         delete this.cameras['PerspectiveDefault'];
 
-        console.log("Active camera:", this.activeCamera)
 
     }
 
