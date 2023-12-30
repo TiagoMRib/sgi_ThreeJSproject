@@ -1274,8 +1274,24 @@ class MyContents  {
 
             // Check which keys are pressed and update the vehicle's position accordingly
             if (keys.KeyW) {
-                console.log("Accelarating") 
-                this.vehicle.accelarate(5)
+                console.log("velo: ", this.vehicle.vel)
+                this.vehicle.accelarate(5);
+
+                if (this.activeObstacle == "lowSpeed" && this.isAnyObstacleActive){
+                    if(this.vehicle.vel > 400) {
+                        this.vehicle.vel = 400;
+                    }
+                }
+                else if (this.activePowerUp == "superSpeed" && this.isAnyPowerUpActive){
+                    if(this.vehicle.vel > 2000) {
+                        this.vehicle.vel = 2000;
+                    }
+                }
+                else{
+                    if(this.vehicle.vel > 1000) {
+                        this.vehicle.vel = 1000;
+                    }
+                }
             }
             if (keys.KeyA) {
                 this.vehicle.turn(-1/12)
