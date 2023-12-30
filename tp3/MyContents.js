@@ -764,7 +764,6 @@ class MyContents  {
 
 
                 // INIT ELEMENTS & START GAME
-                this.gameReader.initElements(this.shader[3]);
                 this.powerUps_elements = this.gameReader.powerUps_elements;
                 this.obstacle_elements = this.gameReader.obstacle_elements;
                 
@@ -781,6 +780,9 @@ class MyContents  {
                         return obstacle;
                     })
                 ];
+
+                
+
 
 
                 this.bvhRoot = buildBVH(this.allObjectsArray, 60);

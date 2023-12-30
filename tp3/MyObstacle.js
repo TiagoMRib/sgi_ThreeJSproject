@@ -95,7 +95,12 @@ class MyObstacle  {
                 geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
             }
             selectedObstacles.push(lowSpeedObstacle);
+
+            console.log(i, " - wtf!?")
+            console.log(selectedObstacles)
         }
+
+        
 
         for (let i = 0; i < numberOfDarkDriveObstacles; i++) {
             
@@ -133,6 +138,8 @@ class MyObstacle  {
         }
 
         this.obstacles.obstaclesPoints = selectedObstacles;
+
+        
     
         return this.obstacles;
     }

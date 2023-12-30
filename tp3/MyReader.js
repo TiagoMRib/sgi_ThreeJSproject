@@ -31,8 +31,6 @@ class MyReader  {
      */
     init() {
 
-        //this.waitForShaders();
-
         this.vehicle = new MyVehicle(this.app);
         this.auto_vehicle = new MyVehicle(this.app);
 
@@ -75,37 +73,6 @@ class MyReader  {
         }
     }
 
-
-    // For shaders:
-
-    waitForShaders() {
-            if (this.shader.ready === false) {
-                setTimeout(this.waitForShaders.bind(this), 100)
-                return;
-            }
-        
-            console.log("this.shader:")
-
-            console.log(this.shader)
-        this.setCurrentShader(this.shader)
-    }
-
-    setCurrentShader(shader) {
-        if (shader === null || shader === undefined) {
-            console.log("SHITTT")
-            return
-        }
-
-        this.shader_sphere.mesh.material = shader[0].material;
-        this.shader_sphere.mesh.material.needsUpdate = true;
-        //this.app.scene.add(this.shader_sphere.mesh);
-
-        this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path, this.shader_sphere.mesh);
-        this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
-
-        this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path, this.powerUps_elements.powerUpsPoints);
-        this.showObstacles(this.obstacle_elements.obstaclesPoints);  
-    }
 
 }
 export {MyReader};
