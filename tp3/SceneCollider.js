@@ -23,6 +23,62 @@ class SceneCollider {
         
     }
 
+    checkAxis(obj) {
+        
+        let x = obj.x;
+        let y = obj.y;
+        let z = obj.z;
+
+        if (x !== 0 && y === 0 && z === 0) {
+          return 'x';
+        } else if (x === 0 && y !== 0 && z === 0) {
+          return 'y';
+        } else if (x === 0 && y === 0 && z !== 0) {
+          return 'z';
+        } else {
+          return 'n'; // Return null if the input does not match any of the specified conditions
+        }
+      }
+
+    rotateToPosition(object, rotation) {
+
+        let children = object.children;
+
+        console.log("Object position: ", object.position);
+
+        for (let i=0; i<children.length; i++)
+        {
+            let child = children[i];
+
+            let distance = child.position.distanceTo(object.position);
+
+            let axis = this.checkAxis(rotation);
+
+            if (axis == 'x') {
+                
+                child.position.z = distance * Math.sin(rotation.x);
+                child.position.y = distance * Math.cos(rotation.x);
+
+            } else if (axis == 'y') {
+
+                child.position.y = distance * Math.sin(rotation.y);
+                child.position.x = distance * Math.cos(rotation.y);
+
+            } else if (axis == 'z') {
+
+                child.position.x = distance * Math.sin(rotation.z);
+                child.position.y = distance * Math.cos(rotation.z);
+
+            }
+
+            child.rotation.x += rotation.x;
+            child.rotation.y += rotation.y;
+            child.rotation.z += rotation.z;
+
+        }
+
+    }
+
 
     traverseScene(scene){
 
@@ -163,6 +219,8 @@ class SceneCollider {
             return scene;
         }
 
+        this.rotateToPosition(scene, scene.rotation)
+
         for (let i=0; i< scene.children.length; i++)
         {
             let child = scene.children[i];
@@ -178,6 +236,8 @@ class SceneCollider {
             child.rotation.x += groupRotation.x;
             child.rotation.y += groupRotation.y;
             child.rotation.z += groupRotation.z; */
+
+ 
 
             
 
