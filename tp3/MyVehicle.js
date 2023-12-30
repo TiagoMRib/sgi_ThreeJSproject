@@ -328,7 +328,7 @@ class MyVehicle  {
             this.mesh.position.z -= zMove;
             this.pivotPoint.z -= zMove;
 
-            console.log("Position updated: ", xMove, zMove);
+            //console.log("Position updated: ", xMove, zMove);
         }
 
         //if (this.vel > 0) this.vel -= 0.4;

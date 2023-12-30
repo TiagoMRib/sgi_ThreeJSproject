@@ -1176,8 +1176,8 @@ class MyContents  {
     checkDistance() {
         const vehiclePosition = this.vehicle.pivotPoint.clone();
 
-        console.log("CheckDistance: vehiclePosition: ", vehiclePosition)
-        console.log("CheckDistance: this.routePoints: ", this.routePoints)
+        //console.log("CheckDistance: vehiclePosition: ", vehiclePosition)
+        //console.log("CheckDistance: this.routePoints: ", this.routePoints)
       
         // Initialize the smallestDistance to a large value
         let smallestDistance = Number.POSITIVE_INFINITY;
@@ -1199,16 +1199,21 @@ class MyContents  {
 
 
 
-        console.log("CheckDistance: Car at: ", vehiclePosition, " and closest routepoint at: ", routepointPos, " with distance: ", smallestDistance, " to it")
+        //console.log("CheckDistance: Car at: ", vehiclePosition, " and closest routepoint at: ", routepointPos, " with distance: ", smallestDistance, " to it")
     
         // Adjust this threshold as needed
-        const threshold = 5;
+        const threshold = 2.5;
     
         // Check if the smallest distance is greater than the threshold
         if (smallestDistance > threshold) {
             console.log('Vehicle is out of road');
-            
-            this.vehicle.modulateSpeed(2)
+            console.log(this.vehicle.vel);
+
+            //this.vehicle.modulateSpeed(2);
+            if(this.vehicle.vel > 400) {
+                this.vehicle.vel = 400;
+            }
+
         }
 
         if (smallestDistance > 20) {
@@ -1252,9 +1257,9 @@ class MyContents  {
         // Function to handle keydown events
         function onDocumentKeyDown(event) {
             const keyCode = event.code;
-            console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+            //console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
             if (keys.hasOwnProperty(keyCode)) {
-                console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+                //console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
                 keys[keyCode] = true;
             }
         }
@@ -1714,14 +1719,14 @@ class MyContents  {
 
 
             if (carCrash){
-                console.log("CAR CRASH");
+                //console.log("CAR CRASH");
                 this.vehicle.vel = 0;
             }
 
             let autoCrash = this.auto_vehicle.checkCarCollision(this.vehicle.collisionBox)
 
             if (autoCrash){
-                console.log("AUTO CRASH");
+                //console.log("AUTO CRASH");
                 this.auto_vehicle.vel = 0;
             }
         }

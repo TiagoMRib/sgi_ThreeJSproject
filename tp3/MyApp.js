@@ -127,11 +127,11 @@ class MyApp  {
      * @param {String} cameraName 
      */
     setActiveCamera(cameraName) {   
-        console.log("Setting active camera", cameraName)
+        //console.log("Setting active camera", cameraName)
         this.activeCameraName = cameraName
         this.activeCamera = this.cameras[this.activeCameraName]
-        console.log("Active camera:", this.activeCamera)
-        console.log("Active camera name:", this.activeCameraName)
+        //console.log("Active camera:", this.activeCamera)
+        //console.log("Active camera name:", this.activeCameraName)
 
         //this.activeCamera = camera;
     }
