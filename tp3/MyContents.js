@@ -560,11 +560,9 @@ class MyContents  {
 
             setTimeout(() => {
                 this.choose_obst_point = false;
-                this.app.choosing_obstacles = false;
                 this.resetCameraFocus();
                 
                 this.afterChooseObstTitle.style.display = 'none';
-                this.app.choosing_obstacles_position = false;
 
                 if (this.activePowerUp == "ghostPower"){
                     this.ghostPowerAlert.style.display = 'block';
@@ -846,7 +844,6 @@ class MyContents  {
     handleSpeedInput() {
 
         if (!this.choose_obst_point && this.show_superSpeedInput){
-            this.app.choosing_obstacles = false;
             this.resetCameraFocus();
 
             this.superSpeedPicker.style.display = 'block';
@@ -903,9 +900,7 @@ class MyContents  {
 
         this.chooseObstTitle.style.display = 'block';
 
-        this.app.is_obstacles_picker_active = false;
-        this.app.choosing_obstacles_position = true;
-        //this.focusCameraOnTrack();
+        this.focusCameraOnTrack();
 
     }
 
@@ -1488,22 +1483,23 @@ class MyContents  {
 
      }
 
-    focusCameraOnTrack() {
-
-       
-    
-    }
 
     focusCameraOnObstaclesToPick() {
 
-        
+        this.app.is_obstacles_picker_active = true;
 
+    }
+
+    focusCameraOnTrack() {
+
+        this.app.is_obstacles_picker_active = false;
+        this.app.choosing_obstacles_position = true;       
+    
     }
 
     resetCameraFocus(){
 
         this.app.choosing_obstacles_position = false;
-        this.app.choosing_obstacles = false;
 
         // Set the camera position
         //this.app.getActiveCamera().position.copy(this.lastCameraPosition);
@@ -1682,10 +1678,8 @@ class MyContents  {
                         this.app.scene.add(this.shader_lake.mesh);
                     }
                     this.animationPaused = true;
-                    this.app.choosing_obstacles = true;
-                    this.app.is_obstacles_picker_active = true;
                     this.build_obstacleChoice_picker();
-                    //this.focusCameraOnObstaclesToPick();
+                    this.focusCameraOnObstaclesToPick();
                 }
             }
 

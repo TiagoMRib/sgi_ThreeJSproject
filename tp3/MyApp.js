@@ -31,7 +31,6 @@ class MyApp  {
         this.contents = null
 
         this.follow = false;
-        this.choosing_obstacles = false;
         this.is_obstacles_picker_active = false;
         this.choosing_obstacles_position = false;
 
