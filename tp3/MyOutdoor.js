@@ -31,7 +31,7 @@ class MyOutdoor{
 
         this.textGroup = new THREE.Group();
 
-
+        /*
         let counter = 0;
         for (const key in this.infoList) {
             if (this.infoList.hasOwnProperty(key)) {
@@ -57,12 +57,14 @@ class MyOutdoor{
             }
         }
 
-
-
+        */
+        group.add(mesh);
 
         return group;
 
     }
+
+    
 
     setPosition(x, y, z){
 
@@ -158,6 +160,7 @@ class MyOutdoor{
                         textMesh.scale.set(0.2, 0.2, 0.2);
                         textMesh.position.y = linePos;
                         this.textGroup.add(textMesh);
+                        this.mesh.add(this.textGroup);
     
                         
             
@@ -167,6 +170,8 @@ class MyOutdoor{
                     
                 }
             }
+
+            this.textGroup.position.y = 0;
     
             
         }

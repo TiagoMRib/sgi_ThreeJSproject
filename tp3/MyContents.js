@@ -1715,17 +1715,20 @@ class MyContents  {
         // For outdoor 1
 
         let newInfo = { ...this.outdoor1.infoList };
-        newInfo['Time'] = this.app.clock.getElapsedTime();
-        newInfo['Power up active'] = this.activePowerUp;
+        newInfo['Time'] = Math.floor(this.app.clock.getElapsedTime());
+        newInfo['Power up active'] = this.activePowerUp !== null ? this.activePowerUp : "None";
+
 
         this.outdoor1.update(newInfo);
 
+        console.log("outdoor1 infoList: ", this.outdoor1.infoList)
+
         // For outdoor 2
 
-        newInfo = { ...this.outdoor2.infoList };
-        newInfo["Lap"] = `${this.player_laps}/ ${this.total_laps}`;
+        let newInfo2 = { ...this.outdoor2.infoList };
+        newInfo2["Lap"] = `${this.player_laps}/ ${this.total_laps}`;
 
-        this.outdoor2.update(newInfo);
+        this.outdoor2.update(newInfo2);
 
         
 
