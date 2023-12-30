@@ -190,75 +190,19 @@ class MyContents  {
 
 
 
-        //////////////////////////////// DEBUG OBJECTS ///////////////////////
-
-        this.gameReader.init();
-
-        this.vehicle = this.gameReader.vehicle;
-        this.auto_vehicle = this.gameReader.auto_vehicle;
-        this.track = this.gameReader.track;
-        this.routePoints = this.gameReader.routePoints;
-        this.obstacle_elements = this.gameReader.obstacle_elements;
-        this.powerUps_elements = this.gameReader.powerUps_elements;
-
-        //this.debugKeyFrames();
-
-        //console.log("--> this.routePoints", this.routePoints);
-
-        //console.log("--> this.powerUps_elements");
-        //console.log(this.powerUps_elements);
-
-        //console.log("--> this.obstacle_elements");
-        //console.log(this.obstacle_elements);
-
         // SCENE MODE
         this.xml_reader.create_scene("scenes/t01g03/haunted_scene.xml");
         
         this.current_cenario = this.xml_reader.cenario;
-
         let cenarioCopy = this.current_cenario.clone();
-
-        console.log("Scene collider: scne:", cenarioCopy)
         const identityMatrix = new THREE.Matrix4();
         this.scene_collider.traverseScene(cenarioCopy, identityMatrix);
         this.scene_collider.computeCollisionBoxes();
-
-        console.log("Scene collider: list:", this.scene_collider.boxList)
-
         //this.debugSceneColliders();
-
-        //make collisions for the cenario:
         this.app.scene.add(this.current_cenario);
 
 
-        //////////////////// DEBUG COLLISIONS /////////////////////
-
-        this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
-        this.lapCooldown = 0; // cant finish a lap right after finish the previous one
-        this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
-
-
-        // Combine obstacle and power-up arrays
-        this.allObjectsArray = [
-            ...this.obstacle_elements.obstaclesPoints.map(element => {
-                let obstacle = new MyObstacleObject(this.app);
-                obstacle.buildObstacle(element);
-                return obstacle;
-            }),
-            ...this.powerUps_elements.powerUpsPoints.map(element => {
-                let powerUp = new MyPowerUpObject(this.app);
-                powerUp.buildPowerUp(element);
-                return powerUp;
-            })
-        ];
-
-
-        this.bvhRoot = buildBVH(this.allObjectsArray, 60);
-
-        this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
-
-
-
+        // SHADERS
 
         // Materials and textures initialization
         const texture1 = new THREE.TextureLoader().load('./scenes/t01g03/textures/white_cloud.jpg' )
@@ -344,6 +288,46 @@ class MyContents  {
         ]
 
         this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
+
+
+
+        //////////////////////////////// DEBUG OBJECTS ///////////////////////
+
+        this.gameReader.init(this.shader[1]);
+
+        this.vehicle = this.gameReader.vehicle;
+        this.auto_vehicle = this.gameReader.auto_vehicle;
+        this.track = this.gameReader.track;
+        this.routePoints = this.gameReader.routePoints;
+        this.powerUps_elements = this.gameReader.powerUps_elements;
+        this.obstacle_elements = this.gameReader.obstacle_elements;
+
+        //////////////////// DEBUG COLLISIONS /////////////////////
+
+        this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
+        this.lapCooldown = 0; // cant finish a lap right after finish the previous one
+        this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
+
+
+        // Combine obstacle and power-up arrays
+        this.allObjectsArray = [
+            ...this.powerUps_elements.powerUpsPoints.map(element => {
+                let powerUp = new MyPowerUpObject(this.app);
+                powerUp.buildPowerUp(element);
+                return powerUp;
+            }),
+            ...this.obstacle_elements.obstaclesPoints.map(element => {
+                let obstacle = new MyObstacleObject(this.app);
+                obstacle.buildObstacle(element);
+                return obstacle;
+            })
+        ];
+
+
+        this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+
+        this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
+
 
     }
 

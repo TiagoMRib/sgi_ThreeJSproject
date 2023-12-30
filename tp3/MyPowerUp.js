@@ -21,7 +21,7 @@ class MyPowerUp {
      * initializes the contents
      */
     init() {
-        
+
         this.powerUps = {
             numberOfSpeedPowerUps: 2, 
             numberOfGhostPowerUps: 1,
@@ -30,7 +30,7 @@ class MyPowerUp {
 
     }
     
-    generatePowerUps(trackPoints) {
+    generatePowerUps(trackPoints, shader) {
         let powerUpPoints = [];
         const numberOfSpeedPowerUps = this.powerUps.numberOfSpeedPowerUps;
         const numberOfGhostPowerUps = this.powerUps.numberOfGhostPowerUps;
@@ -57,7 +57,7 @@ class MyPowerUp {
             powerUpPoints.push(powerUp);
         }
     
-       // Randomly select 'numberOfPowerUps' obstacle points
+       // Randomly select 'numberOfSpeedPowerUps' obstacle points
         const selectedPowerUps = [];
         const minDistance = 1;
 
@@ -113,13 +113,7 @@ class MyPowerUp {
             const ghostPowerUp = {
                 position: newPosition,
                 type: "ghostPower",
-                material: new THREE.MeshStandardMaterial({
-                    color: new THREE.Color(0xFFF224),          // Set the base color to blue
-                    metalness: 1,               // Set to 1 for a fully metallic appearance
-                    roughness: 0.2,             // Adjust the roughness for shininess
-                    emissive: 0x000000,         // No emissive color (black)
-                    side: THREE.DoubleSide,     // Render both sides of the geometry
-                }),
+                material: shader.material,
                 width: 0.25,
                 geometry: new THREE.SphereGeometry(0.25, 20)
             };
@@ -129,13 +123,9 @@ class MyPowerUp {
         
 
         this.powerUps.powerUpsPoints = selectedPowerUps;
-
-        console.log("* selectedPowerUps")
-        console.log(selectedPowerUps)
     
         return this.powerUps;
     }
-    
     
 }
 
@@ -177,17 +167,10 @@ buildPowerUp(element){
     const powerupMesh = new THREE.Mesh(powerupGeometry, powerupMaterial);
     powerupMesh.position.set(position.x, position.y, position.z);
 
-
     
     const sphere = new THREE.Box3().setFromObject(powerupMesh);
 
     this.collisionBox = sphere;
-    
-
-
-    console.log("PowerUp position: ", position)
-    console.log("PowerUp width:", element.width)
-    console.log("PowerUp collision box: ", this.collisionBox)
     
     this.mesh = powerupMesh;
     

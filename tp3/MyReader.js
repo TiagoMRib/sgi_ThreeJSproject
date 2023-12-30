@@ -4,7 +4,8 @@ import {MyRoute} from './MyRoute.js';
 import {MyObstacle} from './MyObstacle.js';
 import {MyVehicle} from './MyVehicle.js';
 import {MyPowerUp} from './MyPowerUp.js';
-
+import {MyShader} from './MyShader.js';
+import {MySphere} from './MySphere.js';
 
 
 /**
@@ -22,28 +23,36 @@ class MyReader  {
         this.trackBuilder = new MyTrack(this.app);
         this.routePointsBuilder = new MyRoute(this.app);
         this.obstaclesBuilder = new MyObstacle(this.app);
-        this.powerUpsBuilder = new MyPowerUp(this.app)
+        this.powerUpsBuilder = new MyPowerUp(this.app);
 
     }
 
     /**
      * initializes the contents
      */
-    init() {
+    init(shader) {
+
+        this.shader_sphere = new MySphere(this.app);
+
+
+        //this.waitForShaders();
 
         this.vehicle = new MyVehicle(this.app);
         this.auto_vehicle = new MyVehicle(this.app);
 
         this.track = this.trackBuilder.buildTrack();
         
-
         this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);
-        
-        this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path);
+
+        this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path, this.shader_sphere.mesh);
         this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
 
         this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path, this.powerUps_elements.powerUpsPoints);
         this.showObstacles(this.obstacle_elements.obstaclesPoints);  
+        
+        
+
+
 
     }
 
@@ -67,6 +76,39 @@ class MyReader  {
             this.pointMesh.rotateX(-Math.PI/2)
             this.app.scene.add(this.pointMesh)
         }
+    }
+
+
+    // For shaders:
+
+    waitForShaders() {
+            if (this.shader[0].ready === false) {
+                setTimeout(this.waitForShaders.bind(this), 100)
+                return;
+            }
+        
+            console.log("this.shader:")
+
+            console.log(this.shader)
+        this.setCurrentShader(this.shader)
+    }
+
+    setCurrentShader(shader) {
+        if (shader === null || shader === undefined) {
+            console.log("SHITTT")
+
+            return
+        }
+
+        this.shader_sphere.mesh.material = shader[0].material;
+        this.shader_sphere.mesh.material.needsUpdate = true;
+        //this.app.scene.add(this.shader_sphere.mesh);
+
+        this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path, this.shader_sphere.mesh);
+        this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
+
+        this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path, this.powerUps_elements.powerUpsPoints);
+        this.showObstacles(this.obstacle_elements.obstaclesPoints);  
     }
 
 }
