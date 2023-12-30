@@ -567,6 +567,18 @@ class MyContents  {
                 this.choose_obst_point = false;
                 this.afterChooseObstTitle.style.display = 'none';
 
+                if (this.activePowerUp == "ghostPower"){
+                    this.ghostPowerAlert.style.display = 'block';
+                    this.total_time = 10; // pre defined 10 seconds for now
+                    this.animationPaused = false;
+        
+                    // Hide the element after 2 seconds
+                    setTimeout(() => {
+                        this.ghostPowerAlert.style.display = 'none';
+                    }, 3000); // 2000 milliseconds = 2 seconds
+                    this.show_picker = false;
+                }
+
             }, 2000); // 2000 milliseconds = 2 seconds  
 
         }
@@ -865,7 +877,7 @@ class MyContents  {
         this.obstacleOptionsContainer.style.display = 'none';
 
         this.chooseObstTitle.style.display = 'block';
-        
+
     }
 
     build_powerUps_obstacles_pickers() {
@@ -881,14 +893,7 @@ class MyContents  {
             else if (this.activePowerUp == "ghostPower"){
                 this.lowSpeedAlert.style.display = 'none';
                 this.darkDriveAlert.style.display = 'none';
-                this.ghostPowerAlert.style.display = 'block';
-                this.total_time = 10; // pre defined 10 seconds for now
-
-                // Hide the element after 2 seconds
-                setTimeout(() => {
-                    this.ghostPowerAlert.style.display = 'none';
-                }, 3000); // 2000 milliseconds = 2 seconds
-                this.show_picker = false;
+                
             }
             else if (this.activeObstacle == "lowSpeed"){
                 this.lowSpeedAlert.style.display = 'block';
@@ -1644,6 +1649,10 @@ class MyContents  {
                         this.directionalLight2.intensity = this.lightIntensity;
                         //this.pointingCarLight.intensity = 0;  
                         this.app.scene.add(this.shader_lake.mesh);
+                        this.animationPaused = true;
+                        this.build_obstacleChoice_picker();
+                        this.app.choosing_obstacles = true;
+                        this.focusCameraOnTrack();
                     }
                     else { // collision == "superSpeed"
                         this.animationPaused = true;
