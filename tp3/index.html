@@ -91,7 +91,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #obstaclePickerTitle, #gameOverBoardTitle {
+      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #gameOverBoardTitle {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
@@ -314,7 +314,7 @@
         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
       }
 
-      #chooseObstTitle {
+      #chooseObstTitle, #obstaclePickerTitle {
         display: none;
         position: fixed;
         top: 10%;
@@ -345,8 +345,8 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         background-color: rgba(109, 61, 151, 0.489);
         overflow: hidden;
-        font-family: 'Arial Narrow Bold', sans-serif;
-        font-size: 5em;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size: 4em;
       }
 
     </style>
@@ -418,23 +418,9 @@
   <div id="timeDisplay"></div>
   <div id="lapDisplay"></div>
 
+  <div id="obstaclePickerTitle">Choose an obstacle to add</div>
   <div id="chooseObstTitle" >Choose a point to place the obstacle</div>
   <div id="afterChooseObstTitle" >Good Choice!</div>
-
-
-  <div id="obstaclePicker">
-    <h2 id="obstaclePickerTitle">Choose an obstacle to add</h2>
-    <div id="obstacleOptionsContainer">
-      <div>
-        <img src="./scenes/t01g03/textures/car1.jpg" alt="Low Speed" width="100">
-        <p>Low Speed</p>`
-      </div>
-      <div>
-        <img src="./scenes/t01g03/textures/car2.jpg" alt="Dark Drive" width="100">
-        <p>Dark Drive</p>`
-      </div>
-    </div>
-  </div>
 
   <div id="countdown_container">
     <div id="countdown"></div>

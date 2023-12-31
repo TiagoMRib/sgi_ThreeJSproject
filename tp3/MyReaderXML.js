@@ -35,7 +35,7 @@ class MyReaderXML {
 
     }
 
-    create_scene(scene_path) {
+    load_xml(scene_path) {
 
         this.reader.open(scene_path); 
         
@@ -473,6 +473,10 @@ class MyReaderXML {
             else if (node.id == "scene"){
                 this.is_scene = true;
             }
+            else if (node.id == "obstaclesPicker"){
+                this.is_obstaclesPicker = true;
+                console.log("HERE GUYS")
+            }
 
             if (node.id == data.rootId) {
                 this.group = this.nodeExplorer(node);
@@ -484,24 +488,28 @@ class MyReaderXML {
         console.log("End of onAfterSceneLoadedAndBeforeRender")
 
         if (this.is_car){
+            console.log("shir!!")
+
             this.car_mesh = rootGroup;
 
             console.log("Reader: Car mesh: ", this.car_mesh.children);
             console.log("Reader: Front mesh: ", this.frontwheels);
             console.log("Reader: Wheel mesh: ", this.wheelGroup);
         }
+        else if (this.is_obstaclesPicker){
+            this.obstaclesPicker_mesh = rootGroup;
+            console.log("HERE 2 !!")
+
+        }
         else if (this.is_scene){
             // comment skybox for now:
             let skybox_group = this.builder.buildSkyBox(data.skyboxes.default, this.scene_path);
             rootGroup.add(skybox_group);
             this.cenario = rootGroup;
+            console.log("shir 2!!")
+
         }
-
-        //return rootGroup;
-
-
         
-
     }
 
 } export {MyReaderXML}

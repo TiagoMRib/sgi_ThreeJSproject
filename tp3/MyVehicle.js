@@ -57,7 +57,7 @@ class MyVehicle  {
     loadCar(scene_path){
 
 
-        this.xml_reader.create_scene(scene_path);
+        this.xml_reader.load_xml(scene_path);
         this.mesh = this.xml_reader.car_mesh;
         
 

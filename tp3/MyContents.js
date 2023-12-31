@@ -129,9 +129,9 @@ class MyContents  {
 
         // Obstacles Picker Camera
         this.obstacles_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-        let obstacles_picker_cam_pos = new THREE.Vector3(-20, 10, -10); 
+        let obstacles_picker_cam_pos = new THREE.Vector3(0, 0.5, -38); 
         this.obstacles_picker_cam.position.copy(obstacles_picker_cam_pos);
-        let obstacles_picker_cam_look = new THREE.Vector3(-20, 10, -15);
+        let obstacles_picker_cam_look = new THREE.Vector3(0, 1, -40);
         this.obstacles_picker_cam.lookAt(obstacles_picker_cam_look);
 
         // Track Camera
@@ -215,7 +215,7 @@ class MyContents  {
 
 
         // SCENE MODE
-        this.xml_reader.create_scene("scenes/t01g03/haunted_scene.xml");
+        this.xml_reader.load_xml("scenes/t01g03/haunted_scene.xml");
         
         this.current_cenario = this.xml_reader.cenario;
         let cenarioCopy = this.current_cenario.clone();
@@ -366,14 +366,20 @@ class MyContents  {
         }
 
         let sample = new THREE.Mesh(sampleElements.geometry, sampleElements.material)
-        sample.position.set(-21, 10, -15);
+        sample.position.set(-1, 1, -45);
         sample.name = "lowSpeedObstacle";
         this.app.scene.add(sample);
 
         let sample2 = new THREE.Mesh(sampleElements.geometry2, sampleElements.material2)
-        sample2.position.set(-19, 10, -15);
+        sample2.position.set(1, 1, -45);
         sample2.name = "darkDriveObstacle";
         this.app.scene.add(sample2);
+
+        this.xml_reader.load_xml("scenes/t01g03/obstacles_picker.xml"); 
+        this.obstaclesPicker = this.xml_reader.obstaclesPicker_mesh;
+        this.app.scene.add(this.obstaclesPicker);
+
+
 
     }
 
@@ -683,7 +689,7 @@ class MyContents  {
             //3. compute intersections
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
 
-            this.pickingHelper(intersects);
+            //this.pickingHelper(intersects);
 
             this.transverseRaycastObstacleProperties(intersects);
         }
@@ -1552,6 +1558,7 @@ class MyContents  {
 
     focusCameraOnObstaclesToPick() {
 
+        this.obstaclePickerTitle.style.display = 'block';
         this.pickableObjIds = ["lowSpeedObstacle", "darkDriveObstacle"];
         this.app.is_obstacles_picker_active = true;
 
@@ -1559,6 +1566,8 @@ class MyContents  {
 
     focusCameraOnTrack() {
 
+        this.obstaclePickerTitle.style.display = 'none';
+        this.chooseObstTitle.style.display = 'block';
         this.pickableObjIds = ["track"];
         this.app.is_obstacles_picker_active = false;
         this.app.choosing_obstacles_position = true;       
@@ -1567,6 +1576,7 @@ class MyContents  {
 
     resetCameraFocus(){
 
+        this.chooseObstTitle.style.display = 'none';
         this.app.choosing_obstacles_position = false;
 
         // Set the camera position
