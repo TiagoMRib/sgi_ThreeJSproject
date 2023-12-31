@@ -161,9 +161,7 @@ class MyContents  {
 
         // define the objects ids that are not to be pickeable
         // NOTICE: not a ThreeJS facility
-        this.pickableObjIds = ["track"]
-        this.notPickableObjIds = []
-
+        this.pickableObjIds = [];
       
         //register events
         document.addEventListener(
@@ -344,6 +342,39 @@ class MyContents  {
         this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
 
 
+
+        const sampleElements = {
+            material: new THREE.MeshStandardMaterial({
+                color: new THREE.Color(0xff0000),          // Set the base color to blue
+                metalness: 0.5,               // Set to 1 for a fully metallic appearance
+                roughness: 0.2,             // Adjust the roughness for shininess
+                emissive: new THREE.Color(0x330000),         // No emissive color (black)
+                side: THREE.DoubleSide,     // Render both sides of the geometry
+            }),
+            geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30),
+            material2: new THREE.MeshStandardMaterial({
+                color: new THREE.Color(0x000000),          // Set the base color to blue
+                metalness: 1,               // Set to 1 for a fully metallic appearance
+                roughness: 0.2,             // Adjust the roughness for shininess
+                emissive: new THREE.Color(0x000000),          // No emissive color (black)
+                side: THREE.DoubleSide,     // Render both sides of the geometry
+                opacity: 0.4, // Adjust the opacity value (0.0 to 1.0)
+                transparent: true, // Enable transparency
+            }),
+            geometry2: new THREE.BoxGeometry(0.35, 0.35, 0.35)
+
+        }
+
+        let sample = new THREE.Mesh(sampleElements.geometry, sampleElements.material)
+        sample.position.set(-21, 10, -15);
+        sample.name = "lowSpeedObstacle";
+        this.app.scene.add(sample);
+
+        let sample2 = new THREE.Mesh(sampleElements.geometry2, sampleElements.material2)
+        sample2.position.set(-19, 10, -15);
+        sample2.name = "darkDriveObstacle";
+        this.app.scene.add(sample2);
+
     }
 
     chooseLapsNumber() {
@@ -452,12 +483,18 @@ class MyContents  {
     *
     */
     pickingHelper(intersects) {
+
+
         if (intersects.length > 0) {
             const obj = intersects[0].object
 
             console.log("-- obj --")
             console.log(obj)
             console.log(obj.name)
+            console.log("-- this.pickableObjIds --")
+            console.log(this.pickableObjIds)
+
+
 
             if (this.pickableObjIds.includes(obj.name)) {
                 this.changeColorOfFirstPickedObj(obj)
@@ -472,6 +509,25 @@ class MyContents  {
     }
 
 
+    transverseRaycastObstacleProperties(intersects) {
+
+        const obj = intersects[0].object;
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "lowSpeedObstacle"){
+                this.obstacle_id = 1;
+            }
+            else {
+                this.obstacle_id = 2;
+            }
+
+            this.choose_obst_point = true;
+            this.focusCameraOnTrack();
+
+        }
+    }
+
     /**
      * Print to console information about the intersected objects
      */
@@ -480,6 +536,9 @@ class MyContents  {
         const obj = intersects[0].object;
 
         if (this.pickableObjIds.includes(obj.name)) {
+
+            console.log("GOOOOD")
+
             //console.log(intersects[0]);
             let pos_x = intersects[0].point.x;
             let pos_y = intersects[0].point.y;
@@ -600,26 +659,33 @@ class MyContents  {
 
     onPointerMove(event) {
 
+        // calculate pointer position in normalized device coordinates
+        // (-1 to +1) for both components
+
+        //of the screen is the origin
+        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+
         if (this.choose_obst_point){
-
-            // calculate pointer position in normalized device coordinates
-            // (-1 to +1) for both components
-
-            //of the screen is the origin
-            this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-            this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
-            //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
-
             //2. set the picking ray from the camera position and mouse coordinates
             this.raycaster.setFromCamera(this.pointer, this.track_picker_cam);
 
             //3. compute intersections
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
 
-            //this.pickingHelper(intersects)
+            this.transverseRaycastProperties(intersects);
+        }
+        else if (this.app.is_obstacles_picker_active) {
+            //2. set the picking ray from the camera position and mouse coordinates
+            this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
 
-            this.transverseRaycastProperties(intersects)
+            //3. compute intersections
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+
+            this.pickingHelper(intersects);
+
+            this.transverseRaycastObstacleProperties(intersects);
         }
        
     }
@@ -1486,12 +1552,14 @@ class MyContents  {
 
     focusCameraOnObstaclesToPick() {
 
+        this.pickableObjIds = ["lowSpeedObstacle", "darkDriveObstacle"];
         this.app.is_obstacles_picker_active = true;
 
     }
 
     focusCameraOnTrack() {
 
+        this.pickableObjIds = ["track"];
         this.app.is_obstacles_picker_active = false;
         this.app.choosing_obstacles_position = true;       
     
@@ -1678,7 +1746,7 @@ class MyContents  {
                         this.app.scene.add(this.shader_lake.mesh);
                     }
                     this.animationPaused = true;
-                    this.build_obstacleChoice_picker();
+                    //this.build_obstacleChoice_picker();
                     this.focusCameraOnObstaclesToPick();
                 }
             }

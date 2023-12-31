@@ -178,11 +178,9 @@ class MyApp  {
         // Update the camera position based on the car's position FOLLOW
         if (this.is_obstacles_picker_active) {
             this.activeCamera = this.contents.obstacles_picker_cam;
-            console.log("...picking obstacle");
         }
         else if (this.choosing_obstacles_position) {
             this.activeCamera = this.contents.track_picker_cam;
-            console.log("...picking position");
         }
         else if (this.follow) {
             if (this.contents && this.contents.vehicle) {
@@ -190,8 +188,6 @@ class MyApp  {
             }
         }
         else {
-            //this.activeCamera = this.contents.default_cam;
-            console.log("...default view");
             this.setActiveCamera('PerspectiveDefault');
         }
 
