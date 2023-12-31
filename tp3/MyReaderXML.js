@@ -474,8 +474,11 @@ class MyReaderXML {
             }
             else if (node.id == "obstaclesPicker"){
                 this.is_obstaclesPicker = true;
-                console.log("HERE GUYS")
             }
+            else if (node.id == "carPicker"){
+                this.is_carPicker = true;
+            }
+
 
             if (node.id == data.rootId) {
                 this.group = this.nodeExplorer(node);
@@ -493,10 +496,12 @@ class MyReaderXML {
             //console.log("Reader: Front mesh: ", this.frontwheels);
             //console.log("Reader: Wheel mesh: ", this.wheelGroup);
         }
+        else if (this.is_carPicker){
+            this.carPicker_mesh = rootGroup;
+            this.is_carPicker = false;
+        }
         else if (this.is_obstaclesPicker){
             this.obstaclesPicker_mesh = rootGroup;
-            console.log("rootGroup:")
-            console.log(rootGroup)
             this.is_obstaclesPicker = false;
         }
         else if (this.is_scene){

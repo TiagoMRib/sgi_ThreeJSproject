@@ -33,6 +33,7 @@ class MyApp  {
         this.follow = false;
         this.is_obstacles_picker_active = false;
         this.choosing_obstacles_position = false;
+        this.is_car_picker_active = false;
 
         // for shaders:
         this.clock = new THREE.Clock()
@@ -176,7 +177,10 @@ class MyApp  {
         }
 
         // Update the camera position based on the car's position FOLLOW
-        if (this.is_obstacles_picker_active) {
+        if (this.is_car_picker_active) {
+            this.activeCamera = this.contents.car_picker_cam;
+        }
+        else if (this.is_obstacles_picker_active) {
             this.activeCamera = this.contents.obstacles_picker_cam;
         }
         else if (this.choosing_obstacles_position) {

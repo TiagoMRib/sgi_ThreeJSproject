@@ -127,6 +127,14 @@ class MyContents  {
         let default_cam_look = new THREE.Vector3(0, 0, 0);
         this.default_cam.lookAt(default_cam_look);
 
+        // Car Picker Camera
+        this.car_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let car_picker_cam_pos = new THREE.Vector3(0, 0.5, 38); 
+        this.car_picker_cam.position.copy(car_picker_cam_pos);
+        let car_picker_cam_look = new THREE.Vector3(0, 1, 40);
+        this.car_picker_cam.lookAt(car_picker_cam_look);
+
+
         // Obstacles Picker Camera
         this.obstacles_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
         let obstacles_picker_cam_pos = new THREE.Vector3(0, 0.5, -38); 
@@ -366,8 +374,12 @@ class MyContents  {
         }
 
         this.xml_reader.load_xml("scenes/t01g03/obstacles_picker.xml"); 
-        this.obstaclesPicker = this.xml_reader.obstaclesPicker_mesh;
-        this.app.scene.add(this.obstaclesPicker);
+        let obstaclesPicker = this.xml_reader.obstaclesPicker_mesh;
+        this.app.scene.add(obstaclesPicker);
+
+        this.xml_reader.load_xml("scenes/t01g03/car_picker.xml"); 
+        let carPicker = this.xml_reader.carPicker_mesh;
+        this.app.scene.add(carPicker);
 
 
     }
@@ -894,7 +906,8 @@ class MyContents  {
         if (this.validLapsInput) {
             this.lapsNumberDefined = true;
             this.lapsPicker.style.display = 'none';
-            this.createCarPicker();
+            this.focusCameraOnCarToPick();
+            //this.createCarPicker();
         }
     }
 
@@ -1551,6 +1564,13 @@ class MyContents  {
 
      }
 
+    focusCameraOnCarToPick() {
+
+        //this.obstaclePickerTitle.style.display = 'block';
+        //this.pickableObjIds = [1369, 1381]; // 1396 == "lowSpeedObstacle", 1381 == "darkDriveObstacle"
+        this.app.is_car_picker_active = true;
+
+    }
 
     focusCameraOnObstaclesToPick() {
 
