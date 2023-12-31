@@ -358,18 +358,31 @@ class MyContents  {
 
         // Fill Pickers
 
-        this.xml_reader.load_xml("scenes/t01g03/obstacles_picker.xml"); 
-        let obstaclesPicker = this.xml_reader.obstaclesPicker_mesh;
-        this.app.scene.add(obstaclesPicker);
+        this.xml_reader.load_xml_pickerObj("scenes/t01g03/lowSpeedObstacle.xml", "lowSpeedObstacle"); 
+        let lowSpeedObstacle = this.xml_reader.lowSpeedObstacle_mesh;
+        this.app.scene.add(lowSpeedObstacle);
 
-        this.xml_reader.load_xml("scenes/t01g03/car_picker.xml"); 
-        let carPicker = this.xml_reader.carPicker_mesh;
-        this.app.scene.add(carPicker);
+        this.xml_reader.load_xml_pickerObj("scenes/t01g03/darkDriveObstacle.xml", "darkDriveObstacle"); 
+        let darkDriveObstacle = this.xml_reader.darkDriveObstacle_mesh;
+        this.app.scene.add(darkDriveObstacle);
 
-        this.vehicle1.loadPickingCar("scenes/t01g03/car1.xml","car1");
-        this.vehicle2.loadPickingCar("scenes/t01g03/car2.xml","car2");
-        this.vehicle3.loadPickingCar("scenes/t01g03/car3.xml","car3");
-        this.vehicle4.loadPickingCar("scenes/t01g03/car4.xml","car4");
+
+        this.xml_reader.load_xml_pickerObj("scenes/t01g03/stage_picker.xml", "stagePicker"); 
+
+        let stagePicker = this.xml_reader.stagePicker_mesh;
+        let obstacleStagePicker = stagePicker.clone();
+        obstacleStagePicker.position.z = -45;
+        let carStagePicker = stagePicker.clone();
+        carStagePicker.position.z = 45;
+
+        this.app.scene.add(carStagePicker);
+        this.app.scene.add(obstacleStagePicker);
+
+
+        this.vehicle1.loadPickingCar("scenes/t01g03/car1.xml", "car1");
+        this.vehicle2.loadPickingCar("scenes/t01g03/car2.xml", "car2");
+        this.vehicle3.loadPickingCar("scenes/t01g03/car3.xml", "car3");
+        this.vehicle4.loadPickingCar("scenes/t01g03/car4.xml", "car4");
 
         let decrement = 0;
         this.vehicles.forEach(vehicle => {
@@ -493,13 +506,12 @@ class MyContents  {
         if (intersects.length > 0) {
             const obj = intersects[0].object
 
-            console.log("-- obj -- (id, name)")
+            console.log("-- obj -- (+name)")
             console.log(obj)
-            console.log(obj.id)
             console.log(obj.name)
 
-            //console.log("-- this.pickableObjIds --")
-            //console.log(this.pickableObjIds)
+            console.log("-- this.pickableObjIds --")
+            console.log(this.pickableObjIds)
 
 
   
@@ -549,12 +561,12 @@ class MyContents  {
 
         const obj = intersects[0].object;
 
-        if (this.pickableObjIds.includes(obj.id)) {
+        if (this.pickableObjIds.includes(obj.name)) {
 
-            if (obj.id == "1369"){ //lowSpeedObstacle
+            if (obj.name == "lowSpeedObstacle"){ 
                 this.obstacle_id = 1;
             }
-            else { //darkDriveObstacle
+            else if (obj.name == "darkDriveObstacle") {
                 this.obstacle_id = 2;
             }
 
@@ -702,31 +714,21 @@ class MyContents  {
 
 
         if (this.choose_obst_point){
-            //2. set the picking ray from the camera position and mouse coordinates
             this.raycaster.setFromCamera(this.pointer, this.track_picker_cam);
-
-            //3. compute intersections
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
-
             this.transverseRaycastProperties(intersects);
         }
         else if (this.app.is_obstacles_picker_active) {
             this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
-
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
-
+            //this.pickingHelper(intersects);
             this.transverseRaycastObstacleProperties(intersects);
         }
         else if (this.app.is_car_picker_active){
-
             this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
-
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
-
-            this.pickingHelper(intersects);
-
+            //this.pickingHelper(intersects);
             this.transverseRaycastCarsProperties(intersects);
-
         }
        
     }
@@ -1602,7 +1604,7 @@ class MyContents  {
     focusCameraOnObstaclesToPick() {
 
         this.obstaclePickerTitle.style.display = 'block';
-        this.pickableObjIds = [1369, 1381]; // 1396 == "lowSpeedObstacle", 1381 == "darkDriveObstacle"
+        this.pickableObjIds = ["lowSpeedObstacle", "darkDriveObstacle"];
         this.app.is_obstacles_picker_active = true;
 
     }

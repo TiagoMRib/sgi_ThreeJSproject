@@ -496,8 +496,14 @@ class MyReaderXML {
             else if (node.id == "obstaclesPicker"){
                 this.is_obstaclesPicker = true;
             }
-            else if (node.id == "carPicker"){
-                this.is_carPicker = true;
+            else if (node.id == "darkDriveObstacle"){
+                this.is_darkDriveObstacle = true;
+            }
+            else if (node.id == "lowSpeedObstacle"){
+                this.is_lowSpeedObstacle = true;
+            }
+            else if (node.id == "stagePicker"){
+                this.is_stagePicker = true;
             }
 
 
@@ -515,21 +521,40 @@ class MyReaderXML {
         console.log("End of onAfterSceneLoadedAndBeforeRender")
 
         if (this.is_car){
-            this.car_mesh = rootGroup;
+            console.log("is_car")
 
+            this.car_mesh = rootGroup;
             //console.log("Reader: Car mesh: ", this.car_mesh.children);
             //console.log("Reader: Front mesh: ", this.frontwheels);
             //console.log("Reader: Wheel mesh: ", this.wheelGroup);
         }
-        else if (this.is_carPicker){
-            this.carPicker_mesh = rootGroup;
-            this.is_carPicker = false;
+        else if (this.is_stagePicker){
+            console.log("is_stagePicker")
+
+            this.stagePicker_mesh = rootGroup;
+            this.is_stagePicker = false;
+        }
+        else if (this.is_darkDriveObstacle){
+            this.darkDriveObstacle_mesh = rootGroup;
+            console.log("is_darkDriveObstacle")
+            console.log(this.darkDriveObstacle_mesh)
+            this.is_darkDriveObstacle = false;
+        }
+        else if (this.is_lowSpeedObstacle){
+            console.log("is_lowSpeedObstacle")
+
+            this.lowSpeedObstacle_mesh = rootGroup;
+            this.is_lowSpeedObstacle = false;
         }
         else if (this.is_obstaclesPicker){
+            console.log("is_obstaclesPicker")
+
             this.obstaclesPicker_mesh = rootGroup;
             this.is_obstaclesPicker = false;
         }
         else if (this.is_scene){
+            console.log("is_scene")
+
             // comment skybox for now:
             let skybox_group = this.builder.buildSkyBox(data.skyboxes.default, this.scene_path);
             rootGroup.add(skybox_group);

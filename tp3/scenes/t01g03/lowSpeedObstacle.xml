@@ -48,16 +48,11 @@
 			
     </materials> 
 
-    <graph rootid="obstaclesPicker"> 
+    <graph rootid="lowSpeedObstacle"> 
 		
-		<node id="obstaclesPicker" castshadows = "true" receiveshadows="true"> 
+		<node id="lowSpeedObstacle" castshadows = "true" receiveshadows="true"> 
             <children> 
-                <noderef id="obstaclesfloor" /> 
-                <noderef id="lowSpeedObstacle" />
-                <noderef id="darkDriveObstacle" />
-
-
-				<!--<noderef id="obstacles" /> -->
+                <noderef id="obstacle" />
             </children> 
         </node>
 
@@ -160,22 +155,7 @@
             </children> 
         </node>
 
-		
-		<node id="obstaclesfloor">
-			<transforms>
-				<translate value3="0 -1.25 -45" />
-            </transforms>
-
-            <materialref id="purple2" /> 
-			
-            <children>    
-                <primitive>
-                    <cylinder base="5" top="5" height="2" slices="30" stacks="1" capsclose="true"/>
-                </primitive>
-            </children> 
-        </node>
-
-        <node id="lowSpeedObstacle">
+        <node id="obstacle">
 			<transforms>
 				<translate value3="-1 1 -45" />
                 <scale value3="0.9 0.35 0.30" />
@@ -187,20 +167,6 @@
                <noderef id="unitCube_obst" />
             </children> 
         </node>
-
-        <node id="darkDriveObstacle">
-			<transforms>
-				<translate value3="1 1 -45" />
-                <scale value3="0.35 0.35 0.35" />
-            </transforms>
-
-            <materialref id="black_transparent" /> 
-
-            <children>    
-               <noderef id="unitCube_obst" />
-            </children> 
-        </node>
-
 
     </graph> 
 </yaf> 

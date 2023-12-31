@@ -27,17 +27,17 @@
 			
     </materials> 
 
-    <graph rootid="carPicker"> 
+    <graph rootid="stagePicker"> 
 		
-		<node id="carPicker" castshadows = "true" receiveshadows="true"> 
+		<node id="stagePicker" castshadows = "true" receiveshadows="true"> 
             <children> 
-                <noderef id="carfloor" /> 
+                <noderef id="stagefloor" /> 
             </children> 
         </node>
 		
-		<node id="carfloor">
+		<node id="stagefloor">
 			<transforms>
-				<translate value3="0 -1.25 45" />
+				<translate value3="0 -1.25 0" />
             </transforms>
 
             <materialref id="purple2" /> 
