@@ -356,28 +356,7 @@ class MyContents  {
         this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
 
 
-
-        const sampleElements = {
-            material: new THREE.MeshStandardMaterial({
-                color: new THREE.Color(0xff0000),          // Set the base color to blue
-                metalness: 0.5,               // Set to 1 for a fully metallic appearance
-                roughness: 0.2,             // Adjust the roughness for shininess
-                emissive: new THREE.Color(0x330000),         // No emissive color (black)
-                side: THREE.DoubleSide,     // Render both sides of the geometry
-            }),
-            geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30),
-            material2: new THREE.MeshStandardMaterial({
-                color: new THREE.Color(0x000000),          // Set the base color to blue
-                metalness: 1,               // Set to 1 for a fully metallic appearance
-                roughness: 0.2,             // Adjust the roughness for shininess
-                emissive: new THREE.Color(0x000000),          // No emissive color (black)
-                side: THREE.DoubleSide,     // Render both sides of the geometry
-                opacity: 0.4, // Adjust the opacity value (0.0 to 1.0)
-                transparent: true, // Enable transparency
-            }),
-            geometry2: new THREE.BoxGeometry(0.35, 0.35, 0.35)
-
-        }
+        // Fill Pickers
 
         this.xml_reader.load_xml("scenes/t01g03/obstacles_picker.xml"); 
         let obstaclesPicker = this.xml_reader.obstaclesPicker_mesh;
@@ -387,10 +366,10 @@ class MyContents  {
         let carPicker = this.xml_reader.carPicker_mesh;
         this.app.scene.add(carPicker);
 
-        this.vehicle1.loadCar("scenes/t01g03/car1.xml");
-        this.vehicle2.loadCar("scenes/t01g03/car2.xml");
-        this.vehicle3.loadCar("scenes/t01g03/car3.xml");
-        this.vehicle4.loadCar("scenes/t01g03/car4.xml");
+        this.vehicle1.loadPickingCar("scenes/t01g03/car1.xml","car1");
+        this.vehicle2.loadPickingCar("scenes/t01g03/car2.xml","car2");
+        this.vehicle3.loadPickingCar("scenes/t01g03/car3.xml","car3");
+        this.vehicle4.loadPickingCar("scenes/t01g03/car4.xml","car4");
 
         let decrement = 0;
         this.vehicles.forEach(vehicle => {
@@ -398,10 +377,8 @@ class MyContents  {
             vehicle.mesh.rotation.set(0, Math.PI, 0);
             vehicle.mesh.scale.set(2, 2, 2);
             this.app.scene.add(vehicle.mesh);
-            decrement += 3           
+            decrement += 3;       
         });
-
-
 
     }
 
@@ -516,10 +493,10 @@ class MyContents  {
         if (intersects.length > 0) {
             const obj = intersects[0].object
 
-            console.log("-- obj --")
+            console.log("-- obj -- (id, name)")
             console.log(obj)
-            console.log(obj.name)
             console.log(obj.id)
+            console.log(obj.name)
 
             //console.log("-- this.pickableObjIds --")
             //console.log(this.pickableObjIds)
@@ -539,21 +516,45 @@ class MyContents  {
     }
 
 
+    transverseRaycastCarsProperties(intersects) {
+
+        const obj = intersects[0].object;
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "car1"){ 
+                this.vehicle.loadCar("scenes/t01g03/car1.xml");
+            }
+            else if (obj.name == "car2"){ 
+                this.vehicle.loadCar("scenes/t01g03/car2.xml");
+            }
+            else if (obj.name == "car3"){ 
+                this.vehicle.loadCar("scenes/t01g03/car3.xml");
+            }
+            else if (obj.name == "car4"){ 
+                this.vehicle.loadCar("scenes/t01g03/car4.xml");
+            }
+
+            // todo
+            this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
+
+            this.app.is_car_picker_active = false;
+            this.startCountdown();
+
+        }
+    }
+
+
     transverseRaycastObstacleProperties(intersects) {
 
         const obj = intersects[0].object;
 
-
-
         if (this.pickableObjIds.includes(obj.id)) {
-            console.log("here1")
 
             if (obj.id == "1369"){ //lowSpeedObstacle
                 this.obstacle_id = 1;
-                console.log("here2")
-
             }
-            else {
+            else { //darkDriveObstacle
                 this.obstacle_id = 2;
             }
 
@@ -571,8 +572,6 @@ class MyContents  {
         const obj = intersects[0].object;
 
         if (this.pickableObjIds.includes(obj.name)) {
-
-            console.log("GOOOOD")
 
             //console.log(intersects[0]);
             let pos_x = intersects[0].point.x;
@@ -712,15 +711,22 @@ class MyContents  {
             this.transverseRaycastProperties(intersects);
         }
         else if (this.app.is_obstacles_picker_active) {
-            //2. set the picking ray from the camera position and mouse coordinates
             this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
 
-            //3. compute intersections
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+
+            this.transverseRaycastObstacleProperties(intersects);
+        }
+        else if (this.app.is_car_picker_active){
+
+            this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
+
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
 
             this.pickingHelper(intersects);
 
-            this.transverseRaycastObstacleProperties(intersects);
+            this.transverseRaycastCarsProperties(intersects);
+
         }
        
     }
@@ -1588,7 +1594,7 @@ class MyContents  {
     focusCameraOnCarToPick() {
 
         //this.obstaclePickerTitle.style.display = 'block';
-        //this.pickableObjIds = [1369, 1381]; // 1396 == "lowSpeedObstacle", 1381 == "darkDriveObstacle"
+        this.pickableObjIds = ["car1", "car2", "car3", "car4"];
         this.app.is_car_picker_active = true;
 
     }

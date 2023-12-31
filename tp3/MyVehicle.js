@@ -53,14 +53,15 @@ class MyVehicle  {
 
     }
     
-
-    loadCar4Picker(scene_path) {
-        
+    loadPickingCar(path, name){
+        this.xml_reader.load_xml_pickerObj(path, name);
+        this.mesh = this.xml_reader.car_mesh;
     }
-    loadCar(scene_path){
+    
+    loadCar(path){
 
 
-        this.xml_reader.load_xml(scene_path);
+        this.xml_reader.load_xml(path);
         this.mesh = this.xml_reader.car_mesh;
         
 

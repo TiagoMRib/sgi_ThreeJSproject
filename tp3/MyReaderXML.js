@@ -30,14 +30,23 @@ class MyReaderXML {
     init() {
 
         this.car_mesh = null;
+        this.obj_name = null;
+
         this.is_car = false;
         this.is_scene = false;
 
     }
 
-    load_xml(scene_path) {
+    load_xml(path) {
 
-        this.reader.open(scene_path); 
+        this.reader.open(path); 
+        
+    }
+
+    load_xml_pickerObj(path, obj_name) {
+
+        this.obj_name = obj_name; 
+        this.reader.open(path);
         
     }
 
@@ -238,7 +247,6 @@ class MyReaderXML {
         for (let i=0; i< node.children.length; i++) {
             
             let child = node.children[i];
-            //console.log("TYPE: ", child.type )
 
             
             if (child.type === "primitive") {
@@ -255,6 +263,10 @@ class MyReaderXML {
                     nurbMesh.castShadow = castShadows;
                     nurbMesh.receiveShadow = receiveShadows;
 
+                    if (this.obj_name != null){
+                        nurbMesh.name = this.obj_name;
+                    }
+
                     nodeGroup.add(nurbMesh);
                 }
                 else {
@@ -264,6 +276,9 @@ class MyReaderXML {
                     mesh.castShadow = castShadows;
                     mesh.receiveShadow = receiveShadows;
                     
+                    if (this.obj_name != null){
+                        mesh.name = this.obj_name;
+                    }
                     nodeGroup.add(mesh);
                 }
 
@@ -300,6 +315,7 @@ class MyReaderXML {
                 nodeGroup.add(childGroup);
 
             }
+
             
         }
 
@@ -341,7 +357,12 @@ class MyReaderXML {
 
 
 
-        nodeGroup.name = node.id;
+        if (this.obj_name != null){
+            nodeGroup.name = this.obj_name;
+        }
+        else{
+            nodeGroup.name = node.id;
+        }
 
         return nodeGroup;
 
@@ -485,6 +506,10 @@ class MyReaderXML {
                 rootGroup.add(this.group);
             }
             
+        }
+
+        if (this.obj_name != null){
+            rootGroup.name = this.obj_name;
         }
 
         console.log("End of onAfterSceneLoadedAndBeforeRender")
