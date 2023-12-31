@@ -60,7 +60,7 @@ class MyGuiInterface  {
 
 
 
-        const cenariosFolder = this.datgui.addFolder( 'Levels' );
+        const cenariosFolder = this.datgui.addFolder( 'Cenarios' );
 
         let cenarioKeys = this.contents.cenarios;
 

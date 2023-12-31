@@ -58,8 +58,8 @@ class MyContents  {
         this.lapsNumberDefined = false;
 
         this.cenarios = [
-            "Clouded Sky",
             "Clear Sky",
+            "Clouded Sky",
             "Fog"
         ]
 
@@ -845,7 +845,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 0; // Set the initial countdown value
+        let count = 3; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
@@ -1533,7 +1533,7 @@ class MyContents  {
             this.shader_clouds[i].mesh.material.needsUpdate = true
         }
         for (let i = 0; i < this.shader_clouds.length; i++){
-            this.app.scene.add(this.shader_clouds[i].mesh)
+            //this.app.scene.add(this.shader_clouds[i].mesh)
         }
 
         // house box

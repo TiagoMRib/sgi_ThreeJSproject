@@ -5,7 +5,7 @@
 
 
     <cameras initial="cam1" > 
-        <perspective id="cam1" 
+        <perspective id="cam5" 
             angle="60" 
             near="0.1" 
             far="1000" 
