@@ -365,20 +365,9 @@ class MyContents  {
 
         }
 
-        let sample = new THREE.Mesh(sampleElements.geometry, sampleElements.material)
-        sample.position.set(-1, 1, -45);
-        sample.name = "lowSpeedObstacle";
-        this.app.scene.add(sample);
-
-        let sample2 = new THREE.Mesh(sampleElements.geometry2, sampleElements.material2)
-        sample2.position.set(1, 1, -45);
-        sample2.name = "darkDriveObstacle";
-        this.app.scene.add(sample2);
-
         this.xml_reader.load_xml("scenes/t01g03/obstacles_picker.xml"); 
         this.obstaclesPicker = this.xml_reader.obstaclesPicker_mesh;
         this.app.scene.add(this.obstaclesPicker);
-
 
 
     }
@@ -497,11 +486,13 @@ class MyContents  {
             console.log("-- obj --")
             console.log(obj)
             console.log(obj.name)
-            console.log("-- this.pickableObjIds --")
-            console.log(this.pickableObjIds)
+            console.log(obj.id)
+
+            //console.log("-- this.pickableObjIds --")
+            //console.log(this.pickableObjIds)
 
 
-
+  
             if (this.pickableObjIds.includes(obj.name)) {
                 this.changeColorOfFirstPickedObj(obj)
             }
@@ -519,10 +510,15 @@ class MyContents  {
 
         const obj = intersects[0].object;
 
-        if (this.pickableObjIds.includes(obj.name)) {
 
-            if (obj.name == "lowSpeedObstacle"){
+
+        if (this.pickableObjIds.includes(obj.id)) {
+            console.log("here1")
+
+            if (obj.id == "1369"){ //lowSpeedObstacle
                 this.obstacle_id = 1;
+                console.log("here2")
+
             }
             else {
                 this.obstacle_id = 2;
@@ -689,7 +685,7 @@ class MyContents  {
             //3. compute intersections
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
 
-            //this.pickingHelper(intersects);
+            this.pickingHelper(intersects);
 
             this.transverseRaycastObstacleProperties(intersects);
         }
@@ -845,7 +841,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 3; // Set the initial countdown value
+        let count = 0; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
@@ -1559,7 +1555,7 @@ class MyContents  {
     focusCameraOnObstaclesToPick() {
 
         this.obstaclePickerTitle.style.display = 'block';
-        this.pickableObjIds = ["lowSpeedObstacle", "darkDriveObstacle"];
+        this.pickableObjIds = [1369, 1381]; // 1396 == "lowSpeedObstacle", 1381 == "darkDriveObstacle"
         this.app.is_obstacles_picker_active = true;
 
     }

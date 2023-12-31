@@ -237,8 +237,7 @@ class MyReaderXML {
 
         for (let i=0; i< node.children.length; i++) {
             
-            let child = node.children[i]
-
+            let child = node.children[i];
             //console.log("TYPE: ", child.type )
 
             
@@ -496,6 +495,9 @@ class MyReaderXML {
         }
         else if (this.is_obstaclesPicker){
             this.obstaclesPicker_mesh = rootGroup;
+            console.log("rootGroup:")
+            console.log(rootGroup)
+            this.is_obstaclesPicker = false;
         }
         else if (this.is_scene){
             // comment skybox for now:
