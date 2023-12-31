@@ -920,7 +920,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 0; // Set the initial countdown value
+        let count = 3; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
