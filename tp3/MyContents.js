@@ -262,8 +262,7 @@ class MyContents  {
         
         this.current_cenario = this.xml_reader.cenario;
         let cenarioCopy = this.current_cenario.clone();
-        const identityMatrix = new THREE.Matrix4();
-        this.scene_collider.traverseScene(cenarioCopy, identityMatrix);
+        this.scene_collider.traverseScene(cenarioCopy);
         this.scene_collider.computeCollisionBoxes();
         //this.debugSceneColliders();
         this.app.scene.add(this.current_cenario);
@@ -494,6 +493,8 @@ class MyContents  {
         this.outdoor1.mesh.rotation.y = Math.PI
 
         this.app.scene.add(this.outdoor1.mesh);
+        this.app.scene.add(this.outdoor1.rightPilar.mesh);
+        this.app.scene.add(this.outdoor1.leftPilar.mesh);
 
         let info2 = {
 
@@ -505,6 +506,8 @@ class MyContents  {
         this.outdoor2.setPosition(8, 3, 3);
 
         this.app.scene.add(this.outdoor2.mesh);
+        this.app.scene.add(this.outdoor2.rightPilar.mesh);
+        this.app.scene.add(this.outdoor2.leftPilar.mesh);
 
 
         
@@ -747,6 +750,8 @@ class MyContents  {
             this.bvhRoot = buildBVH(this.allObjectsArray, 60);
     
             this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
+
+
 
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
@@ -1013,7 +1018,18 @@ class MyContents  {
 
                 this.bvhRoot = buildBVH(this.allObjectsArray, 60);
 
-                this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
+                //this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
+
+                this.scene_colliders = [];
+                this.scene_colliders.push(this.outdoor1.rightPilar);
+                this.scene_colliders.push(this.outdoor1.leftPilar);
+                this.scene_colliders.push(this.outdoor2.rightPilar);
+                this.scene_colliders.push(this.outdoor2.leftPilar);
+
+                console.log("OUTDOOR COL: ", this.scene_colliders)
+    
+    
+                this.scenebvh = buildBVH(this.scene_colliders, 60);
 
                 this.lapDisplayElement.style.display = 'block'
                 this.can_start = true;
@@ -1901,10 +1917,11 @@ class MyContents  {
                 }
             }
 
-            let cenario_crash = this.vehicle.checkCollision(this.sceneBVH)
+            let cenario_crash = this.vehicle.checkCollision(this.scenebvh)
             if (cenario_crash) {
 
-                console.log("Touching the scenario")
+                console.log("OUTDOOR COL: Touching the scenario")
+                this.vehicle.vel = 0;
             }
 
 

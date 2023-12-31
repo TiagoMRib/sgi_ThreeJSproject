@@ -1,5 +1,37 @@
 import * as THREE from 'three';
 
+class SceneObject {
+    constructor(mesh) {
+        this.mesh = mesh;
+        this.collisionBox = new THREE.Box3(); // Create an empty box initially
+        this.updateCollisionBox();
+    }
+
+    updateCollisionBox() {
+        // Update the box based on the current state of the mesh
+        this.collisionBox.setFromObject(this.mesh);
+    }
+
+    updatePosition(x, y, z) {
+
+        this.mesh.position.x += x;
+        this.mesh.position.y += y;
+        this.mesh.position.z += z;
+
+        this.collisionBox.max.x += x;
+        this.collisionBox.max.y += y;
+        this.collisionBox.max.z += z;
+
+        this.collisionBox.min.x += x;
+        this.collisionBox.min.y += y;
+        this.collisionBox.min.z += z;
+    }
+
+
+
+    
+}
+
 class MyOutdoor{
 
     constructor(info, width=6, height=3) {
@@ -10,8 +42,12 @@ class MyOutdoor{
         this.rightPilar = this.addPilar(width/2, height);
         this.leftPilar = this.addPilar(-width/2, height);
 
-        this.mesh.add(this.rightPilar);
-        this.mesh.add(this.leftPilar);
+        /*
+        this.mesh.add(this.rightPilar.mesh);
+        this.mesh.add(this.leftPilar.mesh);
+        this.mesh.add(this.rightPilar.collisionBox);
+        this.mesh.add(this.leftPilar.collisionBox);
+        */
 
         
 
@@ -77,7 +113,9 @@ class MyOutdoor{
         mesh.position.y = (- height / 2) - (Object.keys(this.infoList).length / 2) ;
         mesh.position.x = position - (Math.sign(position) * 0.125);
 
-        return mesh;
+        let pillar = new SceneObject(mesh);
+
+        return pillar;
     }
 
     
@@ -87,6 +125,15 @@ class MyOutdoor{
         this.mesh.position.x = x;
         this.mesh.position.y = y;
         this.mesh.position.z = z;
+        
+    
+
+
+        this.rightPilar.updatePosition(x,y, z);
+        this.leftPilar.updatePosition(x, y, z);
+
+        console.log("Right pilar: ", this.rightPilar.mesh.position)
+        console.log("Right pilar: ", this.rightPilar.collisionBox)
     }
 
     loadSpriteText(text) {
@@ -146,7 +193,7 @@ class MyOutdoor{
     
     createTextMesh(text, infoLength, counter) {
         this.loadSpriteText(text).then((textMesh) => {
-            textMesh.position.z = 0.5;
+            textMesh.position.z = 0.26;
             textMesh.scale.set(0.2, 0.2, 0.2);
 
             // Calculate the position to center the text in the box
