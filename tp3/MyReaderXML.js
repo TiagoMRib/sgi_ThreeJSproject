@@ -31,7 +31,7 @@ class MyReaderXML {
 
         this.car_mesh = null;
         this.obj_name = null;
-
+        this.low_saturation = false
         this.is_car = false;
         this.is_scene = false;
 

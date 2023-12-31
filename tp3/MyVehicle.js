@@ -52,7 +52,7 @@ class MyVehicle  {
         this.cam.lookAt(this.cam_look);
 
     }
-    
+
     loadPickingCar(path, name){
         this.xml_reader.load_xml_pickerObj(path, name);
         this.mesh = this.xml_reader.car_mesh;

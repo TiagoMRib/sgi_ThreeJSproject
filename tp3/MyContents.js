@@ -56,11 +56,13 @@ class MyContents  {
         this.vehicle_id = 0;
         this.choose_obst_point = false;
         this.lapsNumberDefined = false;
+        this.player_vehicle_selected = false;
         this.vehicle1 = new MyVehicle(this.app);
         this.vehicle2 = new MyVehicle(this.app);
         this.vehicle3 = new MyVehicle(this.app);
         this.vehicle4 = new MyVehicle(this.app);
         this.vehicles = [this.vehicle1, this.vehicle2, this.vehicle3, this.vehicle4];
+        this.notPickableVehicle = new MyVehicle(this.app);
     
 
         this.cenarios = [
@@ -527,31 +529,61 @@ class MyContents  {
         }
     }
 
-
-    transverseRaycastCarsProperties(intersects) {
+    transverseRaycastAutoCarProperties(intersects) {
 
         const obj = intersects[0].object;
 
         if (this.pickableObjIds.includes(obj.name)) {
 
             if (obj.name == "car1"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
+            }
+            else if (obj.name == "car2"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car2.xml");
+            }
+            else if (obj.name == "car3"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
+            }
+            else if (obj.name == "car4"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car4.xml");
+            }
+
+            this.app.is_car_picker_active = false;
+            this.app.scene.add(this.player_vehicle); // voltar a adicionar o vehicle do player
+            this.startCountdown();
+
+        }
+    }
+
+    transverseRaycastCarsProperties(intersects) {
+
+        const obj = intersects[0].object;
+
+        this.player_vehicle_selected = false;
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "car1"){ 
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
+                this.app.scene.remove(this.vehicle1.mesh);   
+                this.player_vehicle = this.vehicle1.mesh;
             }
             else if (obj.name == "car2"){ 
                 this.vehicle.loadCar("scenes/t01g03/car2.xml");
+                this.app.scene.remove(this.vehicle2.mesh);   
+                this.player_vehicle = this.vehicle2.mesh;
             }
             else if (obj.name == "car3"){ 
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
+                this.app.scene.remove(this.vehicle3.mesh);   
+                this.player_vehicle = this.vehicle3.mesh;
             }
             else if (obj.name == "car4"){ 
                 this.vehicle.loadCar("scenes/t01g03/car4.xml");
+                this.app.scene.remove(this.vehicle4.mesh);  
+                this.player_vehicle = this.vehicle4.mesh;
             }
 
-            // todo
-            this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
-
-            this.app.is_car_picker_active = false;
-            this.startCountdown();
+            this.player_vehicle_selected = true;
 
         }
     }
@@ -724,11 +756,17 @@ class MyContents  {
             //this.pickingHelper(intersects);
             this.transverseRaycastObstacleProperties(intersects);
         }
-        else if (this.app.is_car_picker_active){
+        else if (this.app.is_car_picker_active && !this.player_vehicle_selected){
             this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
             //this.pickingHelper(intersects);
             this.transverseRaycastCarsProperties(intersects);
+        }
+        else if (this.app.is_car_picker_active && this.player_vehicle_selected){
+            this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            this.transverseRaycastAutoCarProperties(intersects);
         }
        
     }
@@ -1595,7 +1633,6 @@ class MyContents  {
 
     focusCameraOnCarToPick() {
 
-        //this.obstaclePickerTitle.style.display = 'block';
         this.pickableObjIds = ["car1", "car2", "car3", "car4"];
         this.app.is_car_picker_active = true;
 
