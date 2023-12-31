@@ -44,7 +44,7 @@
 			
             <children>    
                 <primitive>
-                    <cylinder base="5" top="5" height="2" slices="30" stacks="1" capsclose="true"/>
+                    <cylinder base="7" top="7" height="2" slices="30" stacks="1" capsclose="true"/>
                 </primitive>
             </children> 
         </node>

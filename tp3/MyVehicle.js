@@ -54,6 +54,9 @@ class MyVehicle  {
     }
     
 
+    loadCar4Picker(scene_path) {
+        
+    }
     loadCar(scene_path){
 
 

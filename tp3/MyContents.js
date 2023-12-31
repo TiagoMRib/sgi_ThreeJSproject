@@ -56,6 +56,12 @@ class MyContents  {
         this.vehicle_id = 0;
         this.choose_obst_point = false;
         this.lapsNumberDefined = false;
+        this.vehicle1 = new MyVehicle(this.app);
+        this.vehicle2 = new MyVehicle(this.app);
+        this.vehicle3 = new MyVehicle(this.app);
+        this.vehicle4 = new MyVehicle(this.app);
+        this.vehicles = [this.vehicle1, this.vehicle2, this.vehicle3, this.vehicle4];
+    
 
         this.cenarios = [
             "Clear Sky",
@@ -129,9 +135,9 @@ class MyContents  {
 
         // Car Picker Camera
         this.car_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-        let car_picker_cam_pos = new THREE.Vector3(0, 0.5, 38); 
+        let car_picker_cam_pos = new THREE.Vector3(0, 2.5, 38.5); 
         this.car_picker_cam.position.copy(car_picker_cam_pos);
-        let car_picker_cam_look = new THREE.Vector3(0, 1, 40);
+        let car_picker_cam_look = new THREE.Vector3(0, 2.25, 40);
         this.car_picker_cam.lookAt(car_picker_cam_look);
 
 
@@ -380,6 +386,21 @@ class MyContents  {
         this.xml_reader.load_xml("scenes/t01g03/car_picker.xml"); 
         let carPicker = this.xml_reader.carPicker_mesh;
         this.app.scene.add(carPicker);
+
+        this.vehicle1.loadCar("scenes/t01g03/car1.xml");
+        this.vehicle2.loadCar("scenes/t01g03/car2.xml");
+        this.vehicle3.loadCar("scenes/t01g03/car3.xml");
+        this.vehicle4.loadCar("scenes/t01g03/car4.xml");
+
+        let decrement = 0;
+        this.vehicles.forEach(vehicle => {
+            vehicle.mesh.position.set(4.5 - decrement, 0.35, 45);
+            vehicle.mesh.rotation.set(0, Math.PI, 0);
+            vehicle.mesh.scale.set(2, 2, 2);
+            this.app.scene.add(vehicle.mesh);
+            decrement += 3           
+        });
+
 
 
     }
