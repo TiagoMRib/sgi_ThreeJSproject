@@ -2,10 +2,16 @@ import * as THREE from 'three';
 
 class MyOutdoor{
 
-    constructor(info) {
+    constructor(info, width=6, height=3) {
 
         this.infoList = info;
-        this.mesh = this.build();
+        this.mesh = this.build(width);
+
+        this.rightPilar = this.addPilar(width/2, height);
+        this.leftPilar = this.addPilar(-width/2, height);
+
+        this.mesh.add(this.rightPilar);
+        this.mesh.add(this.leftPilar);
 
         
 
@@ -14,23 +20,22 @@ class MyOutdoor{
 
     }
 
-    build() {
+    build(width) {
 
         
         let infoLength = Object.keys(this.infoList).length;
 
         let group = new THREE.Group();
-        let box = new THREE.BoxGeometry(6, infoLength, 0.5);
+        let box = new THREE.BoxGeometry(width, infoLength, 0.5);
         let material = new THREE.MeshBasicMaterial({color: 0x000000});
         let mesh = new THREE.Mesh(box, material);
 
-        mesh.position.y = 3;
 
         //let text = this.writeText("Hello World!");
         //text.position.x = 1;
-
+        group.add(mesh);
         this.textGroup = new THREE.Group();
-
+        group.add(this.textGroup);
         /*
         let counter = 0;
         for (const key in this.infoList) {
@@ -58,10 +63,21 @@ class MyOutdoor{
         }
 
         */
-        group.add(mesh);
+        
 
         return group;
 
+    }
+
+    addPilar(position, height) {
+
+        let box = new THREE.BoxGeometry(0.25, height, 0.25);
+        let material = new THREE.MeshBasicMaterial({color: 0xffffff});
+        let mesh = new THREE.Mesh(box, material);
+        mesh.position.y = (- height / 2) - (Object.keys(this.infoList).length / 2) ;
+        mesh.position.x = position - (Math.sign(position) * 0.125);
+
+        return mesh;
     }
 
     
@@ -128,66 +144,57 @@ class MyOutdoor{
         });
     }
     
-    
-    
-    
-    
-    
+    createTextMesh(text, infoLength, counter) {
+        this.loadSpriteText(text).then((textMesh) => {
+            textMesh.position.z = 0.5;
+            textMesh.scale.set(0.2, 0.2, 0.2);
 
+            // Calculate the position to center the text in the box
+            let boxCenterY = this.mesh.position.y;
+            console.log("Line: box centre y", boxCenterY)
+            let lineHeight = 0.5; // Adjust this value as needed
+            let totalHeight = lineHeight * infoLength;
+            let yOffset = totalHeight / 2 - (counter * lineHeight );
+            console.log("Line: y offset", yOffset)
+            textMesh.position.y = 0.25 - yOffset;
+            console.log("Line: text mesh y", textMesh.position.y)
+
+
+
+            this.textGroup.add(textMesh);
+        });
+    }
+    
+    
     update(newInfo) {
-        // Compare the new infoList with the existing one
         const isInfoListChanged = !isEqual(this.infoList, newInfo);
-    
-        if (isInfoListChanged) {
-            
-    
-            // Update infoList
-            this.infoList = newInfo;
 
+        if (isInfoListChanged) {
+            this.infoList = newInfo;
             this.textGroup.clear();
+
             let infoLength = Object.keys(this.infoList).length;
-    
             let counter = 0;
+
             for (const key in this.infoList) {
                 if (this.infoList.hasOwnProperty(key)) {
                     let resultString = `${key}: ${this.infoList[key]}`;
-                    let linePos = (this.mesh.position.y + (infoLength / 2)) - (counter * 0.5 + 0.5);
+                    this.createTextMesh(resultString, infoLength, counter);
                     counter++;
-                    this.loadSpriteText(resultString).then((textMesh) => {
-    
-                    
-                        textMesh.position.z = 0.5;
-                        textMesh.scale.set(0.2, 0.2, 0.2);
-                        textMesh.position.y = linePos;
-                        this.textGroup.add(textMesh);
-                        this.mesh.add(this.textGroup);
-    
-                        
-            
-                       
-                    });
-    
-                    
                 }
             }
 
-            this.textGroup.position.y = 0;
-    
-            
+            //this.textGroup.position.y = 0;
         }
     }
 
+}
+export {MyOutdoor};
     
 
 
-
-
-
-
-}
 
 function isEqual(obj1, obj2) {
     return JSON.stringify(obj1) === JSON.stringify(obj2);
 }
 
-export {MyOutdoor}

@@ -406,7 +406,10 @@ class MyContents  {
             'Game State': 'Running',
         };
 
-        this.outdoor1 = new MyOutdoor(info1);
+        this.outdoor1 = new MyOutdoor(info1, 6);
+
+        this.outdoor1.setPosition(0, 4, 0);
+        this.outdoor1.mesh.rotation.y = Math.PI
 
         this.app.scene.add(this.outdoor1.mesh);
 
@@ -415,9 +418,9 @@ class MyContents  {
             'Lap': `0/${this.total_laps}`,
         }
 
-        this.outdoor2 = new MyOutdoor(info2);
+        this.outdoor2 = new MyOutdoor(info2, 4);
 
-        this.outdoor2.setPosition(5, 4, 8);
+        this.outdoor2.setPosition(8, 3, 3);
 
         this.app.scene.add(this.outdoor2.mesh);
 
