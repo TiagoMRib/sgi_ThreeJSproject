@@ -64,7 +64,7 @@
         color: antiquewhite;
       }
 
-      #obstaclePicker {
+      #obstaclePicker, #gameOverBoard {
         display: none;
         position: fixed;
         top: 50%;
@@ -91,7 +91,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #obstaclePickerTitle {
+      #carPickerTitle, #lapsBoardTitle, #carPickerTitle2, #gameOverBoardTitle {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
@@ -100,7 +100,7 @@
         justify-content: space-around;
         align-items: center;
       }
-      #carOptionsContainer {
+      #carOptionsContainer, #gameOverOptionsContainer {
         display: flex;
         justify-content: space-around;
         align-items: center;
@@ -114,13 +114,20 @@
       .obstacleOption:hover {
         transform: scale(1.1);
       }
-      .carOption {
+      .carOption, .optionElem {
         cursor: pointer;
         transition: transform 0.2s;
         padding: 30px;
         color: antiquewhite;
       }
-      .carOption:hover {
+
+      .optionElem {
+        cursor: pointer;
+        transition: transform 0.2s;
+        padding: 10px 30px;
+        color: antiquewhite;
+      }
+      .carOption:hover, .optionElem:hover {
         transform: scale(1.1);
       }
       .unselectableCar {
@@ -176,7 +183,10 @@
         border: 1px solid #ccc;
         border-radius: 5px;
       }
-      #goBTN, #nextBTN {
+      #winnerImg{
+        padding: 20px;
+      }
+      #goBTN, #nextBTN, #playAgainBTN {
           background-color: #4CAF50;
           color: white;
           font-size: 16px;
@@ -186,7 +196,7 @@
           cursor: pointer;
           transition: background-color 0.3s;
       }
-      #goBTN:hover, #nextBTN:hover {
+      #goBTN:hover, #nextBTN:hover, #playAgainBTN:hover {
           background-color: #45a049;
       }
 
@@ -304,7 +314,7 @@
         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
       }
 
-      #chooseObstTitle {
+      #chooseObstTitle, #obstaclePickerTitle {
         display: none;
         position: fixed;
         top: 10%;
@@ -335,8 +345,8 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         background-color: rgba(109, 61, 151, 0.489);
         overflow: hidden;
-        font-family: 'Arial Narrow Bold', sans-serif;
-        font-size: 5em;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size: 4em;
       }
 
     </style>
@@ -408,26 +418,18 @@
   <div id="timeDisplay"></div>
   <div id="lapDisplay"></div>
 
+  <div id="obstaclePickerTitle">Choose an obstacle to add</div>
   <div id="chooseObstTitle" >Choose a point to place the obstacle</div>
   <div id="afterChooseObstTitle" >Good Choice!</div>
 
-
-  <div id="obstaclePicker">
-    <h2 id="obstaclePickerTitle">Choose an obstacle to add</h2>
-    <div id="obstacleOptionsContainer">
-      <div>
-        <img src="./scenes/t01g03/textures/car1.jpg" alt="Low Speed" width="100">
-        <p>Low Speed</p>`
-      </div>
-      <div>
-        <img src="./scenes/t01g03/textures/car2.jpg" alt="Dark Drive" width="100">
-        <p>Dark Drive</p>`
-      </div>
-    </div>
-  </div>
-
   <div id="countdown_container">
     <div id="countdown"></div>
+  </div>
+
+  <div id="gameOverBoard">
+    <h2 id="gameOverBoardTitle">Choose an Option</h2>
+    <div id="winnerImg"></div>
+    <button id="playAgainBTN" onclick="window.location.reload();">Play Again</button>
   </div>
 
   <div id="carPicker2">

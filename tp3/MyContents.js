@@ -13,6 +13,8 @@ import { MyLake } from './MyLake.js';
 import { MyVehicle } from './MyVehicle.js';
 import { SceneCollider } from './SceneCollider.js';
 import { MyOutdoor } from './MyOutdoor.js';
+import {MySphere} from './MySphere.js';
+
 
 
 
@@ -55,11 +57,18 @@ class MyContents  {
         this.vehicle_id = 0;
         this.choose_obst_point = false;
         this.lapsNumberDefined = false;
-
+        this.player_vehicle_selected = false;
+        this.vehicle1 = new MyVehicle(this.app);
+        this.vehicle2 = new MyVehicle(this.app);
+        this.vehicle3 = new MyVehicle(this.app);
+        this.vehicle4 = new MyVehicle(this.app);
+        this.vehicles = [this.vehicle1, this.vehicle2, this.vehicle3, this.vehicle4];
+        this.notPickableVehicle = new MyVehicle(this.app);
+    
 
         this.cenarios = [
-            "Clouded Sky",
             "Clear Sky",
+            "Clouded Sky",
             "Fog"
         ]
 
@@ -74,6 +83,11 @@ class MyContents  {
         this.obstacles4choice = [
             { id: 1, name: 'Low Speed', image: './scenes/t01g03/textures/default.png' },
             { id: 2, name: 'Dark Drive', image: './scenes/t01g03/textures/default.png' },
+        ];
+
+        this.gameOverOptions = [
+            { id: 1, name: 'Play Again', image: './scenes/t01g03/textures/default.png' },
+            { id: 2, name: '[something]', image: './scenes/t01g03/textures/default.png' },
         ];
 
 
@@ -101,6 +115,11 @@ class MyContents  {
         this.obstaclePickerTitle = document.getElementById('obstaclePickerTitle');
         this.obstacleOptionsContainer = document.getElementById('obstacleOptionsContainer');
 
+        // Game Over Board
+        this.gameOverBoard = document.getElementById('gameOverBoard');
+        this.gameOverBoardTitle = document.getElementById('gameOverBoardTitle');
+        this.gameOverOptionsContainer = document.getElementById('gameOverOptionsContainer');
+
         // Laps Board
         this.lapsPicker = document.getElementById('lapsBoard');
         this.lapsInputTextArea = document.getElementById('lapsInput');
@@ -108,7 +127,40 @@ class MyContents  {
         this.nextBTN.addEventListener('click', () => this.pressNextButton());
 
 
-        //picking: read documentation of THREE.Raycaster
+        // CAMERAS
+
+        // Default Camera
+        this.default_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let default_cam_pos = new THREE.Vector3(20, 10, 0); 
+        this.default_cam.position.copy(default_cam_pos);
+        let default_cam_look = new THREE.Vector3(0, 0, 0);
+        this.default_cam.lookAt(default_cam_look);
+
+        // Car Picker Camera
+        this.car_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let car_picker_cam_pos = new THREE.Vector3(0, 2.5, 38.5); 
+        this.car_picker_cam.position.copy(car_picker_cam_pos);
+        let car_picker_cam_look = new THREE.Vector3(0, 2.25, 40);
+        this.car_picker_cam.lookAt(car_picker_cam_look);
+
+
+        // Obstacles Picker Camera
+        this.obstacles_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let obstacles_picker_cam_pos = new THREE.Vector3(0, 0.5, -38); 
+        this.obstacles_picker_cam.position.copy(obstacles_picker_cam_pos);
+        let obstacles_picker_cam_look = new THREE.Vector3(0, 1, -40);
+        this.obstacles_picker_cam.lookAt(obstacles_picker_cam_look);
+
+        // Track Camera
+        this.track_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let track_picker_cam_pos = new THREE.Vector3(0.5, 20, 0);
+        this.track_picker_cam.position.copy(track_picker_cam_pos);
+        let track_picker_cam_look = new THREE.Vector3(0, 0, 0);
+        this.track_picker_cam.lookAt(track_picker_cam_look);
+
+
+
+        //Picking
 
         this.raycaster = new THREE.Raycaster()
         this.raycaster.near = 1
@@ -126,9 +178,7 @@ class MyContents  {
 
         // define the objects ids that are not to be pickeable
         // NOTICE: not a ThreeJS facility
-        this.pickableObjIds = ["track"]
-        this.notPickableObjIds = []
-
+        this.pickableObjIds = [];
       
         //register events
         document.addEventListener(
@@ -175,14 +225,15 @@ class MyContents  {
         this.app.scene.add(this.directionalLight2);
 
         // Create a directional light with an initial position
-        this.pointingCarLight = new THREE.PointLight(0xff00f6, 0, 1.5);
-        this.pointingCarLight.position.set(1, 1, 1)
-        this.app.scene.add(this.pointingCarLight);
+        //this.pointingCarLight = new THREE.PointLight(0xff00f6, 0, 1.5);
+        //this.pointingCarLight.position.set(1, 1, 1)
+        //this.app.scene.add(this.pointingCarLight);
 
 
 
         //////////////////////////////// DEBUG OBJECTS ///////////////////////
 
+        /*
         this.gameReader.init();
 
         this.vehicle = this.gameReader.vehicle;
@@ -190,7 +241,7 @@ class MyContents  {
         this.track = this.gameReader.track;
         this.routePoints = this.gameReader.routePoints;
         this.obstacle_elements = this.gameReader.obstacle_elements;
-        this.powerUps_elements = this.gameReader.powerUps_elements;
+        this.powerUps_elements = this.gameReader.powerUps_elements; */
 
         this.createOutdoors();
 
@@ -207,53 +258,18 @@ class MyContents  {
         //console.log(this.obstacle_elements);
 
         // SCENE MODE
-        this.xml_reader.create_scene("scenes/t01g03/haunted_scene.xml");
+        this.xml_reader.load_xml("scenes/t01g03/haunted_scene.xml");
         
         this.current_cenario = this.xml_reader.cenario;
-
         let cenarioCopy = this.current_cenario.clone();
-
-        console.log("Scene collider: scne:", cenarioCopy)
         const identityMatrix = new THREE.Matrix4();
         this.scene_collider.traverseScene(cenarioCopy, identityMatrix);
         this.scene_collider.computeCollisionBoxes();
-
-        console.log("Scene collider: list:", this.scene_collider.boxList)
-
         //this.debugSceneColliders();
-
-        //make collisions for the cenario:
         this.app.scene.add(this.current_cenario);
 
 
-        //////////////////// DEBUG COLLISIONS /////////////////////
-
-        this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
-        this.lapCooldown = 0; // cant finish a lap right after finish the previous one
-        this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
-
-
-        // Combine obstacle and power-up arrays
-        this.allObjectsArray = [
-            ...this.obstacle_elements.obstaclesPoints.map(element => {
-                let obstacle = new MyObstacleObject(this.app);
-                obstacle.buildObstacle(element);
-                return obstacle;
-            }),
-            ...this.powerUps_elements.powerUpsPoints.map(element => {
-                let powerUp = new MyPowerUpObject(this.app);
-                powerUp.buildPowerUp(element);
-                return powerUp;
-            })
-        ];
-
-
-        this.bvhRoot = buildBVH(this.allObjectsArray, 60);
-
-        this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
-
-
-
+        // SHADERS
 
         // Materials and textures initialization
         const texture1 = new THREE.TextureLoader().load('./scenes/t01g03/textures/white_cloud.jpg' )
@@ -291,12 +307,21 @@ class MyContents  {
                 blendScale: {type: 'f', value: 0.5 },
                 timeFactor: {type: 'f', value: 0.0 },
             }),
+            new MyShader(this.app, 'Blend textures animated', "load two texture and blend them. Displace them by time   ", "shaders/powerUp.vert", "shaders/powerUp.frag", {
+                uSampler1: {type: 'sampler2D', value: texture3 },
+                uSampler2: {type: 'sampler2D', value: texture2 },
+                normScale: {type: 'f', value: 0.1 },
+                displacement: {type: 'f', value: 0.0 },
+                normalizationFactor: {type: 'f', value: 1 },
+                blendScale: {type: 'f', value: 0.5 },
+                timeFactor: {type: 'f', value: 0.0 },
+            }),
         ];
         
         this.waitForShaders();
 
         // Create clouds
-        this.animated_shader_objects = [ 
+        this.shader_clouds = [ 
             new MyCloud(this.app, 5, [0.5, 0.25, 1], [-10, 10, 5]),
             new MyCloud(this.app, 5, [0.3, 0.2, 0.75], [-8, 9, 9]),
             new MyCloud(this.app, 5, [0.4, 0.2, 0.75], [-15, 12, 18]),
@@ -340,6 +365,63 @@ class MyContents  {
 
         this.shader_lake = new MyLake(this.app, lakePoints, 2, 4, [6, -0.34, -1.5]);
 
+        this.shader_sphere = new MySphere(this.app);
+
+
+
+        //////////////////////////////// DEBUG OBJECTS ///////////////////////
+
+        this.gameReader.init();
+
+        this.vehicle = this.gameReader.vehicle;
+        this.auto_vehicle = this.gameReader.auto_vehicle;
+        this.track = this.gameReader.track;
+        this.routePoints = this.gameReader.routePoints;
+
+        //////////////////// DEBUG COLLISIONS /////////////////////
+
+        this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
+        this.lapCooldown = 0; // cant finish a lap right after finish the previous one
+        this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
+
+
+        // Fill Pickers
+
+        this.xml_reader.load_xml_pickerObj("scenes/t01g03/lowSpeedObstacle.xml", "lowSpeedObstacle"); 
+        let lowSpeedObstacle = this.xml_reader.lowSpeedObstacle_mesh;
+        this.app.scene.add(lowSpeedObstacle);
+
+        this.xml_reader.load_xml_pickerObj("scenes/t01g03/darkDriveObstacle.xml", "darkDriveObstacle"); 
+        let darkDriveObstacle = this.xml_reader.darkDriveObstacle_mesh;
+        this.app.scene.add(darkDriveObstacle);
+
+
+        this.xml_reader.load_xml_pickerObj("scenes/t01g03/stage_picker.xml", "stagePicker"); 
+
+        let stagePicker = this.xml_reader.stagePicker_mesh;
+        let obstacleStagePicker = stagePicker.clone();
+        obstacleStagePicker.position.z = -45;
+        let carStagePicker = stagePicker.clone();
+        carStagePicker.position.z = 45;
+
+        this.app.scene.add(carStagePicker);
+        this.app.scene.add(obstacleStagePicker);
+
+
+        this.vehicle1.loadPickingCar("scenes/t01g03/car1.xml", "car1");
+        this.vehicle2.loadPickingCar("scenes/t01g03/car2.xml", "car2");
+        this.vehicle3.loadPickingCar("scenes/t01g03/car3.xml", "car3");
+        this.vehicle4.loadPickingCar("scenes/t01g03/car4.xml", "car4");
+
+        let decrement = 0;
+        this.vehicles.forEach(vehicle => {
+            vehicle.mesh.position.set(4.5 - decrement, 0.35, 45);
+            vehicle.mesh.rotation.set(0, Math.PI, 0);
+            vehicle.mesh.scale.set(2, 2, 2);
+            this.app.scene.add(vehicle.mesh);
+            decrement += 3;       
+        });
+
     }
 
     chooseLapsNumber() {
@@ -366,8 +448,8 @@ class MyContents  {
             this.app.scene.fog = null;
 
             // remove clouds
-            for (let i = 0; i < this.animated_shader_objects.length; i++){
-                this.app.scene.remove(this.animated_shader_objects[i].mesh)
+            for (let i = 0; i < this.shader_clouds.length; i++){
+                this.app.scene.remove(this.shader_clouds[i].mesh)
             }
         }
         else if (value == "Clouded Sky") {
@@ -375,15 +457,15 @@ class MyContents  {
             this.app.scene.fog = null;
 
             // add clouds
-            for (let i = 0; i < this.animated_shader_objects.length; i++){
-                this.app.scene.add(this.animated_shader_objects[i].mesh)
+            for (let i = 0; i < this.shader_clouds.length; i++){
+                this.app.scene.add(this.shader_clouds[i].mesh)
             }
         }
         else if (value == "Fog") {
 
             // remove clouds
-            for (let i = 0; i < this.animated_shader_objects.length; i++){
-                this.app.scene.remove(this.animated_shader_objects[i].mesh)
+            for (let i = 0; i < this.shader_clouds.length; i++){
+                this.app.scene.remove(this.shader_clouds[i].mesh)
             }
 
             // Add fog:
@@ -479,13 +561,20 @@ class MyContents  {
     *
     */
     pickingHelper(intersects) {
+
+
         if (intersects.length > 0) {
             const obj = intersects[0].object
 
-            console.log("-- obj --")
+            console.log("-- obj -- (+name)")
             console.log(obj)
             console.log(obj.name)
 
+            console.log("-- this.pickableObjIds --")
+            console.log(this.pickableObjIds)
+
+
+  
             if (this.pickableObjIds.includes(obj.name)) {
                 this.changeColorOfFirstPickedObj(obj)
             }
@@ -498,19 +587,94 @@ class MyContents  {
         }
     }
 
+    transverseRaycastAutoCarProperties(intersects) {
+
+        const obj = intersects[0].object;
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "car1"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
+            }
+            else if (obj.name == "car2"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car2.xml");
+            }
+            else if (obj.name == "car3"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
+            }
+            else if (obj.name == "car4"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car4.xml");
+            }
+
+            this.app.is_car_picker_active = false;
+            this.app.scene.add(this.player_vehicle); // voltar a adicionar o vehicle do player
+            this.startCountdown();
+
+        }
+    }
+
+    transverseRaycastCarsProperties(intersects) {
+
+        const obj = intersects[0].object;
+
+        this.player_vehicle_selected = false;
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "car1"){ 
+                this.vehicle.loadCar("scenes/t01g03/car1.xml");
+                this.app.scene.remove(this.vehicle1.mesh);   
+                this.player_vehicle = this.vehicle1.mesh;
+            }
+            else if (obj.name == "car2"){ 
+                this.vehicle.loadCar("scenes/t01g03/car2.xml");
+                this.app.scene.remove(this.vehicle2.mesh);   
+                this.player_vehicle = this.vehicle2.mesh;
+            }
+            else if (obj.name == "car3"){ 
+                this.vehicle.loadCar("scenes/t01g03/car3.xml");
+                this.app.scene.remove(this.vehicle3.mesh);   
+                this.player_vehicle = this.vehicle3.mesh;
+            }
+            else if (obj.name == "car4"){ 
+                this.vehicle.loadCar("scenes/t01g03/car4.xml");
+                this.app.scene.remove(this.vehicle4.mesh);  
+                this.player_vehicle = this.vehicle4.mesh;
+            }
+
+            this.player_vehicle_selected = true;
+
+        }
+    }
+
+
+    transverseRaycastObstacleProperties(intersects) {
+
+        const obj = intersects[0].object;
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "lowSpeedObstacle"){ 
+                this.obstacle_id = 1;
+            }
+            else if (obj.name == "darkDriveObstacle") {
+                this.obstacle_id = 2;
+            }
+
+            this.choose_obst_point = true;
+            this.focusCameraOnTrack();
+
+        }
+    }
 
     /**
      * Print to console information about the intersected objects
      */
     transverseRaycastProperties(intersects) {
 
-        const obj = intersects[0].object
-
-        console.log("-- obj --")
-        console.log(obj)
-        console.log(obj.name)
+        const obj = intersects[0].object;
 
         if (this.pickableObjIds.includes(obj.name)) {
+
             //console.log(intersects[0]);
             let pos_x = intersects[0].point.x;
             let pos_y = intersects[0].point.y;
@@ -587,11 +751,28 @@ class MyContents  {
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
 
-            this.show_superSpeedInput = true;
+
 
             setTimeout(() => {
                 this.choose_obst_point = false;
+                this.resetCameraFocus();
+                
                 this.afterChooseObstTitle.style.display = 'none';
+
+                if (this.activePowerUp == "ghostPower"){
+                    this.ghostPowerAlert.style.display = 'block';
+                    this.total_time = 10; // pre defined 10 seconds for now
+                    this.animationPaused = false;
+        
+                    // Hide the element after 2 seconds
+                    setTimeout(() => {
+                        this.ghostPowerAlert.style.display = 'none';
+                    }, 3000); // 2000 milliseconds = 2 seconds
+                    this.show_picker = false;
+                }
+                if (this.activePowerUp == "superSpeed"){
+                    this.show_superSpeedInput = true;
+                }
 
             }, 2000); // 2000 milliseconds = 2 seconds  
 
@@ -614,30 +795,56 @@ class MyContents  {
 
     onPointerMove(event) {
 
+        // calculate pointer position in normalized device coordinates
+        // (-1 to +1) for both components
+
+        //of the screen is the origin
+        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+
         if (this.choose_obst_point){
-
-            // calculate pointer position in normalized device coordinates
-            // (-1 to +1) for both components
-
-            //of the screen is the origin
-            this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-            this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
-            //console.log("Position x: " + this.pointer.x + " y: " + this.pointer.y);
-
-            //2. set the picking ray from the camera position and mouse coordinates
-            this.raycaster.setFromCamera(this.pointer, this.app.getActiveCamera());
-
-            //3. compute intersections
+            this.raycaster.setFromCamera(this.pointer, this.track_picker_cam);
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
-
-            //this.pickingHelper(intersects)
-
-            this.transverseRaycastProperties(intersects)
+            this.transverseRaycastProperties(intersects);
+        }
+        else if (this.app.is_obstacles_picker_active) {
+            this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            this.transverseRaycastObstacleProperties(intersects);
+        }
+        else if (this.app.is_car_picker_active && !this.player_vehicle_selected){
+            this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            this.transverseRaycastCarsProperties(intersects);
+        }
+        else if (this.app.is_car_picker_active && this.player_vehicle_selected){
+            this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            this.transverseRaycastAutoCarProperties(intersects);
         }
        
     }
 
+    showWinner() {
+
+        this.gameOverBoard.style.display = 'flex';
+        this.gameOverBoardTitle.innerHTML = this.winner + " was the winner!"
+
+        const winnerImg = document.getElementById("winnerImg");
+        if (this.winner == "PLAYER"){
+            winnerImg.innerHTML = `
+            <img src="${this.selectedCar.image}" alt="${this.selectedCar.name}" width="100">`;
+        }
+        else {
+            winnerImg.innerHTML = `
+            <img src="${this.selectedAutoCar.image}" alt="${this.selectedAutoCar.name}" width="100">`;
+        }
+        
+    }
 
 
     createCarPicker() {
@@ -662,10 +869,10 @@ class MyContents  {
     }
 
     selectCar(index) {
-        const selectedCar = this.cars[index];
-        console.log(`You selected ${selectedCar.id}!`);
+        this.selectedCar = this.cars[index];
+        console.log(`You selected ${this.selectedCar.id}!`);
 
-        switch (selectedCar.name) {
+        switch (this.selectedCar.name) {
             case "Ocean Car":
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
                 break;
@@ -687,7 +894,6 @@ class MyContents  {
         // Hide the car picker after a car is selected
         this.carPicker.style.display = 'none';
 
-        this.vehicle_id = selectedCar.id;
         this.createAutoCarPicker();
 
     }
@@ -705,7 +911,7 @@ class MyContents  {
             carOption.className = 'carOption';
 
             // Check if the car can be selected
-            if (this.vehicle_id == car.id) {
+            if (this.selectedCar.id == car.id) {
                 // Add a class to indicate that this car cannot be selected
                 carOption.classList.add('unselectableCar');
             } else {
@@ -724,10 +930,10 @@ class MyContents  {
     }
 
     selectAutoCar(index) {
-        const selectedCar = this.cars[index];
-        console.log(`You selected ${selectedCar.name}!`);
+        this.selectedAutoCar = this.cars[index];
+        console.log(`You selected ${this.selectedAutoCar.name}!`);
 
-        switch (selectedCar.name) {
+        switch (this.selectedAutoCar.name) {
             case "Ocean Car":
                 this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
                 break;
@@ -786,6 +992,29 @@ class MyContents  {
                 this.countdownContainer.style.display = 'none';
                 this.countdown.style.display = 'block';
 
+
+                // INIT ELEMENTS & START GAME
+                this.powerUps_elements = this.gameReader.powerUps_elements;
+                this.obstacle_elements = this.gameReader.obstacle_elements;
+                
+                // Combine obstacle and power-up arrays
+                this.allObjectsArray = [
+                    ...this.powerUps_elements.powerUpsPoints.map(element => {
+                        let powerUp = new MyPowerUpObject(this.app);
+                        powerUp.buildPowerUp(element);
+                        return powerUp;
+                    }),
+                    ...this.obstacle_elements.obstaclesPoints.map(element => {
+                        let obstacle = new MyObstacleObject(this.app);
+                        obstacle.buildObstacle(element);
+                        return obstacle;
+                    })
+                ];
+
+                this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+
+                this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
+
                 this.lapDisplayElement.style.display = 'block'
                 this.can_start = true;
                 this.animationPaused = false;
@@ -802,7 +1031,8 @@ class MyContents  {
         if (this.validLapsInput) {
             this.lapsNumberDefined = true;
             this.lapsPicker.style.display = 'none';
-            this.createCarPicker();
+            this.focusCameraOnCarToPick();
+            //this.createCarPicker();
         }
     }
 
@@ -875,7 +1105,9 @@ class MyContents  {
         this.obstacleOptionsContainer.style.display = 'none';
 
         this.chooseObstTitle.style.display = 'block';
-        
+
+        this.focusCameraOnTrack();
+
     }
 
     build_powerUps_obstacles_pickers() {
@@ -891,14 +1123,7 @@ class MyContents  {
             else if (this.activePowerUp == "ghostPower"){
                 this.lowSpeedAlert.style.display = 'none';
                 this.darkDriveAlert.style.display = 'none';
-                this.ghostPowerAlert.style.display = 'block';
-                this.total_time = 10; // pre defined 10 seconds for now
-
-                // Hide the element after 2 seconds
-                setTimeout(() => {
-                    this.ghostPowerAlert.style.display = 'none';
-                }, 3000); // 2000 milliseconds = 2 seconds
-                this.show_picker = false;
+                
             }
             else if (this.activeObstacle == "lowSpeed"){
                 this.lowSpeedAlert.style.display = 'block';
@@ -918,7 +1143,7 @@ class MyContents  {
                 // Update the directional light intensity
                 this.directionalLight1.intensity = 0.01; 
                 this.directionalLight2.intensity = 0.01;   
-                this.pointingCarLight.intensity = 5;
+                //this.pointingCarLight.intensity = 5;
                 this.app.scene.remove(this.shader_lake.mesh);             
 
                 // Hide the element after 2 seconds
@@ -1186,8 +1411,8 @@ class MyContents  {
     checkDistance() {
         const vehiclePosition = this.vehicle.pivotPoint.clone();
 
-        console.log("CheckDistance: vehiclePosition: ", vehiclePosition)
-        console.log("CheckDistance: this.routePoints: ", this.routePoints)
+        //console.log("CheckDistance: vehiclePosition: ", vehiclePosition)
+        //console.log("CheckDistance: this.routePoints: ", this.routePoints)
       
         // Initialize the smallestDistance to a large value
         let smallestDistance = Number.POSITIVE_INFINITY;
@@ -1209,16 +1434,24 @@ class MyContents  {
 
 
 
-        console.log("CheckDistance: Car at: ", vehiclePosition, " and closest routepoint at: ", routepointPos, " with distance: ", smallestDistance, " to it")
+        //console.log("CheckDistance: Car at: ", vehiclePosition, " and closest routepoint at: ", routepointPos, " with distance: ", smallestDistance, " to it")
     
         // Adjust this threshold as needed
-        const threshold = 5;
+        const threshold = 2.5;
     
         // Check if the smallest distance is greater than the threshold
         if (smallestDistance > threshold) {
             console.log('Vehicle is out of road');
-            
-            this.vehicle.modulateSpeed(2)
+            console.log(this.vehicle.vel);
+            this.out_of_road = true;
+
+            //this.vehicle.modulateSpeed(2);
+            if(this.vehicle.vel > 400 && this.activePowerUp != "ghostPower") {
+                this.vehicle.accelarate(-20);
+            }
+        }
+        else {
+            this.out_of_road = false;
         }
 
         if (smallestDistance > 20) {
@@ -1229,10 +1462,8 @@ class MyContents  {
 
     animatePlayer(){
 
-
-
         console.log("LETS ANIMATE THE PLAYER") // THIS IS PRINTED
-        console.log("this.vehicle.mesh", this.vehicle.mesh.position)
+        console.log("1 - this.vehicle.mesh:", this.vehicle.mesh.position)
 
         this.clock = new THREE.Clock();
 
@@ -1262,9 +1493,9 @@ class MyContents  {
         // Function to handle keydown events
         function onDocumentKeyDown(event) {
             const keyCode = event.code;
-            console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+            //console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
             if (keys.hasOwnProperty(keyCode)) {
-                console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
+                //console.log("KEY DOWN: ", keyCode) // THIS IS NOT PRINTED
                 keys[keyCode] = true;
             }
         }
@@ -1280,12 +1511,27 @@ class MyContents  {
         // Update function for manual control
         const updateManualControl = () => {
 
-
-
             // Check which keys are pressed and update the vehicle's position accordingly
             if (keys.KeyW) {
-                console.log("Accelarating") 
-                this.vehicle.accelarate(5)
+                console.log("velo: ", this.vehicle.vel)
+                this.vehicle.accelarate(5);
+
+                if (this.activeObstacle == "lowSpeed" && this.isAnyObstacleActive){
+                    if(this.vehicle.vel > 400)
+                        this.vehicle.accelarate(-25);
+                }
+                else if (this.activePowerUp == "superSpeed" && this.isAnyPowerUpActive){
+                    if(this.vehicle.vel > 2000)
+                        this.vehicle.accelarate(-25);
+                    else if (this.vehicle.vel <= 2000 && !this.out_of_road)
+                        this.vehicle.accelarate(25);
+                    else if (this.out_of_road && this.vehicle.vel > 600)
+                        this.vehicle.accelarate(-50);
+                }
+                else{
+                    if(this.vehicle.vel > 1000)
+                        this.vehicle.accelarate(-25);
+                }
             }
             if (keys.KeyA) {
                 this.vehicle.turn(-1/12)
@@ -1416,12 +1662,12 @@ class MyContents  {
         }
 
         // clouds
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            this.animated_shader_objects[i].mesh.material = shader[0].material
-            this.animated_shader_objects[i].mesh.material.needsUpdate = true
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            this.shader_clouds[i].mesh.material = shader[0].material
+            this.shader_clouds[i].mesh.material.needsUpdate = true
         }
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            this.app.scene.add(this.animated_shader_objects[i].mesh)
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            //this.app.scene.add(this.shader_clouds[i].mesh)
         }
 
         // house box
@@ -1434,35 +1680,48 @@ class MyContents  {
         this.shader_lake.mesh.material = shader[2].material;
         this.shader_lake.mesh.material.needsUpdate = true;
         this.app.scene.add(this.shader_lake.mesh);
-        
+
+        // sphere powerUp
+        this.shader_sphere.mesh.material = shader[3].material;
+        this.shader_sphere.mesh.material.needsUpdate = true;
+        this.gameReader.initElements(this.shader_sphere.mesh);
+
+
      }
+
+    focusCameraOnCarToPick() {
+
+        this.pickableObjIds = ["car1", "car2", "car3", "car4"];
+        this.app.is_car_picker_active = true;
+
+    }
+
+    focusCameraOnObstaclesToPick() {
+
+        this.obstaclePickerTitle.style.display = 'block';
+        this.pickableObjIds = ["lowSpeedObstacle", "darkDriveObstacle"];
+        this.app.is_obstacles_picker_active = true;
+
+    }
 
     focusCameraOnTrack() {
 
-        this.lastCameraPosition = this.app.getActiveCamera().position;
-        //console.log("VAR: this.lastCameraPosition:");
-        //console.log(this.lastCameraPosition);
-
-        // Set the new camera position and target based on the clicked object
-        const newCameraPosition = new THREE.Vector3(0.5, 20, 0);
-    
-        // Set the camera position
-        this.app.getActiveCamera().position.copy(newCameraPosition);
-
-        //console.log("this.newCameraPosition:");
-        //console.log(this.app.getActiveCamera().position);
-
+        this.obstaclePickerTitle.style.display = 'none';
+        this.chooseObstTitle.style.display = 'block';
+        this.pickableObjIds = ["track"];
+        this.app.is_obstacles_picker_active = false;
+        this.app.choosing_obstacles_position = true;       
     
     }
 
     resetCameraFocus(){
 
+        this.chooseObstTitle.style.display = 'none';
+        this.app.choosing_obstacles_position = false;
+
         // Set the camera position
-        this.app.getActiveCamera().position.copy(this.lastCameraPosition);
-    
-        //console.log("resetCameraFocus:");
-        //console.log(this.app.getActiveCamera().position);
-    
+        //this.app.getActiveCamera().position.copy(this.lastCameraPosition);
+
     }
     
 
@@ -1484,8 +1743,6 @@ class MyContents  {
 
     update() {
         //this.counter += 1;
-        //console.log('this.show_picker:', this.show_picker);  // Add this line
-        //console.log(this.vehicle.mesh)
 
         if (!this.lapsNumberDefined){
             this.chooseLapsNumber();
@@ -1493,17 +1750,17 @@ class MyContents  {
 
         /* CLOUDS */
         // update cloud movement if needed
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            if (this.animated_shader_objects[i].mesh.position.z > 22 || this.animated_shader_objects[i].mesh.position.z < -22) {
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            if (this.shader_clouds[i].mesh.position.z > 22 || this.shader_clouds[i].mesh.position.z < -22) {
                 this.clouds_velocities[i] = -this.clouds_velocities[i];
             }
         }
         // move clouds in scene
-        for (let i = 0; i < this.animated_shader_objects.length; i++){
-            this.animated_shader_objects[i].mesh.position.z += this.clouds_velocities[i];
+        for (let i = 0; i < this.shader_clouds.length; i++){
+            this.shader_clouds[i].mesh.position.z += this.clouds_velocities[i];
         }
         let t = this.app.clock.getElapsedTime()
-        if (this.shader[0] !== undefined && this.animated_shader_objects !== null) {
+        if (this.shader[0] !== undefined && this.shader_clouds !== null) {
             if (this.shader[0].hasUniform("timeFactor")) {
                 this.shader[0].updateUniformsValue("timeFactor", t/7 );
             }
@@ -1513,11 +1770,16 @@ class MyContents  {
                 this.shader[2].updateUniformsValue("timeFactor", t/12 );
             }
         }
+        if (this.shader[3] !== undefined && this.shader_sphere !== null) {
+            if (this.shader[3].hasUniform("timeFactor")) {
+                this.shader[3].updateUniformsValue("timeFactor", t );
+            }
+        }
 
 
         if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             // Update the directional light position to follow the car
-            this.pointingCarLight.position.copy(this.vehicle.mesh.position);
+            //this.pointingCarLight.position.copy(this.vehicle.mesh.position);
 
             this.delta = this.clock.getDelta();
             if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
@@ -1574,7 +1836,7 @@ class MyContents  {
                     this.activeObstacle = null;
                     this.directionalLight1.intensity = this.lightIntensity;
                     this.directionalLight2.intensity = this.lightIntensity;
-                    this.pointingCarLight.intensity = 0;  
+                    //this.pointingCarLight.intensity = 0;  
                     this.app.scene.add(this.shader_lake.mesh);
                 }
                 
@@ -1608,6 +1870,7 @@ class MyContents  {
 
                     //let new_car = this.vehicle.mesh.clone();
                     //this.app.scene.add(new_car);
+
                 }
                 // é um powerUp
                 else if ((collision == "superSpeed" && !this.isAnyPowerUpActive && !this.isAnyObstacleActive) ||
@@ -1629,14 +1892,12 @@ class MyContents  {
                         this.activeObstacle = null;
                         this.directionalLight1.intensity = this.lightIntensity;
                         this.directionalLight2.intensity = this.lightIntensity;
-                        this.pointingCarLight.intensity = 0;  
+                        //this.pointingCarLight.intensity = 0;  
                         this.app.scene.add(this.shader_lake.mesh);
                     }
-                    else { // collision == "superSpeed"
-                        this.animationPaused = true;
-                        this.build_obstacleChoice_picker();
-                        this.focusCameraOnTrack();
-                    }
+                    this.animationPaused = true;
+                    //this.build_obstacleChoice_picker();
+                    this.focusCameraOnObstaclesToPick();
                 }
             }
 
@@ -1666,9 +1927,8 @@ class MyContents  {
                 if (this.lapCooldown <= 0){
                     this.lapCooldown = 5;
                     this.player_laps += 1;
-                    console.log("LAP COMPLETED")
+                    console.log("LAP COMPLETED");
                 }
-                console.log("LAP COMPLETED")
             }
 
             if (this.lapCompleted(this.auto_vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
@@ -1685,20 +1945,38 @@ class MyContents  {
                 console.log("LAP COMPLETED")
             }
 
+            // THE GAME IS OVER
+            if (this.player_laps == this.total_laps || this.auto_laps == this.total_laps){
+                // stop the animation
+                this.animationPaused = true;
+                this.lapDisplayElement.style.display = 'none';
+                
+                if (this.player_laps == this.total_laps) {
+                    // Player is the winner
+                    this.winner = "PLAYER";
+                }
+                else if(this.auto_laps == this.total_laps){
+                    //computer is the winner
+                    this.winner = "COMPUTER";
+                }
+
+                this.showWinner()
+            }
+            
 
 
             let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
 
 
-            if (carCrash){
-                console.log("CAR CRASH");
+            if (carCrash && this.activePowerUp != "ghostPower"){
+                //console.log("CAR CRASH");
                 this.vehicle.vel = 0;
             }
 
             let autoCrash = this.auto_vehicle.checkCarCollision(this.vehicle.collisionBox)
 
             if (autoCrash){
-                console.log("AUTO CRASH");
+                //console.log("AUTO CRASH");
                 this.auto_vehicle.vel = 0;
             }
         }

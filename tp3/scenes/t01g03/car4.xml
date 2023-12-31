@@ -419,7 +419,6 @@
             <transforms>
 				<translate value3="0 0.1 0" />
 				<scale value3="0.7 0.7 0.7" />
-
             </transforms> 
 
             <children>             

@@ -30,14 +30,23 @@ class MyReaderXML {
     init() {
 
         this.car_mesh = null;
+        this.obj_name = null;
+        this.low_saturation = false
         this.is_car = false;
         this.is_scene = false;
 
     }
 
-    create_scene(scene_path) {
+    load_xml(path) {
 
-        this.reader.open(scene_path); 
+        this.reader.open(path); 
+        
+    }
+
+    load_xml_pickerObj(path, obj_name) {
+
+        this.obj_name = obj_name; 
+        this.reader.open(path);
         
     }
 
@@ -237,9 +246,7 @@ class MyReaderXML {
 
         for (let i=0; i< node.children.length; i++) {
             
-            let child = node.children[i]
-
-            //console.log("TYPE: ", child.type )
+            let child = node.children[i];
 
             
             if (child.type === "primitive") {
@@ -256,6 +263,10 @@ class MyReaderXML {
                     nurbMesh.castShadow = castShadows;
                     nurbMesh.receiveShadow = receiveShadows;
 
+                    if (this.obj_name != null){
+                        nurbMesh.name = this.obj_name;
+                    }
+
                     nodeGroup.add(nurbMesh);
                 }
                 else {
@@ -265,6 +276,9 @@ class MyReaderXML {
                     mesh.castShadow = castShadows;
                     mesh.receiveShadow = receiveShadows;
                     
+                    if (this.obj_name != null){
+                        mesh.name = this.obj_name;
+                    }
                     nodeGroup.add(mesh);
                 }
 
@@ -301,6 +315,7 @@ class MyReaderXML {
                 nodeGroup.add(childGroup);
 
             }
+
             
         }
 
@@ -342,7 +357,12 @@ class MyReaderXML {
 
 
 
-        nodeGroup.name = node.id;
+        if (this.obj_name != null){
+            nodeGroup.name = this.obj_name;
+        }
+        else{
+            nodeGroup.name = node.id;
+        }
 
         return nodeGroup;
 
@@ -473,6 +493,19 @@ class MyReaderXML {
             else if (node.id == "scene"){
                 this.is_scene = true;
             }
+            else if (node.id == "obstaclesPicker"){
+                this.is_obstaclesPicker = true;
+            }
+            else if (node.id == "darkDriveObstacle"){
+                this.is_darkDriveObstacle = true;
+            }
+            else if (node.id == "lowSpeedObstacle"){
+                this.is_lowSpeedObstacle = true;
+            }
+            else if (node.id == "stagePicker"){
+                this.is_stagePicker = true;
+            }
+
 
             if (node.id == data.rootId) {
                 this.group = this.nodeExplorer(node);
@@ -481,27 +514,53 @@ class MyReaderXML {
             
         }
 
+        if (this.obj_name != null){
+            rootGroup.name = this.obj_name;
+        }
+
         console.log("End of onAfterSceneLoadedAndBeforeRender")
 
         if (this.is_car){
-            this.car_mesh = rootGroup;
+            console.log("is_car")
 
-            console.log("Reader: Car mesh: ", this.car_mesh.children);
-            console.log("Reader: Front mesh: ", this.frontwheels);
-            console.log("Reader: Wheel mesh: ", this.wheelGroup);
+            this.car_mesh = rootGroup;
+            //console.log("Reader: Car mesh: ", this.car_mesh.children);
+            //console.log("Reader: Front mesh: ", this.frontwheels);
+            //console.log("Reader: Wheel mesh: ", this.wheelGroup);
+        }
+        else if (this.is_stagePicker){
+            console.log("is_stagePicker")
+
+            this.stagePicker_mesh = rootGroup;
+            this.is_stagePicker = false;
+        }
+        else if (this.is_darkDriveObstacle){
+            this.darkDriveObstacle_mesh = rootGroup;
+            console.log("is_darkDriveObstacle")
+            console.log(this.darkDriveObstacle_mesh)
+            this.is_darkDriveObstacle = false;
+        }
+        else if (this.is_lowSpeedObstacle){
+            console.log("is_lowSpeedObstacle")
+
+            this.lowSpeedObstacle_mesh = rootGroup;
+            this.is_lowSpeedObstacle = false;
+        }
+        else if (this.is_obstaclesPicker){
+            console.log("is_obstaclesPicker")
+
+            this.obstaclesPicker_mesh = rootGroup;
+            this.is_obstaclesPicker = false;
         }
         else if (this.is_scene){
+            console.log("is_scene")
+
             // comment skybox for now:
             let skybox_group = this.builder.buildSkyBox(data.skyboxes.default, this.scene_path);
             rootGroup.add(skybox_group);
             this.cenario = rootGroup;
         }
-
-        //return rootGroup;
-
-
         
-
     }
 
 } export {MyReaderXML}

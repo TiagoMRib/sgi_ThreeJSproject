@@ -4,7 +4,7 @@ import {MyRoute} from './MyRoute.js';
 import {MyObstacle} from './MyObstacle.js';
 import {MyVehicle} from './MyVehicle.js';
 import {MyPowerUp} from './MyPowerUp.js';
-
+import {MyShader} from './MyShader.js';
 
 
 /**
@@ -22,7 +22,7 @@ class MyReader  {
         this.trackBuilder = new MyTrack(this.app);
         this.routePointsBuilder = new MyRoute(this.app);
         this.obstaclesBuilder = new MyObstacle(this.app);
-        this.powerUpsBuilder = new MyPowerUp(this.app)
+        this.powerUpsBuilder = new MyPowerUp(this.app);
 
     }
 
@@ -36,15 +36,19 @@ class MyReader  {
 
         this.track = this.trackBuilder.buildTrack();
         
+        this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);       
 
-        this.routePoints = this.routePointsBuilder.generateRoutePoints(this.track, 20, 4);
-        
-        this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path);
-        this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
+    }
 
-        this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path, this.powerUps_elements.powerUpsPoints);
+    initElements(mesh) {
+
+        this.obstacle_elements = this.obstaclesBuilder.generateObstacles(this.track.path );
         this.showObstacles(this.obstacle_elements.obstaclesPoints);  
 
+        this.powerUps_elements = this.powerUpsBuilder.generatePowerUps(this.track.path, mesh, this.obstacle_elements.obstaclesPoints);
+        this.showPowerUps(this.powerUps_elements.powerUpsPoints);  
+
+        
     }
 
     showObstacles(points){
@@ -68,6 +72,7 @@ class MyReader  {
             this.app.scene.add(this.pointMesh)
         }
     }
+
 
 }
 export {MyReader};

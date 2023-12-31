@@ -21,7 +21,7 @@ class MyPowerUp {
      * initializes the contents
      */
     init() {
-        
+
         this.powerUps = {
             numberOfSpeedPowerUps: 2, 
             numberOfGhostPowerUps: 1,
@@ -30,7 +30,8 @@ class MyPowerUp {
 
     }
     
-    generatePowerUps(trackPoints) {
+    generatePowerUps(trackPoints, shader, obstaclesPositions) {
+        let allElements = obstaclesPositions;
         let powerUpPoints = [];
         const numberOfSpeedPowerUps = this.powerUps.numberOfSpeedPowerUps;
         const numberOfGhostPowerUps = this.powerUps.numberOfGhostPowerUps;
@@ -57,7 +58,7 @@ class MyPowerUp {
             powerUpPoints.push(powerUp);
         }
     
-       // Randomly select 'numberOfPowerUps' obstacle points
+       // Randomly select 'numberOfSpeedPowerUps' obstacle points
         const selectedPowerUps = [];
         const minDistance = 1;
 
@@ -71,8 +72,8 @@ class MyPowerUp {
                 newPosition = powerUpPoints[randomIndex].position;
 
                 // Check the distance from the new position to existing power-ups
-                isValidPosition = selectedPowerUps.every(existingPowerUp => {
-                    const distance = newPosition.distanceTo(existingPowerUp.position);
+                isValidPosition = allElements.every(existingElement => {
+                    const distance = newPosition.distanceTo(existingElement.position);
                     return distance >= minDistance;
                 });
             }
@@ -92,6 +93,7 @@ class MyPowerUp {
             };
 
             selectedPowerUps.push(speedPowerUp);
+            allElements.push(speedPowerUp);
         }
 
         for (let i = 0; i < numberOfGhostPowerUps; i++) {
@@ -102,10 +104,11 @@ class MyPowerUp {
             while (!isValidPosition) {
                 const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
                 newPosition = powerUpPoints[randomIndex].position;
+                newPosition.y += 0.5;
 
                 // Check the distance from the new position to existing power-ups
-                isValidPosition = selectedPowerUps.every(existingPowerUp => {
-                    const distance = newPosition.distanceTo(existingPowerUp.position);
+                isValidPosition = allElements.every(existingElement => {
+                    const distance = newPosition.distanceTo(existingElement.position);
                     return distance >= minDistance;
                 });
             }
@@ -113,29 +116,21 @@ class MyPowerUp {
             const ghostPowerUp = {
                 position: newPosition,
                 type: "ghostPower",
-                material: new THREE.MeshStandardMaterial({
-                    color: new THREE.Color(0xFFF224),          // Set the base color to blue
-                    metalness: 1,               // Set to 1 for a fully metallic appearance
-                    roughness: 0.2,             // Adjust the roughness for shininess
-                    emissive: 0x000000,         // No emissive color (black)
-                    side: THREE.DoubleSide,     // Render both sides of the geometry
-                }),
+                material: shader.material,
                 width: 0.25,
-                geometry: new THREE.SphereGeometry(0.25, 20)
+                geometry: shader.geometry
             };
 
             selectedPowerUps.push(ghostPowerUp);
+            allElements.push(ghostPowerUp);
+
         }
         
 
         this.powerUps.powerUpsPoints = selectedPowerUps;
-
-        console.log("* selectedPowerUps")
-        console.log(selectedPowerUps)
     
         return this.powerUps;
     }
-    
     
 }
 
@@ -177,17 +172,10 @@ buildPowerUp(element){
     const powerupMesh = new THREE.Mesh(powerupGeometry, powerupMaterial);
     powerupMesh.position.set(position.x, position.y, position.z);
 
-
     
     const sphere = new THREE.Box3().setFromObject(powerupMesh);
 
     this.collisionBox = sphere;
-    
-
-
-    console.log("PowerUp position: ", position)
-    console.log("PowerUp width:", element.width)
-    console.log("PowerUp collision box: ", this.collisionBox)
     
     this.mesh = powerupMesh;
     

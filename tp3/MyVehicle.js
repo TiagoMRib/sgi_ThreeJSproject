@@ -51,15 +51,17 @@ class MyVehicle  {
         this.cam_look = new THREE.Vector3(0, 0, 1); // Adjust these values as needed
         this.cam.lookAt(this.cam_look);
 
+    }
 
-
+    loadPickingCar(path, name){
+        this.xml_reader.load_xml_pickerObj(path, name);
+        this.mesh = this.xml_reader.car_mesh;
     }
     
+    loadCar(path){
 
-    loadCar(scene_path){
 
-
-        this.xml_reader.create_scene(scene_path);
+        this.xml_reader.load_xml(path);
         this.mesh = this.xml_reader.car_mesh;
         
 
@@ -76,7 +78,6 @@ class MyVehicle  {
         
  
 
-        this.app.scene.add(this.mesh)
 
         console.log("This mesh children: ", this.mesh.children)
 
@@ -91,6 +92,10 @@ class MyVehicle  {
         console.log("Wheel group: ", this.wheelGroup);
         console.log("Front group: ", this.frontGroup);
 
+
+        this.mesh.position.set(0, -1, 0);
+
+        this.app.scene.add(this.mesh)
 
     }
 
@@ -330,10 +335,7 @@ class MyVehicle  {
             this.mesh.position.z -= zMove;
             this.pivotPoint.z -= zMove;
 
-            
-
-
-            console.log("Position updated: ", xMove, zMove);
+            //console.log("Position updated: ", xMove, zMove);
         }
 
         //if (this.vel > 0) this.vel -= 0.4;
@@ -357,21 +359,22 @@ class MyVehicle  {
         const lookAtOffset = new THREE.Vector3(0, 0, -1).applyMatrix4(rotationMatrix);
         this.cam_look.copy(this.pivotPoint).add(lookAtOffset);
         this.cam.lookAt(this.cam_look);
-
     }
 
     turn(v){
-        const maxFrontWheelRotation = Math.PI / 6; 
+        if (this.vel != 0) {
+            const maxFrontWheelRotation = Math.PI / 6; 
 
-        this.angle += v * Math.PI * (this.speedFactor + 0.1);
-
-        // Limit the rotation of the front wheels
-        if (Math.abs(this.frontGroup.rotation.y - v * Math.PI * (this.speedFactor + 0.1)) <= maxFrontWheelRotation) {
-            this.frontGroup.rotation.y -= v * Math.PI * (this.speedFactor + 0.1);
+            this.angle += v * Math.PI * (this.speedFactor + 0.1);
+    
+            // Limit the rotation of the front wheels
+            if (Math.abs(this.frontGroup.rotation.y - v * Math.PI * (this.speedFactor + 0.1)) <= maxFrontWheelRotation) {
+                this.frontGroup.rotation.y -= v * Math.PI * (this.speedFactor + 0.1);
+            }
+    
+            this.mesh.rotation.y = this.angle;
         }
-
-        this.mesh.rotation.y = this.angle;
-      }
+    }
         
     accelarate(v){
         this.vel += v;

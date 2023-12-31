@@ -30,7 +30,10 @@ class MyApp  {
         this.axis = null
         this.contents = null
 
-        this.follow = null
+        this.follow = false;
+        this.is_obstacles_picker_active = false;
+        this.choosing_obstacles_position = false;
+        this.is_car_picker_active = false;
 
         // for shaders:
         this.clock = new THREE.Clock()
@@ -86,7 +89,19 @@ class MyApp  {
         // Create a basic perspective camera
         const perspective1 = new THREE.PerspectiveCamera( 75, aspect, 0.1, 1000 )
         perspective1.position.set(20,15,0)
-        this.cameras['PerspectiveDefault'] = perspective1
+        perspective1.name = "default";
+
+        this.cameras['PerspectiveDefault'] = perspective1;
+
+
+        // Create a basic perspective camera
+        const perspective2 = new THREE.PerspectiveCamera( 75, aspect, 0.1, 1000 )
+        perspective2.position.set(-10, 10, -20);
+        perspective2.lookAt(new THREE.Vector3(-10, 3, -25));
+        perspective2.name = "obstaclesCam";
+
+        this.cameras['obstaclesCam'] = perspective2;
+
 
         // defines the frustum size for the orthographic cameras
         /*const left = -this.frustumSize / 2 * aspect
@@ -123,10 +138,12 @@ class MyApp  {
      * @param {String} cameraName 
      */
     setActiveCamera(cameraName) {   
-        console.log("Setting active camera", cameraName)
+        //console.log("Setting active camera", cameraName)
         this.activeCameraName = cameraName
+        //console.log("1 - Active camera:", this.activeCamera)
         this.activeCamera = this.cameras[this.activeCameraName]
-        console.log("Active camera:", this.activeCamera)
+        //console.log("2 - Active camera:", this.activeCamera)
+        //console.log("Active camera name:", this.activeCameraName)
 
         //this.activeCamera = camera;
     }
@@ -156,43 +173,31 @@ class MyApp  {
             } else {
                 this.controls.object = this.activeCamera;
             }
+
         }
-    
+
         // Update the camera position based on the car's position FOLLOW
-        
-        if (this.follow) {
+        if (this.is_car_picker_active) {
+            this.activeCamera = this.contents.car_picker_cam;
+        }
+        else if (this.is_obstacles_picker_active) {
+            this.activeCamera = this.contents.obstacles_picker_cam;
+        }
+        else if (this.choosing_obstacles_position) {
+            this.activeCamera = this.contents.track_picker_cam;
+        }
+        else if (this.follow) {
             if (this.contents && this.contents.vehicle) {
-                /*
-                let carPosition = this.contents.vehicle.mesh.position;
-                let offset = new THREE.Vector3(0, 4, -9);
-                offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.contents.vehicle.angle);
-
-                // Set camera position behind the car
-                this.activeCamera.position.copy(carPosition).add(offset);
-
-                // Set camera to look at the car
-                this.activeCamera.lookAt(carPosition);
-
-                // TRY TO CLAMP THE CAMERA
-
-                const minX = -10;
-                const maxX = 10;
-                const minZ = -10;
-                const maxZ = 10;
-
-                // Clamp camera position
-                this.activeCamera.position.x = THREE.MathUtils.clamp(this.activeCamera.position.x, minX, maxX);
-                this.activeCamera.position.z = THREE.MathUtils.clamp(this.activeCamera.position.z, minZ, maxZ);
-
-                // Update the controls if available
-                if (this.controls) {
-                    this.controls.update();
-                }*/
-
                 this.activeCamera = this.contents.vehicle.cam;
             }
-
         }
+        else {
+            this.setActiveCamera('PerspectiveDefault');
+        }
+
+       
+    
+        
     }
     
 
@@ -228,15 +233,12 @@ class MyApp  {
             }
         });
 
-        console.log("ADD CAMS", this.cameras);
-
-        console.log("KEYS", Object.keys(this.cameras))
+        
 
         this.setActiveCamera(Object.keys(this.cameras)[1])
 
         delete this.cameras['PerspectiveDefault'];
 
-        console.log("Active camera:", this.activeCamera)
 
     }
 
@@ -247,6 +249,7 @@ class MyApp  {
     }
 
     toggleFollow(value) {
+        console.log("Valuee: ",value);
         this.follow = value;
     }
 

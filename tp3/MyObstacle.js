@@ -32,8 +32,7 @@ class MyObstacle  {
 
     }
     
-    generateObstacles(trackPoints, powerUpsPositions) {
-        let allElements = powerUpsPositions;
+    generateObstacles(trackPoints) {
         let obstaclesPoints = [];
         const numberOfLowSpeedObstacles = this.obstacles.numberOfLowSpeedObstacles;
         const numberOfDarkDriveObstacles = this.obstacles.numberOfDarkDriveObstacles;
@@ -76,8 +75,8 @@ class MyObstacle  {
                 newPosition = obstaclesPoints[randomIndex].position;
 
                 // Check the distance from the new position to existing power-ups
-                isValidPosition = allElements.every(existingElement => {
-                    const distance = newPosition.distanceTo(existingElement.position);
+                isValidPosition = selectedObstacles.every(existingObstacle => {
+                    const distance = newPosition.distanceTo(existingObstacle.position);
                     return distance >= minDistance;
                 });
             }
@@ -96,8 +95,10 @@ class MyObstacle  {
                 geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
             }
             selectedObstacles.push(lowSpeedObstacle);
-            allElements.push(lowSpeedObstacle);
+
         }
+
+        
 
         for (let i = 0; i < numberOfDarkDriveObstacles; i++) {
             
@@ -110,8 +111,8 @@ class MyObstacle  {
                 newPosition = obstaclesPoints[randomIndex].position;
 
                 // Check the distance from the new position to existing power-ups
-                isValidPosition = allElements.every(existingElement => {
-                    const distance = newPosition.distanceTo(existingElement.position);
+                isValidPosition = selectedObstacles.every(existingObstacle => {
+                    const distance = newPosition.distanceTo(existingObstacle.position);
                     return distance >= minDistance;
                 });
             }
@@ -132,10 +133,11 @@ class MyObstacle  {
                 geometry: new THREE.BoxGeometry(0.35, 0.35, 0.35)
             }
             selectedObstacles.push(darkDriveObstacle);
-            allElements.push(darkDriveObstacle);
         }
 
         this.obstacles.obstaclesPoints = selectedObstacles;
+
+        
     
         return this.obstacles;
     }
