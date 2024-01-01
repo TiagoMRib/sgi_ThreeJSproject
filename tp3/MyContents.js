@@ -101,17 +101,11 @@ class MyContents  {
         this.lowSpeedAlert = document.getElementById('lowSpeedAlert');
         this.darkDriveAlert = document.getElementById('darkDriveAlert');
         
-        this.carPicker = document.getElementById('carPicker');
-        this.carOptionsContainer = document.getElementById('carOptionsContainer');
-
+        // Car Picking
         this.carPickerTitle = document.getElementById('carPickerTitle');
-        this.carPickerTitle2 = document.getElementById('carPickerTitle2');
+        this.autoCarPickerTitle = document.getElementById('autoCarPickerTitle');
 
 
-
-
-        this.carPicker2 = document.getElementById('carPicker2');
-        this.carOptionsContainer2 = document.getElementById('carOptionsContainer2');
         this.countdownContainer = document.getElementById('countdown_container');
         this.countdown = document.getElementById('countdown');
         this.chooseObstTitle = document.getElementById('chooseObstTitle');
@@ -615,7 +609,7 @@ class MyContents  {
             }
 
             this.app.is_car_picker_active = false;
-            this.carPickerTitle2.style.display = "none";
+            this.autoCarPickerTitle.style.display = "none";
             this.app.scene.add(this.player_vehicle); // voltar a adicionar o vehicle do player
             this.startCountdown();
 
@@ -652,7 +646,7 @@ class MyContents  {
 
             this.player_vehicle_selected = true;
             this.carPickerTitle.style.display = "none";
-            this.carPickerTitle2.style.display = "block";
+            this.autoCarPickerTitle.style.display = "block";
 
 
         }
@@ -860,120 +854,6 @@ class MyContents  {
         
     }
 
-
-    createCarPicker() {
-
-        this.carPicker.style.display = 'flex';
-
-        // Clear existing child elements
-        this.carOptionsContainer.innerHTML = '';
-
-        this.cars.forEach((car, index) => {
-            const carOption = document.createElement('div');
-            carOption.className = 'carOption';
-            carOption.innerHTML = `
-                <img src="${car.image}" alt="${car.name}" width="100">
-                <p>${car.name}</p>`;
-            
-            // Add a click event listener to handle car selection
-            carOption.addEventListener('click', () => this.selectCar(index));
-    
-            this.carOptionsContainer.appendChild(carOption);
-        });
-    }
-
-    selectCar(index) {
-        this.selectedCar = this.cars[index];
-        console.log(`You selected ${this.selectedCar.id}!`);
-
-        switch (this.selectedCar.name) {
-            case "Ocean Car":
-                this.vehicle.loadCar("scenes/t01g03/car1.xml");
-                break;
-            case "Military Jeep":
-                this.vehicle.loadCar("scenes/t01g03/car2.xml");
-                break;
-            case "Black Rose":
-                this.vehicle.loadCar("scenes/t01g03/car3.xml");
-                break;
-            case "Test":
-                this.vehicle.loadCar("scenes/t01g03/car4.xml");
-                break;
-        
-            default:
-                this.vehicle.buildCar1();
-                break;
-        }
-
-        // Hide the car picker after a car is selected
-        this.carPicker.style.display = 'none';
-
-        this.createAutoCarPicker();
-
-    }
-
-    createAutoCarPicker() {
-
-        this.carPicker2.style.display = 'flex';
-        this.carOptionsContainer2.style.display = 'flex';
-
-        //const carPicker = document.getElementById('carOptionsContainer2');
-
-        this.cars.forEach((car, index) => {
-            // Create a car option element
-            const carOption = document.createElement('div');
-            carOption.className = 'carOption';
-
-            // Check if the car can be selected
-            if (this.selectedCar.id == car.id) {
-                // Add a class to indicate that this car cannot be selected
-                carOption.classList.add('unselectableCar');
-            } else {
-                // Add a click event listener to handle car selection
-                carOption.addEventListener('click', () => this.selectAutoCar(index));
-            }
-
-            // Set the HTML content of the car option
-            carOption.innerHTML = `
-                <img src="${car.image}" alt="${car.name}" width="100">
-                <p>${car.name}</p>`;
-
-            // Append the car option to the car picker
-            this.carOptionsContainer2.appendChild(carOption);
-        });
-    }
-
-    selectAutoCar(index) {
-        this.selectedAutoCar = this.cars[index];
-        console.log(`You selected ${this.selectedAutoCar.name}!`);
-
-        switch (this.selectedAutoCar.name) {
-            case "Ocean Car":
-                this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
-                break;
-            case "Military Jeep":
-                this.auto_vehicle.loadCar("scenes/t01g03/car2.xml");
-                break;
-            case "Black Rose":
-                this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
-                break;
-            case "Test":
-                this.auto_vehicle.loadCar("scenes/t01g03/car4.xml");
-                break;
-    
-            default:
-                this.auto_vehicle.buildCar1();
-                break;
-        }
-
-        // Hide the car picker after a car is selected
-        this.carPicker2.style.display = 'none';
-        this.carOptionsContainer2.style.display = 'none';
-
-
-        this.startCountdown();
-
-    }
 
     updateCountdown(count) {
         const countdownElement = document.getElementById('countdown');

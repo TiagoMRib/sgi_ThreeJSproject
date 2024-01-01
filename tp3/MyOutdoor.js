@@ -132,8 +132,8 @@ class MyOutdoor{
         this.rightPilar.updatePosition(x,y, z);
         this.leftPilar.updatePosition(x, y, z);
 
-        console.log("Right pilar: ", this.rightPilar.mesh.position)
-        console.log("Right pilar: ", this.rightPilar.collisionBox)
+        //console.log("Right pilar: ", this.rightPilar.mesh.position)
+        //console.log("Right pilar: ", this.rightPilar.collisionBox)
     }
 
     loadSpriteText(text) {
@@ -198,13 +198,13 @@ class MyOutdoor{
 
             // Calculate the position to center the text in the box
             let boxCenterY = this.mesh.position.y;
-            console.log("Line: box centre y", boxCenterY)
+            //console.log("Line: box centre y", boxCenterY)
             let lineHeight = 0.5; // Adjust this value as needed
             let totalHeight = lineHeight * infoLength;
             let yOffset = totalHeight / 2 - (counter * lineHeight );
-            console.log("Line: y offset", yOffset)
+            //console.log("Line: y offset", yOffset)
             textMesh.position.y = 0.25 - yOffset;
-            console.log("Line: text mesh y", textMesh.position.y)
+            //console.log("Line: text mesh y", textMesh.position.y)
 
 
 
