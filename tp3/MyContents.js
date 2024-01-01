@@ -192,12 +192,18 @@ class MyContents  {
         this.auto_laps = 0;
         this.total_laps = 3;
 
-        const forbidBoundingBox_geometry = new THREE.BoxGeometry(3, 1, 3);
+        const forbidBoundingBox_geometry = new THREE.BoxGeometry(8, 1, 3);
         const forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry);
-        forbidBoundingBox_mesh.position.set(3, 0.5, 5)
-        this.app.scene.add(forbidBoundingBox_mesh);
+        forbidBoundingBox_mesh.position.set(1, 0.5, 7)
+        //this.app.scene.add(forbidBoundingBox_mesh);
         this.forbidBoundingBox = new THREE.Box3();
         this.forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);
+
+        const wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+
+        // Create a bounding box helper for the car
+        const carBoundingBoxHelper = new THREE.Box3Helper(this.forbidBoundingBox, wireframeMaterial);
+        this.app.scene.add(carBoundingBoxHelper);
 
 
     }
