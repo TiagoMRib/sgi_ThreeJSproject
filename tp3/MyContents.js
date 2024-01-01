@@ -104,6 +104,11 @@ class MyContents  {
         this.carPicker = document.getElementById('carPicker');
         this.carOptionsContainer = document.getElementById('carOptionsContainer');
 
+        this.carPickerTitle = document.getElementById('carPickerTitle');
+        this.carPickerTitle2 = document.getElementById('carPickerTitle2');
+
+
+
 
         this.carPicker2 = document.getElementById('carPicker2');
         this.carOptionsContainer2 = document.getElementById('carOptionsContainer2');
@@ -610,6 +615,7 @@ class MyContents  {
             }
 
             this.app.is_car_picker_active = false;
+            this.carPickerTitle2.style.display = "none";
             this.app.scene.add(this.player_vehicle); // voltar a adicionar o vehicle do player
             this.startCountdown();
 
@@ -645,6 +651,9 @@ class MyContents  {
             }
 
             this.player_vehicle_selected = true;
+            this.carPickerTitle.style.display = "none";
+            this.carPickerTitle2.style.display = "block";
+
 
         }
     }
@@ -1714,6 +1723,7 @@ class MyContents  {
 
         this.pickableObjIds = ["car1", "car2", "car3", "car4"];
         this.app.is_car_picker_active = true;
+        this.carPickerTitle.style.display = "block";
 
     }
 
@@ -2036,7 +2046,7 @@ class MyContents  {
 
         this.outdoor1.update(newInfo);
 
-        console.log("outdoor1 infoList: ", this.outdoor1.infoList)
+        //console.log("outdoor1 infoList: ", this.outdoor1.infoList)
 
         // For outdoor 2
 
