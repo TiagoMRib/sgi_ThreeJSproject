@@ -1705,6 +1705,11 @@ class MyContents  {
 
      }
 
+    focusCameraOnInitialMenu(){
+
+        // focus camera on initial menu
+    }
+
     focusCameraOnCarToPick() {
 
         this.pickableObjIds = ["car1", "car2", "car3", "car4"];
@@ -1744,7 +1749,9 @@ class MyContents  {
     debugSceneColliders(){
 
         let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0.5 });
+        let outMaterial = new THREE.MeshPhongMaterial({ color: 0xff0000, transparent: true, opacity: 0.5 });
 
+        /*
         for (let i = 0; i < this.scene_collider.boxList.length; i++){
 
             const boxHelper = new THREE.Box3Helper(this.scene_collider.boxList[i].collisionBox, boxMaterial);
@@ -1754,7 +1761,17 @@ class MyContents  {
             boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
 
             this.app.scene.add(boxHelper)
-        }
+        } */
+
+        console.log("OUTDOOR 1: ", this.outdoor1.rightPilar.collisionBox)
+        const outHelper = new THREE.Box3Helper(this.outdoor1.rightPilar.collisionBox, outMaterial);
+
+        outHelper.position.copy(this.outdoor1.rightPilar.mesh.position);
+        outHelper.visible = true; // Set to true if you want the debug box to be visible by default
+
+        this.app.scene.add(outHelper)
+
+        
     }
 
     update() {
