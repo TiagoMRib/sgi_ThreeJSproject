@@ -158,10 +158,6 @@ class MyContents  {
         this.track_picker_cam.lookAt(track_picker_cam_look);
 
 
-        // KEY EVENTS
-        // Add event listeners for keydown events
-
-
         // Picking
 
         this.raycaster = new THREE.Raycaster()
@@ -190,10 +186,19 @@ class MyContents  {
             this.onPointerMove.bind(this)
         );
 
+
         //LAPS
         this.player_laps = 0;
         this.auto_laps = 0;
         this.total_laps = 3;
+
+        const forbidBoundingBox_geometry = new THREE.BoxGeometry(3, 1, 3);
+        const forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry);
+        forbidBoundingBox_mesh.position.set(3, 0.5, 5)
+        this.app.scene.add(forbidBoundingBox_mesh);
+        this.forbidBoundingBox = new THREE.Box3();
+        this.forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);
+
 
     }
 
@@ -424,6 +429,7 @@ class MyContents  {
         });
 
     }
+
 
     checkKeyEvents(){
 
@@ -1937,9 +1943,15 @@ class MyContents  {
 
 
             let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
+            let carInforbiddenZone = this.vehicle.checkCarCollision(this.forbidBoundingBox)
+
 
 
             if (carCrash && this.activePowerUp != "ghostPower"){
+                //console.log("CAR CRASH");
+                this.vehicle.vel = 0;
+            }
+            if (carInforbiddenZone){
                 //console.log("CAR CRASH");
                 this.vehicle.vel = 0;
             }
