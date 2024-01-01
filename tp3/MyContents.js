@@ -197,13 +197,7 @@ class MyContents  {
         forbidBoundingBox_mesh.position.set(1, 0.5, 7)
         //this.app.scene.add(forbidBoundingBox_mesh);
         this.forbidBoundingBox = new THREE.Box3();
-        this.forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);
-
-        const wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
-
-        // Create a bounding box helper for the car
-        const carBoundingBoxHelper = new THREE.Box3Helper(this.forbidBoundingBox, wireframeMaterial);
-        this.app.scene.add(carBoundingBoxHelper);
+        this.forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);        
 
 
     }
@@ -279,6 +273,17 @@ class MyContents  {
         this.scene_collider.computeCollisionBoxes();
         //this.debugSceneColliders();
         this.app.scene.add(this.current_cenario);
+
+        this.sceneBoundingBoxes = this.xml_reader.sceneBoundingBoxes;
+
+        console.log("this.sceneBoundingBoxes:")
+        console.log(this.sceneBoundingBoxes)
+        const wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+        this.sceneBoundingBoxes.forEach(box => {
+            const meshBoundingBoxHelper = new THREE.Box3Helper(box, wireframeMaterial);
+            this.app.scene.add(meshBoundingBoxHelper);
+            
+        });
 
 
         // SHADERS
@@ -1949,7 +1954,16 @@ class MyContents  {
 
 
             let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
-            let carInforbiddenZone = this.vehicle.checkCarCollision(this.forbidBoundingBox)
+
+            this.sceneBoundingBoxes.forEach(box => {
+                let carInforbiddenZone = this.vehicle.checkCarCollision(box);
+                if (carInforbiddenZone){
+                    //console.log("CAR CRASH");
+                    this.vehicle.vel = 0;
+                }
+                
+            });
+            
 
 
 
@@ -1957,10 +1971,7 @@ class MyContents  {
                 //console.log("CAR CRASH");
                 this.vehicle.vel = 0;
             }
-            if (carInforbiddenZone){
-                //console.log("CAR CRASH");
-                this.vehicle.vel = 0;
-            }
+            
 
             let autoCrash = this.auto_vehicle.checkCarCollision(this.vehicle.collisionBox)
 

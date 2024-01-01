@@ -20,6 +20,9 @@ class MyReaderXML {
         this.cameras = null;
         this.logs = null;        
         this.wireframemode = false;
+        
+        this.forbiddenZones = ["tree_group_1", "tree_group_2", "tree_group_3", "tree_group_4", "tree_group_5", "tree_group_6"]
+        this.sceneBoundingBoxes = [];
 
 
         
@@ -278,7 +281,8 @@ class MyReaderXML {
                     
                     if (this.obj_name != null){
                         mesh.name = this.obj_name;
-                    }
+                    }                    
+                    
                     nodeGroup.add(mesh);
                 }
 
@@ -356,12 +360,21 @@ class MyReaderXML {
         }
 
 
+        console.log("nodeGroup???")
+
+        console.log(nodeGroup)
 
         if (this.obj_name != null){
             nodeGroup.name = this.obj_name;
         }
         else{
             nodeGroup.name = node.id;
+        }
+
+        if (this.is_scene && this.forbiddenZones.includes(nodeGroup.name)){
+            let forbidBoundingBox = new THREE.Box3();
+            forbidBoundingBox.setFromObject(nodeGroup);
+            this.sceneBoundingBoxes.push(forbidBoundingBox);
         }
 
         return nodeGroup;
