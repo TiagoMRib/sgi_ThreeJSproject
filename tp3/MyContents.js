@@ -158,8 +158,11 @@ class MyContents  {
         this.track_picker_cam.lookAt(track_picker_cam_look);
 
 
+        // KEY EVENTS
+        // Add event listeners for keydown events
 
-        //Picking
+
+        // Picking
 
         this.raycaster = new THREE.Raycaster()
         this.raycaster.near = 1
@@ -421,6 +424,49 @@ class MyContents  {
         });
 
     }
+
+    checkKeyEvents(){
+
+        // Add event listeners for keydown  events
+        document.addEventListener('keydown', onDocumentKeyDown, false);
+
+        // Define variables to store the state of each key
+        const keys = { Space: false };
+
+        // Function to handle keydown events
+        function onDocumentKeyDown(event) {
+            const keyCode = event.code;
+            if (keys.hasOwnProperty(keyCode)) {
+                keys[keyCode] = !keys[keyCode];
+            }
+        }
+
+        // Update function for manual control
+        const updateGameState = () => {
+
+            // Check which keys are pressed and update the vehicle's position accordingly
+            this.animationPaused = keys.Space;
+            if (this.animationPaused) {
+                console.log("--- GAME PAUSED ---");           
+            }
+
+        };
+
+        
+        const update = () => {            
+
+            updateGameState();
+
+            // Request the next animation frame
+            requestAnimationFrame(update);
+
+        };
+
+        // Start the update loop
+        update();
+
+    }
+
 
     chooseLapsNumber() {
 
@@ -923,6 +969,8 @@ class MyContents  {
                 this.lapDisplayElement.style.display = 'block'
                 this.can_start = true;
                 this.animationPaused = false;
+
+                this.checkKeyEvents();
                 this.animatePath();
                 //this.setInitialPosition();
                 this.animatePlayer();
@@ -1367,9 +1415,6 @@ class MyContents  {
 
     animatePlayer(){
 
-        console.log("LETS ANIMATE THE PLAYER") // THIS IS PRINTED
-        console.log("1 - this.vehicle.mesh:", this.vehicle.mesh.position)
-
         this.clock = new THREE.Clock();
 
         this.mixerTime = 0
@@ -1393,7 +1438,7 @@ class MyContents  {
         document.addEventListener('keyup', onDocumentKeyUp, false);
 
         // Define variables to store the state of each key
-        const keys = { KeyW: false, KeyA: false, KeyS: false, KeyD: false, KeySpace: false };
+        const keys = { KeyW: false, KeyA: false, KeyS: false, KeyD: false};
 
         // Function to handle keydown events
         function onDocumentKeyDown(event) {
@@ -1446,9 +1491,6 @@ class MyContents  {
             }
             if (keys.KeyD) {
                 this.vehicle.turn(1/12)
-            }
-            if (keys.KeySpace) {
-                this.vehicle.brake()
             }
 
             // Update the collision box based on the updated position
@@ -1665,7 +1707,7 @@ class MyContents  {
     }
 
     update() {
-        //this.counter += 1;
+
 
         if (!this.lapsNumberDefined){
             this.chooseLapsNumber();

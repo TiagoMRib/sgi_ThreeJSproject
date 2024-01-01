@@ -26,8 +26,6 @@ class MyVehicle  {
         this.pivotPoint = null;
         this.xml_reader = new MyReaderXML(this.app);
 
-        this.braking = false;
-
         this.cam = null;
 
         this.cam_pos = null;
@@ -380,9 +378,6 @@ class MyVehicle  {
         this.vel += v;
     }
 
-    brake(){
-        this.braking = true;
-    }
     
 
 
