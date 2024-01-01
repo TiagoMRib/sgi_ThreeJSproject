@@ -431,11 +431,12 @@ class MyContents  {
         document.addEventListener('keydown', onDocumentKeyDown, false);
 
         // Define variables to store the state of each key
-        const keys = { Space: false };
+        const keys = { Space: false, Escape: false };
 
         // Function to handle keydown events
         function onDocumentKeyDown(event) {
             const keyCode = event.code;
+            console.log("KEY PRESSED: ", keyCode)
             if (keys.hasOwnProperty(keyCode)) {
                 keys[keyCode] = !keys[keyCode];
             }
@@ -448,6 +449,10 @@ class MyContents  {
             this.animationPaused = keys.Space;
             if (this.animationPaused) {
                 console.log("--- GAME PAUSED ---");           
+            }
+
+            if (keys.Escape) {
+                window.location.reload();
             }
 
         };
