@@ -135,6 +135,10 @@ class MyContents  {
         let default_cam_look = new THREE.Vector3(0, 0, 0);
         this.default_cam.lookAt(default_cam_look);
 
+        // Menu cam
+        this.menu_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+
+
         // Car Picker Camera
         this.car_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
         let car_picker_cam_pos = new THREE.Vector3(0, 2.5, 38.5); 
@@ -185,6 +189,8 @@ class MyContents  {
             "pointerdown",
             this.onPointerMove.bind(this)
         );
+
+        document.addEventListener("mouseover", this.onPointerEnter.bind(this));
 
 
         //LAPS
@@ -690,15 +696,19 @@ class MyContents  {
 
             if (obj.name == "car1"){ 
                 this.auto_vehicle.loadCar("scenes/t01g03/car1.xml");
+                this.auto_vehicle.name = "Blue";
             }
             else if (obj.name == "car2"){ 
                 this.auto_vehicle.loadCar("scenes/t01g03/car2.xml");
+                this.auto_vehicle.name = "Military Jeep";
             }
             else if (obj.name == "car3"){ 
                 this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
+                this.auto_vehicle.name = "Black Rose";
             }
             else if (obj.name == "car4"){ 
                 this.auto_vehicle.loadCar("scenes/t01g03/car4.xml");
+                this.auto_vehicle.name = "Ghosty";
             }
 
             this.app.is_car_picker_active = false;
@@ -709,7 +719,29 @@ class MyContents  {
         }
     }
 
-    transverseRaycastCarsProperties(intersects) {
+    justUpdateAutoCarName(intersects) {
+        const obj = intersects[0].object;
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "car1"){ 
+                this.auto_name = "Blue";
+            }
+            else if (obj.name == "car2"){ 
+                this.auto_name = "Military Jeep";
+
+            }
+            else if (obj.name == "car3"){ 
+                this.auto_name = "Black Rose";
+            }
+            else if (obj.name == "car4"){ 
+                this.auto_name = "Ghosty";
+            }
+        }
+    }
+
+
+    transverseRaycastCarsProperties(intersects){
 
         const obj = intersects[0].object;
 
@@ -746,6 +778,32 @@ class MyContents  {
             this.autoCarPickerTitle.style.display = "block";
 
 
+        }
+    }
+
+    justUpdatePlayerCarName(intersects) {
+        const obj = intersects[0].object;
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            console.log("entered something")
+
+            if (obj.name == "car1"){ 
+                this.car_name = "Blue";
+            }
+            else if (obj.name == "car2"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car2.xml");
+                this.car_name = "Military Jeep";
+
+            }
+            else if (obj.name == "car3"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car3.xml");
+                this.car_name = "Black Rose";
+            }
+            else if (obj.name == "car4"){ 
+                this.auto_vehicle.loadCar("scenes/t01g03/car4.xml");
+                this.car_name = "Ghosty";
+            }
         }
     }
 
@@ -914,7 +972,7 @@ class MyContents  {
             this.transverseRaycastProperties(intersects);
         }
         else if (this.app.is_obstacles_picker_active) {
-            this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_catransverseRaycastAutoCarPropertiesm);
+            this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
             //this.pickingHelper(intersects);
             this.transverseRaycastObstacleProperties(intersects);
@@ -932,6 +990,35 @@ class MyContents  {
             this.transverseRaycastAutoCarProperties(intersects);
         }
        
+    }
+
+    onPointerEnter(event) {
+        // calculate pointer position in normalized device coordinates
+        // (-1 to +1) for both components
+
+        //of the screen is the origin
+        this.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        this.pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+/*
+        if (this.app.is_obstacles_picker_active) {
+            this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_catransverseRaycastAutoCarPropertiesm);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            this.transverseRaycastObstacleProperties(intersects);
+        }*/
+        if (this.app.is_car_picker_active && !this.player_vehicle_selected){
+            this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            this.justUpdatePlayerCarName(intersects);
+        }
+        else if (this.app.is_car_picker_active && this.player_vehicle_selected){
+            this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            this.justUpdateAutoCarName(intersects);
+        }
     }
 
     showWinner() {
@@ -2044,15 +2131,43 @@ class MyContents  {
 
         let newInfo3 = { ...this.outdoor3.infoList };
 
-        newInfo3["Your car"] = this.vehicle.name;
+        if (this.vehicle.name)
+        {
+            newInfo3["Your car"] = this.vehicle.name;
+        }
+        else if (this.car_name)
+        {
+            newInfo3["Your car"] = this.car_name;
+        }
+
+        if (this.auto_vehicle.name)
+        {
+            newInfo3["Enemy car"] = this.auto_vehicle.name;
+        }
+        else if (this.auto_car_name)
+        {
+            newInfo3["Enemy car"] = this.auto_car_name;
+        }
 
         this.outdoor3.update(newInfo3);
 
         //For outdoor 4
 
         let newInfo4 = { ...this.outdoor4.infoList };
+        if (this.obstacle_id)
+            console.log("obstacle id: ", this.obstacle_id)
 
-        newInfo4["Obstacle"] = this.obstacle_id;
+        
+        if (this.obstacle_id == "lowSpeedObstacle")
+            newInfo4["Obstacle"] = "Low Speed";
+        else if (this.obstacle_id == "darkDriveObstacle")
+            newInfo4["Obstacle"] = "Dark Drive";
+        else
+            newInfo4["Obstacle"] = "None";
+        
+
+
+        this.outdoor4.update(newInfo4);
 
         
 

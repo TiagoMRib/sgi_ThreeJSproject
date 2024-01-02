@@ -31,7 +31,7 @@ class MyVehicle  {
         this.cam_pos = null;
         this.cam_look = null;
 
-        this.name = "None"
+        this.name = null;
 
         this.init();
     }
