@@ -435,7 +435,6 @@ class MyContents  {
         let forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry1);
         forbidBoundingBox_mesh.position.set(4, 0.5, 2.75)
         forbidBoundingBox_mesh.rotation.set(0, -Math.PI/40, 0)
-        //this.app.scene.add(forbidBoundingBox_mesh);
         
         let forbidBoundingBox = new THREE.Box3();
         forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
@@ -445,7 +444,15 @@ class MyContents  {
         const forbidBoundingBox_geometry2 = new THREE.BoxGeometry(3, 1, 6);
         forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry2);
         forbidBoundingBox_mesh.position.set(2.5, 0.5, 6)
-        //this.app.scene.add(forbidBoundingBox_mesh);
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+
+        const forbidBoundingBox_geometry3 = new THREE.BoxGeometry(4, 1, 4);
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry3);
+        forbidBoundingBox_mesh.position.set(-12, 0.5, 10)
         
         forbidBoundingBox = new THREE.Box3();
         forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
