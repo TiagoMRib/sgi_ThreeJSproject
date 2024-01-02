@@ -424,7 +424,6 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
 
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.3);
