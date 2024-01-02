@@ -20,8 +20,9 @@ class MyReaderXML {
         this.cameras = null;
         this.logs = null;        
         this.wireframemode = false;
-        
-        this.forbiddenZones = ["tree_group_1", "tree_group_2", "tree_group_3", "tree_group_4", "tree_group_5", "tree_group_6"]
+
+        this.forbiddenZones = ["tree_group_1", "tree_group_2", "tree_group_3", "tree_group_4", "tree_group_5", "tree_group_6",
+                                "barrier1", "barrier2", "barrier3", "barrier4", "barrier5"]
         this.sceneBoundingBoxes = [];
 
 
@@ -372,9 +373,198 @@ class MyReaderXML {
         }
 
         if (this.is_scene && this.forbiddenZones.includes(nodeGroup.name)){
+               
             let forbidBoundingBox = new THREE.Box3();
-            forbidBoundingBox.setFromObject(nodeGroup);
-            this.sceneBoundingBoxes.push(forbidBoundingBox);
+            
+            if (nodeGroup.name.includes("barrier")){
+                console.log("nurb: ")
+                console.log(nodeGroup)
+                const tube = nodeGroup.children[0];
+                //console.log(tube)
+
+                let collisionCylinderGeometry = null;
+                let collisionCylinder = null;
+                const collisionCylinderMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+                
+                switch (nodeGroup.name) {
+                    case "barrier1":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 1.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+0.6, nodeGroup.position.y, nodeGroup.position.z-1);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+0.3, nodeGroup.position.y, nodeGroup.position.z-2.5);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        break;
+
+                    case "barrier2":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x-0.4, nodeGroup.position.y, nodeGroup.position.z+1.65);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x-0.6, nodeGroup.position.y, nodeGroup.position.z+0.6);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.3);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x-0, nodeGroup.position.y, nodeGroup.position.z+2.5);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+                        
+                        break;
+
+                    case "barrier3":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x, nodeGroup.position.y, nodeGroup.position.z+1.65);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x-0.3, nodeGroup.position.y, nodeGroup.position.z+0.6);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.3);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+0.7, nodeGroup.position.y, nodeGroup.position.z+2.5);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+                        
+                        break;
+                    
+                    case "barrier4":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(0, 0, Math.PI/2); 
+                        collisionCylinder.position.set(nodeGroup.position.x-1.5, nodeGroup.position.y, nodeGroup.position.z-2);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x-0.1, nodeGroup.position.y, nodeGroup.position.z-1.2);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+        
+                        break;
+                    
+                    case "barrier5":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(0, 0, Math.PI/2); 
+                        collisionCylinder.position.set(nodeGroup.position.x+0.9, nodeGroup.position.y, nodeGroup.position.z+0.45);
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+1.4, nodeGroup.position.y, nodeGroup.position.z+0.2);
+                        
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+1.8, nodeGroup.position.y, nodeGroup.position.z);
+                        
+
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+2.2, nodeGroup.position.y, nodeGroup.position.z-0.3);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+2.7, nodeGroup.position.y, nodeGroup.position.z-0.8);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+                        this.app.scene.add(collisionCylinder);
+
+                        break;
+                
+                    default:
+                        break;
+                }
+
+
+            }
+            else {
+                forbidBoundingBox.setFromObject(nodeGroup);
+                this.sceneBoundingBoxes.push(forbidBoundingBox);
+            }
+            
         }
 
         return nodeGroup;

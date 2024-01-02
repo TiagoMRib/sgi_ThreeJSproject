@@ -157,6 +157,8 @@
                 <noderef id="house" />
                 <lodref id="lod_trees" />
                 <noderef id="grass" />
+				<noderef id="barrier" /> 
+
             </children> 
         </node>
 		
@@ -576,7 +578,7 @@
         <node id="barrier">
 			<transforms>
 				<translate value3="0 0 0" />
-                <rotate value3="180 0 0" />
+                <rotate value3="90 0 0" />
             </transforms> 
 			
 			<materialref id="barrierApp" />
@@ -619,7 +621,7 @@
 
             <transforms>
 				<translate value3="1.3 0 -0.2" />
-                <rotate value3="0 15 0" />
+                <rotate value3="90 0 -15" />
                 <scale value3="0.8 1 1.2" />
 
             </transforms> 			
@@ -633,7 +635,7 @@
 
             <transforms>
 				<translate value3="-7.5 0 6.5" />
-                <rotate value3="0 200 0" />
+                <rotate value3="90 0 -200" />
                 <scale value3="0.8 1 1" />
             </transforms> 			
         
@@ -646,7 +648,7 @@
 
             <transforms>
 				<translate value3="-5.5 0 -6.4" />
-                <rotate value3="0 215 0" />
+                <rotate value3="90 0 -215" />
                 <scale value3="0.8 1 0.8" />
             </transforms> 			
         
@@ -659,7 +661,7 @@
 
             <transforms>
 				<translate value3="8.5 0 -9.6" />
-                <rotate value3="0 60 0" />
+                <rotate value3="90 0 -60" />
                 <scale value3="0.8 1 1.5" />
             </transforms> 			
         
@@ -671,9 +673,9 @@
         <node id="barrier5">
 
             <transforms>
-				<translate value3="5.5 0 13.1" />
-                <rotate value3="0 -55 0" />
-                <scale value3="0.8 1 1.7" />
+				<translate value3="6.6 0 12.2" />
+                <rotate value3="90 0 55" />
+                <scale value3="0.8 1 1.8" />
             </transforms> 			
         
             <children>
