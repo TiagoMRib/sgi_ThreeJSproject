@@ -1889,10 +1889,11 @@ class MyContents  {
             }
         }
     
-        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
-            let collision = this.vehicle.checkFrontCollision(this.bvhRoot)
-            if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 
+        if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
+            let collision = this.vehicle.checkCollision(this.bvhRoot)
+
+            if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 
                 //this.timeDisplayElement.textContent = `There was collision ${collision}`;
 
@@ -1915,7 +1916,6 @@ class MyContents  {
 
                     this.isAnyObstacleActive = false;
 
-                    //console.log("powerUp collision", collision)
                     this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
         
                     //let new_car = this.vehicle.mesh.clone();

@@ -278,9 +278,15 @@ class MyVehicle  {
 
 
 
-    checkFrontCollision(bvh) {
+    checkCollision(bvh) {
 
-        return traverseBVH(bvh, this.frontCollisionBox)
+        let frontCollision = traverseBVH(bvh, this.frontCollisionBox);
+        //console.log("--collision", frontCollision)
+
+
+        if (frontCollision != false)
+            return frontCollision;
+        else return traverseBVH(bvh, this.backCollisionBox);
     }
 
     checkSceneElementCollision(element)
