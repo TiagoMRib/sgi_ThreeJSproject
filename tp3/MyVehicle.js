@@ -77,27 +77,27 @@ class MyVehicle  {
 
         switch (path) {
             case "scenes/t01g03/car1.xml":
-                front_collider.scale.set(0.73, 0.35, 0.3);
+                front_collider.scale.set(0.73, 0.5, 0.3);
                 front_collider.position.set(0, 0, 0.55);
-                back_collider.scale.set(0.73, 0.35, 0.3);
+                back_collider.scale.set(0.73, 0.5, 0.3);
                 back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car2.xml":
-                front_collider.scale.set(0.73, 0.45, 0.3);
+                front_collider.scale.set(0.73, 0.5, 0.3);
                 front_collider.position.set(0, 0, 0.55);
-                back_collider.scale.set(0.73, 0.45, 0.3);
+                back_collider.scale.set(0.73, 0.5, 0.3);
                 back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car3.xml":
-                front_collider.scale.set(0.73, 0.35, 0.3);
+                front_collider.scale.set(0.73, 0.5, 0.3);
                 front_collider.position.set(0, 0, 0.55);
-                back_collider.scale.set(0.73, 0.35, 0.3);
+                back_collider.scale.set(0.73, 0.5, 0.3);
                 back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car4.xml":
-                front_collider.scale.set(0.75, 0.3, 0.6);
+                front_collider.scale.set(0.75, 0.5, 0.6);
                 front_collider.position.set(0, 0, 0.9);
-                back_collider.scale.set(0.75, 0.3, 0.6);
+                back_collider.scale.set(0.75, 0.5, 0.6);
                 back_collider.position.set(0, 0, -0.5);
                 break;
         

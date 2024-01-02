@@ -24,7 +24,8 @@ class BVHNode {
   
     // Expand the bounding box to include the positions of all power-ups.
     for (let i = 1; i < powerUps.length; i++) {
-      const position = powerUps[i].mesh.position;
+       
+      let position = powerUps[i].mesh.position;
       boundingBox.expandByPoint(position);
     }
   
@@ -43,7 +44,7 @@ class BVHNode {
     const leftPowerUps = powerUps.slice(0, medianIndex);
     const rightPowerUps = powerUps.slice(medianIndex);
   
-    const boundingBox = calculateBoundingBox(leftPowerUps.concat(rightPowerUps)); // DEFINE THIS FUNCTION
+    const boundingBox = calculateBoundingBox(leftPowerUps.concat(rightPowerUps)); 
     const node = new BVHNode(boundingBox, powerUps);
   
     if (leftPowerUps.length > 1) {

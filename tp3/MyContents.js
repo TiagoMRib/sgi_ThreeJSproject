@@ -872,6 +872,14 @@ class MyContents  {
     
     
             this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+            let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
+                
+            this.bvhRoot.powerUps.forEach(element => {
+                let boxHelper = new THREE.Box3Helper(element.collisionBox, boxMaterial);
+                boxHelper.position.copy(element.mesh.position);
+                boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+                this.app.scene.add(boxHelper)                    
+            });
     
             this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
 
@@ -1027,8 +1035,15 @@ class MyContents  {
                 ];
 
                 this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+                let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
+                
+                this.bvhRoot.powerUps.forEach(element => {
+                    let boxHelper = new THREE.Box3Helper(element.collisionBox, boxMaterial);
+                    boxHelper.position.copy(element.mesh.position);
+                    boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+                    this.app.scene.add(boxHelper)                    
+                });
 
-                //this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
 
                 this.scene_colliders = [];
                 this.scene_colliders.push(this.outdoor1.rightPilar);
