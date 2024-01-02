@@ -22,7 +22,7 @@ class MyReaderXML {
         this.wireframemode = false;
 
         this.forbiddenZones = ["tree_group_1", "tree_group_2", "tree_group_3", "tree_group_4", "tree_group_5", "tree_group_6",
-                                "barrier1", "barrier2", "barrier3", "barrier4", "barrier5"]
+                                "barrier1", "barrier2", "barrier3", "barrier4", "barrier5", "stand_1", "stand_2"]
         this.sceneBoundingBoxes = [];
 
 
@@ -377,10 +377,6 @@ class MyReaderXML {
             let forbidBoundingBox = new THREE.Box3();
             
             if (nodeGroup.name.includes("barrier")){
-                console.log("nurb: ")
-                console.log(nodeGroup)
-                const tube = nodeGroup.children[0];
-                //console.log(tube)
 
                 let collisionCylinderGeometry = null;
                 let collisionCylinder = null;
@@ -396,7 +392,7 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
@@ -406,7 +402,6 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
 
                         break;
 
@@ -419,7 +414,7 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
@@ -431,6 +426,7 @@ class MyReaderXML {
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
                         this.app.scene.add(collisionCylinder);
 
+
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.3);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(Math.PI/2, 0,0); 
@@ -439,7 +435,6 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
                         
                         break;
 
@@ -452,7 +447,7 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
@@ -462,8 +457,8 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
 
+                        
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.3);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(Math.PI/2, 0,0); 
@@ -472,7 +467,6 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
                         
                         break;
                     
@@ -485,7 +479,7 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
@@ -495,7 +489,6 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
         
                         break;
                     
@@ -508,29 +501,27 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(Math.PI/2, 0,0); 
                         collisionCylinder.position.set(nodeGroup.position.x+1.4, nodeGroup.position.y, nodeGroup.position.z+0.2);
-                        
 
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(Math.PI/2, 0,0); 
                         collisionCylinder.position.set(nodeGroup.position.x+1.8, nodeGroup.position.y, nodeGroup.position.z);
                         
-
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
@@ -540,7 +531,7 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
+
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
@@ -550,7 +541,6 @@ class MyReaderXML {
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-                        this.app.scene.add(collisionCylinder);
 
                         break;
                 

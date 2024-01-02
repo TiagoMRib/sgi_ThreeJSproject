@@ -157,8 +157,6 @@
                 <noderef id="house" />
                 <lodref id="lod_trees" />
                 <noderef id="grass" />
-				<noderef id="barrier" /> 
-
             </children> 
         </node>
 		
