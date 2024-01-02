@@ -1551,7 +1551,7 @@ class MyContents  {
                     else if (this.out_of_road && this.vehicle.vel > 600)
                         this.vehicle.accelarate(-50);
                 }
-                else{
+                else{ // limitar a velocidade maxima
                     if(this.vehicle.vel > 1000)
                         this.vehicle.accelarate(-25);
                 }
@@ -1560,7 +1560,25 @@ class MyContents  {
                 this.vehicle.turn(-1/12)
             }
             if (keys.KeyS) {
-                this.vehicle.accelarate(-5)
+
+                this.vehicle.accelarate(-5);
+
+                if (this.activeObstacle == "lowSpeed" && this.isAnyObstacleActive){
+                    if(this.vehicle.vel < -400)
+                        this.vehicle.accelarate(25);
+                }
+                else if (this.activePowerUp == "superSpeed" && this.isAnyPowerUpActive){
+                    if(this.vehicle.vel < -2000)
+                        this.vehicle.accelarate(25);
+                    else if (this.vehicle.vel >= -2000 && !this.out_of_road)
+                        this.vehicle.accelarate(-25);
+                    else if (this.out_of_road && this.vehicle.vel < -600)
+                        this.vehicle.accelarate(50);
+                }
+                else{ // limitar velocidade minima
+                    if(this.vehicle.vel < -1000)
+                        this.vehicle.accelarate(25);
+                }
             }
             if (keys.KeyD) {
                 this.vehicle.turn(1/12)
