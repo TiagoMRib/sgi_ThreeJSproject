@@ -1889,16 +1889,8 @@ class MyContents  {
             }
         }
     
-        // Get the current position of the car
-        //const carPosition = this.getCurrentCarPosition();
-    
-        // Check for collisions with obstacles
-        /* if (this.counter > 75) {
-            this.checkCollisions(carPosition);
-        }*/
-
         if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
-            let collision = this.vehicle.checkCollision(this.bvhRoot)
+            let collision = this.vehicle.checkFrontCollision(this.bvhRoot)
             if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 
 
@@ -1944,13 +1936,6 @@ class MyContents  {
                     //this.build_obstacleChoice_picker();
                     this.focusCameraOnObstaclesToPick();
                 }
-            }
-
-            let cenario_crash = this.vehicle.checkCollision(this.scenebvh)
-            if (cenario_crash) {
-
-                console.log("OUTDOOR COL: Touching the scenario")
-                this.vehicle.vel = 0;
             }
 
 

@@ -278,7 +278,7 @@ class MyVehicle  {
 
 
 
-    checkCollision(bvh) {
+    checkFrontCollision(bvh) {
 
         return traverseBVH(bvh, this.frontCollisionBox)
     }
