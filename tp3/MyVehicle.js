@@ -72,6 +72,7 @@ class MyVehicle  {
         let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
         let material = new THREE.MeshBasicMaterial( {transparent: true, opacity: 0.0})
         let front_collider = new THREE.Mesh(box_geometry, material);
+        let middle_collider = new THREE.Mesh(box_geometry, material);
         let back_collider = new THREE.Mesh(box_geometry, material);
 
 
@@ -79,24 +80,32 @@ class MyVehicle  {
             case "scenes/t01g03/car1.xml":
                 front_collider.scale.set(0.73, 0.5, 0.3);
                 front_collider.position.set(0, 0, 0.55);
+                middle_collider.scale.set(0.6, 0.5, 0.3);
+                middle_collider.position.set(0, 0, 0);
                 back_collider.scale.set(0.73, 0.5, 0.3);
                 back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car2.xml":
                 front_collider.scale.set(0.73, 0.5, 0.3);
                 front_collider.position.set(0, 0, 0.55);
+                middle_collider.scale.set(0.6, 0.5, 0.3);
+                middle_collider.position.set(0, 0, 0);
                 back_collider.scale.set(0.73, 0.5, 0.3);
                 back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car3.xml":
                 front_collider.scale.set(0.73, 0.5, 0.3);
                 front_collider.position.set(0, 0, 0.55);
+                middle_collider.scale.set(0.6, 0.5, 0.3);
+                middle_collider.position.set(0, 0, 0);
                 back_collider.scale.set(0.73, 0.5, 0.3);
                 back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car4.xml":
                 front_collider.scale.set(0.75, 0.5, 0.6);
                 front_collider.position.set(0, 0, 0.9);
+                middle_collider.scale.set(0.6, 0.5, 0.6);
+                middle_collider.position.set(0, 0, 0.2);
                 back_collider.scale.set(0.75, 0.5, 0.6);
                 back_collider.position.set(0, 0, -0.5);
                 break;
@@ -111,16 +120,25 @@ class MyVehicle  {
         let boxHelper = new THREE.Box3Helper(this.frontCollisionBox, boxMaterial);
         boxHelper.position.copy(front_collider.position);
         boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+        this.app.scene.add(boxHelper);
+
+
+        this.mesh.add(middle_collider);
+
+        this.middleCollisionBox = new THREE.Box3().setFromObject(middle_collider); 
+        boxHelper = new THREE.Box3Helper(this.middleCollisionBox, boxMaterial);
+        boxHelper.position.copy(middle_collider.position);
+        boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
         this.app.scene.add(boxHelper)
 
 
         this.mesh.add(back_collider);
 
         this.backCollisionBox = new THREE.Box3().setFromObject(back_collider); 
-        let boxHelper2 = new THREE.Box3Helper(this.backCollisionBox, boxMaterial);
-        boxHelper2.position.copy(back_collider.position);
-        boxHelper2.visible = true; // Set to true if you want the debug box to be visible by default
-        this.app.scene.add(boxHelper2)
+        boxHelper = new THREE.Box3Helper(this.backCollisionBox, boxMaterial);
+        boxHelper.position.copy(back_collider.position);
+        boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+        this.app.scene.add(boxHelper)
 
 
         //console.log("This mesh children: ", this.mesh.children)
@@ -294,10 +312,10 @@ class MyVehicle  {
         return this.frontCollisionBox.intersectsBox(element);
     }
 
-    checkAutoCarCollision(front_autoCarbox, back_autoCarbox)
+    checkAutoCarCollision(front_autoCarbox, middle_autoCarbox, back_autoCarbox)
     {
-        if (this.frontCollisionBox.intersectsBox(front_autoCarbox) || this.frontCollisionBox.intersectsBox(back_autoCarbox) ||
-            this.backCollisionBox.intersectsBox(front_autoCarbox) || this.backCollisionBox.intersectsBox(back_autoCarbox))
+        if (this.frontCollisionBox.intersectsBox(front_autoCarbox) || this.frontCollisionBox.intersectsBox(middle_autoCarbox) || this.frontCollisionBox.intersectsBox(back_autoCarbox) ||
+            this.backCollisionBox.intersectsBox(front_autoCarbox) || this.backCollisionBox.intersectsBox(middle_autoCarbox) || this.backCollisionBox.intersectsBox(back_autoCarbox))
             return true;
         else return false;
     }

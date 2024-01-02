@@ -1432,13 +1432,17 @@ class MyContents  {
                 if (!this.animationPaused) {
 
                     // Update the collision box based on the updated position
-                    const frontBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[1]);
-                    this.auto_vehicle.frontCollisionBox.max.copy(frontBoundingBox.max);
-                    this.auto_vehicle.frontCollisionBox.min.copy(frontBoundingBox.min);
+                    const frontCollisionBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[1]);
+                    this.auto_vehicle.frontCollisionBox.max.copy(frontCollisionBox.max);
+                    this.auto_vehicle.frontCollisionBox.min.copy(frontCollisionBox.min);
+
+                    const middleCollisionBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[2]);
+                    this.auto_vehicle.middleCollisionBox.max.copy(middleCollisionBox.max);
+                    this.auto_vehicle.middleCollisionBox.min.copy(middleCollisionBox.min);
         
-                    const backBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[2]);
-                    this.auto_vehicle.backCollisionBox.max.copy(backBoundingBox.max);
-                    this.auto_vehicle.backCollisionBox.min.copy(backBoundingBox.min);
+                    const backCollisionBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[3]);
+                    this.auto_vehicle.backCollisionBox.max.copy(backCollisionBox.max);
+                    this.auto_vehicle.backCollisionBox.min.copy(backCollisionBox.min);
 
                     /*const elapsed = this.auto_mixer.time % this.animationMaxDuration;
                     const accelerationCurve = (t) => 1 / (1 + Math.exp(-10 * (t - 0.5)));
@@ -1623,13 +1627,17 @@ class MyContents  {
             }
 
             // Update the collision box based on the updated position
-            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);
-            this.vehicle.frontCollisionBox.max.copy(carBoundingBox.max);
-            this.vehicle.frontCollisionBox.min.copy(carBoundingBox.min);
+            const frontCollisionBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);
+            this.vehicle.frontCollisionBox.max.copy(frontCollisionBox.max);
+            this.vehicle.frontCollisionBox.min.copy(frontCollisionBox.min);
+
+            const middleCollisionBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[2]);
+            this.vehicle.middleCollisionBox.max.copy(middleCollisionBox.max);
+            this.vehicle.middleCollisionBox.min.copy(middleCollisionBox.min);
   
-            const backBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[2]);
-            this.vehicle.backCollisionBox.max.copy(backBoundingBox.max);
-            this.vehicle.backCollisionBox.min.copy(backBoundingBox.min);
+            const backCollisionBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[3]);
+            this.vehicle.backCollisionBox.max.copy(backCollisionBox.max);
+            this.vehicle.backCollisionBox.min.copy(backCollisionBox.min);
 
         };
 
@@ -2065,7 +2073,7 @@ class MyContents  {
             
 
 
-            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.backCollisionBox);
+            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.middleCollisionBox, this.auto_vehicle.backCollisionBox);
 
             this.sceneBoundingBoxes.forEach(scene_element_box => {
                 let carInforbiddenZone = this.vehicle.checkSceneElementCollision(scene_element_box);
