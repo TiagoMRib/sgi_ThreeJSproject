@@ -5,15 +5,24 @@ class MyMenu{
     constructor(){
 
 
-        this.menu = this.buildMenu();
-
         this.start = false;
 
         this.difficulty = 1;
 
+        this.readyList = new Array(6).fill(false);
+
+        this.init();
+
+        
 
 
 
+
+    }
+
+    init() {
+        // Call the asynchronous buildMenu method
+        this.mesh = this.buildMenu();
     }
 
     loadSpriteText(text) {
@@ -72,11 +81,17 @@ class MyMenu{
     }
 
     createTextMesh(text, textSize=0.2) {
-        this.loadSpriteText(text).then((textMesh) => {
-            textMesh.position.z = 0.26;
-            textMesh.scale.set(textSize, textSize, textSize);
-
-            return textMesh;
+        return new Promise((resolve) => {
+            this.loadSpriteText(text).then((textMesh) => {
+                textMesh.position.z = 0.26;
+                textMesh.scale.set(textSize, textSize, textSize);
+    
+                console.log("Menu: text mesh", textMesh);
+    
+                //this.readyList[id] = true;
+    
+                resolve(textMesh);
+            });
         });
     }
 
@@ -87,30 +102,38 @@ class MyMenu{
         let menu = new THREE.Group();
 
         let cylinderBase = new THREE.CylinderGeometry( 4, 4, 0.5, 32 );
+        const material = new THREE.MeshBasicMaterial({ color: 0x710193 });
+        let baseMesh = new THREE.Mesh(cylinderBase, material);
 
-        let titleCard = this.createTextMesh("Title", 0.5);
+        baseMesh.rotation.x = Math.PI/2;
 
-        titleCard.position.y = 0.25; 
+        let titleCard = this.createTextMesh("Title", 0.5).then((titleCard) => { titleCard.position.y = 3; menu.add(titleCard); })
+
+         
 
         let name1 = this.createTextMesh("Name1 up", 0.2);
         let name2 = this.createTextMesh("Name2 up", 0.2);
 
         let subject1 = this.createTextMesh("SGI FEUP", 0.4);
 
-        let BoxGeometry = new THREE.BoxGeometry( 1, 1, 2 );
+        let BoxGeometry = new THREE.BoxGeometry( 2, 1, 1 );
 
         let startButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
 
-        let startButton = new THREE.Group();
-        startButton.add(startButtonMesh);
-        let startText = this.createTextMesh("Start", 0.6);
-        startText.position.x = 0.25;
-        startButton.add(startText);
+        startButtonMesh.name = "startButton"
 
-        startButton.name = "startButton"
+        
 
-        menu.add(cylinderBase);
-        menu.add(startButton)
+        this.startButton = new THREE.Group();
+        this.startButton.add(startButtonMesh);
+        let startText = this.createTextMesh("Start", 0.6).then((startText) => { startText.position.z = 0.51; startText.scale.set(0.4, 0.4,1); this.startButton.add(startText);})
+
+        this.startButton.name = "startButton"
+
+        this.startButton.position.set(0, -1, 0.5)
+
+        menu.add(baseMesh);
+        menu.add(this.startButton)
 
         return menu;
 
@@ -118,8 +141,8 @@ class MyMenu{
 
     pressButton(buttonMesh){
 
-        buttonMesh.scale.set(1, 0.5, 1); //press
-        buttonMesh.material.color.set(0xFF0000); //red
+        buttonMesh.scale.set(1, 1, 0.5); //press
+        buttonMesh.children[0].material.color.set(0xFF0000); //red
 
         if(buttonMesh.name == "startButton"){
             this.start=true;
@@ -128,4 +151,12 @@ class MyMenu{
         }
 
     }
+
+    isTextReady(){
+
+        return this.readyList.every((value) => value == true);
+
+    }
 }
+
+export {MyMenu}

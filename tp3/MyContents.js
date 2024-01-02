@@ -14,6 +14,7 @@ import { MyVehicle } from './MyVehicle.js';
 import { SceneCollider } from './SceneCollider.js';
 import { MyOutdoor } from './MyOutdoor.js';
 import {MySphere} from './MySphere.js';
+import {MyMenu} from './MyMenu.js';
 
 
 
@@ -137,6 +138,10 @@ class MyContents  {
 
         // Menu cam
         this.menu_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let menu_cam_pos = new THREE.Vector3(38.5, 10, 0);
+        this.menu_cam.position.copy(menu_cam_pos);
+        let menu_cam_look = new THREE.Vector3(40, 10, 0);
+        this.menu_cam.lookAt(menu_cam_look);
 
 
         // Car Picker Camera
@@ -237,38 +242,12 @@ class MyContents  {
         this.directionalLight2.position.set(-1, 1, -1).normalize();
         this.app.scene.add(this.directionalLight2);
 
-        // Create a directional light with an initial position
-        //this.pointingCarLight = new THREE.PointLight(0xff00f6, 0, 1.5);
-        //this.pointingCarLight.position.set(1, 1, 1)
-        //this.app.scene.add(this.pointingCarLight);
-
-
-
-        //////////////////////////////// DEBUG OBJECTS ///////////////////////
-
-        /*
-        this.gameReader.init();
-
-        this.vehicle = this.gameReader.vehicle;
-        this.auto_vehicle = this.gameReader.auto_vehicle;
-        this.track = this.gameReader.track;
-        this.routePoints = this.gameReader.routePoints;
-        this.obstacle_elements = this.gameReader.obstacle_elements;
-        this.powerUps_elements = this.gameReader.powerUps_elements; */
-
+        // outdoors
         this.createOutdoors();
 
         
 
         //this.debugKeyFrames();
-
-        //console.log("--> this.routePoints", this.routePoints);
-
-        //console.log("--> this.powerUps_elements");
-        //console.log(this.powerUps_elements);
-
-        //console.log("--> this.obstacle_elements");
-        //console.log(this.obstacle_elements);
 
         // SCENE MODE
         this.xml_reader.load_xml("scenes/t01g03/haunted_scene.xml");
@@ -444,6 +423,18 @@ class MyContents  {
             this.app.scene.add(vehicle.mesh);
             decrement += 3;       
         });
+
+        this.menu = new MyMenu();
+
+        //setTimeout(this.waitForText.bind(this), 100)
+        
+
+        
+
+        this.menu.mesh.position.set(45, 10, 0);
+        this.menu.mesh.rotation.set(0, -Math.PI/2, 0);
+
+        this.app.scene.add(this.menu.mesh);
 
     }
 
@@ -685,6 +676,29 @@ class MyContents  {
             }
         } else {
             this.restoreColorOfFirstPickedObj()
+        }
+    }
+
+    transverseRaycastInitialMenu(intersects) {
+
+        const obj = intersects[0].object;
+
+        console.log("Menu object: ", obj)
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            if (obj.name == "startButton"){ 
+                console.log("menu startButton pressed")
+                this.menu.pressButton(obj.parent);
+                setTimeout(() => {
+                    this.app.is_initial_menu_active = false;
+                    this.focusCameraOnCarToPick();
+                }, 1500);
+
+                
+
+            }
+
         }
     }
 
@@ -989,6 +1003,14 @@ class MyContents  {
             //this.pickingHelper(intersects);
             this.transverseRaycastAutoCarProperties(intersects);
         }
+        else if (this.app.is_initial_menu_active)
+        {
+            this.raycaster.setFromCamera(this.pointer, this.menu_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            console.log("Menu intersecsts: ", intersects)
+            this.transverseRaycastInitialMenu(intersects);
+        }
        
     }
 
@@ -1017,6 +1039,7 @@ class MyContents  {
             this.raycaster.setFromCamera(this.pointer, this.car_picker_cam);
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
             //this.pickingHelper(intersects);
+            
             this.justUpdateAutoCarName(intersects);
         }
     }
@@ -1122,7 +1145,8 @@ class MyContents  {
         if (this.validLapsInput) {
             this.lapsNumberDefined = true;
             this.lapsPicker.style.display = 'none';
-            this.focusCameraOnCarToPick();
+            this.focusCameraOnInitialMenu();
+            //this.focusCameraOnCarToPick();
             //this.createCarPicker();
         }
     }
@@ -1741,6 +1765,14 @@ class MyContents  {
         this.setCurrentShader(this.shader)
     }
 
+    waitForText(){
+        if (this.menu.isTextReady() === false) {
+            setTimeout(this.waitForText.bind(this), 100)
+            return;
+        }
+
+    }
+
     setCurrentShader(shader) {
         if (shader === null || shader === undefined) {
             return
@@ -1776,7 +1808,8 @@ class MyContents  {
 
     focusCameraOnInitialMenu(){
 
-        // focus camera on initial menu
+        this.pickableObjIds = ["startButton", "difficulty"];
+        this.app.is_initial_menu_active = true;
     }
 
     focusCameraOnCarToPick() {
