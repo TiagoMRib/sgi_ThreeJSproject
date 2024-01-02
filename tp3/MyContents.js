@@ -431,6 +431,7 @@ class MyContents  {
 
 
         // added by hand
+        // lake 1
         const forbidBoundingBox_geometry1 = new THREE.BoxGeometry(3, 1, 10.5);
         let forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry1);
         forbidBoundingBox_mesh.position.set(4, 0.5, 2.75)
@@ -440,7 +441,7 @@ class MyContents  {
         forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
         this.sceneBoundingBoxes.push(forbidBoundingBox)
 
-
+        // lake 2
         const forbidBoundingBox_geometry2 = new THREE.BoxGeometry(3, 1, 6);
         forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry2);
         forbidBoundingBox_mesh.position.set(2.5, 0.5, 6)
@@ -450,9 +451,34 @@ class MyContents  {
         this.sceneBoundingBoxes.push(forbidBoundingBox)
 
 
+        // house
         const forbidBoundingBox_geometry3 = new THREE.BoxGeometry(4, 1, 4);
         forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry3);
         forbidBoundingBox_mesh.position.set(-12, 0.5, 10)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+        // start outdoor
+        const forbidBoundingBox_geometry4 = new THREE.BoxGeometry(0.5, 1, 0.5);
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry4);
+        forbidBoundingBox_mesh.position.set(9.85, 0.5, 3)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry4);
+        forbidBoundingBox_mesh.position.set(6.1, 0.5, 3)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+        // second outdoor
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry4);
+        forbidBoundingBox_mesh.position.set(-2.85, 0.5, 0)
         
         forbidBoundingBox = new THREE.Box3();
         forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
