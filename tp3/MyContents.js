@@ -1248,6 +1248,7 @@ class MyContents  {
                     // Update collision box based on the computed bounding box
                     this.vehicle.collisionBox.max.copy(carBoundingBox.max);
                     this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+
                     // Update the mixer and check for collisions with obstacles
                     this.mixer.update(this.delta);
                 }

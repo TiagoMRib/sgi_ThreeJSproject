@@ -68,7 +68,7 @@ class MyVehicle  {
         console.log("Car group body: ", this.mesh.children[0].children[0].children[0])
 
         let box_geometry = new THREE.BoxGeometry(1, 1, 1);
-        let material = new THREE.MeshBasicMaterial( {color: 0xff0000})
+        let material = new THREE.MeshBasicMaterial( {transparent: true, opacity: 0})
         let front_collider = new THREE.Mesh(box_geometry, material);
         //let carBody = this.mesh.children[0].children[0].children[0].clone();
 
@@ -106,10 +106,6 @@ class MyVehicle  {
 
         this.mesh.add(front_collider)
 
-        console.log("this.mesh")
-        console.log(this.mesh)
-
-
 
         this.collisionBox = new THREE.Box3().setFromObject(front_collider); 
         
@@ -119,7 +115,7 @@ class MyVehicle  {
         boxHelper.position.copy(front_collider.position);
         boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
 
-        this.app.scene.add(boxHelper)
+        //this.app.scene.add(boxHelper)
 
         //this.mesh.add(front_collider);
 
