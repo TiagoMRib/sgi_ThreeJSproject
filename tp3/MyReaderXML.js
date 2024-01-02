@@ -394,19 +394,19 @@ class MyReaderXML {
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
 
 
-                        /*collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(Math.PI/2, 0,0); 
                         collisionCylinder.position.set(nodeGroup.position.x+0.7, nodeGroup.position.y, nodeGroup.position.z-2);
                         
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
-                        this.sceneBoundingBoxes.push(forbidBoundingBox);*/
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
 
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(Math.PI/2, 0,0); 
-                        collisionCylinder.position.set(nodeGroup.position.x+0.5, nodeGroup.position.y, nodeGroup.position.z-2.6);
+                        collisionCylinder.position.set(nodeGroup.position.x+0.3, nodeGroup.position.y, nodeGroup.position.z-2.8);
                         
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
@@ -479,10 +479,10 @@ class MyReaderXML {
                         break;
                     
                     case "barrier4":
-                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(0, 0, Math.PI/2); 
-                        collisionCylinder.position.set(nodeGroup.position.x-1.5, nodeGroup.position.y, nodeGroup.position.z-2);
+                        collisionCylinder.position.set(nodeGroup.position.x-1.8, nodeGroup.position.y, nodeGroup.position.z-2.2);
 
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
@@ -492,12 +492,42 @@ class MyReaderXML {
                         collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
                         collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
                         collisionCylinder.rotation.set(Math.PI/2, 0,0); 
-                        collisionCylinder.position.set(nodeGroup.position.x-0.1, nodeGroup.position.y, nodeGroup.position.z-1.2);
+                        collisionCylinder.position.set(nodeGroup.position.x-1.2, nodeGroup.position.y, nodeGroup.position.z-2);
 
                         forbidBoundingBox = new THREE.Box3();
                         forbidBoundingBox.setFromObject(collisionCylinder);
                         this.sceneBoundingBoxes.push(forbidBoundingBox);
-        
+
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x-0.8, nodeGroup.position.y, nodeGroup.position.z-1.8);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x-0.3, nodeGroup.position.y, nodeGroup.position.z-1.4);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 0.5);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.rotation.set(Math.PI/2, 0,0); 
+                        collisionCylinder.position.set(nodeGroup.position.x+0.2, nodeGroup.position.y, nodeGroup.position.z-1);
+                                                
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
                         break;
                     
                     case "barrier5":
