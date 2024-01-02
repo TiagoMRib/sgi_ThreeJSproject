@@ -15,7 +15,7 @@ class MyVehicle  {
     constructor(app) {
         this.app = app
         this.mesh = null;
-        
+
         this.frontCollisionBox = null;
         this.backCollisionBox = null;
 
@@ -70,7 +70,7 @@ class MyVehicle  {
 
         let box_geometry = new THREE.BoxGeometry(1, 1, 0.3);
         let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
-        let material = new THREE.MeshBasicMaterial( {transparent: true, opacity: 0.8})
+        let material = new THREE.MeshBasicMaterial( {transparent: true, opacity: 0.0})
         let front_collider = new THREE.Mesh(box_geometry, material);
         let back_collider = new THREE.Mesh(box_geometry, material);
 
@@ -96,9 +96,9 @@ class MyVehicle  {
                 break;
             case "scenes/t01g03/car4.xml":
                 front_collider.scale.set(0.75, 0.3, 0.6);
-                front_collider.position.set(0, 0, 0.75);
+                front_collider.position.set(0, 0, 0.9);
                 back_collider.scale.set(0.75, 0.3, 0.6);
-                back_collider.position.set(0, 0, -0.75);
+                back_collider.position.set(0, 0, -0.5);
                 break;
         
             default:
@@ -283,9 +283,9 @@ class MyVehicle  {
         return traverseBVH(bvh, this.frontCollisionBox)
     }
 
-    checkCarCollision(carbox)
+    checkSceneElementCollision(element)
     {
-        return this.frontCollisionBox.intersectsBox(carbox);
+        return this.frontCollisionBox.intersectsBox(element);
     }
 
     checkAutoCarCollision(front_autoCarbox, back_autoCarbox)

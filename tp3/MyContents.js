@@ -2011,10 +2011,10 @@ class MyContents  {
             
 
 
-            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.backCollisionBox)
+            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.backCollisionBox);
 
-            this.sceneBoundingBoxes.forEach(box => {
-                let carInforbiddenZone = this.vehicle.checkCarCollision(box);
+            this.sceneBoundingBoxes.forEach(scene_element_box => {
+                let carInforbiddenZone = this.vehicle.checkSceneElementCollision(scene_element_box);
                 if (carInforbiddenZone){
                     //console.log("CAR CRASH");
                     this.vehicle.vel = 0;
