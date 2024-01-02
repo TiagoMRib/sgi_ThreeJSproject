@@ -489,8 +489,7 @@ class MyContents  {
         this.wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
         this.sceneBoundingBoxes.forEach(box => {
             const meshBoundingBoxHelper = new THREE.Box3Helper(box, this.wireframeMaterial);
-            this.app.scene.add(meshBoundingBoxHelper);
-            
+            //this.app.scene.add(meshBoundingBoxHelper);
         });
 
     }
@@ -994,7 +993,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 0; // Set the initial countdown value
+        let count = 3; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
