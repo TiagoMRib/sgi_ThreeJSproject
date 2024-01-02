@@ -418,7 +418,7 @@ class MyContents  {
         this.app.scene.add(this.menu.mesh);
 
 
-        
+
         this.createCollisionBoxes();
 
     }
@@ -750,8 +750,11 @@ class MyContents  {
                     this.focusCameraOnCarToPick();
                 }, 1500);
 
-                
-
+            }
+            if (obj.name == "difficultyButton")
+            {
+                console.log("menu difficultyButton pressed")
+                this.menu.pressButton(obj.parent);
             }
 
         }
@@ -1484,7 +1487,16 @@ class MyContents  {
         this.mixerPause = false;
 
         this.enableAnimationPosition = true;
-        this.animationMaxDuration = 24; //seconds -> vai depender da rota do carro autonomo escolhido
+
+        let speedMultiplier = 1;
+
+        if (this.menu.difficulty == 1)
+            speedMultiplier = 1;
+        else if (this.menu.difficulty == 2)
+            speedMultiplier = 3;
+        else if (this.menu.difficulty == 3)
+            speedMultiplier = 5; 
+
 
         const calculateAngle = (currentPoint, nextPoint) => {
             //console.log("currentPoint", currentPoint)
@@ -1563,16 +1575,10 @@ class MyContents  {
                     this.auto_vehicle.backCollisionBox.max.copy(backBoundingBox.max);
                     this.auto_vehicle.backCollisionBox.min.copy(backBoundingBox.min);
 
-                    /*const elapsed = this.auto_mixer.time % this.animationMaxDuration;
-                    const accelerationCurve = (t) => 1 / (1 + Math.exp(-10 * (t - 0.5)));
-
-                    const adjustedSpeed = maxSpeed * accelerationCurve(elapsed / this.animationMaxDuration);
-
-                    this.auto_vehicle.vel = adjustedSpeed;*/
                     
-                    //this.auto_vehicle.update(this.delta);
                     // Update the mixer and check for collisions with obstacles
-                    this.auto_mixer.update(this.delta);
+                    //this.auto_mixer.update(this.delta);
+                    this.auto_mixer.update(this.delta * speedMultiplier);
                 }
             
                 // Check if the animation has completed a full loop
@@ -1918,7 +1924,7 @@ class MyContents  {
 
     focusCameraOnInitialMenu(){
 
-        this.pickableObjIds = ["startButton", "difficulty"];
+        this.pickableObjIds = ["startButton", "difficultyButton"];
         this.app.is_initial_menu_active = true;
     }
 

@@ -135,17 +135,56 @@ class MyMenu{
         menu.add(baseMesh);
         menu.add(this.startButton)
 
+
+        let difficultyButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
+
+        difficultyButtonMesh.name = "difficultyButton"
+
+        this.difficultyButton = new THREE.Group();
+        this.difficultyButton.add(difficultyButtonMesh);
+        let difficultyText = this.createTextMesh("Difficulty: 1", 0.6).then((difficultyText) => { difficultyText.position.z = 0.51; difficultyText.scale.set(0.4, 0.4,1); this.difficultyButton.add(difficultyText);})
+
+        this.difficultyButton.name = "difficultyButton"
+
+        this.difficultyButton.position.set(0, 0.5, 0.5)
+
+        menu.add(this.difficultyButton)
+
         return menu;
 
     }
 
     pressButton(buttonMesh){
 
-        buttonMesh.scale.set(1, 1, 0.5); //press
-        buttonMesh.children[0].material.color.set(0xFF0000); //red
+        
 
         if(buttonMesh.name == "startButton"){
+            buttonMesh.scale.set(1, 1, 0.5); //press
+            buttonMesh.children[0].material.color.set(0xFF0000); //red
             this.start=true;
+
+            
+        }
+        if(buttonMesh.name == "difficultyButton"){
+            this.difficulty++;
+
+            if(this.difficulty > 3){
+                this.difficulty = 1;
+            }
+
+            console.log("Difficulty: ", this.difficultyButton)
+
+            // Create a new difficulty text mesh
+        this.createTextMesh(`Difficulty: ${this.difficulty}`, 0.6).then((newDifficultyText) => {
+            newDifficultyText.position.z = 0.51;
+            newDifficultyText.scale.set(0.4, 0.4, 1);
+
+            // Replace the old difficulty text mesh with the new one
+            this.difficultyButton.remove(this.difficultyButton.children[1]); // Remove the old text mesh
+            this.difficultyButton.add(newDifficultyText); // Add the new text mesh
+        });
+
+
 
             
         }
