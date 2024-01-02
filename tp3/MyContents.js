@@ -560,8 +560,6 @@ class MyContents  {
         this.outdoor1.mesh.rotation.y = Math.PI
 
         this.app.scene.add(this.outdoor1.mesh);
-        this.app.scene.add(this.outdoor1.rightPilar.mesh);
-        this.app.scene.add(this.outdoor1.leftPilar.mesh);
 
         let info2 = {
 
@@ -573,8 +571,35 @@ class MyContents  {
         this.outdoor2.setPosition(8, 3, 3);
 
         this.app.scene.add(this.outdoor2.mesh);
-        this.app.scene.add(this.outdoor2.rightPilar.mesh);
-        this.app.scene.add(this.outdoor2.leftPilar.mesh);
+
+        // for the car picker
+
+        let info3 = {
+            'Your car': 'none',
+        }
+
+        this.outdoor3 = new MyOutdoor(info3, 4);
+        this.outdoor3.mesh.rotation.y = Math.PI
+
+        this.outdoor3.mesh.children[0].scale.set(1.5, 2.5, 1);
+        this.outdoor3.mesh.children[1].scale.set(1, 1, 1);
+
+        console.log("this.outdoor3.mesh", this.outdoor3.mesh)
+        this.outdoor3.setPosition(0, 3, 48);
+
+        this.app.scene.add(this.outdoor3.mesh);
+
+        // for the obstacle picker
+
+        let info4 = {
+            'Obstacle': 'none',
+        }
+
+        this.outdoor4 = new MyOutdoor(info4, 4);
+
+        this.outdoor4.setPosition(0, 3, -48);
+
+        this.app.scene.add(this.outdoor4.mesh);
 
 
         
@@ -695,21 +720,25 @@ class MyContents  {
                 this.vehicle.loadCar("scenes/t01g03/car1.xml");
                 this.app.scene.remove(this.vehicle1.mesh);   
                 this.player_vehicle = this.vehicle1.mesh;
+                this.vehicle.name = "Blue";
             }
             else if (obj.name == "car2"){ 
                 this.vehicle.loadCar("scenes/t01g03/car2.xml");
                 this.app.scene.remove(this.vehicle2.mesh);   
                 this.player_vehicle = this.vehicle2.mesh;
+                this.vehicle.name = "Military Jeep";
             }
             else if (obj.name == "car3"){ 
                 this.vehicle.loadCar("scenes/t01g03/car3.xml");
                 this.app.scene.remove(this.vehicle3.mesh);   
                 this.player_vehicle = this.vehicle3.mesh;
+                this.vehicle.name = "Black Rose";
             }
             else if (obj.name == "car4"){ 
                 this.vehicle.loadCar("scenes/t01g03/car4.xml");
                 this.app.scene.remove(this.vehicle4.mesh);  
                 this.player_vehicle = this.vehicle4.mesh;
+                this.vehicle.name = "Ghosty";
             }
 
             this.player_vehicle_selected = true;
@@ -885,7 +914,7 @@ class MyContents  {
             this.transverseRaycastProperties(intersects);
         }
         else if (this.app.is_obstacles_picker_active) {
-            this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
+            this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_catransverseRaycastAutoCarPropertiesm);
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
             //this.pickingHelper(intersects);
             this.transverseRaycastObstacleProperties(intersects);
@@ -2010,6 +2039,20 @@ class MyContents  {
         newInfo2["Lap"] = `${this.player_laps}/ ${this.total_laps}`;
 
         this.outdoor2.update(newInfo2);
+
+        //For outdoor 3
+
+        let newInfo3 = { ...this.outdoor3.infoList };
+
+        newInfo3["Your car"] = this.vehicle.name;
+
+        this.outdoor3.update(newInfo3);
+
+        //For outdoor 4
+
+        let newInfo4 = { ...this.outdoor4.infoList };
+
+        newInfo4["Obstacle"] = this.obstacle_id;
 
         
 

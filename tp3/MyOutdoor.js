@@ -14,9 +14,10 @@ class SceneObject {
 
     updatePosition(x, y, z) {
 
+        /*
         this.mesh.position.x += x;
         this.mesh.position.y += y;
-        this.mesh.position.z += z;
+        this.mesh.position.z += z; */
 
         this.collisionBox.max.x += x;
         this.collisionBox.max.y += y;
@@ -42,12 +43,10 @@ class MyOutdoor{
         this.rightPilar = this.addPilar(width/2, height);
         this.leftPilar = this.addPilar(-width/2, height);
 
-        /*
+        
         this.mesh.add(this.rightPilar.mesh);
         this.mesh.add(this.leftPilar.mesh);
-        this.mesh.add(this.rightPilar.collisionBox);
-        this.mesh.add(this.leftPilar.collisionBox);
-        */
+        
 
         
 
@@ -67,38 +66,11 @@ class MyOutdoor{
         let mesh = new THREE.Mesh(box, material);
 
 
-        //let text = this.writeText("Hello World!");
-        //text.position.x = 1;
+
         group.add(mesh);
         this.textGroup = new THREE.Group();
         group.add(this.textGroup);
-        /*
-        let counter = 0;
-        for (const key in this.infoList) {
-            if (this.infoList.hasOwnProperty(key)) {
-                let resultString = `${key}: ${this.infoList[key]}`;
-                let linePos = (mesh.position.y + (infoLength / 2)) - (counter * 0.5 + 0.5);
-                counter++;
-                this.loadSpriteText(resultString).then((textMesh) => {
 
-                    
-                    textMesh.position.z = 0.5;
-                    group.add(mesh);
-                    textMesh.scale.set(0.2, 0.2, 0.2);
-                    textMesh.position.y = linePos;
-                    this.textGroup.add(textMesh);
-                    group.add(this.textGroup);
-
-                    
-        
-                   
-                });
-
-                
-            }
-        }
-
-        */
         
 
         return group;
@@ -129,8 +101,8 @@ class MyOutdoor{
     
 
 
-        this.rightPilar.updatePosition(x,y, z);
-        this.leftPilar.updatePosition(x, y, z);
+        //this.rightPilar.updatePosition(x,y, z);
+        //this.leftPilar.updatePosition(x, y, z);
 
         //console.log("Right pilar: ", this.rightPilar.mesh.position)
         //console.log("Right pilar: ", this.rightPilar.collisionBox)

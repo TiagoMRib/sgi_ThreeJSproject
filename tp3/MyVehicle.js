@@ -31,6 +31,8 @@ class MyVehicle  {
         this.cam_pos = null;
         this.cam_look = null;
 
+        this.name = "None"
+
         this.init();
     }
 
@@ -61,7 +63,6 @@ class MyVehicle  {
 
         this.xml_reader.load_xml(path);
         this.mesh = this.xml_reader.car_mesh;
-        
 
         console.log("Car group: ", this.mesh);
 
