@@ -1489,6 +1489,7 @@ class MyContents  {
         this.enableAnimationPosition = true;
 
         let speedMultiplier = 1;
+        let finalspeedMultiplier = 0;
 
         if (this.menu.difficulty == 1)
             speedMultiplier = 1;
@@ -1496,6 +1497,11 @@ class MyContents  {
             speedMultiplier = 3;
         else if (this.menu.difficulty == 3)
             speedMultiplier = 5; 
+
+        const accelerationDuration = 3; // Adjust as needed
+
+        // Time elapsed during acceleration
+        let accelerationTime = 0;
 
 
         const calculateAngle = (currentPoint, nextPoint) => {
@@ -1575,10 +1581,20 @@ class MyContents  {
                     this.auto_vehicle.backCollisionBox.max.copy(backBoundingBox.max);
                     this.auto_vehicle.backCollisionBox.min.copy(backBoundingBox.min);
 
-                    
+                    if (accelerationTime < accelerationDuration) {
+                        // If still in the acceleration phase, gradually increase speedMultiplier
+                        finalspeedMultiplier = ((accelerationTime / accelerationDuration)) * speedMultiplier;
+                        accelerationTime += this.delta;
+                    } else {
+                        // If acceleration is complete, maintain the speedMultiplier
+                        finalspeedMultiplier = speedMultiplier;
+                    }
+
+                    this.auto_vehicle.vel = finalspeedMultiplier * 5;
+                    this.auto_vehicle.rotateWheels(this.delta);
                     // Update the mixer and check for collisions with obstacles
                     //this.auto_mixer.update(this.delta);
-                    this.auto_mixer.update(this.delta * speedMultiplier);
+                    this.auto_mixer.update(this.delta * finalspeedMultiplier);
                 }
             
                 // Check if the animation has completed a full loop
