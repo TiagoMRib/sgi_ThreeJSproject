@@ -146,41 +146,24 @@ class MyPowerUpObject {
     this.collisionBox = null;
     this.type = null
 
-    this.init();
-}
-
-/**
- * initializes the contents
- */
-init() {
-    
-    
-
-}
+    }
 
 
-buildPowerUp(element){
+    buildPowerUp(element){
 
-    // element = {position: Vector3, type: 'speed', material: MeshStandardMaterial, width: 0.25, geometry: SphereGeometry}
-    let position = element.position;
+        let position = element.position;
+        this.type = element.type;
 
-    this.type = element.type;
+        const powerupGeometry = new THREE.SphereGeometry(element.width, 20);
+        const powerupMaterial = new THREE.MeshPhongMaterial({ color: 0xFF0000 });
+        const powerupMesh = new THREE.Mesh(powerupGeometry, powerupMaterial);
+        powerupMesh.position.set(position.x, position.y, position.z);
 
-
-    const powerupGeometry = new THREE.SphereGeometry(element.width/2, 20);
-    const powerupMaterial = new THREE.MeshPhongMaterial({ color: 0xFF0000 });
-    const powerupMesh = new THREE.Mesh(powerupGeometry, powerupMaterial);
-    powerupMesh.position.set(position.x, position.y, position.z);
-
-    
-    const sphere = new THREE.Box3().setFromObject(powerupMesh);
-
-    this.collisionBox = sphere;
-    
-    this.mesh = powerupMesh;
-    
-    return powerupMesh;
-}
+        this.mesh = powerupMesh;
+        this.collisionBox = new THREE.Box3().setFromObject(powerupMesh);
+        
+        return this.mesh;
+    }
 }
 
 export { MyPowerUp, MyPowerUpObject };

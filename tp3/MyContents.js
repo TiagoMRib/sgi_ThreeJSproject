@@ -1018,21 +1018,40 @@ class MyContents  {
 
                 // INIT ELEMENTS & START GAME
                 this.powerUps_elements = this.gameReader.powerUps_elements;
+                console.log("powerUPs: ", this.powerUps_elements)
+
                 this.obstacle_elements = this.gameReader.obstacle_elements;
+                console.log("obstacles: ", this.obstacle_elements)
+
+                let true_obstacles_points = []
+                this.obstacle_elements.obstaclesPoints.forEach(element => {
+                    if (element.type == "ghostPower" || element.type == "superSpeed"){
+                        // these are not obstacles -> delete them
+                    }
+                    else{
+                        true_obstacles_points.push(element)
+                    }
+                });
+                this.obstacle_elements.obstaclesPoints = true_obstacles_points;
+                console.log("cleaned obstacles: ", this.obstacle_elements)
+
                 
                 // Combine obstacle and power-up arrays
                 this.allObjectsArray = [
-                    ...this.powerUps_elements.powerUpsPoints.map(element => {
-                        let powerUp = new MyPowerUpObject(this.app);
-                        powerUp.buildPowerUp(element);
-                        return powerUp;
-                    }),
                     ...this.obstacle_elements.obstaclesPoints.map(element => {
                         let obstacle = new MyObstacleObject(this.app);
                         obstacle.buildObstacle(element);
                         return obstacle;
+                    }),
+                    ...this.powerUps_elements.powerUpsPoints.map(element => {
+                        let powerUp = new MyPowerUpObject(this.app);
+                        powerUp.buildPowerUp(element);
+                        return powerUp;
                     })
                 ];
+
+                console.log("+++allObjectsArray: ", this.allObjectsArray)
+
 
                 this.bvhRoot = buildBVH(this.allObjectsArray, 60);
                 let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });

@@ -91,7 +91,6 @@ class MyObstacle  {
                     emissive: new THREE.Color(0x330000),         // No emissive color (black)
                     side: THREE.DoubleSide,     // Render both sides of the geometry
                 }),
-                width: 0.25,
                 geometry: new THREE.BoxGeometry(0.9, 0.35, 0.30)
             }
             selectedObstacles.push(lowSpeedObstacle);
@@ -129,7 +128,7 @@ class MyObstacle  {
                     opacity: 0.4, // Adjust the opacity value (0.0 to 1.0)
                     transparent: true, // Enable transparency
                 }),
-                width: 0.25,
+                width: 0.35,
                 geometry: new THREE.BoxGeometry(0.35, 0.35, 0.35)
             }
             selectedObstacles.push(darkDriveObstacle);
@@ -155,49 +154,28 @@ class MyObstacleObject {
         this.mesh = null;
         this.collisionBox = null;
 
-        this.init();
-    }
-
-    /**
-     * initializes the contents
-     */
-    init() {
-        
-        
-
     }
 
 
     buildObstacle(element){
 
-
         let position = element.position;
-
         this.type = element.type;
 
+        let obstacleGeometry = null;
+        if(element.type == "darkDrive")
+            obstacleGeometry = new THREE.BoxGeometry(element.width, element.width, element.width);
+        else
+            obstacleGeometry = new THREE.BoxGeometry(element.geometry.parameters.width, element.geometry.parameters.height, element.geometry.parameters.depth);
 
-        const obstacleGeometry = new THREE.BoxGeometry(0.35, 0.35, 0.35);
         const obstacleMaterial = new THREE.MeshPhongMaterial({ color: 0xFF0000 });
         const obstacleMesh = new THREE.Mesh(obstacleGeometry, obstacleMaterial);
         obstacleMesh.position.set(position.x, position.y, position.z);
 
-        /*
-        obstacleMesh.geometry.computeBoundingBox();
-        this.collisionBox = new THREE.Box3();
-        this.collisionBox.copy( obstacleMesh.geometry.boundingBox ).applyMatrix4( obstacleMesh.matrix );
-
-        */
-
-        // Manually compute bounding box
-        const box = new THREE.Box3().setFromObject(obstacleMesh);
-
-        this.collisionBox = box;
-
-        console.log("Obstacle position: ", position)
-        console.log("Obstacle collision box: ", this.collisionBox)
-        
         this.mesh = obstacleMesh;
-        return obstacleMesh;
+        this.collisionBox = new THREE.Box3().setFromObject(obstacleMesh);
+
+        return this.mesh;
     }
 }
 export { MyObstacle, MyObstacleObject };
