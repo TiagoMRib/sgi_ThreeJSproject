@@ -67,13 +67,62 @@ class MyVehicle  {
 
         console.log("Car group body: ", this.mesh.children[0].children[0].children[0])
 
-        let carBody = this.mesh.children[0].children[0].children[0].clone();
+        let box_geometry = new THREE.BoxGeometry(1, 1, 1);
+        let material = new THREE.MeshBasicMaterial( {color: 0xff0000})
+        let front_collider = new THREE.Mesh(box_geometry, material);
+        //let carBody = this.mesh.children[0].children[0].children[0].clone();
 
         // add a collision car box 
+        /*let collisionMesh = carBody.clone();
 
+        collisionMesh.children[0].children.forEach(element => {
+            element.children[0].material = material;
+        });*/
 
-        this.collisionBox = new THREE.Box3().setFromObject(carBody); 
+        switch (path) {
+            case "scenes/t01g03/car1.xml":
+                front_collider.scale.set(0.73, 0.35, 0.3);
+                front_collider.position.set(0, 0, 0.55);
+                break;
+            case "scenes/t01g03/car2.xml":
+                front_collider.scale.set(0.73, 0.45, 0.3);
+                front_collider.position.set(0, 0, 0.55);
+                break;
+            case "scenes/t01g03/car3.xml":
+                front_collider.scale.set(0.73, 0.35, 0.3);
+                front_collider.position.set(0, 0, 0.55);
+                break;
+            case "scenes/t01g03/car4.xml":
+                front_collider.scale.set(0.75, 0.3, 0.6);
+                front_collider.position.set(0, 0, 0.75);
+                break;
         
+            default:
+                break;
+        }
+
+
+        front_collider.name = "front_collider";
+
+        this.mesh.add(front_collider)
+
+        console.log("this.mesh")
+        console.log(this.mesh)
+
+
+
+        this.collisionBox = new THREE.Box3().setFromObject(front_collider); 
+        
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0.5 });
+        const boxHelper = new THREE.Box3Helper(this.collisionBox, boxMaterial);
+
+        boxHelper.position.copy(front_collider.position);
+        boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+
+        this.app.scene.add(boxHelper)
+
+        //this.mesh.add(front_collider);
+
  
 
 

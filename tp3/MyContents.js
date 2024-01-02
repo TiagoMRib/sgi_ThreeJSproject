@@ -940,7 +940,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 3; // Set the initial countdown value
+        let count = 0; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
@@ -1516,7 +1516,7 @@ class MyContents  {
             }
 
             // Update the collision box based on the updated position
-            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
+            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);
             this.vehicle.collisionBox.max.copy(carBoundingBox.max);
             this.vehicle.collisionBox.min.copy(carBoundingBox.min);
 
