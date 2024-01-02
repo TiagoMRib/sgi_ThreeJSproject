@@ -1162,21 +1162,40 @@ class MyContents  {
 
                 // INIT ELEMENTS & START GAME
                 this.powerUps_elements = this.gameReader.powerUps_elements;
+                console.log("powerUPs: ", this.powerUps_elements)
+
                 this.obstacle_elements = this.gameReader.obstacle_elements;
+                console.log("obstacles: ", this.obstacle_elements)
+
+                let true_obstacles_points = []
+                this.obstacle_elements.obstaclesPoints.forEach(element => {
+                    if (element.type == "ghostPower" || element.type == "superSpeed"){
+                        // these are not obstacles -> delete them
+                    }
+                    else{
+                        true_obstacles_points.push(element)
+                    }
+                });
+                this.obstacle_elements.obstaclesPoints = true_obstacles_points;
+                console.log("cleaned obstacles: ", this.obstacle_elements)
+
                 
                 // Combine obstacle and power-up arrays
                 this.allObjectsArray = [
-                    ...this.powerUps_elements.powerUpsPoints.map(element => {
-                        let powerUp = new MyPowerUpObject(this.app);
-                        powerUp.buildPowerUp(element);
-                        return powerUp;
-                    }),
                     ...this.obstacle_elements.obstaclesPoints.map(element => {
                         let obstacle = new MyObstacleObject(this.app);
                         obstacle.buildObstacle(element);
                         return obstacle;
+                    }),
+                    ...this.powerUps_elements.powerUpsPoints.map(element => {
+                        let powerUp = new MyPowerUpObject(this.app);
+                        powerUp.buildPowerUp(element);
+                        return powerUp;
                     })
                 ];
+
+                console.log("+++allObjectsArray: ", this.allObjectsArray)
+
 
                 this.bvhRoot = buildBVH(this.allObjectsArray, 60);
                 let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
@@ -1573,13 +1592,17 @@ class MyContents  {
                 if (!this.animationPaused) {
 
                     // Update the collision box based on the updated position
-                    const frontBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[1]);
-                    this.auto_vehicle.frontCollisionBox.max.copy(frontBoundingBox.max);
-                    this.auto_vehicle.frontCollisionBox.min.copy(frontBoundingBox.min);
+                    const frontCollisionBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[1]);
+                    this.auto_vehicle.frontCollisionBox.max.copy(frontCollisionBox.max);
+                    this.auto_vehicle.frontCollisionBox.min.copy(frontCollisionBox.min);
+
+                    const middleCollisionBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[2]);
+                    this.auto_vehicle.middleCollisionBox.max.copy(middleCollisionBox.max);
+                    this.auto_vehicle.middleCollisionBox.min.copy(middleCollisionBox.min);
         
-                    const backBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[2]);
-                    this.auto_vehicle.backCollisionBox.max.copy(backBoundingBox.max);
-                    this.auto_vehicle.backCollisionBox.min.copy(backBoundingBox.min);
+                    const backCollisionBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[3]);
+                    this.auto_vehicle.backCollisionBox.max.copy(backCollisionBox.max);
+                    this.auto_vehicle.backCollisionBox.min.copy(backCollisionBox.min);
 
                     if (accelerationTime < accelerationDuration) {
                         // If still in the acceleration phase, gradually increase speedMultiplier
@@ -1768,13 +1791,17 @@ class MyContents  {
             }
 
             // Update the collision box based on the updated position
-            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);
-            this.vehicle.frontCollisionBox.max.copy(carBoundingBox.max);
-            this.vehicle.frontCollisionBox.min.copy(carBoundingBox.min);
+            const frontCollisionBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);
+            this.vehicle.frontCollisionBox.max.copy(frontCollisionBox.max);
+            this.vehicle.frontCollisionBox.min.copy(frontCollisionBox.min);
+
+            const middleCollisionBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[2]);
+            this.vehicle.middleCollisionBox.max.copy(middleCollisionBox.max);
+            this.vehicle.middleCollisionBox.min.copy(middleCollisionBox.min);
   
-            const backBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[2]);
-            this.vehicle.backCollisionBox.max.copy(backBoundingBox.max);
-            this.vehicle.backCollisionBox.min.copy(backBoundingBox.min);
+            const backCollisionBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[3]);
+            this.vehicle.backCollisionBox.max.copy(backCollisionBox.max);
+            this.vehicle.backCollisionBox.min.copy(backCollisionBox.min);
 
         };
 
@@ -2219,7 +2246,7 @@ class MyContents  {
             
 
 
-            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.backCollisionBox);
+            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.middleCollisionBox, this.auto_vehicle.backCollisionBox);
 
             this.sceneBoundingBoxes.forEach(scene_element_box => {
                 let carInforbiddenZone = this.vehicle.checkSceneElementCollision(scene_element_box);
