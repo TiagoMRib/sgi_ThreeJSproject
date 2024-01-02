@@ -1568,6 +1568,10 @@ class MyContents  {
             if (keys.KeyD) {
                 this.vehicle.turn(1/12)
             }
+            if (!keys.KeyA && !keys.KeyD) {
+                // se nao estiver a virar, as rodas apontam para a frente (direção assistida)
+                this.vehicle.resetWeelsDierection();
+            }
 
             // Update the collision box based on the updated position
             const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);

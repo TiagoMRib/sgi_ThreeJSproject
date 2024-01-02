@@ -418,6 +418,10 @@ class MyVehicle  {
             this.mesh.rotation.y = this.angle;
         }
     }
+
+    resetWeelsDierection() {
+        this.frontGroup.rotation.y = 0;
+    }
         
     accelarate(v){
         this.vel += v;
