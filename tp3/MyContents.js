@@ -203,14 +203,6 @@ class MyContents  {
         this.auto_laps = 0;
         this.total_laps = 3;
 
-        const forbidBoundingBox_geometry = new THREE.BoxGeometry(8, 1, 3);
-        const forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry);
-        forbidBoundingBox_mesh.position.set(1, 0.5, 7)
-        //this.app.scene.add(forbidBoundingBox_mesh);
-        this.forbidBoundingBox = new THREE.Box3();
-        this.forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);        
-
-
     }
 
     /**
@@ -258,17 +250,6 @@ class MyContents  {
         this.scene_collider.computeCollisionBoxes();
         //this.debugSceneColliders();
         this.app.scene.add(this.current_cenario);
-
-        this.sceneBoundingBoxes = this.xml_reader.sceneBoundingBoxes;
-
-        console.log("this.sceneBoundingBoxes:")
-        console.log(this.sceneBoundingBoxes)
-        const wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
-        this.sceneBoundingBoxes.forEach(box => {
-            const meshBoundingBoxHelper = new THREE.Box3Helper(box, wireframeMaterial);
-            this.app.scene.add(meshBoundingBoxHelper);
-            
-        });
 
 
         // SHADERS
@@ -435,6 +416,80 @@ class MyContents  {
         this.menu.mesh.rotation.set(0, -Math.PI/2, 0);
 
         this.app.scene.add(this.menu.mesh);
+
+
+        
+        this.createCollisionBoxes();
+
+    }
+
+    createCollisionBoxes() {
+
+        // loaded from xml
+        this.sceneBoundingBoxes = this.xml_reader.sceneBoundingBoxes;
+
+
+        // added by hand
+        // lake 1
+        const forbidBoundingBox_geometry1 = new THREE.BoxGeometry(3, 1, 10.5);
+        let forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry1);
+        forbidBoundingBox_mesh.position.set(4, 0.5, 2.75)
+        forbidBoundingBox_mesh.rotation.set(0, -Math.PI/40, 0)
+        
+        let forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+        // lake 2
+        const forbidBoundingBox_geometry2 = new THREE.BoxGeometry(3, 1, 6);
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry2);
+        forbidBoundingBox_mesh.position.set(2.5, 0.5, 6)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+
+        // house
+        const forbidBoundingBox_geometry3 = new THREE.BoxGeometry(4, 1, 4);
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry3);
+        forbidBoundingBox_mesh.position.set(-12, 0.5, 10)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+        // start outdoor
+        const forbidBoundingBox_geometry4 = new THREE.BoxGeometry(0.5, 1, 0.5);
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry4);
+        forbidBoundingBox_mesh.position.set(9.85, 0.5, 3)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry4);
+        forbidBoundingBox_mesh.position.set(6.1, 0.5, 3)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+        // second outdoor
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry4);
+        forbidBoundingBox_mesh.position.set(-2.85, 0.5, 0)
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+
+        // show box helpers
+        this.wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+        this.sceneBoundingBoxes.forEach(box => {
+            const meshBoundingBoxHelper = new THREE.Box3Helper(box, this.wireframeMaterial);
+            //this.app.scene.add(meshBoundingBoxHelper);
+        });
 
     }
 
@@ -920,6 +975,14 @@ class MyContents  {
     
     
             this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+            let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
+                
+            this.bvhRoot.powerUps.forEach(element => {
+                let boxHelper = new THREE.Box3Helper(element.collisionBox, boxMaterial);
+                boxHelper.position.copy(element.mesh.position);
+                boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+                this.app.scene.add(boxHelper)                    
+            });
     
             this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
 
@@ -1079,7 +1142,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 3; // Set the initial countdown value
+        let count = 0; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
@@ -1113,8 +1176,15 @@ class MyContents  {
                 ];
 
                 this.bvhRoot = buildBVH(this.allObjectsArray, 60);
+                let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
+                
+                this.bvhRoot.powerUps.forEach(element => {
+                    let boxHelper = new THREE.Box3Helper(element.collisionBox, boxMaterial);
+                    boxHelper.position.copy(element.mesh.position);
+                    boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+                    this.app.scene.add(boxHelper)                    
+                });
 
-                //this.sceneBVH = buildBVH(this.scene_collider.boxList, 60);
 
                 this.scene_colliders = [];
                 this.scene_colliders.push(this.outdoor1.rightPilar);
@@ -1277,7 +1347,7 @@ class MyContents  {
         
     }
 
-    setInitialPosition() {
+    /*setInitialPosition() {
         if (this.routePoints.length > 0) {
             const initialPosition = this.routePoints[0];
             this.vehicle.mesh.position.set(initialPosition.x, initialPosition.y, initialPosition.z);
@@ -1295,12 +1365,12 @@ class MyContents  {
     
             // Update the collision box based on the new orientation
             const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
-            this.vehicle.collisionBox.max.copy(carBoundingBox.max);
-            this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+            this.vehicle.frontCollisionBox.max.copy(carBoundingBox.max);
+            this.vehicle.frontCollisionBox.min.copy(carBoundingBox.min);
         } else {
             console.error("Not enough points for setting the initial position");
         }
-    }
+    }*/
     
         
 
@@ -1382,12 +1452,8 @@ class MyContents  {
                 // Update the mixer with the time delta
                 if (!this.animationPaused) {
 
-                    // Compute the bounding box based on the car's geometry
-                    const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
+                    
 
-                    // Update collision box based on the computed bounding box
-                    this.vehicle.collisionBox.max.copy(carBoundingBox.max);
-                    this.vehicle.collisionBox.min.copy(carBoundingBox.min);
                     // Update the mixer and check for collisions with obstacles
                     this.mixer.update(this.delta);
                 }
@@ -1488,12 +1554,14 @@ class MyContents  {
                 // Update the mixer with the time delta
                 if (!this.animationPaused) {
 
-                    // Compute the bounding box based on the car's geometry
-                    const carBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh);
-
-                    // Update collision box based on the computed bounding box
-                    this.auto_vehicle.collisionBox.max.copy(carBoundingBox.max);
-                    this.auto_vehicle.collisionBox.min.copy(carBoundingBox.min);
+                    // Update the collision box based on the updated position
+                    const frontBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[1]);
+                    this.auto_vehicle.frontCollisionBox.max.copy(frontBoundingBox.max);
+                    this.auto_vehicle.frontCollisionBox.min.copy(frontBoundingBox.min);
+        
+                    const backBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[2]);
+                    this.auto_vehicle.backCollisionBox.max.copy(backBoundingBox.max);
+                    this.auto_vehicle.backCollisionBox.min.copy(backBoundingBox.min);
 
                     /*const elapsed = this.auto_mixer.time % this.animationMaxDuration;
                     const accelerationCurve = (t) => 1 / (1 + Math.exp(-10 * (t - 0.5)));
@@ -1640,7 +1708,7 @@ class MyContents  {
                     else if (this.out_of_road && this.vehicle.vel > 600)
                         this.vehicle.accelarate(-50);
                 }
-                else{
+                else{ // limitar a velocidade maxima
                     if(this.vehicle.vel > 1000)
                         this.vehicle.accelarate(-25);
                 }
@@ -1649,17 +1717,42 @@ class MyContents  {
                 this.vehicle.turn(-1/12)
             }
             if (keys.KeyS) {
-                this.vehicle.accelarate(-5)
+
+                this.vehicle.accelarate(-5);
+
+                if (this.activeObstacle == "lowSpeed" && this.isAnyObstacleActive){
+                    if(this.vehicle.vel < -400)
+                        this.vehicle.accelarate(25);
+                }
+                else if (this.activePowerUp == "superSpeed" && this.isAnyPowerUpActive){
+                    if(this.vehicle.vel < -2000)
+                        this.vehicle.accelarate(25);
+                    else if (this.vehicle.vel >= -2000 && !this.out_of_road)
+                        this.vehicle.accelarate(-25);
+                    else if (this.out_of_road && this.vehicle.vel < -600)
+                        this.vehicle.accelarate(50);
+                }
+                else{ // limitar velocidade minima
+                    if(this.vehicle.vel < -1000)
+                        this.vehicle.accelarate(25);
+                }
             }
             if (keys.KeyD) {
                 this.vehicle.turn(1/12)
             }
+            if (!keys.KeyA && !keys.KeyD) {
+                // se nao estiver a virar, as rodas apontam para a frente (direção assistida)
+                this.vehicle.resetWeelsDierection();
+            }
 
             // Update the collision box based on the updated position
-            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
-            this.vehicle.collisionBox.max.copy(carBoundingBox.max);
-            this.vehicle.collisionBox.min.copy(carBoundingBox.min);
-
+            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);
+            this.vehicle.frontCollisionBox.max.copy(carBoundingBox.max);
+            this.vehicle.frontCollisionBox.min.copy(carBoundingBox.min);
+  
+            const backBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[2]);
+            this.vehicle.backCollisionBox.max.copy(backBoundingBox.max);
+            this.vehicle.backCollisionBox.min.copy(backBoundingBox.min);
 
         };
 
@@ -1743,7 +1836,24 @@ class MyContents  {
     }
 
 
-    lapCompleted(vehiclePosition, minX, maxX, minZ, maxZ) {
+    lapCompleted(vehiclePosition, minX, maxX, minZ, maxZ, player_vehicle) {
+
+        // velocidade > 0 e virado para a direita
+        // velocidade < 0 e virado para a esquerda ==> esta a andar de costas mas a passar bem na meta
+    
+        if (player_vehicle){
+            const carDirectionX = Math.cos(this.vehicle.angle);
+            const carVelocity = this.vehicle.vel;
+
+            if (carDirectionX >= 0){
+                //console.log('..right.');
+                if (carVelocity < 0) return false;
+            }
+            else {
+                //console.log('..left.');
+                if (carVelocity > 0) return false;
+            }
+        }
 
         return (
             vehiclePosition.x >= minX &&
@@ -1857,7 +1967,7 @@ class MyContents  {
         /*
         for (let i = 0; i < this.scene_collider.boxList.length; i++){
 
-            const boxHelper = new THREE.Box3Helper(this.scene_collider.boxList[i].collisionBox, boxMaterial);
+            const boxHelper = new THREE.Box3Helper(this.scene_collider.boxList[i].frontCollisionBox, boxMaterial);
 
             console.log("Scene Collider contents:", this.scene_collider.boxList[i])
             boxHelper.position.copy(this.scene_collider.boxList[i].mesh.position);
@@ -1980,18 +2090,11 @@ class MyContents  {
             }
         }
     
-        // Get the current position of the car
-        //const carPosition = this.getCurrentCarPosition();
-    
-        // Check for collisions with obstacles
-        /* if (this.counter > 75) {
-            this.checkCollisions(carPosition);
-        }*/
 
         if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             let collision = this.vehicle.checkCollision(this.bvhRoot)
-            if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 
+            if ((collision && this.collisionCooldown <= 0) || collision == "ghostPower") {
 
                 //this.timeDisplayElement.textContent = `There was collision ${collision}`;
 
@@ -2014,7 +2117,6 @@ class MyContents  {
 
                     this.isAnyObstacleActive = false;
 
-                    //console.log("powerUp collision", collision)
                     this.collisionCooldown = 0.05; // change this value to adjust the cooldown time
         
                     //let new_car = this.vehicle.mesh.clone();
@@ -2037,13 +2139,6 @@ class MyContents  {
                 }
             }
 
-            let cenario_crash = this.vehicle.checkCollision(this.scenebvh)
-            if (cenario_crash) {
-
-                console.log("OUTDOOR COL: Touching the scenario")
-                this.vehicle.vel = 0;
-            }
-
 
         }
         
@@ -2055,7 +2150,7 @@ class MyContents  {
 
             this.vehicle.update(deltaTimeInSeconds);
             this.checkDistance();
-            if (this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
+            if (this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4, true)) {
                 let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0xff0000)
                 this.explosions.push(firework1)
                 let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0xff0000)
@@ -2068,7 +2163,7 @@ class MyContents  {
                 }
             }
 
-            if (this.lapCompleted(this.auto_vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
+            if (this.lapCompleted(this.auto_vehicle.mesh.position, 6.5, 9.5, 3, 4, false)) {
                 let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0x00ff00)
                 this.explosions.push(firework1)
                 let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0x00ff00)
@@ -2102,10 +2197,10 @@ class MyContents  {
             
 
 
-            let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
+            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.backCollisionBox);
 
-            this.sceneBoundingBoxes.forEach(box => {
-                let carInforbiddenZone = this.vehicle.checkCarCollision(box);
+            this.sceneBoundingBoxes.forEach(scene_element_box => {
+                let carInforbiddenZone = this.vehicle.checkSceneElementCollision(scene_element_box);
                 if (carInforbiddenZone){
                     //console.log("CAR CRASH");
                     this.vehicle.vel = 0;
@@ -2114,20 +2209,11 @@ class MyContents  {
             });
             
 
-
-
             if (carCrash && this.activePowerUp != "ghostPower"){
                 //console.log("CAR CRASH");
                 this.vehicle.vel = 0;
             }
             
-
-            let autoCrash = this.auto_vehicle.checkCarCollision(this.vehicle.collisionBox)
-
-            if (autoCrash){
-                //console.log("AUTO CRASH");
-                this.auto_vehicle.vel = 0;
-            }
         }
 
         for( let i = 0; i < this.explosions.length; i++ ) {
