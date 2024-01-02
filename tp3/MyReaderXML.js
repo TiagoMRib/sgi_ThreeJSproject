@@ -22,7 +22,8 @@ class MyReaderXML {
         this.wireframemode = false;
 
         this.forbiddenZones = ["tree_group_1", "tree_group_2", "tree_group_3", "tree_group_4", "tree_group_5", "tree_group_6",
-                                "barrier1", "barrier2", "barrier3", "barrier4", "barrier5", "stand_1", "stand_2"]
+                                "barrier1", "barrier2", "barrier3", "barrier4", "barrier5", "stand_1", "stand_2",
+                                "arc1", "arc2", "arc3", "arc4"]
         this.sceneBoundingBoxes = [];
 
 
@@ -587,6 +588,95 @@ class MyReaderXML {
                 }
 
 
+            }
+            else if (nodeGroup.name.includes("arc")){
+                console.log("nodeGroup.name")
+                console.log(nodeGroup.name)
+
+                let collisionCylinderGeometry = null;
+                let collisionCylinder = null;
+                const collisionCylinderMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+                
+                switch (nodeGroup.name) {
+                    case "arc1":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x-0.3, nodeGroup.position.y+1.5, nodeGroup.position.z);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x-4.1, nodeGroup.position.y+1.5, nodeGroup.position.z);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+                        break;
+
+                    case "arc2":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x-0.3, nodeGroup.position.y+1.5, nodeGroup.position.z);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x-4.1, nodeGroup.position.y+1.5, nodeGroup.position.z);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+                        break;
+
+                    case "arc3":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x+0.2, nodeGroup.position.y+1.5, nodeGroup.position.z-0.2);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x+2.6, nodeGroup.position.y+1.5, nodeGroup.position.z-3.2);
+                                                
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+                        break;
+                    case "arc4":
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x+0.2, nodeGroup.position.y+1.5, nodeGroup.position.z-0.2);
+                        
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+
+                        collisionCylinderGeometry = new THREE.CylinderGeometry(0.1, 0.25, 1);
+                        collisionCylinder = new THREE.Mesh(collisionCylinderGeometry, collisionCylinderMaterial);
+                        collisionCylinder.position.set(nodeGroup.position.x+2, nodeGroup.position.y+1.5, nodeGroup.position.z-3.55);
+                                                
+                        forbidBoundingBox = new THREE.Box3();
+                        forbidBoundingBox.setFromObject(collisionCylinder);
+                        this.sceneBoundingBoxes.push(forbidBoundingBox);
+
+                        break;
+                }
             }
             else {
                 forbidBoundingBox.setFromObject(nodeGroup);
