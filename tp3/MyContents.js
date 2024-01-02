@@ -993,7 +993,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 3; // Set the initial countdown value
+        let count = 0; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
@@ -1190,7 +1190,7 @@ class MyContents  {
         
     }
 
-    setInitialPosition() {
+    /*setInitialPosition() {
         if (this.routePoints.length > 0) {
             const initialPosition = this.routePoints[0];
             this.vehicle.mesh.position.set(initialPosition.x, initialPosition.y, initialPosition.z);
@@ -1208,12 +1208,12 @@ class MyContents  {
     
             // Update the collision box based on the new orientation
             const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
-            this.vehicle.collisionBox.max.copy(carBoundingBox.max);
-            this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+            this.vehicle.frontCollisionBox.max.copy(carBoundingBox.max);
+            this.vehicle.frontCollisionBox.min.copy(carBoundingBox.min);
         } else {
             console.error("Not enough points for setting the initial position");
         }
-    }
+    }*/
     
         
 
@@ -1295,12 +1295,7 @@ class MyContents  {
                 // Update the mixer with the time delta
                 if (!this.animationPaused) {
 
-                    // Compute the bounding box based on the car's geometry
-                    const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
-
-                    // Update collision box based on the computed bounding box
-                    this.vehicle.collisionBox.max.copy(carBoundingBox.max);
-                    this.vehicle.collisionBox.min.copy(carBoundingBox.min);
+                    
 
                     // Update the mixer and check for collisions with obstacles
                     this.mixer.update(this.delta);
@@ -1402,12 +1397,14 @@ class MyContents  {
                 // Update the mixer with the time delta
                 if (!this.animationPaused) {
 
-                    // Compute the bounding box based on the car's geometry
-                    const carBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh);
-
-                    // Update collision box based on the computed bounding box
-                    this.auto_vehicle.collisionBox.max.copy(carBoundingBox.max);
-                    this.auto_vehicle.collisionBox.min.copy(carBoundingBox.min);
+                    // Update the collision box based on the updated position
+                    const frontBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[1]);
+                    this.auto_vehicle.frontCollisionBox.max.copy(frontBoundingBox.max);
+                    this.auto_vehicle.frontCollisionBox.min.copy(frontBoundingBox.min);
+        
+                    const backBoundingBox = new THREE.Box3().setFromObject(this.auto_vehicle.mesh.children[2]);
+                    this.auto_vehicle.backCollisionBox.max.copy(backBoundingBox.max);
+                    this.auto_vehicle.backCollisionBox.min.copy(backBoundingBox.min);
 
                     /*const elapsed = this.auto_mixer.time % this.animationMaxDuration;
                     const accelerationCurve = (t) => 1 / (1 + Math.exp(-10 * (t - 0.5)));
@@ -1575,9 +1572,12 @@ class MyContents  {
 
             // Update the collision box based on the updated position
             const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[1]);
-            this.vehicle.collisionBox.max.copy(carBoundingBox.max);
-            this.vehicle.collisionBox.min.copy(carBoundingBox.min);
-
+            this.vehicle.frontCollisionBox.max.copy(carBoundingBox.max);
+            this.vehicle.frontCollisionBox.min.copy(carBoundingBox.min);
+  
+            const backBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh.children[2]);
+            this.vehicle.backCollisionBox.max.copy(backBoundingBox.max);
+            this.vehicle.backCollisionBox.min.copy(backBoundingBox.min);
 
         };
 
@@ -1766,7 +1766,7 @@ class MyContents  {
         /*
         for (let i = 0; i < this.scene_collider.boxList.length; i++){
 
-            const boxHelper = new THREE.Box3Helper(this.scene_collider.boxList[i].collisionBox, boxMaterial);
+            const boxHelper = new THREE.Box3Helper(this.scene_collider.boxList[i].frontCollisionBox, boxMaterial);
 
             console.log("Scene Collider contents:", this.scene_collider.boxList[i])
             boxHelper.position.copy(this.scene_collider.boxList[i].mesh.position);
@@ -2011,7 +2011,7 @@ class MyContents  {
             
 
 
-            let carCrash = this.vehicle.checkCarCollision(this.auto_vehicle.collisionBox)
+            let carCrash = this.vehicle.checkAutoCarCollision(this.auto_vehicle.frontCollisionBox, this.auto_vehicle.backCollisionBox)
 
             this.sceneBoundingBoxes.forEach(box => {
                 let carInforbiddenZone = this.vehicle.checkCarCollision(box);
@@ -2023,20 +2023,11 @@ class MyContents  {
             });
             
 
-
-
             if (carCrash && this.activePowerUp != "ghostPower"){
                 //console.log("CAR CRASH");
                 this.vehicle.vel = 0;
             }
             
-
-            let autoCrash = this.auto_vehicle.checkCarCollision(this.vehicle.collisionBox)
-
-            if (autoCrash){
-                //console.log("AUTO CRASH");
-                this.auto_vehicle.vel = 0;
-            }
         }
 
         for( let i = 0; i < this.explosions.length; i++ ) {

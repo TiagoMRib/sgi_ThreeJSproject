@@ -15,7 +15,10 @@ class MyVehicle  {
     constructor(app) {
         this.app = app
         this.mesh = null;
-        this.collisionBox = null;
+        
+        this.frontCollisionBox = null;
+        this.backCollisionBox = null;
+
         this.angle = 0;
         this.vel = 0;
         this.speedFactor = 0.1;
@@ -62,78 +65,74 @@ class MyVehicle  {
         this.xml_reader.load_xml(path);
         this.mesh = this.xml_reader.car_mesh;
         
+        //console.log("Car group: ", this.mesh);
+        //console.log("Car group body: ", this.mesh.children[0].children[0].children[0])
 
-        console.log("Car group: ", this.mesh);
-
-        console.log("Car group body: ", this.mesh.children[0].children[0].children[0])
-
-        let box_geometry = new THREE.BoxGeometry(1, 1, 1);
-        let material = new THREE.MeshBasicMaterial( {transparent: true, opacity: 0})
+        let box_geometry = new THREE.BoxGeometry(1, 1, 0.3);
+        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB });
+        let material = new THREE.MeshBasicMaterial( {transparent: true, opacity: 0.8})
         let front_collider = new THREE.Mesh(box_geometry, material);
-        //let carBody = this.mesh.children[0].children[0].children[0].clone();
+        let back_collider = new THREE.Mesh(box_geometry, material);
 
-        // add a collision car box 
-        /*let collisionMesh = carBody.clone();
-
-        collisionMesh.children[0].children.forEach(element => {
-            element.children[0].material = material;
-        });*/
 
         switch (path) {
             case "scenes/t01g03/car1.xml":
                 front_collider.scale.set(0.73, 0.35, 0.3);
                 front_collider.position.set(0, 0, 0.55);
+                back_collider.scale.set(0.73, 0.35, 0.3);
+                back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car2.xml":
                 front_collider.scale.set(0.73, 0.45, 0.3);
                 front_collider.position.set(0, 0, 0.55);
+                back_collider.scale.set(0.73, 0.45, 0.3);
+                back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car3.xml":
                 front_collider.scale.set(0.73, 0.35, 0.3);
                 front_collider.position.set(0, 0, 0.55);
+                back_collider.scale.set(0.73, 0.35, 0.3);
+                back_collider.position.set(0, 0, -0.55);
                 break;
             case "scenes/t01g03/car4.xml":
                 front_collider.scale.set(0.75, 0.3, 0.6);
                 front_collider.position.set(0, 0, 0.75);
+                back_collider.scale.set(0.75, 0.3, 0.6);
+                back_collider.position.set(0, 0, -0.75);
                 break;
         
             default:
                 break;
         }
 
+        this.mesh.add(front_collider);
 
-        front_collider.name = "front_collider";
-
-        this.mesh.add(front_collider)
-
-
-        this.collisionBox = new THREE.Box3().setFromObject(front_collider); 
-        
-        let boxMaterial = new THREE.MeshPhongMaterial({ color: 0x5C85BB, transparent: true, opacity: 0.5 });
-        const boxHelper = new THREE.Box3Helper(this.collisionBox, boxMaterial);
-
+        this.frontCollisionBox = new THREE.Box3().setFromObject(front_collider); 
+        let boxHelper = new THREE.Box3Helper(this.frontCollisionBox, boxMaterial);
         boxHelper.position.copy(front_collider.position);
         boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
-
-        //this.app.scene.add(boxHelper)
-
-        //this.mesh.add(front_collider);
-
- 
+        this.app.scene.add(boxHelper)
 
 
-        console.log("This mesh children: ", this.mesh.children)
+        this.mesh.add(back_collider);
+
+        this.backCollisionBox = new THREE.Box3().setFromObject(back_collider); 
+        let boxHelper2 = new THREE.Box3Helper(this.backCollisionBox, boxMaterial);
+        boxHelper2.position.copy(back_collider.position);
+        boxHelper2.visible = true; // Set to true if you want the debug box to be visible by default
+        this.app.scene.add(boxHelper2)
 
 
-        console.log("Children of vehicle:", this.mesh.children[0].children[0].children[1])
+        //console.log("This mesh children: ", this.mesh.children)
+        //console.log("Children of vehicle:", this.mesh.children[0].children[0].children[1])
 
         this.wheelGroup = this.mesh.children[0].children[0].children[2];
         this.frontGroup = this.mesh.children[0].children[0].children[2].children[0];
 
         this.pivotPoint = this.mesh.position;
 
-        console.log("Wheel group: ", this.wheelGroup);
-        console.log("Front group: ", this.frontGroup);
+        //console.log("Wheel group: ", this.wheelGroup);
+        //console.log("Front group: ", this.frontGroup);
 
 
         this.mesh.position.set(0, -1, 0);
@@ -152,8 +151,8 @@ class MyVehicle  {
         let bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
 
         bodyMesh.geometry.computeBoundingBox();
-        this.collisionBox = new THREE.Box3();
-        this.collisionBox.copy( bodyMesh.geometry.boundingBox ).applyMatrix4( bodyMesh.matrixWorld );
+        this.frontCollisionBox = new THREE.Box3();
+        this.frontCollisionBox.copy( bodyMesh.geometry.boundingBox ).applyMatrix4( bodyMesh.matrixWorld );
 
         
         carGroup.add(bodyMesh);
@@ -220,8 +219,8 @@ class MyVehicle  {
     let bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
 
     bodyMesh.geometry.computeBoundingBox();
-    this.collisionBox = new THREE.Box3();
-    this.collisionBox.copy( bodyMesh.geometry.boundingBox ).applyMatrix4( bodyMesh.matrixWorld );
+    this.frontCollisionBox = new THREE.Box3();
+    this.frontCollisionBox.copy( bodyMesh.geometry.boundingBox ).applyMatrix4( bodyMesh.matrixWorld );
 
     
     carGroup.add(bodyMesh);
@@ -281,12 +280,20 @@ class MyVehicle  {
 
     checkCollision(bvh) {
 
-        return traverseBVH(bvh, this.collisionBox)
+        return traverseBVH(bvh, this.frontCollisionBox)
     }
 
     checkCarCollision(carbox)
     {
-        return this.collisionBox.intersectsBox(carbox);
+        return this.frontCollisionBox.intersectsBox(carbox);
+    }
+
+    checkAutoCarCollision(front_autoCarbox, back_autoCarbox)
+    {
+        if (this.frontCollisionBox.intersectsBox(front_autoCarbox) || this.frontCollisionBox.intersectsBox(back_autoCarbox) ||
+            this.backCollisionBox.intersectsBox(front_autoCarbox) || this.backCollisionBox.intersectsBox(back_autoCarbox))
+            return true;
+        else return false;
     }
 
     sendToPosition(position){
