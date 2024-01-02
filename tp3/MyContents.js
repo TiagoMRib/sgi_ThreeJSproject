@@ -192,14 +192,6 @@ class MyContents  {
         this.auto_laps = 0;
         this.total_laps = 3;
 
-        const forbidBoundingBox_geometry = new THREE.BoxGeometry(8, 1, 3);
-        const forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry);
-        forbidBoundingBox_mesh.position.set(1, 0.5, 7)
-        //this.app.scene.add(forbidBoundingBox_mesh);
-        this.forbidBoundingBox = new THREE.Box3();
-        this.forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);        
-
-
     }
 
     /**
@@ -273,17 +265,6 @@ class MyContents  {
         this.scene_collider.computeCollisionBoxes();
         //this.debugSceneColliders();
         this.app.scene.add(this.current_cenario);
-
-        this.sceneBoundingBoxes = this.xml_reader.sceneBoundingBoxes;
-
-        console.log("this.sceneBoundingBoxes:")
-        console.log(this.sceneBoundingBoxes)
-        const wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
-        this.sceneBoundingBoxes.forEach(box => {
-            const meshBoundingBoxHelper = new THREE.Box3Helper(box, wireframeMaterial);
-            this.app.scene.add(meshBoundingBoxHelper);
-            
-        });
 
 
         // SHADERS
@@ -437,6 +418,46 @@ class MyContents  {
             vehicle.mesh.scale.set(2, 2, 2);
             this.app.scene.add(vehicle.mesh);
             decrement += 3;       
+        });
+
+        this.createCollisionBoxes();
+
+    }
+
+    createCollisionBoxes() {
+
+        // loaded from xml
+        this.sceneBoundingBoxes = this.xml_reader.sceneBoundingBoxes;
+
+
+        // added by hand
+        const forbidBoundingBox_geometry1 = new THREE.BoxGeometry(3, 1, 10.5);
+        let forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry1);
+        forbidBoundingBox_mesh.position.set(4, 0.5, 2.75)
+        forbidBoundingBox_mesh.rotation.set(0, -Math.PI/40, 0)
+        //this.app.scene.add(forbidBoundingBox_mesh);
+        
+        let forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+
+        const forbidBoundingBox_geometry2 = new THREE.BoxGeometry(3, 1, 6);
+        forbidBoundingBox_mesh = new THREE.Mesh(forbidBoundingBox_geometry2);
+        forbidBoundingBox_mesh.position.set(2.5, 0.5, 6)
+        //this.app.scene.add(forbidBoundingBox_mesh);
+        
+        forbidBoundingBox = new THREE.Box3();
+        forbidBoundingBox.setFromObject(forbidBoundingBox_mesh);      
+        this.sceneBoundingBoxes.push(forbidBoundingBox)
+
+
+        // show box helpers
+        this.wireframeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+        this.sceneBoundingBoxes.forEach(box => {
+            const meshBoundingBoxHelper = new THREE.Box3Helper(box, this.wireframeMaterial);
+            this.app.scene.add(meshBoundingBoxHelper);
+            
         });
 
     }
