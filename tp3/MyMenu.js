@@ -238,7 +238,6 @@ class MyMenu{
             // ANIMATE IT
 
             this.targetRotation = 7*Math.PI;
-            //this.mesh.rotation.y = 3*Math.PI/2;
         }
         if(buttonMesh.name == "startButton"){
             buttonMesh.scale.set(1, 1, 0.5); //press

@@ -126,6 +126,8 @@ class MyContents  {
         this.nextBTN = document.getElementById('nextBTN');
         this.nextBTN.addEventListener('click', () => this.pressNextButton());
 
+        
+
 
         // CAMERAS
 
@@ -202,6 +204,9 @@ class MyContents  {
         this.player_laps = 0;
         this.auto_laps = 0;
         this.total_laps = 3;
+
+        // Start
+        this.startAll();
 
     }
 
@@ -738,11 +743,16 @@ class MyContents  {
 
         const obj = intersects[0].object;
 
-        console.log("Menu object: ", obj)
+        console.log("Menu object: ", obj.name)
+        console.log("this.pickableObjIds: ", this.pickableObjIds)
 
         if (this.pickableObjIds.includes(obj.name)) {
 
+            console.log("Menu object: ", obj.name)
+
             if (obj.name == "playButton"){
+
+                console.log("menu playButton pressed")
 
                 this.menu.pressButton(obj.parent);
             }
@@ -1249,10 +1259,14 @@ class MyContents  {
         if (this.validLapsInput) {
             this.lapsNumberDefined = true;
             this.lapsPicker.style.display = 'none';
-            this.focusCameraOnInitialMenu();
+            
             //this.focusCameraOnCarToPick();
             //this.createCarPicker();
         }
+    }
+
+    startAll(){
+        this.focusCameraOnInitialMenu();
     }
 
     pressButton() {
@@ -1979,7 +1993,11 @@ class MyContents  {
 
     focusCameraOnInitialMenu(){
 
-        this.pickableObjIds = ["playButton", "startButton", "difficultyButton"];
+        console.log("focusCameraOnInitialMenu")
+
+        this.pickableObjIds = ["playButton", "startButton", "difficultyButton", "nameButton", "lapButton"];
+
+        console.log("focus this.pickableObjIds: ", this.pickableObjIds)
         this.app.is_initial_menu_active = true;
     }
 
@@ -2032,7 +2050,7 @@ class MyContents  {
 
             console.log("Scene Collider contents:", this.scene_collider.boxList[i])
             boxHelper.position.copy(this.scene_collider.boxList[i].mesh.position);
-            boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
+            boxHelper.visible = true; // Set to true if you want the debug box this.menuplayto be visible by default
 
             this.app.scene.add(boxHelper)
         } */
