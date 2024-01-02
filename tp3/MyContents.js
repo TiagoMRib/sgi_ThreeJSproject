@@ -1661,7 +1661,24 @@ class MyContents  {
     }
 
 
-    lapCompleted(vehiclePosition, minX, maxX, minZ, maxZ) {
+    lapCompleted(vehiclePosition, minX, maxX, minZ, maxZ, player_vehicle) {
+
+        // velocidade > 0 e virado para a direita
+        // velocidade < 0 e virado para a esquerda ==> esta a andar de costas mas a passar bem na meta
+    
+        if (player_vehicle){
+            const carDirectionX = Math.cos(this.vehicle.angle);
+            const carVelocity = this.vehicle.vel;
+
+            if (carDirectionX >= 0){
+                //console.log('..right.');
+                if (carVelocity < 0) return false;
+            }
+            else {
+                //console.log('..left.');
+                if (carVelocity > 0) return false;
+            }
+        }
 
         return (
             vehiclePosition.x >= minX &&
@@ -1949,7 +1966,7 @@ class MyContents  {
 
             this.vehicle.update(deltaTimeInSeconds);
             this.checkDistance();
-            if (this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
+            if (this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4, true)) {
                 let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0xff0000)
                 this.explosions.push(firework1)
                 let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0xff0000)
@@ -1962,7 +1979,7 @@ class MyContents  {
                 }
             }
 
-            if (this.lapCompleted(this.auto_vehicle.mesh.position, 6.5, 9.5, 3, 4)) {
+            if (this.lapCompleted(this.auto_vehicle.mesh.position, 6.5, 9.5, 3, 4, false)) {
                 let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0x00ff00)
                 this.explosions.push(firework1)
                 let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0x00ff00)
