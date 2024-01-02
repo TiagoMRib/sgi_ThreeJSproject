@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 class MyMenu{
 
-    constructor(){
+    constructor(type){
 
 
         this.start = false;
@@ -11,7 +11,11 @@ class MyMenu{
 
         this.readyList = new Array(6).fill(false);
 
-        this.init();
+        this.targetRotation = 0;
+
+        this.init(type);
+
+
 
         
 
@@ -20,7 +24,7 @@ class MyMenu{
 
     }
 
-    init() {
+    init(type) {
         // Call the asynchronous buildMenu method
         this.mesh = this.buildMenu();
     }
@@ -101,28 +105,65 @@ class MyMenu{
 
         let menu = new THREE.Group();
 
-        let cylinderBase = new THREE.CylinderGeometry( 4, 4, 0.5, 32 );
-        const material = new THREE.MeshBasicMaterial({ color: 0x710193 });
+        let cylinderBase = new THREE.CylinderGeometry( 4.5, 4.5, 0.5, 32 );
+        const material = new THREE.MeshBasicMaterial({ color: 0x8EAE7F });
         let baseMesh = new THREE.Mesh(cylinderBase, material);
 
         baseMesh.rotation.x = Math.PI/2;
 
+        const geometry = new THREE.CircleGeometry( 4.5, 32 ); 
+        const inittexture = new THREE.TextureLoader().load( 'scenes/t01g03/textures/normal_coin.jpg' );
+        const material1 = new THREE.MeshBasicMaterial( { color: 0x8EAE7F, map: inittexture } ); 
+        const initface = new THREE.Mesh( geometry, material1 ); 
+
+        const settexture = new THREE.TextureLoader().load( 'scenes/t01g03/textures/coin.png' );
+        const material2 = new THREE.MeshBasicMaterial( { color: 0x8EAE7F, map: settexture } );
+
+        const setface = new THREE.Mesh( geometry, material2 );
+
+        initface.position.z = -0.26;
+        setface.position.z = 0.26;
+        initface.rotation.y = Math.PI;
+
+        menu.add(initface);
+        menu.add(setface);
+
+        menu.add(baseMesh);
+        let BoxGeometry = new THREE.BoxGeometry( 2, 1, 1 );
+
+        // FIRST SIDE
+        let initTitlecard = this.createTextMesh("Title", 0.5).then((initTitlecard) => { initTitlecard.position.y = 3; initTitlecard.position.z = -0.26;
+            initTitlecard.rotation.y = Math.PI; menu.add(initTitlecard); })
+
+        let name1 = this.createTextMesh("Name1 up", 0.2).then((name1) => { name1.position.z = -0.26; name1.rotation.y = Math.PI; menu.add(name1); })
+        let name2 = this.createTextMesh("Name2 up", 0.2).then((name2) => { name2.position.y = -0.25; name2.position.z = -0.26; name2.rotation.y = Math.PI; menu.add(name2); })
+
+        let subject1 = this.createTextMesh("SGI FEUP", 0.4).then((subject1) => { subject1.position.y = -1.5; subject1.position.z = -0.26; subject1.rotation.y = Math.PI; menu.add(subject1); })
+
+        let playButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
+
+        playButtonMesh.name = "playButton"
+
+        this.playButton = new THREE.Group();
+        this.playButton.add(playButtonMesh);
+        let playText = this.createTextMesh("Play", 0.6).then((playText) => { playText.position.z = -0.51; playText.scale.set(0.4, 0.4,1); playText.rotation.y = Math.PI; this.playButton.add(playText);})
+
+        this.playButton.name = "playButton"
+
+        this.playButton.position.set(0, -2.5, -0.5)
+
+        
+        menu.add(this.playButton)
+
+
+        // SECOND SIDE
         let titleCard = this.createTextMesh("Title", 0.5).then((titleCard) => { titleCard.position.y = 3; menu.add(titleCard); })
 
-         
-
-        let name1 = this.createTextMesh("Name1 up", 0.2);
-        let name2 = this.createTextMesh("Name2 up", 0.2);
-
-        let subject1 = this.createTextMesh("SGI FEUP", 0.4);
-
-        let BoxGeometry = new THREE.BoxGeometry( 2, 1, 1 );
+        
 
         let startButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
 
         startButtonMesh.name = "startButton"
-
-        
 
         this.startButton = new THREE.Group();
         this.startButton.add(startButtonMesh);
@@ -130,9 +171,9 @@ class MyMenu{
 
         this.startButton.name = "startButton"
 
-        this.startButton.position.set(0, -1, 0.5)
+        this.startButton.position.set(0, -2.5, 0.5)
 
-        menu.add(baseMesh);
+        
         menu.add(this.startButton)
 
 
@@ -146,9 +187,44 @@ class MyMenu{
 
         this.difficultyButton.name = "difficultyButton"
 
-        this.difficultyButton.position.set(0, 0.5, 0.5)
+
+
+        this.difficultyButton.position.set(0, -1, 0.5)
 
         menu.add(this.difficultyButton)
+
+        let nameButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
+
+        nameButtonMesh.name = "nameButton"
+
+        this.nameButton = new THREE.Group();
+        this.nameButton.add(nameButtonMesh);
+        let nameText = this.createTextMesh("Your Name: Jack", 0.6).then((nameText) => { nameText.position.z = 0.51; nameText.scale.set(0.2, 0.4,1); this.nameButton.add(nameText);})
+
+        this.nameButton.name = "nameButton"
+
+        
+
+        this.nameButton.position.set(1.75, 1, 0.5)
+
+        menu.add(this.nameButton)
+
+        let lapButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
+
+        lapButtonMesh.name = "lapButton"
+
+        this.lapButton = new THREE.Group();
+        this.lapButton.add(lapButtonMesh);
+        let lapText = this.createTextMesh("Number of Laps: 3", 0.6).then((lapText) => { lapText.position.z = 0.51; lapText.scale.set(0.15, 0.4,1); this.lapButton.add(lapText);})
+
+        this.lapButton.name = "lapButton"
+
+        this.lapButton.position.set(-1.75, 1, 0.5)
+
+        menu.add(this.lapButton)
+
+    
+
 
         return menu;
 
@@ -158,6 +234,12 @@ class MyMenu{
 
         
 
+        if(buttonMesh.name == "playButton"){
+            // ANIMATE IT
+
+            this.targetRotation = 7*Math.PI;
+            //this.mesh.rotation.y = 3*Math.PI/2;
+        }
         if(buttonMesh.name == "startButton"){
             buttonMesh.scale.set(1, 1, 0.5); //press
             buttonMesh.children[0].material.color.set(0xFF0000); //red
@@ -183,6 +265,12 @@ class MyMenu{
             this.difficultyButton.remove(this.difficultyButton.children[1]); // Remove the old text mesh
             this.difficultyButton.add(newDifficultyText); // Add the new text mesh
         });
+        if (buttonMesh.name == "nameButton") {
+
+
+        }
+        if (buttonMesh.name == "lapButton") {
+        }
 
 
 
@@ -195,6 +283,12 @@ class MyMenu{
 
         return this.readyList.every((value) => value == true);
 
+    }
+
+    update()
+    {
+        this.mesh.rotation.y += Math.PI/10;
+        this.targetRotation -= Math.PI/10;
     }
 }
 

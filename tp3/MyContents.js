@@ -413,7 +413,7 @@ class MyContents  {
         
 
         this.menu.mesh.position.set(45, 10, 0);
-        this.menu.mesh.rotation.set(0, -Math.PI/2, 0);
+        this.menu.mesh.rotation.set(0, -3*Math.PI/2, 0);
 
         this.app.scene.add(this.menu.mesh);
 
@@ -742,18 +742,30 @@ class MyContents  {
 
         if (this.pickableObjIds.includes(obj.name)) {
 
+            if (obj.name == "playButton"){
+
+                this.menu.pressButton(obj.parent);
+            }
             if (obj.name == "startButton"){ 
                 console.log("menu startButton pressed")
                 this.menu.pressButton(obj.parent);
                 setTimeout(() => {
                     this.app.is_initial_menu_active = false;
                     this.focusCameraOnCarToPick();
-                }, 1500);
+                }, 1000);
 
             }
             if (obj.name == "difficultyButton")
             {
                 console.log("menu difficultyButton pressed")
+                this.menu.pressButton(obj.parent);
+            }
+            if (obj.name == "nameButton")
+            {
+                this.menu.pressButton(obj.parent);
+            }
+            if (obj.name == "lapButton")
+            {
                 this.menu.pressButton(obj.parent);
             }
 
@@ -1517,7 +1529,7 @@ class MyContents  {
         else if (this.menu.difficulty == 3)
             speedMultiplier = 5; 
 
-        const accelerationDuration = 3; // Adjust as needed
+        const accelerationDuration = 3; 
 
         // Time elapsed during acceleration
         let accelerationTime = 0;
@@ -1967,7 +1979,7 @@ class MyContents  {
 
     focusCameraOnInitialMenu(){
 
-        this.pickableObjIds = ["startButton", "difficultyButton"];
+        this.pickableObjIds = ["playButton", "startButton", "difficultyButton"];
         this.app.is_initial_menu_active = true;
     }
 
@@ -2037,6 +2049,14 @@ class MyContents  {
     }
 
     update() {
+
+        if (this.menu)
+        {
+            if (this.menu.targetRotation > 0)
+            {
+                this.menu.update();
+            }
+        }
 
 
         if (!this.lapsNumberDefined){
