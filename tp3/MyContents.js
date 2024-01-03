@@ -57,7 +57,7 @@ class MyContents  {
         this.isAnyObstacleActive = false;
         this.vehicle_id = 0;
         this.choose_obst_point = false;
-        this.lapsNumberDefined = false;
+        this.lapsNumberDefined = true; //default value = 3
         this.player_vehicle_selected = false;
         this.vehicle1 = new MyVehicle(this.app);
         this.vehicle2 = new MyVehicle(this.app);
@@ -66,6 +66,12 @@ class MyContents  {
         this.vehicles = [this.vehicle1, this.vehicle2, this.vehicle3, this.vehicle4];
         this.notPickableVehicle = new MyVehicle(this.app);
         this.menu = new MyMenu();
+        this.playerNameDefined = true;
+        this.player_name = "player1"; //default value
+        //LAPS
+        this.player_laps = 0;
+        this.auto_laps = 0;
+        this.total_laps = 3;
 
     
 
@@ -205,12 +211,6 @@ class MyContents  {
         );
 
         document.addEventListener("mouseover", this.onPointerEnter.bind(this));
-
-
-        //LAPS
-        this.player_laps = 0;
-        this.auto_laps = 0;
-        this.total_laps = 3;
 
         // Start
         this.startAll();
@@ -802,10 +802,12 @@ class MyContents  {
             }
             if (obj.name == "nameButton")
             {
+                this.playerNameDefined = false;
                 this.playerNamePicker.style.display = 'flex';
             }
             if (obj.name == "lapButton")
             {
+                this.lapsNumberDefined = false;
                 this.lapsPicker.style.display = 'flex';
             }
 
