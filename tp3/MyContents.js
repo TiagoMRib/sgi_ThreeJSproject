@@ -1167,7 +1167,7 @@ class MyContents  {
                 let boxHelper = new THREE.Box3Helper(element.collisionBox, boxMaterial);
                 boxHelper.position.copy(element.mesh.position);
                 boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
-                this.app.scene.add(boxHelper)                    
+                //this.app.scene.add(boxHelper)                    
             });
     
             this.gameReader.showObstacles(this.obstacle_elements.obstaclesPoints);
@@ -1325,7 +1325,7 @@ class MyContents  {
         this.countdownContainer.style.display = 'block';
         this.countdown.style.display = 'block';
 
-        let count = 0; // Set the initial countdown value
+        let count = 3; // Set the initial countdown value
         this.updateCountdown(count);
     
         const countdownInterval = setInterval(() => {
@@ -1384,7 +1384,7 @@ class MyContents  {
                     let boxHelper = new THREE.Box3Helper(element.collisionBox, boxMaterial);
                     boxHelper.position.copy(element.mesh.position);
                     boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
-                    this.app.scene.add(boxHelper)                    
+                    //this.app.scene.add(boxHelper)                    
                 });
 
 
