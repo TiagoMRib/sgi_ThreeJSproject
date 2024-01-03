@@ -122,7 +122,7 @@ class MyVehicle  {
         let boxHelper = new THREE.Box3Helper(this.frontCollisionBox, boxMaterial);
         boxHelper.position.copy(front_collider.position);
         boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
-        this.app.scene.add(boxHelper);
+        //this.app.scene.add(boxHelper);
 
 
         this.mesh.add(middle_collider);
@@ -131,7 +131,7 @@ class MyVehicle  {
         boxHelper = new THREE.Box3Helper(this.middleCollisionBox, boxMaterial);
         boxHelper.position.copy(middle_collider.position);
         boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
-        this.app.scene.add(boxHelper)
+        //this.app.scene.add(boxHelper)
 
 
         this.mesh.add(back_collider);
@@ -140,7 +140,7 @@ class MyVehicle  {
         boxHelper = new THREE.Box3Helper(this.backCollisionBox, boxMaterial);
         boxHelper.position.copy(back_collider.position);
         boxHelper.visible = true; // Set to true if you want the debug box to be visible by default
-        this.app.scene.add(boxHelper)
+        //this.app.scene.add(boxHelper)
 
 
         //console.log("This mesh children: ", this.mesh.children)
