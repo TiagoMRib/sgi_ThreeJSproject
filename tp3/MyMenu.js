@@ -201,7 +201,7 @@ class MyMenu{
         // SECOND SIDE
 
 
-        // Tittle
+        // Settings Tittle
 
         this.titleCard = new THREE.Group();
 
@@ -213,7 +213,7 @@ class MyMenu{
             this.titleCard.add(titleCard); 
         })   
 
-        this.titleCard.position.set(0, 2.75, 0.5);
+        this.titleCard.position.set(0, 2.5, 0.5);
 
         menu.add(this.titleCard);
 
@@ -227,7 +227,7 @@ class MyMenu{
         nameButtonBackground.position.set(0, 0.1, 0);
         this.nameButton.add(nameButtonBackground);
 
-        this.createTextMesh("Your Name: Jack", 0.6).then((nameText) => { 
+        this.createTextMesh("YOUR NAME: player", 0.6).then((nameText) => { 
             nameText.position.z = 0.51; 
             nameText.scale.set(0.3, 0.4, 1); 
             this.nameButton.add(nameText);
@@ -238,7 +238,7 @@ class MyMenu{
         fakeNameButton.position.set(0, 0, 0.52);
         this.nameButton.add(fakeNameButton);
 
-        this.nameButton.position.set(0, 1.25, 0.5);
+        this.nameButton.position.set(0, 1, 0.5);
 
         menu.add(this.nameButton);
 
@@ -249,11 +249,11 @@ class MyMenu{
         this.lapButton = new THREE.Group();
         this.lapButton.name = "lapButton";
 
-        let lapButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 6, 0.85, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        let lapButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 6.25, 0.85, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
         lapButtonBackground.position.set(0, 0, 0);
         this.lapButton.add(lapButtonBackground);
 
-        this.createTextMesh("Number of Laps: 3", 0.6).then((lapText) => { 
+        this.createTextMesh("NUMBER OF LAPS: 3", 0.6).then((lapText) => { 
             lapText.position.z = 0.51;
             lapText.scale.set(0.3, 0.4, 1); 
             this.lapButton.add(lapText);
@@ -279,7 +279,7 @@ class MyMenu{
         difficultButtonBackground.position.set(0, -0.1, 0);
         this.difficultyButton.add(difficultButtonBackground);
 
-        this.createTextMesh("Difficulty: 1", 0.6).then((difficultyText) => { 
+        this.createTextMesh("DIFFICULTY: 1", 0.6).then((difficultyText) => { 
             difficultyText.position.z = 0.51; 
             difficultyText.scale.set(0.3, 0.4, 1); 
             this.difficultyButton.add(difficultyText);
@@ -290,7 +290,7 @@ class MyMenu{
         fakeDifficultyButton.position.set(0, -0.1, 0.52);
         this.difficultyButton.add(fakeDifficultyButton);
 
-        this.difficultyButton.position.set(0, -1.25, 0.5);
+        this.difficultyButton.position.set(0, -1, 0.5);
 
         menu.add(this.difficultyButton);
 
@@ -320,7 +320,7 @@ class MyMenu{
         fakestartButton.position.set(0, 0, 0.52);
         this.startButton.add(fakestartButton);
 
-        this.startButton.position.set(0, -2.75, 0);
+        this.startButton.position.set(0, -2.7, 0);
 
         menu.add(this.startButton);
     
@@ -363,7 +363,7 @@ class MyMenu{
                 this.difficulty = 1;
 
             // Create a new difficulty text mesh
-            this.createTextMesh(`Difficulty: ${this.difficulty}`, 0.6).then((newDifficultyText) => {
+            this.createTextMesh(`DIFFICULTY: ${this.difficulty}`, 0.6).then((newDifficultyText) => {
                 newDifficultyText.position.z = 0.51;
                 newDifficultyText.scale.set(0.3, 0.4, 1);
 
@@ -374,9 +374,6 @@ class MyMenu{
             setTimeout(() => {
                 this.difficultyButton.scale.set(1, 1, 1);
             }, 75);
-            
-
-
         }
         
         if (buttonMesh.name == "lapButton") {

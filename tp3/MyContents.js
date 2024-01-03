@@ -592,7 +592,7 @@ class MyContents  {
             this.playerNamePicker.style.display = 'none';
 
             // Create a new laps text mesh
-            this.menu.createTextMesh(`Player Name: ${this.playerName}`, 0.6).then((newNameText) => {
+            this.menu.createTextMesh(`PLAYER NAME: ${this.playerName}`, 0.6).then((newNameText) => {
                 newNameText.position.z = 0.51;
                 newNameText.scale.set(0.3, 0.4, 1);
 
@@ -1308,7 +1308,7 @@ class MyContents  {
             this.lapsPicker.style.display = 'none';
 
             // Create a new laps text mesh
-            this.menu.createTextMesh(`Number of Laps: ${this.total_laps}`, 0.6).then((newLapsText) => {
+            this.menu.createTextMesh(`NUMBER OF LAPS: ${this.total_laps}`, 0.6).then((newLapsText) => {
                 newLapsText.position.z = 0.51;
                 newLapsText.scale.set(0.3, 0.4, 1);
 
