@@ -77,7 +77,8 @@ class MyObstacle  {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = selectedObstacles.every(existingObstacle => {
                     const distance = newPosition.distanceTo(existingObstacle.position);
-                    return distance >= minDistance;
+                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
 
@@ -112,7 +113,8 @@ class MyObstacle  {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = selectedObstacles.every(existingObstacle => {
                     const distance = newPosition.distanceTo(existingObstacle.position);
-                    return distance >= minDistance;
+                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
 

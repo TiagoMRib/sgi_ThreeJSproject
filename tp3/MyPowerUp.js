@@ -74,7 +74,8 @@ class MyPowerUp {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = allElements.every(existingElement => {
                     const distance = newPosition.distanceTo(existingElement.position);
-                    return distance >= minDistance;
+                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
 
@@ -109,7 +110,8 @@ class MyPowerUp {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = allElements.every(existingElement => {
                     const distance = newPosition.distanceTo(existingElement.position);
-                    return distance >= minDistance;
+                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
             
