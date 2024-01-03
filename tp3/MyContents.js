@@ -807,18 +807,23 @@ class MyContents  {
             }
             if (obj.name == "difficultyButton")
             {
-                console.log("menu difficultyButton pressed")
-                this.menu.pressButton(obj.parent);
+                if (this.playerNameDefined && this.lapsNumberDefined){
+                    this.menu.pressButton(obj.parent);
+                }
             }
             if (obj.name == "nameButton")
             {
-                this.playerNameDefined = false;
-                this.playerNamePicker.style.display = 'flex';
+                if (this.lapsNumberDefined){
+                    this.playerNameDefined = false;
+                    this.playerNamePicker.style.display = 'flex';
+                }
             }
             if (obj.name == "lapButton")
             {
-                this.lapsNumberDefined = false;
-                this.lapsPicker.style.display = 'flex';
+                if (this.playerNameDefined){
+                    this.lapsNumberDefined = false;
+                    this.lapsPicker.style.display = 'flex';
+                }
             }
 
         }
