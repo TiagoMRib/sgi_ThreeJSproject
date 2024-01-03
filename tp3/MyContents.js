@@ -2477,7 +2477,10 @@ class MyContents  {
                 // stop the animation
                 this.animationPaused = true;
                 this.app.gameKeys['Space'] = true; //this.animationPaused = true;
+                
                 this.lapDisplayElement.style.display = 'none';
+                this.timeDisplayElement.style.display = "none";
+
                 
                 if (this.player_laps - 1 == this.total_laps) {
                     // Player is the winner
