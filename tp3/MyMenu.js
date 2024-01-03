@@ -127,19 +127,44 @@ class MyMenu{
 
         menu.add(initface);
         menu.add(setface);
-
         menu.add(baseMesh);
 
 
 
         // FIRST SIDE
 
-        let initTitlecard = this.createTextMesh("CAR's GAME", 0.5).then((initTitlecard) => { initTitlecard.position.y = 2; initTitlecard.position.z = -0.26;
-        initTitlecard.rotation.y = Math.PI; menu.add(initTitlecard); })
+        this.initTitleCard = new THREE.Group();
 
-        let subject1 = this.createTextMesh("SGI FEUP", 0.35).then((subject1) => { subject1.position.y = 1.5; subject1.position.z = -0.26; subject1.rotation.y = Math.PI; menu.add(subject1); })
+        let initTitleCardColoredBackground = new THREE.Mesh(new THREE.BoxGeometry( 5.75, 1.8, 0.1 ), new THREE.MeshBasicMaterial({color: 0x4EC6DC})); // blue
+        initTitleCardColoredBackground.position.set(0, -0.1, -0.3);
+        this.initTitleCard.add(initTitleCardColoredBackground);
 
-        let subject2 = this.createTextMesh("developed by:", 0.18).then((subject2) => { subject2.position.y = 0.1; subject2.position.z = -0.26; subject2.rotation.y = Math.PI; menu.add(subject2); })
+        let initTitleCardBackground = new THREE.Mesh(new THREE.BoxGeometry( 5.25, 1.3, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        initTitleCardBackground.position.set(0, -0.1, -0.4);
+        this.initTitleCard.add(initTitleCardBackground);
+
+        this.createTextMesh("CAR's GAME", 0.5).then((initTitlecard) => { 
+            initTitlecard.position.z = -0.51; 
+            initTitlecard.rotation.y = Math.PI; 
+            this.initTitleCard.add(initTitlecard); 
+        })
+
+        this.createTextMesh("SGI FEUP", 0.25).then((subject1) => { 
+            subject1.position.y = -0.5; 
+            subject1.position.z = -0.51; 
+            subject1.rotation.y = Math.PI; 
+            subject1.scale.x = 0.25; 
+
+            this.initTitleCard.add(subject1); 
+        })
+
+        this.initTitleCard.position.set(0, 1.75, 0);
+
+        menu.add(this.initTitleCard);
+
+
+
+        let developers = this.createTextMesh("developed by:", 0.18).then((subject2) => { subject2.position.y = 0.1; subject2.position.z = -0.26; subject2.rotation.y = Math.PI; menu.add(subject2); })
 
         let name1 = this.createTextMesh("Bárbara Rodrigues", 0.22).then((name1) => { name1.position.x = 2; name1.position.y = -0.5; name1.position.z = -0.26; name1.rotation.y = Math.PI; menu.add(name1); })
         let up1 = this.createTextMesh("up202007163", 0.24).then((up1) => { up1.position.x = 2; up1.position.y = -0.75; up1.position.z = -0.26; up1.rotation.y = Math.PI; menu.add(up1); })
@@ -150,6 +175,10 @@ class MyMenu{
 
         this.playButton = new THREE.Group();
         this.playButton.name = "playButton";
+
+        let buttonColoredBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.2, 1.2, 0.1 ), new THREE.MeshBasicMaterial({color: 0xE7E728}));
+        buttonColoredBackground.position.set(0, 0, -0.38);
+        this.playButton.add(buttonColoredBackground);
 
         let buttonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2, 1, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
         buttonBackground.position.set(0, 0, -0.4);
@@ -164,7 +193,7 @@ class MyMenu{
 
         this.playButton.position.set(0, -2, -0.5);
 
-        menu.add(this.playButton)
+        menu.add(this.playButton);
 
 
 
@@ -272,7 +301,11 @@ class MyMenu{
         this.startButton = new THREE.Group();
         this.startButton.name = "startButton";
 
-        let startButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.5, 1, 0.1 ), new THREE.MeshBasicMaterial({color: 0x25B938}));
+        let startButtonColoredBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.7, 1.2, 0.1 ), new THREE.MeshBasicMaterial({color: 0x25B938}));
+        startButtonColoredBackground.position.set(0, 0, 0.38);
+        this.startButton.add(startButtonColoredBackground);
+
+        let startButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.5, 1, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
         startButtonBackground.position.set(0, 0, 0.4);
         this.startButton.add(startButtonBackground);
 
