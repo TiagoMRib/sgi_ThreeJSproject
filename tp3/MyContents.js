@@ -179,9 +179,9 @@ class MyContents  {
 
         // Obstacles Picker Camera
         this.obstacles_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-        let obstacles_picker_cam_pos = new THREE.Vector3(0, 0.5, -38); 
+        let obstacles_picker_cam_pos = new THREE.Vector3(0, 2, -38); 
         this.obstacles_picker_cam.position.copy(obstacles_picker_cam_pos);
-        let obstacles_picker_cam_look = new THREE.Vector3(0, 1, -40);
+        let obstacles_picker_cam_look = new THREE.Vector3(0, 1.5, -40);
         this.obstacles_picker_cam.lookAt(obstacles_picker_cam_look);
 
         // Track Camera
@@ -435,26 +435,16 @@ class MyContents  {
         });
 
 
-        //setTimeout(this.waitForText.bind(this), 100)
-        
-
-        
-
         this.menu.mesh.position.set(45, 10, 0);
         this.menu.mesh.rotation.set(0, -3*Math.PI/2, 0);
-
         this.app.scene.add(this.menu.mesh);
 
         // podium island
 
         this.podium = new MyPodium();
-
         this.podium.mesh.position.set(-45, 0, 0);
         this.app.scene.add(this.podium.mesh);
-
         
-
-
         this.createCollisionBoxes();
 
     }
