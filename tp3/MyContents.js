@@ -814,15 +814,6 @@ class MyContents  {
 
                 this.menu.pressButton(obj.parent);
             }
-            if (obj.name == "startButton"){ 
-                console.log("menu startButton pressed")
-                this.menu.pressButton(obj.parent);
-                setTimeout(() => {
-                    this.app.is_initial_menu_active = false;
-                    this.focusCameraOnCarToPick();
-                }, 750);
-
-            }
             if (obj.name == "difficultyButton")
             {
                 if (this.playerNameDefined && this.lapsNumberDefined){
@@ -841,6 +832,15 @@ class MyContents  {
                 if (this.playerNameDefined){
                     this.lapsNumberDefined = false;
                     this.lapsPicker.style.display = 'flex';
+                }
+            }
+            if (obj.name == "startButton"){ 
+                if (this.playerNameDefined && this.lapsNumberDefined){
+                    this.menu.pressButton(obj.parent);
+                    setTimeout(() => {
+                        this.app.is_initial_menu_active = false;
+                        this.focusCameraOnCarToPick();
+                    }, 750);
                 }
             }
 
