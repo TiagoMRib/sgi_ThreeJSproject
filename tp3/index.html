@@ -449,7 +449,7 @@
   <h2 id="playerNameTitle">Enter the Player name:</h2>
   <input type="text" id="playerNameInput" />
   <button id="playerNameBTN" onclick="validateplayerNameInput()">NEXT</button>
-  <p id="playerNameErrorText" style="color: red; display: none;">Player name must have between 4 and 10 characters.</p>
+  <p id="playerNameErrorText" style="color: red; display: none;">Player name must have between 4 and 8 characters.</p>
 </div>
 
 <script>
@@ -459,7 +459,7 @@
 
       var enteredValue = inputElement.value;
 
-      if ( enteredValue.length <= 10 && enteredValue.length >= 4) {
+      if ( enteredValue.length <= 8 && enteredValue.length >= 4) {
           errorTextElement.style.display = 'none';
       } else {
           // Invalid input, show error message

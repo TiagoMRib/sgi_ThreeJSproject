@@ -575,7 +575,7 @@ class MyContents  {
         let playerNameInput = this.playerNameInputTextArea.value;
         console.log("playerNameInput: ", playerNameInput)
         
-        if (playerNameInput.length <= 10 && playerNameInput.length >= 4){
+        if (playerNameInput.length <= 8 && playerNameInput.length >= 4){
             this.validPlayerNameInput = true;
             this.playerName = playerNameInput;
         }
@@ -590,6 +590,15 @@ class MyContents  {
         if (this.validPlayerNameInput) {
             this.playerNameDefined = true;
             this.playerNamePicker.style.display = 'none';
+
+            // Create a new laps text mesh
+            this.menu.createTextMesh(`Player Name: ${this.playerName}`, 0.6).then((newNameText) => {
+                newNameText.position.z = 0.51;
+                newNameText.scale.set(0.3, 0.4, 1);
+
+                this.menu.nameButton.remove(this.menu.nameButton.children[2]); // Remove the old text mesh
+                this.menu.nameButton.add(newNameText); // Add the new text mesh
+            });
         }
     }
 
