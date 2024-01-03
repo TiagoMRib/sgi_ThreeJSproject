@@ -74,7 +74,7 @@ class MyContents  {
         this.player_name = "player1"; //default value
         //LAPS
         this.player_laps = 0;
-        this.auto_laps = 0;
+        this.auto_laps = -1;
         this.total_laps = 3;
 
     
@@ -2099,19 +2099,22 @@ class MyContents  {
         // velocidade > 0 e virado para a direita
         // velocidade < 0 e virado para a esquerda ==> esta a andar de costas mas a passar bem na meta
     
-        if (player_vehicle){
-            const carDirectionX = Math.cos(this.vehicle.angle);
-            const carVelocity = this.vehicle.vel;
+        
+        const carDirectionX = Math.cos(this.vehicle.angle);
+        console.log("player_lap carDirectionX", carDirectionX)
+        const carVelocity = this.vehicle.vel;
 
-            if (carDirectionX >= 0){
-                //console.log('..right.');
-                if (carVelocity < 0) return false;
-            }
-            else {
-                //console.log('..left.');
-                if (carVelocity > 0) return false;
-            }
+        if (carDirectionX >= 0){
+            //console.log('..right.');
+            console.log("player_lap carDirectionX >= 0", carVelocity < 0)
+            if (carVelocity < 0) return false;
         }
+        else {
+            //console.log('..left.');
+            console.log("player_lap carDirectionX < 0", carVelocity > 0)
+            if (carVelocity > 0) return false;
+        }
+        
 
         return (
             vehiclePosition.x >= minX &&
@@ -2436,7 +2439,7 @@ class MyContents  {
         }
         
         
-        this.lapDisplayElement.textContent = `Lap: ${this.player_laps}/ ${this.total_laps}`;
+        this.lapDisplayElement.textContent = `Lap: ${this.player_laps +1}/ ${this.total_laps}`;
         if (!this.animationPaused)
         {
 
@@ -2472,7 +2475,7 @@ class MyContents  {
 
             console.log("player_laps: ", this.player_laps, "auto_laps: ", this.auto_laps, "total_laps: ", this.total_laps);
             // THE GAME IS OVER
-            if (this.player_laps - 1 == this.total_laps || this.auto_laps - 1 == this.total_laps){
+            if (this.player_laps == this.total_laps || this.auto_laps == this.total_laps){
 
                 this.app.game_over = true;
                 if (!this.finish_time)
@@ -2486,11 +2489,11 @@ class MyContents  {
                 this.timeDisplayElement.style.display = "none";
 
                 
-                if (this.player_laps - 1 == this.total_laps) {
+                if (this.player_laps == this.total_laps) {
                     // Player is the winner
                     this.winner = "PLAYER";
                 }
-                else if(this.auto_laps - 1 == this.total_laps){
+                else if(this.auto_laps == this.total_laps){
                     //computer is the winner
                     this.winner = "COMPUTER";
                 }
@@ -2545,7 +2548,7 @@ class MyContents  {
         // For outdoor 2
 
         let newInfo2 = { ...this.outdoor2.infoList };
-        newInfo2["Lap"] = `${this.player_laps}/ ${this.total_laps}`;
+        newInfo2["Lap"] = `${this.player_laps + 1}/ ${this.total_laps}`;
 
         this.outdoor2.update(newInfo2);
 
