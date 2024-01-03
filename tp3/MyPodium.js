@@ -158,10 +158,11 @@ class MyPodium {
     }
 
 
-    update(winner, playerMesh, computerMesh) {
+    update(winner, time, playerMesh, computerMesh) {
 
         let newInfo = { ...this.outdoor.infoList };
         newInfo['Winner'] = winner;
+        newInfo['Time'] = time;
         this.outdoor.update(newInfo);
 
         console.log("WINNER", winner)

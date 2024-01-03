@@ -1231,7 +1231,7 @@ class MyContents  {
 
     showWinner() {
 
-        this.podium.update(this.winner, this.vehicle.mesh.clone(), this.auto_vehicle.mesh.clone());
+        this.podium.update(this.winner, this.finish_time, this.vehicle.mesh.clone(), this.auto_vehicle.mesh.clone());
         
     }
 
@@ -2400,6 +2400,8 @@ class MyContents  {
             if (this.player_laps - 1 == this.total_laps || this.auto_laps - 1 == this.total_laps){
 
                 this.app.game_over = true;
+                if (!this.finish_time)
+                    this.finish_time = Math.floor(this.app.clock.getElapsedTime());
                 this.pickableObjIds = ["startButton"];
                 // stop the animation
                 this.animationPaused = true;
