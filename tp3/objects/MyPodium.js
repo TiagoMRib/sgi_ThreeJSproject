@@ -1,6 +1,6 @@
 
 import * as THREE from 'three';
-import { Particle } from './Particle.js';
+import { Particle } from '../Particle.js';
 import { MyOutdoor } from './MyOutdoor.js';
 import { MyCloud } from './MyCloud.js';
 

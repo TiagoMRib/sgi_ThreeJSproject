@@ -3,20 +3,21 @@ import { MyAxis } from './MyAxis.js';
 import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
 import { MyPowerUpObject } from './MyPowerUp.js';
-import { MyObstacleObject } from './MyObstacle.js';
+import { MyObstacleObject } from './objects/MyObstacle.js';
 import { MyReaderXML } from './MyReaderXML.js';
 import { Particle } from './Particle.js';
 import { MyShader } from './MyShader.js';
-import { MyCloud } from './MyCloud.js';
-import { MyBox } from './MyBox.js';
-import { MyLake } from './MyLake.js';
+import { MyCloud } from './objects/MyCloud.js';
+import { MyBox } from './objects/MyBox.js';
+import { MyLake } from './objects/MyLake.js';
 import { MyVehicle } from './MyVehicle.js';
 import { SceneCollider } from './SceneCollider.js';
-import { MyOutdoor } from './MyOutdoor.js';
-import {MySphere} from './MySphere.js';
+import { MyOutdoor } from './objects/MyOutdoor.js';
+import {MySphere} from './objects/MySphere.js';
 import {MyMenu} from './MyMenu.js';
-import {MyPodium} from './MyPodium.js';
-import {GhostBillboard} from './GhostBillboard.js';
+import {MyPodium} from './objects/MyPodium.js';
+import {GhostBillboard} from './objects/GhostBillboard.js';
+import { MyRelief } from './MyRelief.js';
 
 
 
@@ -258,6 +259,14 @@ class MyContents  {
 
         // outdoors
         this.createOutdoors();
+
+        /*
+        let test_relief = new MyRelief();
+
+        test_relief.mesh.position.set(0, 10, 0);
+
+        this.app.scene.add(test_relief.mesh);
+        */
 
         //sprites
         this.createSprites();
@@ -918,7 +927,7 @@ class MyContents  {
                 this.app.is_car_picker_active = false;
                 this.autoCarPickerTitle.style.display = "none";
                 this.startCountdown();
-            }, 2000);
+            }, 750);
 
         }
     }
@@ -1550,31 +1559,6 @@ class MyContents  {
         }
         
     }
-
-    /*setInitialPosition() {
-        if (this.routePoints.length > 0) {
-            const initialPosition = this.routePoints[0];
-            this.vehicle.mesh.position.set(initialPosition.x, initialPosition.y, initialPosition.z);
-
-            const calculateAngle = (currentPoint, nextPoint) => {
-                const direction = new THREE.Vector3().subVectors(nextPoint, currentPoint).normalize();
-                const angle = Math.atan2(direction.x, direction.z); // Assuming the y-axis is the vertical axis
-                return angle;
-            };
-    
-            // Explicitly set the initial rotation based on the first two points
-            const yAxis = new THREE.Vector3(0, 1, 0);
-            const initialAngle = calculateAngle(this.routePoints[0], this.routePoints[1]);
-            this.vehicle.mesh.rotation.set(0, initialAngle, 0);
-    
-            // Update the collision box based on the new orientation
-            const carBoundingBox = new THREE.Box3().setFromObject(this.vehicle.mesh);
-            this.vehicle.frontCollisionBox.max.copy(carBoundingBox.max);
-            this.vehicle.frontCollisionBox.min.copy(carBoundingBox.min);
-        } else {
-            console.error("Not enough points for setting the initial position");
-        }
-    }*/
     
         
 

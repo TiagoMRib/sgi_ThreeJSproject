@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { MySimpleNurbsBuilder } from './MySimpleNurbsBuilder.js';
+import { MySimpleNurbsBuilder } from '../MySimpleNurbsBuilder.js';
 
 
 /** Represents a plane with nrDivs divisions along both axis, with center at (0,0) */

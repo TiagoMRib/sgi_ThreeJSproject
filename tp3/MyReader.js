@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {MyTrack} from './MyTrack.js';
 import {MyRoute} from './MyRoute.js';
-import {MyObstacle} from './MyObstacle.js';
+import {MyObstacle} from './objects/MyObstacle.js';
 import {MyVehicle} from './MyVehicle.js';
 import {MyPowerUp} from './MyPowerUp.js';
 import {MyShader} from './MyShader.js';
