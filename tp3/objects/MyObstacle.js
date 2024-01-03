@@ -78,7 +78,7 @@ class MyObstacle  {
                 isValidPosition = selectedObstacles.every(existingObstacle => {
                     const distance = newPosition.distanceTo(existingObstacle.position);
                     const startLineDistance = newPosition.distanceTo(trackPoints[0]);
-                    return distance >= minDistance && startLineDistance >= 3;
+                    return distance >= minDistance && startLineDistance >= 5;
                 });
             }
 
@@ -114,7 +114,7 @@ class MyObstacle  {
                 isValidPosition = selectedObstacles.every(existingObstacle => {
                     const distance = newPosition.distanceTo(existingObstacle.position);
                     const startLineDistance = newPosition.distanceTo(trackPoints[0]);
-                    return distance >= minDistance && startLineDistance >= 3;
+                    return distance >= minDistance && startLineDistance >= 5;
                 });
             }
 

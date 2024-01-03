@@ -3,7 +3,7 @@ import {MyTrack} from './MyTrack.js';
 import {MyRoute} from './MyRoute.js';
 import {MyObstacle} from './objects/MyObstacle.js';
 import {MyVehicle} from './MyVehicle.js';
-import {MyPowerUp} from './MyPowerUp.js';
+import {MyPowerUp} from './objects/MyPowerUp.js';
 import {MyShader} from './MyShader.js';
 
 
