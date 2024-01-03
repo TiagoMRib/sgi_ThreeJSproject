@@ -168,13 +168,25 @@ class MyMenu{
 
 
 
+
         // SECOND SIDE
 
-        let BoxGeometry = new THREE.BoxGeometry( 2, 1, 0.1 );
 
-        let titleCard = this.createTextMesh("SETTINGS", 0.5).then((titleCard) => { titleCard.position.y = 3; menu.add(titleCard); })   
+        // Tittle
 
+        this.titleCard = new THREE.Group();
 
+        let titleCardBackground = new THREE.Mesh(new THREE.BoxGeometry( 4.5, 0.85, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        titleCardBackground.position.set(0, 0.15, 0);
+        this.titleCard.add(titleCardBackground);
+
+        this.createTextMesh("SETTINGS", 0.5).then((titleCard) => {
+            this.titleCard.add(titleCard); 
+        })   
+
+        this.titleCard.position.set(0, 2.75, 0.5);
+
+        menu.add(this.titleCard);
 
 
         // Player Name Button
@@ -255,13 +267,7 @@ class MyMenu{
 
 
 
-
-
-
-
-
-
-        //  Button
+        // Start Button
 
         this.startButton = new THREE.Group();
         this.startButton.name = "startButton";
