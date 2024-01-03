@@ -891,10 +891,14 @@ class MyContents  {
                 this.auto_vehicle.name = "Ghosty";
             }
 
-            this.app.is_car_picker_active = false;
-            this.autoCarPickerTitle.style.display = "none";
+            
             this.app.scene.add(this.player_vehicle); // voltar a adicionar o vehicle do player
-            this.startCountdown();
+
+            setTimeout(() => {
+                this.app.is_car_picker_active = false;
+                this.autoCarPickerTitle.style.display = "none";
+                this.startCountdown();
+            }, 2000);
 
         }
     }
