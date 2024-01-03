@@ -232,7 +232,7 @@ class MyMenu{
 
     pressButton(buttonMesh){
 
-        
+        console.log("buttonMesh.name: ", buttonMesh.name)
 
         if(buttonMesh.name == "playButton"){
             // ANIMATE IT
@@ -256,24 +256,20 @@ class MyMenu{
             console.log("Difficulty: ", this.difficultyButton)
 
             // Create a new difficulty text mesh
-        this.createTextMesh(`Difficulty: ${this.difficulty}`, 0.6).then((newDifficultyText) => {
-            newDifficultyText.position.z = 0.51;
-            newDifficultyText.scale.set(0.4, 0.4, 1);
+            this.createTextMesh(`Difficulty: ${this.difficulty}`, 0.6).then((newDifficultyText) => {
+                newDifficultyText.position.z = 0.51;
+                newDifficultyText.scale.set(0.4, 0.4, 1);
 
-            // Replace the old difficulty text mesh with the new one
-            this.difficultyButton.remove(this.difficultyButton.children[1]); // Remove the old text mesh
-            this.difficultyButton.add(newDifficultyText); // Add the new text mesh
-        });
-        if (buttonMesh.name == "nameButton") {
-
-
-        }
-        if (buttonMesh.name == "lapButton") {
-        }
-
-
-
+                // Replace the old difficulty text mesh with the new one
+                this.difficultyButton.remove(this.difficultyButton.children[1]); // Remove the old text mesh
+                this.difficultyButton.add(newDifficultyText); // Add the new text mesh
+            });
             
+        }
+        
+        if (buttonMesh.name == "lapButton") {
+            let lapsBoard = document.getElementById('lapsBoard');
+            lapsBoard.style.display = "flex";
         }
 
     }

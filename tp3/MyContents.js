@@ -65,6 +65,8 @@ class MyContents  {
         this.vehicle4 = new MyVehicle(this.app);
         this.vehicles = [this.vehicle1, this.vehicle2, this.vehicle3, this.vehicle4];
         this.notPickableVehicle = new MyVehicle(this.app);
+        this.menu = new MyMenu();
+
     
 
         this.cenarios = [
@@ -410,7 +412,6 @@ class MyContents  {
             decrement += 3;       
         });
 
-        this.menu = new MyMenu();
 
         //setTimeout(this.waitForText.bind(this), 100)
         
@@ -776,7 +777,9 @@ class MyContents  {
             }
             if (obj.name == "lapButton")
             {
-                this.menu.pressButton(obj.parent);
+                console.log("OBJ: ", obj)
+                this.menu.pressButton(obj);
+                //this.lapsPicker.style.display
             }
 
         }
