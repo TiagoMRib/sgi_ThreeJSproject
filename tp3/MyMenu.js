@@ -307,13 +307,22 @@ class MyMenu{
             this.targetRotation = 7*Math.PI;
         }
         if(buttonMesh.name == "startButton"){
-            buttonMesh.scale.set(1, 1, 0.5); //press
-            buttonMesh.children[0].material.color.set(0xFF0000); //red
-            this.start=true;
+
+            console.log("--buttonMesh")
+            console.log(buttonMesh)
+            //buttonMesh.scale.set(1, 1, 0.5); //press
+            buttonMesh.children[0].material.color.set(new THREE.Color(0x25B938)); //green
+            this.startButton.scale.set(1.05, 1.05, 1);
+            setTimeout(() => {
+                this.startButton.scale.set(1, 1, 1);
+                this.start=true;
+            }, 750);
             
         }
         if(buttonMesh.name == "difficultyButton"){
             
+            this.difficultyButton.scale.set(1.05, 1.05, 1);
+
             this.difficulty++;
 
             if(this.difficulty > 3)
@@ -327,6 +336,12 @@ class MyMenu{
                 this.difficultyButton.remove(this.difficultyButton.children[2]); // Remove the old text mesh
                 this.difficultyButton.add(newDifficultyText); // Add the new text mesh
             });
+
+            setTimeout(() => {
+                this.difficultyButton.scale.set(1, 1, 1);
+            }, 75);
+            
+
 
         }
         

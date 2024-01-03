@@ -802,7 +802,7 @@ class MyContents  {
                 setTimeout(() => {
                     this.app.is_initial_menu_active = false;
                     this.focusCameraOnCarToPick();
-                }, 1000);
+                }, 750);
 
             }
             if (obj.name == "difficultyButton")
