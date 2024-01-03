@@ -261,23 +261,29 @@ class MyMenu{
 
 
 
-        let startButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
-
-        startButtonMesh.name = "startButton";
+        //  Button
 
         this.startButton = new THREE.Group();
-        this.startButton.add(startButtonMesh);
-        let startText = this.createTextMesh("START", 0.6).then((startText) => { 
+        this.startButton.name = "startButton";
+
+        let startButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.5, 1, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        startButtonBackground.position.set(0, 0, 0.4);
+        this.startButton.add(startButtonBackground);
+
+        this.createTextMesh("START", 0.6).then((startText) => { 
             startText.position.z = 0.51; 
             startText.scale.set(0.4, 0.4, 1); 
             this.startButton.add(startText);
         })
 
-        this.startButton.name = "startButton";
+        let fakestartButton = new THREE.Mesh(new THREE.BoxGeometry(  2.5, 1, 0.1 ), new THREE.MeshBasicMaterial({transparent: true, opacity: 0.0}));
+        fakestartButton.name = "startButton";
+        fakestartButton.position.set(0, 0, 0.52);
+        this.startButton.add(fakestartButton);
 
-        this.startButton.position.set(0, -2.75, 0.5);
-        
-        menu.add(this.startButton)
+        this.startButton.position.set(0, -2.75, 0);
+
+        menu.add(this.startButton);
     
 
 
