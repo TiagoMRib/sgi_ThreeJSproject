@@ -108,7 +108,7 @@ class MyPowerUp {
             while (!isValidPosition) {
                 const randomIndex = Math.floor(Math.random() * powerUpPoints.length);
                 newPosition = powerUpPoints[randomIndex].position;
-                //newPosition.y += 0.5;
+                newPosition.y += 0.15;
 
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = allElements.every(existingElement => {
