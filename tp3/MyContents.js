@@ -606,7 +606,7 @@ class MyContents  {
             this.playerNamePicker.style.display = 'none';
 
             // Create a new laps text mesh
-            this.menu.createTextMesh(`Player Name: ${this.playerName}`, 0.6).then((newNameText) => {
+            this.menu.createTextMesh(`PLAYER NAME: ${this.playerName}`, 0.6).then((newNameText) => {
                 newNameText.position.z = 0.51;
                 newNameText.scale.set(0.3, 0.4, 1);
 
@@ -802,7 +802,7 @@ class MyContents  {
 
         if (this.pickableObjIds.includes(obj.name)) {
 
-            console.log("Menu object: ", obj.name)
+            //console.log("Menu object: ", obj.name)
 
             if (obj.name == "playButton"){
 
@@ -816,23 +816,28 @@ class MyContents  {
                 setTimeout(() => {
                     this.app.is_initial_menu_active = false;
                     this.focusCameraOnCarToPick();
-                }, 1000);
+                }, 750);
 
             }
             if (obj.name == "difficultyButton")
             {
-                console.log("menu difficultyButton pressed")
-                this.menu.pressButton(obj.parent);
+                if (this.playerNameDefined && this.lapsNumberDefined){
+                    this.menu.pressButton(obj.parent);
+                }
             }
             if (obj.name == "nameButton")
             {
-                this.playerNameDefined = false;
-                this.playerNamePicker.style.display = 'flex';
+                if (this.lapsNumberDefined){
+                    this.playerNameDefined = false;
+                    this.playerNamePicker.style.display = 'flex';
+                }
             }
             if (obj.name == "lapButton")
             {
-                this.lapsNumberDefined = false;
-                this.lapsPicker.style.display = 'flex';
+                if (this.playerNameDefined){
+                    this.lapsNumberDefined = false;
+                    this.lapsPicker.style.display = 'flex';
+                }
             }
 
         }
@@ -1354,7 +1359,7 @@ class MyContents  {
             this.lapsPicker.style.display = 'none';
 
             // Create a new laps text mesh
-            this.menu.createTextMesh(`Number of Laps: ${this.total_laps}`, 0.6).then((newLapsText) => {
+            this.menu.createTextMesh(`NUMBER OF LAPS: ${this.total_laps}`, 0.6).then((newLapsText) => {
                 newLapsText.position.z = 0.51;
                 newLapsText.scale.set(0.3, 0.4, 1);
 

@@ -64,18 +64,33 @@
         color: antiquewhite;
       }
 
-      #lapsBoard, #playerNameBoard {
+      #playerNameBoard {
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        padding: 60px 75px;
+        padding: 170px 120px;
         display: none;
         flex-direction: column; /* Stack items vertically */
         justify-content: center;
         align-items: center;
-        background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
+        background-color: rgba(0, 0, 0, 0.85); /* Black with 80% opacity */
         color: antiquewhite;
+        border-radius: 50%; /* Make it a circle */
+      }
+      #lapsBoard {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 135px 100px;
+        display: none;
+        flex-direction: column; /* Stack items vertically */
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.85); /* Black with 80% opacity */
+        color: antiquewhite;
+        border-radius: 50%; /* Make it a circle */
       }
       #lapsBoardTitle, #gameOverBoardTitle, #playerNameTitle {
         font-family: sans-serif;
@@ -426,7 +441,7 @@
     <h4>(1 to 10)</h4>
     <input type="number" id="lapsInput" min="1" max="10" />
     <button id="nextBTN" onclick="validateLapsInput()">NEXT</button>
-    <p id="lapsErrorText" style="color: red; display: none;">Please enter a valid number between 1 and 10.</p>
+    <p id="lapsErrorText" style="color: red; display: none; position: absolute; margin-top: 60%;">Please enter a valid number between 1 and 10.</p>
   </div>
 
   <script>
@@ -449,7 +464,7 @@
   <h2 id="playerNameTitle">Enter the Player name:</h2>
   <input type="text" id="playerNameInput" />
   <button id="playerNameBTN" onclick="validateplayerNameInput()">NEXT</button>
-  <p id="playerNameErrorText" style="color: red; display: none;">Player name must have between 4 and 8 characters.</p>
+  <p id="playerNameErrorText" style="color: red; display: none; position: absolute; margin-top: 45%;">Player name must have between 4 and 8 characters.</p>
 </div>
 
 <script>
