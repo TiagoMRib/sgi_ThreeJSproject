@@ -778,6 +778,7 @@ class MyContents  {
         const house_ghost = new GhostBillboard();
         this.app.scene.add(house_ghost.sprite);
         house_ghost.sprite.position.set(-8, 1, 10);
+        //house_ghost.sprite.position.set(8, 1, 5); // -> use to signal positions in debugging
 
 
 

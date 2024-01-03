@@ -37,6 +37,8 @@ class MyObstacle  {
         const numberOfLowSpeedObstacles = this.obstacles.numberOfLowSpeedObstacles;
         const numberOfDarkDriveObstacles = this.obstacles.numberOfDarkDriveObstacles;
 
+        const startLine = new THREE.Vector3(8, 0.5, 5);
+
         const trackWidth = 2;
     
         for (let i = 0; i < trackPoints.length; i++) {
@@ -77,8 +79,8 @@ class MyObstacle  {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = selectedObstacles.every(existingObstacle => {
                     const distance = newPosition.distanceTo(existingObstacle.position);
-                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
-                    return distance >= minDistance && startLineDistance >= 5;
+                    const startLineDistance = newPosition.distanceTo(startLine);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
 
@@ -113,8 +115,8 @@ class MyObstacle  {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = selectedObstacles.every(existingObstacle => {
                     const distance = newPosition.distanceTo(existingObstacle.position);
-                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
-                    return distance >= minDistance && startLineDistance >= 5;
+                    const startLineDistance = newPosition.distanceTo(startLine);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
 

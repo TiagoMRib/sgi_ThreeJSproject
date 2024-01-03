@@ -36,6 +36,8 @@ class MyPowerUp {
         const numberOfSpeedPowerUps = this.powerUps.numberOfSpeedPowerUps;
         const numberOfGhostPowerUps = this.powerUps.numberOfGhostPowerUps;
 
+        const startLine = new THREE.Vector3(8, 0.5, 5);
+
         const trackWidth = 2;
     
         for (let i = 0; i < trackPoints.length; i++) {
@@ -75,8 +77,8 @@ class MyPowerUp {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = allElements.every(existingElement => {
                     const distance = newPosition.distanceTo(existingElement.position);
-                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
-                    return distance >= minDistance && startLineDistance >= 5;
+                    const startLineDistance = newPosition.distanceTo(startLine);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
 
@@ -111,8 +113,8 @@ class MyPowerUp {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = allElements.every(existingElement => {
                     const distance = newPosition.distanceTo(existingElement.position);
-                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
-                    return distance >= minDistance && startLineDistance >= 5;
+                    const startLineDistance = newPosition.distanceTo(startLine);
+                    return distance >= minDistance && startLineDistance >= 3;
                 });
             }
             
