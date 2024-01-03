@@ -161,9 +161,9 @@ class MyContents  {
 
         // Podium cam
         this.podium_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-        let podium_cam_pos = new THREE.Vector3(-36.5, 12, 0);
+        let podium_cam_pos = new THREE.Vector3(-35.5, 2, 0);
         this.podium_cam.position.copy(podium_cam_pos);
-        let podium_cam_look = new THREE.Vector3(-43, 10, 0);
+        let podium_cam_look = new THREE.Vector3(-40, 0.6, 0);
         this.podium_cam.lookAt(podium_cam_look);
 
 
@@ -406,9 +406,13 @@ class MyContents  {
         obstacleStagePicker.position.z = -45;
         let carStagePicker = stagePicker.clone();
         carStagePicker.position.z = 45;
+        let winnerStagePicker = stagePicker.clone();
+        winnerStagePicker.position.x = -45;
 
         this.app.scene.add(carStagePicker);
         this.app.scene.add(obstacleStagePicker);
+        this.app.scene.add(winnerStagePicker);
+
 
 
         this.vehicle1.loadPickingCar("scenes/t01g03/car1.xml", "car1");
@@ -440,7 +444,7 @@ class MyContents  {
 
         this.podium = new MyPodium();
 
-        this.podium.mesh.position.set(-45, 10, 0);
+        this.podium.mesh.position.set(-45, 0, 0);
         this.app.scene.add(this.podium.mesh);
 
 

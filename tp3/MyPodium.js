@@ -96,7 +96,7 @@ class MyPodium {
         const material = new THREE.MeshBasicMaterial({ color: 0x8EAE7F });
         let baseMesh = new THREE.Mesh(cylinderBase, material);
 
-        podium.add(baseMesh);
+        //podium.add(baseMesh);
 
         let cylinderBase2 = new THREE.CylinderGeometry( 3, 3, 1, 32 );
         const material2 = new THREE.MeshBasicMaterial({ color: 0x9932CC });
@@ -125,18 +125,27 @@ class MyPodium {
         this.startButton = new THREE.Group();
         this.startButton.name = "startButton";
 
-        let startButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.5, 1, 1 ), new THREE.MeshBasicMaterial({color: 0x00FF00}));
+        let startButtonColoredBackground = new THREE.Mesh(new THREE.BoxGeometry( 3.5, 1, 0.5 ), new THREE.MeshBasicMaterial({color: 0x25B938}));
+        startButtonColoredBackground.name = "startButton";
+        this.startButton.add(startButtonColoredBackground);
+
+        let startButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 3.2, 0.7, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
         startButtonBackground.name = "startButton";
+        startButtonBackground.position.set(0,0,-0.21)
         this.startButton.add(startButtonBackground);
 
         this.createTextMesh("PLAY AGAIN", 0.6).then((startText) => { 
             startText.position.z = -0.51; 
+            startText.position.y = 0.1; 
             startText.rotation.y = Math.PI;
             startText.scale.set(0.3, 0.3, 1); 
             this.startButton.add(startText);
         })
 
-        
+        let fakestartButton = new THREE.Mesh(new THREE.BoxGeometry(  3.5, 1, 0.5 ), new THREE.MeshBasicMaterial({transparent: true, opacity: 0.0}));
+        fakestartButton.name = "startButton";
+        fakestartButton.position.set(0, 0, -0.26);
+        this.startButton.add(fakestartButton);
 
         this.startButton.position.set(7, 1, 0);
         this.startButton.rotation.y = -Math.PI/2;
@@ -144,6 +153,7 @@ class MyPodium {
         this.startButton.scale.set(0.5, 0.5, 0.5);
 
         podium.add(this.startButton);
+
 
         return podium;
 
