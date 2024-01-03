@@ -696,6 +696,7 @@ class MyContents  {
 
         let info3 = {
             'Your car': 'none',
+            'Enemy car': 'none',
         }
 
         this.outdoor3 = new MyOutdoor(info3, 4);
@@ -726,21 +727,62 @@ class MyContents  {
 
     }
 
-    createSprites(){
+    createSprites() {
+        
+        let numberOfGhosts = 5; 
+    
+        // Define the area limits
+        let minX = -18;
+        let maxX = -22;
+        let minY = 2;
+        let maxY = 5;
+        let minZ = -12;
+        let maxZ = 0;
+    
+        // Loop to create and position ghosts
+        for (let i = 0; i < numberOfGhosts; i++) {
+            const ghost = new GhostBillboard();
+            this.app.scene.add(ghost.sprite);
+    
+            // Randomly position ghosts within the specified area
+            const posX = THREE.MathUtils.randFloat(minX, maxX);
+            const posY = THREE.MathUtils.randFloat(minY, maxY);
+            const posZ = THREE.MathUtils.randFloat(minZ, maxZ);
+    
+            ghost.sprite.position.set(posX, posY, posZ);
+        }
 
-        this.ghost1 = new GhostBillboard();
+        numberOfGhosts = 3; 
+    
+        // Define the area limits
+        minX = 4;
+        maxX = 9;
+        minY = 2;
+        maxY = 5;
+        minZ = 18;
+        maxZ = 22;
 
-        this.app.scene.add(this.ghost1.sprite);
+        // Loop to create and position ghosts
+        for (let i = 0; i < numberOfGhosts; i++) {
+            const ghost = new GhostBillboard();
+            this.app.scene.add(ghost.sprite);
+    
+            // Randomly position ghosts within the specified area
+            const posX = THREE.MathUtils.randFloat(minX, maxX);
+            const posY = THREE.MathUtils.randFloat(minY, maxY);
+            const posZ = THREE.MathUtils.randFloat(minZ, maxZ);
+    
+            ghost.sprite.position.set(posX, posY, posZ);
+        }
 
-        this.ghost1.sprite.position.set(3, 1, 2);
+        const house_ghost = new GhostBillboard();
+        this.app.scene.add(house_ghost.sprite);
+        house_ghost.sprite.position.set(-8, 1, 10);
 
-        this.ghost2 = new GhostBillboard();
 
-        this.app.scene.add(this.ghost2.sprite);
-
-        this.ghost2.sprite.position.set(3, 1, -2);
 
     }
+    
 
     /*
     *
