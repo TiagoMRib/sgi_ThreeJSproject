@@ -542,6 +542,8 @@ class MyContents  {
             const keyCode = event.code;
             console.log("KEY PRESSED: ", keyCode)
             if (keys.hasOwnProperty(keyCode)) {
+                console.log("here2")
+
                 keys[keyCode] = !keys[keyCode];
             }
         }
@@ -553,10 +555,6 @@ class MyContents  {
             this.animationPaused = keys.Space;
             if (this.animationPaused) {
                 //console.log("--- GAME PAUSED ---");           
-            }
-
-            if (keys.Escape) {
-                window.location.reload();
             }
 
         };
@@ -930,8 +928,9 @@ class MyContents  {
                 this.menu.reset();
                 setTimeout(() => {
                     this.app.game_over = false;
-                    this.resetState();
-                    this.focusCameraOnInitialMenu();
+                    //this.resetState();
+                    //this.focusCameraOnInitialMenu();
+                    window.location.reload();
                 
                 }, 1000);
 
@@ -2255,6 +2254,10 @@ class MyContents  {
     }
 
     update() {
+
+        if (this.app.gameKeys['Escape']){
+            window.location.reload();
+        }
         
 
         if (this.menu)
@@ -2478,7 +2481,10 @@ class MyContents  {
                 // stop the animation
                 this.animationPaused = true;
                 this.app.gameKeys['Space'] = true; //this.animationPaused = true;
+
                 this.lapDisplayElement.style.display = 'none';
+                this.timeDisplayElement.style.display = "none";
+
                 
                 if (this.player_laps - 1 == this.total_laps) {
                     // Player is the winner
