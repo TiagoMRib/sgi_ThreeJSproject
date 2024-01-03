@@ -11,7 +11,7 @@ void main() {
     vUv = uv;
 
     // Add a sinusoidal scaling along the Y-axis based on time
-    float scaleFactor = 1.0 + sin(timeFactor) * 0.2; // Adjust the amplitude (0.3 in this case)
+    float scaleFactor = 1.0 + sin(timeFactor) * 0.25; // Adjust the amplitude (0.3 in this case)
     
     vec4 modelViewPosition = modelViewMatrix * vec4(position * scaleFactor + normal * normalizationFactor * (displacement + normScale), 1.0);
 
