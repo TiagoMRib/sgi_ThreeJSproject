@@ -129,36 +129,50 @@ class MyMenu{
         menu.add(setface);
 
         menu.add(baseMesh);
-        let BoxGeometry = new THREE.BoxGeometry( 2, 1, 1 );
+
+
 
         // FIRST SIDE
-        let initTitlecard = this.createTextMesh("Title", 0.5).then((initTitlecard) => { initTitlecard.position.y = 3; initTitlecard.position.z = -0.26;
-            initTitlecard.rotation.y = Math.PI; menu.add(initTitlecard); })
 
-        let name1 = this.createTextMesh("Name1 up", 0.2).then((name1) => { name1.position.z = -0.26; name1.rotation.y = Math.PI; menu.add(name1); })
-        let name2 = this.createTextMesh("Name2 up", 0.2).then((name2) => { name2.position.y = -0.25; name2.position.z = -0.26; name2.rotation.y = Math.PI; menu.add(name2); })
+        let initTitlecard = this.createTextMesh("CAR's GAME", 0.5).then((initTitlecard) => { initTitlecard.position.y = 2; initTitlecard.position.z = -0.26;
+        initTitlecard.rotation.y = Math.PI; menu.add(initTitlecard); })
 
-        let subject1 = this.createTextMesh("SGI FEUP", 0.4).then((subject1) => { subject1.position.y = -1.5; subject1.position.z = -0.26; subject1.rotation.y = Math.PI; menu.add(subject1); })
+        let subject1 = this.createTextMesh("SGI FEUP", 0.35).then((subject1) => { subject1.position.y = 1.5; subject1.position.z = -0.26; subject1.rotation.y = Math.PI; menu.add(subject1); })
 
-        let playButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
+        let subject2 = this.createTextMesh("developed by:", 0.18).then((subject2) => { subject2.position.y = 0.1; subject2.position.z = -0.26; subject2.rotation.y = Math.PI; menu.add(subject2); })
 
-        playButtonMesh.name = "playButton"
+        let name1 = this.createTextMesh("Bárbara Rodrigues", 0.22).then((name1) => { name1.position.x = 2; name1.position.y = -0.5; name1.position.z = -0.26; name1.rotation.y = Math.PI; menu.add(name1); })
+        let up1 = this.createTextMesh("up202007163", 0.24).then((up1) => { up1.position.x = 2; up1.position.y = -0.75; up1.position.z = -0.26; up1.rotation.y = Math.PI; menu.add(up1); })
 
+        let name2 = this.createTextMesh("Tiago Ribeiro", 0.22).then((name2) => { name2.position.x = -2; name2.position.y = -0.5; name2.position.z = -0.26; name2.rotation.y = Math.PI; menu.add(name2); })
+        let up2 = this.createTextMesh("up202......", 0.24).then((up2) => { up2.position.x = -2; up2.position.y = -0.75; up2.position.z = -0.26; up2.rotation.y = Math.PI; menu.add(up2); })
+
+       
         this.playButton = new THREE.Group();
-        this.playButton.add(playButtonMesh);
-        let playText = this.createTextMesh("Play", 0.6).then((playText) => { playText.position.z = -0.51; playText.scale.set(0.4, 0.4,1); playText.rotation.y = Math.PI; this.playButton.add(playText);})
+        this.playButton.name = "playButton";
 
-        this.playButton.name = "playButton"
+        let buttonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2, 1, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        buttonBackground.position.set(0, 0, -0.4);
+        this.playButton.add(buttonBackground);
 
-        this.playButton.position.set(0, -2.5, -0.5)
+        let playText = this.createTextMesh("PLAY", 0.6).then((playText) => { playText.position.z = -0.51; playText.scale.set(0.4, 0.4,1); playText.rotation.y = Math.PI; this.playButton.add(playText);})
 
-        
+        let fakePlayButton = new THREE.Mesh(new THREE.BoxGeometry( 2, 1, 0.1 ), new THREE.MeshBasicMaterial({transparent: true, opacity: 0.0}));
+        fakePlayButton.name = "playButton";
+        fakePlayButton.position.set(0, 0, -0.52);
+        this.playButton.add(fakePlayButton);
+
+        this.playButton.position.set(0, -2, -0.5);
+
         menu.add(this.playButton)
 
 
-        // SECOND SIDE
-        let titleCard = this.createTextMesh("Title", 0.5).then((titleCard) => { titleCard.position.y = 3; menu.add(titleCard); })
 
+        // SECOND SIDE
+
+        let BoxGeometry = new THREE.BoxGeometry( 2, 1, 1 );
+
+        let titleCard = this.createTextMesh("Title", 0.5).then((titleCard) => { titleCard.position.y = 3; menu.add(titleCard); })
         
 
         let startButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));

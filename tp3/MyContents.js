@@ -773,8 +773,9 @@ class MyContents  {
 
         const obj = intersects[0].object;
 
-        console.log("Menu object: ", obj.name)
+        console.log("Menu object: ", obj)
         console.log("this.pickableObjIds: ", this.pickableObjIds)
+
 
         if (this.pickableObjIds.includes(obj.name)) {
 
