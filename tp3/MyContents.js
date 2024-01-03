@@ -1503,7 +1503,7 @@ class MyContents  {
 
     build_powerUps_obstacles_pickers() {
     
-        if (this.show_picker) { 
+        if (this.show_picker && !this.app.game_over) { 
             if (this.activePowerUp == "superSpeed"){
                 console.log("SHOWING")        
                 // Stop the animation
