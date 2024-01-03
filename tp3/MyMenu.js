@@ -176,7 +176,7 @@ class MyMenu{
 
         this.titleCard = new THREE.Group();
 
-        let titleCardBackground = new THREE.Mesh(new THREE.BoxGeometry( 4.5, 0.85, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        let titleCardBackground = new THREE.Mesh(new THREE.BoxGeometry( 4.5, 0.85, 0.1 ), new THREE.MeshBasicMaterial({color: 0xE7E728}));
         titleCardBackground.position.set(0, 0.15, 0);
         this.titleCard.add(titleCardBackground);
 
@@ -272,7 +272,7 @@ class MyMenu{
         this.startButton = new THREE.Group();
         this.startButton.name = "startButton";
 
-        let startButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.5, 1, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        let startButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 2.5, 1, 0.1 ), new THREE.MeshBasicMaterial({color: 0x25B938}));
         startButtonBackground.position.set(0, 0, 0.4);
         this.startButton.add(startButtonBackground);
 
@@ -302,17 +302,18 @@ class MyMenu{
         console.log("buttonMesh.name: ", buttonMesh.name)
 
         if(buttonMesh.name == "playButton"){
-            // ANIMATE IT
+            buttonMesh.children[0].material.color.set(new THREE.Color(0x25B938)); //green
+            this.playButton.scale.set(1.05, 1.05, 1); //press
+            setTimeout(() => {
+                this.playButton.scale.set(1, 1, 1);
+                this.targetRotation = 7*Math.PI;
+            }, 400);
 
-            this.targetRotation = 7*Math.PI;
         }
         if(buttonMesh.name == "startButton"){
 
-            console.log("--buttonMesh")
-            console.log(buttonMesh)
-            //buttonMesh.scale.set(1, 1, 0.5); //press
-            buttonMesh.children[0].material.color.set(new THREE.Color(0x25B938)); //green
-            this.startButton.scale.set(1.05, 1.05, 1);
+            buttonMesh.children[0].material.color.set(new THREE.Color(0xEB4444)); //green
+            this.startButton.scale.set(1.05, 1.05, 1); //press
             setTimeout(() => {
                 this.startButton.scale.set(1, 1, 1);
                 this.start=true;
