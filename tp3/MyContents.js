@@ -1537,13 +1537,13 @@ class MyContents  {
         let finalspeedMultiplier = 0;
 
         if (this.menu.difficulty == 1)
-            speedMultiplier = 1;
+            speedMultiplier = 100;
         else if (this.menu.difficulty == 2)
-            speedMultiplier = 3;
+            speedMultiplier = 500;
         else if (this.menu.difficulty == 3)
-            speedMultiplier = 5; 
+            speedMultiplier = 800; 
 
-        const accelerationDuration = 3; 
+        const accelerationDuration = 0.07; 
 
         // Time elapsed during acceleration
         let accelerationTime = 0;
@@ -1643,6 +1643,7 @@ class MyContents  {
                     this.auto_vehicle.rotateWheels(this.delta);
                     // Update the mixer and check for collisions with obstacles
                     //this.auto_mixer.update(this.delta);
+                    console.log("finalspeedMultiplier: ", finalspeedMultiplier, "speedMultiplier: ", speedMultiplier, "accelerationTime: ", accelerationTime)
                     this.auto_mixer.update(this.delta * finalspeedMultiplier);
                 }
             
