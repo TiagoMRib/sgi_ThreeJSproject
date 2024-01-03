@@ -59,6 +59,7 @@ class MyContents  {
         this.isAnyObstacleActive = false;
         this.vehicle_id = 0;
         this.choose_obst_point = false;
+        this.can_count_lap = false;
         this.lapsNumberDefined = true; //default value = 3
         this.player_vehicle_selected = false;
         this.vehicle1 = new MyVehicle(this.app);
@@ -2231,8 +2232,6 @@ class MyContents  {
 
     update() {
         
-        console.log("is paused? ", this.animationPaused)
-        console.log("active powerUP? ", this.activePowerUp)
 
         if (this.menu)
         {
@@ -2282,6 +2281,14 @@ class MyContents  {
         if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             // Update the directional light position to follow the car
             //this.pointingCarLight.position.copy(this.vehicle.mesh.position);
+
+        
+            // check if the player cheated
+            if (this.vehicle.mesh.position.x < 1.5 && this.vehicle.mesh.position.z < 1 && this.vehicle.mesh.position.z > -1) {
+                console.log("PASS THE LIMIT!!!")
+                this.can_count_lap = true;
+            }
+
 
             this.delta = this.clock.getDelta();
             if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
@@ -2408,7 +2415,7 @@ class MyContents  {
 
             this.vehicle.update(deltaTimeInSeconds);
             this.checkDistance();
-            if (this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4, true)) {
+            if (this.can_count_lap && this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4, true)) {
                 let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0xff0000)
                 this.explosions.push(firework1)
                 let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0xff0000)
@@ -2418,6 +2425,7 @@ class MyContents  {
                     this.lapCooldown = 2;
                     this.player_laps += 1;
                     console.log("LAP COMPLETED");
+                    this.can_count_lap = false;
                 }
             }
 
