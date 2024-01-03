@@ -1347,7 +1347,7 @@ class MyContents  {
     
                 this.scenebvh = buildBVH(this.scene_colliders, 60);
 
-                this.lapDisplayElement.style.display = 'block'
+                this.lapDisplayElement.style.display = 'block';
                 this.can_start = true;
                 //this.app.gameKeys['Space'] = false; //this.animationPaused = false; // nao era preciso fazer que já é o default
 
@@ -1384,6 +1384,7 @@ class MyContents  {
     pressButton() {
 
         if (this.validSpeedInput) {
+            this.lapDisplayElement.style.display = 'block';
             this.superSpeedPicker.style.display = 'none';
             this.show_superSpeedInput = false;
             this.app.gameKeys['Space'] = false; //this.animationPaused = false;
@@ -1396,7 +1397,7 @@ class MyContents  {
 
         if (!this.choose_obst_point && this.show_superSpeedInput){
             this.resetCameraFocus();
-
+            this.lapDisplayElement.style.display = 'none';
             this.superSpeedPicker.style.display = 'block';
 
             // Get user input from the text area
@@ -2123,6 +2124,7 @@ class MyContents  {
 
     focusCameraOnObstaclesToPick() {
 
+        this.lapDisplayElement.style.display = 'none';
         this.obstaclePickerTitle.style.display = 'block';
         this.pickableObjIds = ["lowSpeedObstacle", "darkDriveObstacle"];
         this.app.is_obstacles_picker_active = true;
@@ -2143,6 +2145,9 @@ class MyContents  {
 
         this.chooseObstTitle.style.display = 'none';
         this.app.choosing_obstacles_position = false;
+        if (this.lapDisplayElement.style.display == 'none')
+            this.lapDisplayElement.style.display = 'block';
+
 
         // Set the camera position
         //this.app.getActiveCamera().position.copy(this.lastCameraPosition);
