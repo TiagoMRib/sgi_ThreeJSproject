@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { MyAxis } from './MyAxis.js';
 import { MyReader } from './MyReader.js';
 import { BVHNode, buildBVH, traverseBVH } from './BVHNode.js';
-import { MyPowerUpObject } from './MyPowerUp.js';
+import { MyPowerUpObject } from './objects/MyPowerUp.js';
 import { MyObstacleObject } from './objects/MyObstacle.js';
 import { MyReaderXML } from './MyReaderXML.js';
 import { Particle } from './Particle.js';
@@ -776,6 +776,7 @@ class MyContents  {
         const house_ghost = new GhostBillboard();
         this.app.scene.add(house_ghost.sprite);
         house_ghost.sprite.position.set(-8, 1, 10);
+        //house_ghost.sprite.position.set(8, 1, 5); // -> use to signal positions in debugging
 
 
 
@@ -1718,13 +1719,13 @@ class MyContents  {
         let finalspeedMultiplier = 0;
 
         if (this.menu.difficulty == 1)
-            speedMultiplier = 5;
-        else if (this.menu.difficulty == 2)
             speedMultiplier = 15;
+        else if (this.menu.difficulty == 2)
+            speedMultiplier = 100;
         else if (this.menu.difficulty == 3)
-            speedMultiplier = 30; 
+            speedMultiplier = 300; 
 
-        const accelerationDuration = 0.07; 
+        const accelerationDuration = 0.02; 
 
         // Time elapsed during acceleration
         let accelerationTime = 0;
@@ -1824,7 +1825,7 @@ class MyContents  {
                     this.auto_vehicle.rotateWheels(this.delta);
                     // Update the mixer and check for collisions with obstacles
                     //this.auto_mixer.update(this.delta);
-                    //console.log("finalspeedMultiplier: ", finalspeedMultiplier, "speedMultiplier: ", speedMultiplier, "accelerationTime: ", accelerationTime)
+                    console.log("finalspeedMultiplier: ", finalspeedMultiplier, "speedMultiplier: ", speedMultiplier, "accelerationTime: ", accelerationTime)
                     this.auto_mixer.update(this.delta * finalspeedMultiplier);
                 }
             
@@ -2469,6 +2470,7 @@ class MyContents  {
                 console.log("LAP COMPLETED")
             }
 
+            console.log("player_laps: ", this.player_laps, "auto_laps: ", this.auto_laps, "total_laps: ", this.total_laps);
             // THE GAME IS OVER
             if (this.player_laps - 1 == this.total_laps || this.auto_laps - 1 == this.total_laps){
 
@@ -2488,7 +2490,7 @@ class MyContents  {
                     // Player is the winner
                     this.winner = "PLAYER";
                 }
-                else if(this.auto_laps -1 == this.total_laps){
+                else if(this.auto_laps - 1 == this.total_laps){
                     //computer is the winner
                     this.winner = "COMPUTER";
                 }

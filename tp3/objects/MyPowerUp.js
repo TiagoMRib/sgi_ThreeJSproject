@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {MyContentBuilder} from './MyContentBuilder.js';
+import {MyContentBuilder} from '../MyContentBuilder.js';
 
 
 /**
@@ -36,6 +36,8 @@ class MyPowerUp {
         const numberOfSpeedPowerUps = this.powerUps.numberOfSpeedPowerUps;
         const numberOfGhostPowerUps = this.powerUps.numberOfGhostPowerUps;
 
+        const startLine = new THREE.Vector3(8, 0.5, 5);
+
         const trackWidth = 2;
     
         for (let i = 0; i < trackPoints.length; i++) {
@@ -45,6 +47,7 @@ class MyPowerUp {
 
             const powerUpPosition = new THREE.Vector3(-trackPoints[i].x + random_width_x, trackPoints[i].y + 0.3, trackPoints[i].z + random_width_z);
 
+            console.log("Track point 0", trackPoints[0])
             // Create an object with a 'position' property
             const powerUp = {
                 position: powerUpPosition,
@@ -74,7 +77,7 @@ class MyPowerUp {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = allElements.every(existingElement => {
                     const distance = newPosition.distanceTo(existingElement.position);
-                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
+                    const startLineDistance = newPosition.distanceTo(startLine);
                     return distance >= minDistance && startLineDistance >= 3;
                 });
             }
@@ -110,7 +113,7 @@ class MyPowerUp {
                 // Check the distance from the new position to existing power-ups
                 isValidPosition = allElements.every(existingElement => {
                     const distance = newPosition.distanceTo(existingElement.position);
-                    const startLineDistance = newPosition.distanceTo(trackPoints[0]);
+                    const startLineDistance = newPosition.distanceTo(startLine);
                     return distance >= minDistance && startLineDistance >= 3;
                 });
             }
