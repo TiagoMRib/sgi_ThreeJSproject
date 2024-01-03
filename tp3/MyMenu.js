@@ -143,7 +143,7 @@ class MyMenu{
         initTitleCardBackground.position.set(0, -0.1, -0.4);
         this.initTitleCard.add(initTitleCardBackground);
 
-        this.createTextMesh("CAR's GAME", 0.5).then((initTitlecard) => { 
+        this.createTextMesh("Phantom Race", 0.4).then((initTitlecard) => { 
             initTitlecard.position.z = -0.51; 
             initTitlecard.rotation.y = Math.PI; 
             this.initTitleCard.add(initTitlecard); 

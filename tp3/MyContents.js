@@ -1421,7 +1421,14 @@ class MyContents  {
         this.lapCooldown = 0; // cant finish a lap right after finish the previous one
         this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
 
-
+        let decrement = 0;
+        this.vehicles.forEach(vehicle => {
+            vehicle.mesh.position.set(4.5 - decrement, 0.35, 45);
+            vehicle.mesh.rotation.set(0, Math.PI, 0);
+            vehicle.mesh.scale.set(2, 2, 2);
+            this.app.scene.add(vehicle.mesh);
+            decrement += 3;       
+        });
 
 
         
@@ -2546,6 +2553,11 @@ class MyContents  {
 
 
         this.outdoor4.update(newInfo4);
+
+
+        // SPRITES
+
+        //this.ghost1.updateRotation(this.app.activeCamera);
 
 
         // GAME OVER
