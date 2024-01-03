@@ -1044,7 +1044,7 @@ class MyContents  {
     /**
      * Print to console information about the intersected objects
      */
-    transverseRaycastProperties(intersects) {
+    transverseRaycastPlaceObstacleProperties(intersects) { 
 
         const obj = intersects[0].object;
 
@@ -1136,10 +1136,10 @@ class MyContents  {
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
 
+            this.choose_obst_point = false;
 
 
             setTimeout(() => {
-                this.choose_obst_point = false;
                 this.resetCameraFocus();
                 
                 this.afterChooseObstTitle.style.display = 'none';
@@ -1191,7 +1191,7 @@ class MyContents  {
         if (this.choose_obst_point){
             this.raycaster.setFromCamera(this.pointer, this.track_picker_cam);
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
-            this.transverseRaycastProperties(intersects);
+            this.transverseRaycastPlaceObstacleProperties(intersects);
         }
         else if (this.app.is_obstacles_picker_active) {
             this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
