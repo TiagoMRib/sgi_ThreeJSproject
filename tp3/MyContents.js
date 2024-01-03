@@ -525,7 +525,7 @@ class MyContents  {
         document.addEventListener('keydown', onDocumentKeyDown, false);
 
         // Define variables to store the state of each key
-        const keys = { Space: false, Escape: false };
+        let keys = this.app.gameKeys;
 
         // Function to handle keydown events
         function onDocumentKeyDown(event) {
@@ -542,7 +542,7 @@ class MyContents  {
             // Check which keys are pressed and update the vehicle's position accordingly
             this.animationPaused = keys.Space;
             if (this.animationPaused) {
-                console.log("--- GAME PAUSED ---");           
+                //console.log("--- GAME PAUSED ---");           
             }
 
             if (keys.Escape) {
@@ -894,10 +894,14 @@ class MyContents  {
                 this.auto_vehicle.name = "Ghosty";
             }
 
-            this.app.is_car_picker_active = false;
-            this.autoCarPickerTitle.style.display = "none";
+            
             this.app.scene.add(this.player_vehicle); // voltar a adicionar o vehicle do player
-            this.startCountdown();
+
+            setTimeout(() => {
+                this.app.is_car_picker_active = false;
+                this.autoCarPickerTitle.style.display = "none";
+                this.startCountdown();
+            }, 2000);
 
         }
     }
@@ -1116,7 +1120,7 @@ class MyContents  {
                 if (this.activePowerUp == "ghostPower"){
                     this.ghostPowerAlert.style.display = 'block';
                     this.total_time = 10; // pre defined 10 seconds for now
-                    this.animationPaused = false;
+                    this.app.gameKeys['Space'] = false; //this.animationPaused = false;
         
                     // Hide the element after 2 seconds
                     setTimeout(() => {
@@ -1329,7 +1333,7 @@ class MyContents  {
 
                 this.lapDisplayElement.style.display = 'block'
                 this.can_start = true;
-                this.animationPaused = false;
+                //this.app.gameKeys['Space'] = false; //this.animationPaused = false; // nao era preciso fazer que já é o default
 
                 this.checkKeyEvents();
                 this.animatePath();
@@ -1402,7 +1406,7 @@ class MyContents  {
         if (this.validSpeedInput) {
             this.superSpeedPicker.style.display = 'none';
             this.show_superSpeedInput = false;
-            this.animationPaused = false;
+            this.app.gameKeys['Space'] = false; //this.animationPaused = false;
             this.show_picker = false;
             this.userInputTextArea.value = "";
         }
@@ -1474,11 +1478,10 @@ class MyContents  {
     build_powerUps_obstacles_pickers() {
     
         if (this.show_picker) { 
-            //console.log("SHOWING")        
             if (this.activePowerUp == "superSpeed"){
+                console.log("SHOWING")        
                 // Stop the animation
-                this.mixerPause = true;
-                this.animationPaused = true;
+                this.app.gameKeys['Space'] = true; //this.animationPaused = true;
                 this.handleSpeedInput();
             }
             else if (this.activePowerUp == "ghostPower"){
@@ -1771,7 +1774,7 @@ class MyContents  {
                     this.auto_vehicle.rotateWheels(this.delta);
                     // Update the mixer and check for collisions with obstacles
                     //this.auto_mixer.update(this.delta);
-                    console.log("finalspeedMultiplier: ", finalspeedMultiplier, "speedMultiplier: ", speedMultiplier, "accelerationTime: ", accelerationTime)
+                    //console.log("finalspeedMultiplier: ", finalspeedMultiplier, "speedMultiplier: ", speedMultiplier, "accelerationTime: ", accelerationTime)
                     this.auto_mixer.update(this.delta * finalspeedMultiplier);
                 }
             
@@ -2196,6 +2199,9 @@ class MyContents  {
     }
 
     update() {
+        
+        console.log("is paused? ", this.animationPaused)
+        console.log("active powerUP? ", this.activePowerUp)
 
         if (this.menu)
         {
@@ -2352,16 +2358,18 @@ class MyContents  {
                         //this.pointingCarLight.intensity = 0;  
                         this.app.scene.add(this.shader_lake.mesh);
                     }
-                    this.animationPaused = true;
+                    this.app.gameKeys['Space'] = true; //this.animationPaused = true;
                     //this.build_obstacleChoice_picker();
                     this.focusCameraOnObstaclesToPick();
                 }
+
+                this.build_powerUps_obstacles_pickers(); 
+
             }
 
 
         }
         
-        this.build_powerUps_obstacles_pickers(); 
         
         this.lapDisplayElement.textContent = `Lap: ${this.player_laps}/ ${this.total_laps}`;
         if (!this.animationPaused)
@@ -2405,6 +2413,7 @@ class MyContents  {
                 this.pickableObjIds = ["startButton"];
                 // stop the animation
                 this.animationPaused = true;
+                this.app.gameKeys['Space'] = true; //this.animationPaused = true;
                 this.lapDisplayElement.style.display = 'none';
                 
                 if (this.player_laps - 1 == this.total_laps) {
