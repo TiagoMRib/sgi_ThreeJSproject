@@ -409,6 +409,12 @@ class MyMenu{
         this.mesh.rotation.y += Math.PI/10;
         this.targetRotation -= Math.PI/10;
     }
+
+    reset(){
+
+        this.startButton.children[0].material.color.set(new THREE.Color(0x25B938)); //green
+        this.startButton.scale.set(0.95, 0.95, 1); //press
+    }
 }
 
 export {MyMenu}

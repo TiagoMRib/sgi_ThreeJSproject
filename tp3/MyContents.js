@@ -858,9 +858,12 @@ class MyContents  {
             if (obj.name == "startButton"){ 
                 console.log("menu startButton pressed")
                 this.podium.pressButton(obj.parent);
+                this.menu.reset();
                 setTimeout(() => {
-                    this.game_over = false;
+                    this.app.game_over = false;
+                    this.resetState();
                     this.focusCameraOnInitialMenu();
+                
                 }, 1000);
 
             }
@@ -1229,21 +1232,6 @@ class MyContents  {
     showWinner() {
 
         this.podium.update(this.winner, this.vehicle.mesh.clone(), this.auto_vehicle.mesh.clone());
-
-        /*
-        this.gameOverBoard.style.display = 'flex';
-        this.gameOverBoardTitle.innerHTML = this.winner + " was the winner!"
-
-
-        const winnerImg = document.getElementById("winnerImg");
-        if (this.winner == "PLAYER"){
-            winnerImg.innerHTML = `
-            <img src="${this.selectedCar.image}" alt="${this.selectedCar.name}" width="100">`;
-        }
-        else {
-            winnerImg.innerHTML = `
-            <img src="${this.selectedAutoCar.image}" alt="${this.selectedAutoCar.name}" width="100">`;
-        }*/
         
     }
 
@@ -1371,6 +1359,42 @@ class MyContents  {
 
     startAll(){
         this.focusCameraOnInitialMenu();
+    }
+
+    resetState() {
+
+        this.animationPaused = true;
+        this.activePowerUp = null;
+        this.activeObstacle = null;
+        this.can_start = false;
+        this.collisionCooldown = 0;
+        this.validSpeedInput = false;
+        this.total_time = null;
+        this.isAnyPowerUpActive = false;
+        this.isAnyObstacleActive = false;
+        this.vehicle_id = 0;
+        this.choose_obst_point = false;
+        this.lapsNumberDefined = true; //default value = 3
+        this.player_vehicle_selected = false;
+
+        this.player_laps = 0;
+        this.auto_laps = 0;
+        this.total_laps = 3;
+
+        this.pickableObjIds = [];
+
+        this.podium.reset();
+
+        this.startAll();
+
+        this.collisionCooldown = 0; // start untouchable so it doesnt crash right in the beginning
+        this.lapCooldown = 0; // cant finish a lap right after finish the previous one
+        this.auto_lapCooldown = 0; // cant finish a lap right after finish the previous one
+
+
+
+
+        
     }
 
     pressButton() {
@@ -2352,7 +2376,7 @@ class MyContents  {
                 this.explosions.push(firework2)
 
                 if (this.lapCooldown <= 0){
-                    this.lapCooldown = 5;
+                    this.lapCooldown = 2;
                     this.player_laps += 1;
                     console.log("LAP COMPLETED");
                 }
@@ -2365,7 +2389,7 @@ class MyContents  {
                 this.explosions.push(firework2)
 
                 if (this.auto_lapCooldown <= 0){
-                    this.auto_lapCooldown = 5;
+                    this.auto_lapCooldown = 2;
                     this.auto_laps += 1;
                     console.log("LAP COMPLETED")
                 }
@@ -2373,7 +2397,7 @@ class MyContents  {
             }
 
             // THE GAME IS OVER
-            if (this.player_laps == this.total_laps || this.auto_laps == this.total_laps){
+            if (this.player_laps - 1 == this.total_laps || this.auto_laps - 1 == this.total_laps){
 
                 this.app.game_over = true;
                 this.pickableObjIds = ["startButton"];
@@ -2381,11 +2405,11 @@ class MyContents  {
                 this.animationPaused = true;
                 this.lapDisplayElement.style.display = 'none';
                 
-                if (this.player_laps == this.total_laps) {
+                if (this.player_laps - 1 == this.total_laps) {
                     // Player is the winner
                     this.winner = "PLAYER";
                 }
-                else if(this.auto_laps == this.total_laps){
+                else if(this.auto_laps -1 == this.total_laps){
                     //computer is the winner
                     this.winner = "COMPUTER";
                 }

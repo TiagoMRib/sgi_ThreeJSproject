@@ -191,13 +191,13 @@ class MyApp  {
         else if (this.choosing_obstacles_position) {
             this.activeCamera = this.contents.track_picker_cam;
         }
+        else if (this.game_over) {
+            this.activeCamera = this.contents.podium_cam;
+        }
         else if (this.follow) {
             if (this.contents && this.contents.vehicle) {
                 this.activeCamera = this.contents.vehicle.cam;
             }
-        }
-        else if (this.game_over) {
-            this.activeCamera = this.contents.podium_cam;
         }
         else {
             this.setActiveCamera('PerspectiveDefault');

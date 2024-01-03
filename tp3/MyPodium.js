@@ -169,9 +169,23 @@ class MyPodium {
         if (winner == "PLAYER") {
 
 
+            console.log("WIN player", playerMesh)
+
+            playerMesh.position.y = 1.5;
+            playerMesh.position.x = 5;
+            playerMesh.position.z = -2;
+
+            playerMesh.rotation.y = Math.PI/2;
+
             this.mesh.add(playerMesh);
 
+            computerMesh.position.y = 0.5;
+            computerMesh.position.x = 4;
+            computerMesh.position.z = 3;
+
             this.mesh.add(computerMesh);
+
+            computerMesh.rotation.y = Math.PI/2;
 
         }
         else if (winner == "COMPUTER") {
@@ -215,6 +229,21 @@ class MyPodium {
     pressButton() {
         this.startButton.children[0].material.color.setHex(0xFF0000);
         this.startButton.children[0].scale.set(1, 1, 0.5)
+    }
+
+    reset(){
+
+        for( let i = 0; i < this.explosions.length; i++ ) {
+                // remove 
+                this.explosions.splice(i,1) 
+                continue 
+        }
+
+        this.outdoor.clear();
+        this.startButton.clear();
+        this.mesh.clear();
+        this.mesh = this.build();
+
     }
 
 
