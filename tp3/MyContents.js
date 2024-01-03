@@ -15,6 +15,7 @@ import { SceneCollider } from './SceneCollider.js';
 import { MyOutdoor } from './MyOutdoor.js';
 import {MySphere} from './MySphere.js';
 import {MyMenu} from './MyMenu.js';
+import {MyPodium} from './MyPodium.js';
 
 
 
@@ -157,6 +158,13 @@ class MyContents  {
         this.menu_cam.position.copy(menu_cam_pos);
         let menu_cam_look = new THREE.Vector3(40, 10, 0);
         this.menu_cam.lookAt(menu_cam_look);
+
+        // Podium cam
+        this.podium_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
+        let podium_cam_pos = new THREE.Vector3(-36.5, 12, 0);
+        this.podium_cam.position.copy(podium_cam_pos);
+        let podium_cam_look = new THREE.Vector3(-43, 10, 0);
+        this.podium_cam.lookAt(podium_cam_look);
 
 
         // Car Picker Camera
@@ -428,6 +436,12 @@ class MyContents  {
 
         this.app.scene.add(this.menu.mesh);
 
+        // podium island
+
+        this.podium = new MyPodium();
+
+        this.podium.mesh.position.set(-45, 10, 0);
+        this.app.scene.add(this.podium.mesh);
 
 
         this.createCollisionBoxes();
@@ -824,6 +838,31 @@ class MyContents  {
         }
     }
 
+    transverseRaycastPodium(intersects) {
+
+        const obj = intersects[0].object;
+
+        console.log("Podium Menu object: ", obj)
+        console.log("Podium this.pickableObjIds: ", this.pickableObjIds)
+
+
+        if (this.pickableObjIds.includes(obj.name)) {
+
+            console.log("Menu object: ", obj.name)
+
+            if (obj.name == "startButton"){ 
+                console.log("menu startButton pressed")
+                this.podium.pressButton(obj.parent);
+                setTimeout(() => {
+                    this.game_over = false;
+                    this.focusCameraOnInitialMenu();
+                }, 1000);
+
+            }
+
+        }
+    }
+
     transverseRaycastAutoCarProperties(intersects) {
 
         const obj = intersects[0].object;
@@ -1141,6 +1180,14 @@ class MyContents  {
             console.log("Menu intersecsts: ", intersects)
             this.transverseRaycastInitialMenu(intersects);
         }
+        else if (this.app.game_over)
+        {
+            this.raycaster.setFromCamera(this.pointer, this.podium_cam);
+            var intersects = this.raycaster.intersectObjects(this.app.scene.children);
+            //this.pickingHelper(intersects);
+            console.log("Menu intersecsts: ", intersects)
+            this.transverseRaycastPodium(intersects);
+        }
        
     }
 
@@ -1176,8 +1223,12 @@ class MyContents  {
 
     showWinner() {
 
+        this.podium.update(this.winner, this.vehicle.mesh.clone(), this.auto_vehicle.mesh.clone());
+
+        /*
         this.gameOverBoard.style.display = 'flex';
         this.gameOverBoardTitle.innerHTML = this.winner + " was the winner!"
+
 
         const winnerImg = document.getElementById("winnerImg");
         if (this.winner == "PLAYER"){
@@ -1187,7 +1238,7 @@ class MyContents  {
         else {
             winnerImg.innerHTML = `
             <img src="${this.selectedAutoCar.image}" alt="${this.selectedAutoCar.name}" width="100">`;
-        }
+        }*/
         
     }
 
@@ -1585,11 +1636,11 @@ class MyContents  {
         let finalspeedMultiplier = 0;
 
         if (this.menu.difficulty == 1)
-            speedMultiplier = 100;
+            speedMultiplier = 5;
         else if (this.menu.difficulty == 2)
-            speedMultiplier = 500;
+            speedMultiplier = 15;
         else if (this.menu.difficulty == 3)
-            speedMultiplier = 800; 
+            speedMultiplier = 30; 
 
         const accelerationDuration = 0.07; 
 
@@ -2318,6 +2369,9 @@ class MyContents  {
 
             // THE GAME IS OVER
             if (this.player_laps == this.total_laps || this.auto_laps == this.total_laps){
+
+                this.app.game_over = true;
+                this.pickableObjIds = ["startButton"];
                 // stop the animation
                 this.animationPaused = true;
                 this.lapDisplayElement.style.display = 'none';
@@ -2426,6 +2480,16 @@ class MyContents  {
 
 
         this.outdoor4.update(newInfo4);
+
+
+        // GAME OVER
+
+        if (this.app.game_over)
+        {
+            console.log("OVER")
+            this.podium.createFirework(this.app, this);
+            this.podium.updateFire();
+        }
 
         
 

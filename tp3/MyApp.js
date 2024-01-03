@@ -35,6 +35,7 @@ class MyApp  {
         this.choosing_obstacles_position = false;
         this.is_car_picker_active = false;
         this.is_initial_menu_active = true;
+        this.game_over = false;
 
         // for shaders:
         this.clock = new THREE.Clock()
@@ -194,6 +195,9 @@ class MyApp  {
             if (this.contents && this.contents.vehicle) {
                 this.activeCamera = this.contents.vehicle.cam;
             }
+        }
+        else if (this.game_over) {
+            this.activeCamera = this.contents.podium_cam;
         }
         else {
             this.setActiveCamera('PerspectiveDefault');

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 class MyMenu{
 
-    constructor(type){
+    constructor(){
 
 
         this.start = false;
@@ -13,7 +13,7 @@ class MyMenu{
 
         this.targetRotation = 0;
 
-        this.init(type);
+        this.init();
 
 
 
@@ -24,8 +24,8 @@ class MyMenu{
 
     }
 
-    init(type) {
-        // Call the asynchronous buildMenu method
+    init() {
+
         this.mesh = this.buildMenu();
     }
 
