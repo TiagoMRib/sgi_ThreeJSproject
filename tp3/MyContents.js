@@ -863,7 +863,7 @@ class MyContents  {
                 console.log("menu startButton pressed")
                 this.podium.pressButton(obj.parent);
                 setTimeout(() => {
-                    this.game_over = false;
+                    this.app.game_over = false;
                     this.focusCameraOnInitialMenu();
                 }, 1000);
 
@@ -1457,7 +1457,7 @@ class MyContents  {
 
     build_powerUps_obstacles_pickers() {
     
-        if (this.show_picker) { 
+        if (this.show_picker && !this.app.game_over) { 
             if (this.activePowerUp == "superSpeed"){
                 console.log("SHOWING")        
                 // Stop the animation
