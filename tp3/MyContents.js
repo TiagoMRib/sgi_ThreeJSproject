@@ -59,6 +59,7 @@ class MyContents  {
         this.isAnyObstacleActive = false;
         this.vehicle_id = 0;
         this.choose_obst_point = false;
+        this.can_count_lap = false;
         this.lapsNumberDefined = true; //default value = 3
         this.player_vehicle_selected = false;
         this.vehicle1 = new MyVehicle(this.app);
@@ -178,9 +179,9 @@ class MyContents  {
 
         // Obstacles Picker Camera
         this.obstacles_picker_cam = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-        let obstacles_picker_cam_pos = new THREE.Vector3(0, 0.5, -38); 
+        let obstacles_picker_cam_pos = new THREE.Vector3(0, 2, -38); 
         this.obstacles_picker_cam.position.copy(obstacles_picker_cam_pos);
-        let obstacles_picker_cam_look = new THREE.Vector3(0, 1, -40);
+        let obstacles_picker_cam_look = new THREE.Vector3(0, 1.5, -40);
         this.obstacles_picker_cam.lookAt(obstacles_picker_cam_look);
 
         // Track Camera
@@ -434,26 +435,16 @@ class MyContents  {
         });
 
 
-        //setTimeout(this.waitForText.bind(this), 100)
-        
-
-        
-
         this.menu.mesh.position.set(45, 10, 0);
         this.menu.mesh.rotation.set(0, -3*Math.PI/2, 0);
-
         this.app.scene.add(this.menu.mesh);
 
         // podium island
 
         this.podium = new MyPodium();
-
         this.podium.mesh.position.set(-45, 0, 0);
         this.app.scene.add(this.podium.mesh);
-
         
-
-
         this.createCollisionBoxes();
 
     }
@@ -1043,7 +1034,7 @@ class MyContents  {
     /**
      * Print to console information about the intersected objects
      */
-    transverseRaycastProperties(intersects) {
+    transverseRaycastPlaceObstacleProperties(intersects) { 
 
         const obj = intersects[0].object;
 
@@ -1135,10 +1126,10 @@ class MyContents  {
             this.chooseObstTitle.style.display = 'none';
             this.afterChooseObstTitle.style.display = 'block';
 
+            this.choose_obst_point = false;
 
 
             setTimeout(() => {
-                this.choose_obst_point = false;
                 this.resetCameraFocus();
                 
                 this.afterChooseObstTitle.style.display = 'none';
@@ -1190,7 +1181,7 @@ class MyContents  {
         if (this.choose_obst_point){
             this.raycaster.setFromCamera(this.pointer, this.track_picker_cam);
             var intersects = this.raycaster.intersectObjects(this.app.scene.children);
-            this.transverseRaycastProperties(intersects);
+            this.transverseRaycastPlaceObstacleProperties(intersects);
         }
         else if (this.app.is_obstacles_picker_active) {
             this.raycaster.setFromCamera(this.pointer, this.obstacles_picker_cam);
@@ -1357,7 +1348,7 @@ class MyContents  {
     
                 this.scenebvh = buildBVH(this.scene_colliders, 60);
 
-                this.lapDisplayElement.style.display = 'block'
+                this.lapDisplayElement.style.display = 'block';
                 this.can_start = true;
                 //this.app.gameKeys['Space'] = false; //this.animationPaused = false; // nao era preciso fazer que já é o default
 
@@ -1437,6 +1428,7 @@ class MyContents  {
     pressButton() {
 
         if (this.validSpeedInput) {
+            this.lapDisplayElement.style.display = 'block';
             this.superSpeedPicker.style.display = 'none';
             this.show_superSpeedInput = false;
             this.app.gameKeys['Space'] = false; //this.animationPaused = false;
@@ -1449,7 +1441,7 @@ class MyContents  {
 
         if (!this.choose_obst_point && this.show_superSpeedInput){
             this.resetCameraFocus();
-
+            this.lapDisplayElement.style.display = 'none';
             this.superSpeedPicker.style.display = 'block';
 
             // Get user input from the text area
@@ -2176,6 +2168,7 @@ class MyContents  {
 
     focusCameraOnObstaclesToPick() {
 
+        this.lapDisplayElement.style.display = 'none';
         this.obstaclePickerTitle.style.display = 'block';
         this.pickableObjIds = ["lowSpeedObstacle", "darkDriveObstacle"];
         this.app.is_obstacles_picker_active = true;
@@ -2196,6 +2189,9 @@ class MyContents  {
 
         this.chooseObstTitle.style.display = 'none';
         this.app.choosing_obstacles_position = false;
+        if (this.lapDisplayElement.style.display == 'none')
+            this.lapDisplayElement.style.display = 'block';
+
 
         // Set the camera position
         //this.app.getActiveCamera().position.copy(this.lastCameraPosition);
@@ -2233,8 +2229,6 @@ class MyContents  {
 
     update() {
         
-        console.log("is paused? ", this.animationPaused)
-        console.log("active powerUP? ", this.activePowerUp)
 
         if (this.menu)
         {
@@ -2284,6 +2278,14 @@ class MyContents  {
         if (this.vehicle.mesh != null && this.auto_vehicle.mesh != null && this.can_start){
             // Update the directional light position to follow the car
             //this.pointingCarLight.position.copy(this.vehicle.mesh.position);
+
+        
+            // check if the player cheated
+            if (this.vehicle.mesh.position.x < 1.5 && this.vehicle.mesh.position.z < 1 && this.vehicle.mesh.position.z > -1) {
+                console.log("PASS THE LIMIT!!!")
+                this.can_count_lap = true;
+            }
+
 
             this.delta = this.clock.getDelta();
             if ((this.collisionCooldown > 0)){ // && !this.activePowerUp) { //RESOLVI COM ISTO &&.. MAS NAO SEI SE ESTRAGA ALGO
@@ -2410,7 +2412,7 @@ class MyContents  {
 
             this.vehicle.update(deltaTimeInSeconds);
             this.checkDistance();
-            if (this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4, true)) {
+            if (this.can_count_lap && this.lapCompleted(this.vehicle.mesh.position, 6.5, 9.5, 3, 4, true)) {
                 let firework1 = new Particle(this.app, this, 6.5, 0, 3.5, 0xff0000)
                 this.explosions.push(firework1)
                 let firework2 = new Particle(this.app, this, 9.5, 0, 3.5, 0xff0000)
@@ -2420,6 +2422,7 @@ class MyContents  {
                     this.lapCooldown = 2;
                     this.player_laps += 1;
                     console.log("LAP COMPLETED");
+                    this.can_count_lap = false;
                 }
             }
 

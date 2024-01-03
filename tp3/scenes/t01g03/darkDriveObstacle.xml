@@ -144,8 +144,8 @@
 
         <node id="obstacle2">
 			<transforms>
-				<translate value3="1 1 -45" />
-                <scale value3="0.35 0.35 0.35" />
+				<translate value3="1 1 -41" />
+                <scale value3="0.55 0.55 0.55" />
             </transforms>
 
             <materialref id="grey" /> 
