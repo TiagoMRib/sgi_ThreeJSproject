@@ -929,8 +929,9 @@ class MyContents  {
                 this.menu.reset();
                 setTimeout(() => {
                     this.app.game_over = false;
-                    this.resetState();
-                    this.focusCameraOnInitialMenu();
+                    //this.resetState();
+                    //this.focusCameraOnInitialMenu();
+                    window.location.reload();
                 
                 }, 1000);
 
