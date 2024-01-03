@@ -128,6 +128,11 @@ class MyContents  {
         this.nextBTN = document.getElementById('nextBTN');
         this.nextBTN.addEventListener('click', () => this.pressNextButton());
 
+        // Player Name Board
+        this.playerNamePicker = document.getElementById('playerNameBoard');
+        this.playerNameInputTextArea = document.getElementById('playerNameInput');
+        this.playerNameBTN = document.getElementById('playerNameBTN');
+        this.playerNameBTN.addEventListener('click', () => this.pressPlayerNameButton());
         
 
 
@@ -564,6 +569,30 @@ class MyContents  {
 
     }
 
+    choosePlayerName() {
+
+        // Get user input from the text area
+        let playerNameInput = this.playerNameInputTextArea.value;
+        console.log("playerNameInput: ", playerNameInput)
+        
+        if (playerNameInput.length <= 10 && playerNameInput.length >= 4){
+            this.validPlayerNameInput = true;
+            this.playerName = playerNameInput;
+        }
+        else {
+            this.validPlayerNameInput = false;
+        }
+
+    }
+
+    pressPlayerNameButton() {
+
+        if (this.validPlayerNameInput) {
+            this.playerNameDefined = true;
+            this.playerNamePicker.style.display = 'none';
+        }
+    }
+
     changeCenario(value){
         console.log("current cenario: ", value)
 
@@ -773,13 +802,11 @@ class MyContents  {
             }
             if (obj.name == "nameButton")
             {
-                this.menu.pressButton(obj.parent);
+                this.playerNamePicker.style.display = 'flex';
             }
             if (obj.name == "lapButton")
             {
-                console.log("OBJ: ", obj)
-                this.menu.pressButton(obj);
-                //this.lapsPicker.style.display
+                this.lapsPicker.style.display = 'flex';
             }
 
         }
@@ -2083,6 +2110,9 @@ class MyContents  {
 
         if (!this.lapsNumberDefined){
             this.chooseLapsNumber();
+        }
+        if (!this.playerNameDefined){
+            this.choosePlayerName();
         }
 
         /* CLOUDS */

@@ -64,7 +64,7 @@
         color: antiquewhite;
       }
 
-      #lapsBoard {
+      #lapsBoard, #playerNameBoard {
         position: fixed;
         top: 50%;
         left: 50%;
@@ -77,7 +77,7 @@
         background-color: rgba(0, 0, 0, 0.8); /* Black with 80% opacity */
         color: antiquewhite;
       }
-      #lapsBoardTitle, #gameOverBoardTitle {
+      #lapsBoardTitle, #gameOverBoardTitle, #playerNameTitle {
         font-family: sans-serif;
         margin-bottom: 20px; /* Add some spacing between title and options */
       }
@@ -159,7 +159,7 @@
         font-size: 24px;
         margin-bottom: 15px;
       }
-      #timeInput, #lapsInput {
+      #timeInput, #lapsInput, #playerNameInput {
         font-size: 18px;
         width: calc(100% - 20px); /* Adjust width to allow for padding */
         box-sizing: border-box;
@@ -172,7 +172,7 @@
       #winnerImg{
         padding: 20px;
       }
-      #goBTN, #nextBTN, #playAgainBTN {
+      #goBTN, #nextBTN, #playAgainBTN, #playerNameBTN {
           background-color: #4CAF50;
           color: white;
           font-size: 16px;
@@ -444,6 +444,29 @@
         }
     }
   </script>
+
+<div id="playerNameBoard">
+  <h2 id="playerNameTitle">Enter the Player name:</h2>
+  <input type="text" id="playerNameInput" />
+  <button id="playerNameBTN" onclick="validateplayerNameInput()">NEXT</button>
+  <p id="playerNameErrorText" style="color: red; display: none;">Player name must have between 4 and 10 characters.</p>
+</div>
+
+<script>
+  function validateplayerNameInput() {
+      var inputElement = document.getElementById('playerNameInput');
+      var errorTextElement = document.getElementById('playerNameErrorText');
+
+      var enteredValue = inputElement.value;
+
+      if ( enteredValue.length <= 10 && enteredValue.length >= 4) {
+          errorTextElement.style.display = 'none';
+      } else {
+          // Invalid input, show error message
+          errorTextElement.style.display = 'block';
+      }
+  }
+</script>
 
 
 
