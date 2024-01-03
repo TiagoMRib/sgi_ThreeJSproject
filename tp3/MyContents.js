@@ -788,7 +788,7 @@ class MyContents  {
 
         if (this.pickableObjIds.includes(obj.name)) {
 
-            console.log("Menu object: ", obj.name)
+            //console.log("Menu object: ", obj.name)
 
             if (obj.name == "playButton"){
 
