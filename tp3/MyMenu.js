@@ -149,7 +149,7 @@ class MyMenu{
             this.initTitleCard.add(initTitlecard); 
         })
 
-        this.createTextMesh("SGI FEUP", 0.25).then((subject1) => { 
+        this.createTextMesh("SGI MEIC FEUP", 0.25).then((subject1) => { 
             subject1.position.y = -0.5; 
             subject1.position.z = -0.51; 
             subject1.rotation.y = Math.PI; 
@@ -174,7 +174,7 @@ class MyMenu{
         let up1 = this.createTextMesh("up202007163", 0.24).then((up1) => { up1.position.x = 2; up1.position.y = -0.75; up1.position.z = -0.26; up1.rotation.y = Math.PI; this.developers.add(up1); })
 
         let name2 = this.createTextMesh("Tiago Ribeiro", 0.22).then((name2) => { name2.position.x = -2; name2.position.y = -0.5; name2.position.z = -0.26; name2.rotation.y = Math.PI; this.developers.add(name2); })
-        let up2 = this.createTextMesh("up202......", 0.24).then((up2) => { up2.position.x = -2; up2.position.y = -0.75; up2.position.z = -0.26; up2.rotation.y = Math.PI; this.developers.add(up2); })
+        let up2 = this.createTextMesh("up202007589", 0.24).then((up2) => { up2.position.x = -2; up2.position.y = -0.75; up2.position.z = -0.26; up2.rotation.y = Math.PI; this.developers.add(up2); })
 
         this.developers.position.set(0, 0, -0.1);
 
@@ -408,6 +408,12 @@ class MyMenu{
     {
         this.mesh.rotation.y += Math.PI/10;
         this.targetRotation -= Math.PI/10;
+    }
+
+    reset(){
+
+        this.startButton.children[0].material.color.set(new THREE.Color(0x25B938)); //green
+        this.startButton.scale.set(0.95, 0.95, 1); //press
     }
 }
 
