@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Particle } from './Particle.js';
 import { MyOutdoor } from './MyOutdoor.js';
+import { MyCloud } from './MyCloud.js';
 
 class MyPodium {
     constructor() {
@@ -220,7 +221,7 @@ class MyPodium {
             playerMesh.rotation.y = Math.PI/2;
         }
 
-
+        
     }
 
     updateFire()

@@ -16,6 +16,7 @@ import { MyOutdoor } from './MyOutdoor.js';
 import {MySphere} from './MySphere.js';
 import {MyMenu} from './MyMenu.js';
 import {MyPodium} from './MyPodium.js';
+import {GhostBillboard} from './GhostBillboard.js';
 
 
 
@@ -257,6 +258,9 @@ class MyContents  {
         // outdoors
         this.createOutdoors();
 
+        //sprites
+        this.createSprites();
+
         
 
         //this.debugKeyFrames();
@@ -446,6 +450,8 @@ class MyContents  {
 
         this.podium.mesh.position.set(-45, 0, 0);
         this.app.scene.add(this.podium.mesh);
+
+        
 
 
         this.createCollisionBoxes();
@@ -717,6 +723,22 @@ class MyContents  {
 
 
         
+
+    }
+
+    createSprites(){
+
+        this.ghost1 = new GhostBillboard();
+
+        this.app.scene.add(this.ghost1.sprite);
+
+        this.ghost1.sprite.position.set(3, 1, 2);
+
+        this.ghost2 = new GhostBillboard();
+
+        this.app.scene.add(this.ghost2.sprite);
+
+        this.ghost2.sprite.position.set(3, 1, -2);
 
     }
 
