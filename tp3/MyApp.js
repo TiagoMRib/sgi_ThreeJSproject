@@ -37,6 +37,9 @@ class MyApp  {
         this.is_initial_menu_active = true;
         this.game_over = false;
 
+        // for game state
+        this.gameKeys = { Space: false, Escape: false };
+
         // for shaders:
         this.clock = new THREE.Clock()
         this.clock.start()
