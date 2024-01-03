@@ -194,19 +194,29 @@ class MyMenu{
 
 
 
-        let lapButtonMesh = new THREE.Mesh(BoxGeometry, new THREE.MeshBasicMaterial({color: 0x00ff00}));
-
-        lapButtonMesh.name = "lapButton"
+        // Num Laps Button
 
         this.lapButton = new THREE.Group();
-        this.lapButton.add(lapButtonMesh);
-        let lapText = this.createTextMesh("Number of Laps: 3", 0.6).then((lapText) => { lapText.position.z = 0.51; lapText.scale.set(0.3, 0.4, 1); this.lapButton.add(lapText);})
+        this.lapButton.name = "lapButton";
 
-        this.lapButton.name = "lapButton"
+        let lapButtonBackground = new THREE.Mesh(new THREE.BoxGeometry( 6, 0.85, 0.1 ), new THREE.MeshBasicMaterial({color: 0x000000}));
+        lapButtonBackground.position.set(0, 0, 0);
+        this.lapButton.add(lapButtonBackground);
 
-        this.lapButton.position.set(0, 0, 0.5)
+        this.createTextMesh("Number of Laps: 3", 0.6).then((lapText) => { 
+            lapText.position.z = 0.51;
+            lapText.scale.set(0.3, 0.4, 1); 
+            this.lapButton.add(lapText);
+        })
 
-        menu.add(this.lapButton)
+        let fakeLapButton = new THREE.Mesh(new THREE.BoxGeometry(  4.75, 0.85, 0.1 ), new THREE.MeshBasicMaterial({transparent: true, opacity: 0.0}));
+        fakeLapButton.name = "lapButton";
+        fakeLapButton.position.set(0, 0, 0.52);
+        this.lapButton.add(fakeLapButton);
+
+        this.lapButton.position.set(0, 0, 0.5);
+
+        menu.add(this.lapButton);
 
 
 
@@ -221,7 +231,11 @@ class MyMenu{
         difficultButtonBackground.position.set(0, -0.1, 0);
         this.difficultyButton.add(difficultButtonBackground);
 
-        let difficultyText = this.createTextMesh("Difficulty: 1", 0.6).then((difficultyText) => { difficultyText.position.z = 0.51; difficultyText.scale.set(0.3, 0.4, 1); this.difficultyButton.add(difficultyText);})
+        this.createTextMesh("Difficulty: 1", 0.6).then((difficultyText) => { 
+            difficultyText.position.z = 0.51; 
+            difficultyText.scale.set(0.3, 0.4, 1); 
+            this.difficultyButton.add(difficultyText);
+        })
 
         let fakeDifficultyButton = new THREE.Mesh(new THREE.BoxGeometry(  4.75, 0.85, 0.1 ), new THREE.MeshBasicMaterial({transparent: true, opacity: 0.0}));
         fakeDifficultyButton.name = "difficultyButton";

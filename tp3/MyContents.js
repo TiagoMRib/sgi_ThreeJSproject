@@ -1292,9 +1292,15 @@ class MyContents  {
         if (this.validLapsInput) {
             this.lapsNumberDefined = true;
             this.lapsPicker.style.display = 'none';
-            
-            //this.focusCameraOnCarToPick();
-            //this.createCarPicker();
+
+            // Create a new laps text mesh
+            this.menu.createTextMesh(`Number of Laps: ${this.total_laps}`, 0.6).then((newLapsText) => {
+                newLapsText.position.z = 0.51;
+                newLapsText.scale.set(0.3, 0.4, 1);
+
+                this.menu.lapButton.remove(this.menu.lapButton.children[2]); // Remove the old text mesh
+                this.menu.lapButton.add(newLapsText); // Add the new text mesh
+            });
         }
     }
 
