@@ -68,6 +68,14 @@
   - Also LOD's give us some issues in the demo scene provided, but they work fine in our scene.
 ----
 
-### [TP3 - ...](tp3)
-- (items briefly describing main strong points)
+### [TP3 - Car Game](tp3)
+
+- Use of a parser from YASF language to THREE 3D objects
+- Menu using 3D techiques implemented
+- A picker using 3D objects where the user can select the cars and obstacles
+- Implementation of a controllable car and an autonomous one that compete in a race where the user can define the number of laps and the speed of the autonomous vehicle.
+- Implementation of particles used for fireworks and sprite billboards for the ghost spectators
+- Use of textual characthers for the textual information presented in the menus and outdoors
+- Use of shaders in the lake, clouds and in powerups.
+
 
