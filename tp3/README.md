@@ -72,18 +72,18 @@
 
 - Use of a parser from YASF language to THREE 3D objects
 - Menu using 3D techiques implemented, with pressable buttons
-![menu](./tp3/screenshots/init.png)
-![menu](./tp3/screenshots/input.png)
+![menu](./screenshots/init.png)
+![menu](./screenshots/input.png)
 - A picker using 3D objects where the user can select the cars and obstacles
-![picker](./tp3/screenshots/picker.png)
+![picker](./screenshots/picker.png)
 - Implementation of a controllable car and an autonomous one that compete in a race where the user can define the number of laps and the speed of the autonomous vehicle.
-![track](./tp3/screenshots/track.png)
+![track](./screenshots/track.png)
 - Implementation of particles used for fireworks and sprite billboards for the ghost spectators
-![particle](./tp3/screenshots/fireworks.png)
+![particle](./screenshots/fireworks.png)
 - Use of textual characters for the textual information presented in the menus and outdoors
 - Use of shaders in the lake, clouds and in powerups.
 - The GUI allows the user to change the camera used from over the track to 3rd person view from the car and the cenario's weather.
-![fog](./tp3/screenshots/fog.png)
+![fog](./screenshots/fog.png)
 - Collision system that not only detects collisions with obstacles and powerups but also prevents the user's car from going against the enemy car or the cenario objects.
 
 - Scene:
