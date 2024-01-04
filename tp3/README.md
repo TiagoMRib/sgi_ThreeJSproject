@@ -68,6 +68,35 @@
   - Also LOD's give us some issues in the demo scene provided, but they work fine in our scene.
 ----
 
-### [TP3 - ...](tp3)
-- (items briefly describing main strong points)
+### [TP3 - Car Game](tp3)
+
+- Use of a parser from YASF language to THREE 3D objects
+- Menu using 3D techiques implemented, with pressable buttons
+![menu](./tp3/screenshots/init.png)
+![menu](./tp3/screenshots/input.png)
+- A picker using 3D objects where the user can select the cars and obstacles
+![picker](./tp3/screenshots/picker.png)
+- Implementation of a controllable car and an autonomous one that compete in a race where the user can define the number of laps and the speed of the autonomous vehicle.
+![track](./tp3/screenshots/track.png)
+- Implementation of particles used for fireworks and sprite billboards for the ghost spectators
+![particle](./tp3/screenshots/fireworks.png)
+- Use of textual characters for the textual information presented in the menus and outdoors
+- Use of shaders in the lake, clouds and in powerups.
+- The GUI allows the user to change the camera used from over the track to 3rd person view from the car and the cenario's weather.
+![fog](./tp3/screenshots/fog.png)
+- Collision system that not only detects collisions with obstacles and powerups but also prevents the user's car from going against the enemy car or the cenario objects.
+
+- Scene:
+  - Our scene represents a car game in which a human can compete against the computer. It starts with a menu showing the game name and the developers. After pressing 'PLAY' it is shown some game settings to be defined before can start the game. There the player can choose a nickname, define the number of laps of the run and set the difficulty level. When all the things are filled, the player can press 'START' and it is redirectioned to the car parcking zone, where he is able to choose its personal car aspect as well as the computer vehicle.
+  - After that, the countdown starts counting and the run starts. There are some obstacles and powerUps spread through the track:
+    - the powerUps have a sphere geometry and can be of to types: 'super speed', that enables higher velocity during a limited time (chosen by the player), or 'ghost powerUp', that enables the car not losing its velocity even if it's out of the track, as well as enables goiong throught the automate vehicle (like a ghost), instead of stopping after collision.
+    - the obstacles have a box geometry, and as the powerUps, have two different types: 'low speed' is an obstacle that limites the maximum speed of the vehicle for some time, and 'dark drive' makes the player drive without light for a also for a limit time.
+    - All the times that the player vehicle collides with a powerUp, it must choose an obstacle and place it in the track, in any valid position.
+  - Also during the game it is possible to pause it using the 'Space' key, or to reload the page and start playing again when pressing the 'Escape' key.
+  - The game ends when some of the cars reach the finish line of the last lap. After ending up, the camera focus the podium that shows the winner and some game stats.
+
+- Issues/Problems:
+
+  - We had some difficult in start the game again after the game is over, so we only made a window reload to restart the game.
+  - We don't have time to implement the shader simulating relief, we can't even start trying to implement it.
 
