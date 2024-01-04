@@ -77,5 +77,6 @@
 - Implementation of particles used for fireworks and sprite billboards for the ghost spectators
 - Use of textual characthers for the textual information presented in the menus and outdoors
 - Use of shaders in the lake, clouds and in powerups.
+- The GUI allows the user to change the camera used from over the track to 3rd person view from the car and the cenario's weather.
 
 
