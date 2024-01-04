@@ -95,4 +95,9 @@
   - Also during the game it is possible to pause it using the 'Space' key, or to reload the page and start playing again when pressing the 'Escape' key.
   - The game ends when some of the cars reach the finish line of the last lap. After ending up, the camera focus the podium that shows the winner and some game stats.
 
+- Issues/Problems:
+
+  - We had some difficult in start the game again after the game is over, so we only made a window reload to restart the game.
+  - We don't have time to implement the shader simulating relief, we can't even start trying to implement it.
+
 
