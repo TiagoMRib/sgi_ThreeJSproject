@@ -71,7 +71,7 @@
 ### [TP3 - Car Game](tp3)
 
 - Use of a parser from YASF language to THREE 3D objects
-- Menu using 3D techiques implemented
+- Menu using 3D techiques implemented, with pressable buttons
 ![menu](./tp3/screenshots/init.png)
 ![menu](./tp3/screenshots/input.png)
 - A picker using 3D objects where the user can select the cars and obstacles
