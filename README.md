@@ -33,6 +33,8 @@
 
 ### [TP2 - ThreeJS Parser](tp2)
 
+The core of TP2 is a custom XML parser that reads scene descriptions from XML files. This parser interprets objects, lights, cameras, textures, and other scene elements, allowing the application to dynamically load and render complex 3D environments based on external configuration.
+
 ![screenshot2](./tp2/screenshots/screenshot1.png)
 
 - The GUI allows the user to select from the cameras described in the xml file.
